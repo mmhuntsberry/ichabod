@@ -4,7 +4,7 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-timed-content id="timed__overview">
+<ichabod-timed-content id="timed__overview">
   <div>
     <img src="https://images.unsplash.com/photo-1668303656123-54ae65ad75ee?q=80&w=2818&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A cat curled up asleep in the moonlight">
     <small>It's before noon, the cats are still sleeping</small>
@@ -14,7 +14,7 @@ layout: component
     <img src="https://images.unsplash.com/photo-1568043210943-0e8aac4b9734?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A cat laying in the daylight">
     <small>It's past noon, the cats are out and about</small>
   </div>
-</quiet-timed-content>
+</ichabod-timed-content>
 
 <script>
   // Obtain a reference
@@ -57,23 +57,23 @@ If you pass a string to the `start-date` or `end-date` attributes, always use th
 The most common use case is showing content during a specific period of time. Use the `start-date` and `end-date` attributes to tell the component when to show the content.
 
 ```html
-<quiet-timed-content 
+<ichabod-timed-content 
   start-date="2025-12-01T00:00:00.000Z" 
   end-date="2025-12-31T23:59:59.999Z"
 >
   <p>Holiday Sale! All catnip toys are 50% off!</p>
-</quiet-timed-content>
+</ichabod-timed-content>
 ```
 
 You can also pass a `Date` object to the `startDate` and `endDate` properties.
 
 ```html
-<quiet-timed-content>
+<ichabod-timed-content>
   <p>Holiday Sale! All catnip toys are 50% off!</p>
-</quiet-timed-content>
+</ichabod-timed-content>
 
 <script>
-  const timedContent = document.querySelector('quiet-timed-content');
+  const timedContent = document.querySelector('ichabod-timed-content');
 
   timedContent.startDate = new Date('2025-12-01T00:00:00.000Z');
   timedContent.endDate = new Date('2025-12-31T23:59:59.999Z');
@@ -89,7 +89,7 @@ If you specify a date without a timezone, e.g. `2025-12-01`, it will be interpre
 Use the `before` and `after` slots to show different content outside of the specified date range. The `before` slot shows when the current date is before the start date, and the `after` slot shows when the current date is after the end date.
 
 ```html
-<quiet-timed-content 
+<ichabod-timed-content 
   start-date="2025-08-15" 
   end-date="2025-08-17"
 >
@@ -107,7 +107,7 @@ Use the `before` and `after` slots to show different content outside of the spec
     <h3>Sale Ended</h3>
     <p>Thanks for treating your cats during our promotion!</p>
   </div>
-</quiet-timed-content>
+</ichabod-timed-content>
 ```
 
 ### Start date only
@@ -115,13 +115,13 @@ Use the `before` and `after` slots to show different content outside of the spec
 When only the `start-date` is provided, content will show from that date forward. This is useful for feature launches or permanent changes that take effect on a specific date.
 
 ```html
-<quiet-timed-content start-date="2025-06-15">
+<ichabod-timed-content start-date="2025-06-15">
   <p>New feature is now available!</p>
   
   <div slot="before">
     <p>New feature coming June 15th!</p>
   </div>
-</quiet-timed-content>
+</ichabod-timed-content>
 ```
 
 ### End date only
@@ -129,13 +129,13 @@ When only the `start-date` is provided, content will show from that date forward
 When only the `end-date` is provided, content will show up until that date. This is useful for limited-time offers or deprecation notices.
 
 ```html
-<quiet-timed-content end-date="2025-03-31">
+<ichabod-timed-content end-date="2025-03-31">
   <p>The legacy API is available until March 31</p>
   
   <div slot="after">
     <p>The legacy API has been discontinued</p>
   </div>
-</quiet-timed-content>
+</ichabod-timed-content>
 ```
 
 ### Enabling live updates
@@ -143,7 +143,7 @@ When only the `end-date` is provided, content will show up until that date. This
 By default, the component will render the content based on the time the page was first loaded. To update the component dynamically as time passes, add the `live` attribute. For performance, live updates only occur every 60 seconds.
 
 ```html
-<quiet-timed-content 
+<ichabod-timed-content 
  start-date="2025-05-31T14:30:00.000Z" 
  end-date="2025-05-31T14:35:00.000Z"
  live
@@ -151,5 +151,5 @@ By default, the component will render the content based on the time the page was
   <p>Flash sale happening now! ⚡</p>
   <p slot="before">Flash sale starts at 2:30 PM UTC</p>
   <p slot="after">Flash sale ended at 2:35 PM UTC</p>
-</quiet-timed-content>
+</ichabod-timed-content>
 ```

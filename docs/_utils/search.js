@@ -31,39 +31,39 @@ export function searchPlugin(options = {}) {
       // Let's add some some useful pages into the search
       //
       {
-        title: 'Quiet UI on GitHub',
+        title: 'Ichabod UI on GitHub',
         description: 'View the source code, report a bug, and more!',
-        url: 'https://github.com/quietui/quiet'
+        url: 'https://github.com/ichabodui/ichabod'
       },
       {
         title: 'Report a bug',
         description: `Found an issue? Report it here on GitHub.`,
-        url: 'https://github.com/quietui/quiet/issues'
+        url: 'https://github.com/ichabodui/ichabod/issues'
       },
       {
         title: 'Get help or ask a question',
         description: 'The discussion forum on GitHub is the best place to get support.',
-        url: 'https://github.com/quietui/quiet/discussions'
+        url: 'https://github.com/ichabodui/ichabod/discussions'
       },
       {
         title: 'Star this project on GitHub',
         description: `It might be a silly metric, but it can't hurt.`,
-        url: 'https://github.com/quietui/quiet/stargazers'
+        url: 'https://github.com/ichabodui/ichabod/stargazers'
       },
       {
-        title: 'Quiet UI on Bluesky',
+        title: 'Ichabod UI on Bluesky',
         description: 'Follow the project on Bluesky.',
-        url: 'https://bsky.app/profile/quietui.org'
+        url: 'https://bsky.app/profile/ichabodui.org'
       },
       {
-        title: 'Quiet UI on Mastodon',
+        title: 'Ichabod UI on Mastodon',
         description: 'Follow the project on Mastodon.',
-        url: 'https://mastodon.social/@quietui'
+        url: 'https://mastodon.social/@ichabodui'
       },
       {
-        title: 'Quiet UI on X (Twitter)',
+        title: 'Ichabod UI on X (Twitter)',
         description: 'Follow the project on the platform formerly known as Twitter.',
-        url: 'https://x.com/quiet_ui'
+        url: 'https://x.com/ichabod_ui'
       },
       {
         title: 'Cory LaViska on X (Twitter)',

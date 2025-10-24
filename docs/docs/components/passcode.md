@@ -4,12 +4,12 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-passcode 
+<ichabod-passcode 
   name="code"
   label="Authorization code"
   description="Open your authenticator app to get the code."
   format="### ###"
-></quiet-passcode>
+></ichabod-passcode>
 ```
 
 ## Examples
@@ -19,11 +19,11 @@ layout: component
 You can use the `label` and `description` attributes to provide plain text labels and descriptions for the passcode. If you want to provide HTML, use the `label` and `description` slots instead.
 
 ```html {.example}
-<quiet-passcode name="code" label="Verification code">
+<ichabod-passcode name="code" label="Verification code">
   <span slot="description">
     If you can't access the code, you can <a href="https://example.com/" target="_blank">reset your account</a>.
   </span>
-</quiet-passcode>
+</ichabod-passcode>
 ```
 
 ### Providing an initial value
@@ -31,7 +31,7 @@ You can use the `label` and `description` attributes to provide plain text label
 Use the `value` attribute to provide an initial value for the passcode field.
 
 ```html {.example}
-<quiet-passcode name="code" label="Verify PIN" value="5309"></quiet-passcode>
+<ichabod-passcode name="code" label="Verify PIN" value="5309"></ichabod-passcode>
 ```
 
 ### Changing the input type
@@ -39,9 +39,9 @@ Use the `value` attribute to provide an initial value for the passcode field.
 By default, only numbers are allowed in passcodes. To change this, set the `type` attribute to `alpha`, `alphanumeric`, or `any` to allow all characters. The component's [`inputmode`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inputmode) will be set automatically based on the type.
 
 ```html {.example}
-<quiet-passcode label="Letters only" type="alpha"></quiet-passcode><br>
-<quiet-passcode label="Letters and numbers" type="alphanumeric"></quiet-passcode><br>
-<quiet-passcode label="Any character" type="any"></quiet-passcode>
+<ichabod-passcode label="Letters only" type="alpha"></ichabod-passcode><br>
+<ichabod-passcode label="Letters and numbers" type="alphanumeric"></ichabod-passcode><br>
+<ichabod-passcode label="Any character" type="any"></ichabod-passcode>
 ```
 
 ### Changing the format
@@ -49,8 +49,8 @@ By default, only numbers are allowed in passcodes. To change this, set the `type
 The `format` attribute dictates how many characters are allowed and where delimiters are shown. Use `#` to represent an allowed character. Use space, dash, or any other character to show a delimiter. Delimiters will not be included in the submitted value.
 
 ```html {.example}
-<quiet-passcode label="Verification code" format="### ###" name="code"></quiet-passcode><br>
-<quiet-passcode label="Super secret code" format="##–####" name="code"></quiet-passcode>
+<ichabod-passcode label="Verification code" format="### ###" name="code"></ichabod-passcode><br>
+<ichabod-passcode label="Super secret code" format="##–####" name="code"></ichabod-passcode>
 ```
 
 ### Case sensitivity
@@ -58,12 +58,12 @@ The `format` attribute dictates how many characters are allowed and where delimi
 For alpha and alphanumeric passcodes, the value is shown in uppercase letters by default. To allow case sensitivity, add the `case-sensitive` attribute. In both cases, the value will be submitted as it was entered by the user.
 
 ```html {.example}
-<quiet-passcode 
+<ichabod-passcode 
   label="Case sensitive"
   type="alphanumeric"
   format="######"
   case-sensitive
-></quiet-passcode>
+></ichabod-passcode>
 ```
 
 ### Masking the value
@@ -71,7 +71,7 @@ For alpha and alphanumeric passcodes, the value is shown in uppercase letters by
 Add the `masked` attribute to prevent the value from being shown on screen.
 
 ```html {.example}
-<quiet-passcode label="Masked" masked value="1234"></quiet-passcode>
+<ichabod-passcode label="Masked" masked value="1234"></ichabod-passcode>
 ```
 
 ### Filled and unstyled passcodes
@@ -79,9 +79,9 @@ Add the `masked` attribute to prevent the value from being shown on screen.
 Set the `appearance` attribute to `normal`, `filled`, or `unstyled` to change the passcode's appearance.
 
 ```html {.example}
-<quiet-passcode appearance="normal" label="Normal passcode"></quiet-passcode><br>
-<quiet-passcode appearance="filled" label="Filled passcode"></quiet-passcode><br>
-<quiet-passcode appearance="unstyled" label="Unstyled passcode"></quiet-passcode>
+<ichabod-passcode appearance="normal" label="Normal passcode"></ichabod-passcode><br>
+<ichabod-passcode appearance="filled" label="Filled passcode"></ichabod-passcode><br>
+<ichabod-passcode appearance="unstyled" label="Unstyled passcode"></ichabod-passcode>
 ```
 
 ### Changing the size
@@ -89,11 +89,11 @@ Set the `appearance` attribute to `normal`, `filled`, or `unstyled` to change th
 Use the `size` attribute to change the passcode's size.
 
 ```html {.example}
-<quiet-passcode size="xs" label="Extra small"></quiet-passcode><br>
-<quiet-passcode size="sm" label="Small"></quiet-passcode><br>
-<quiet-passcode size="md" label="Medium"></quiet-passcode><br>
-<quiet-passcode size="lg" label="Large"></quiet-passcode><br>
-<quiet-passcode size="xl" label="Extra large"></quiet-passcode>
+<ichabod-passcode size="xs" label="Extra small"></ichabod-passcode><br>
+<ichabod-passcode size="sm" label="Small"></ichabod-passcode><br>
+<ichabod-passcode size="md" label="Medium"></ichabod-passcode><br>
+<ichabod-passcode size="lg" label="Large"></ichabod-passcode><br>
+<ichabod-passcode size="xl" label="Extra large"></ichabod-passcode>
 ```
 
 ### Disabling
@@ -101,7 +101,7 @@ Use the `size` attribute to change the passcode's size.
 Use the `disabled` attribute to disable the passcode.
 
 ```html {.example}
-<quiet-passcode label="Disabled" disabled></quiet-passcode>
+<ichabod-passcode label="Disabled" disabled></ichabod-passcode>
 ```
 
 ### Validation
@@ -110,13 +110,13 @@ A couple attributes can be used to enable validation using the [Constraint Valid
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank">
-  <quiet-passcode 
+  <ichabod-passcode 
     name="required" 
     label="Required" 
     description="The code must be filled in completely."
     required
-  ></quiet-passcode><br>
-  <quiet-passcode 
+  ></ichabod-passcode><br>
+  <ichabod-passcode 
     name="pattern" 
     label="Pattern" 
     description="The code must start with a letter and end with numbers."
@@ -124,9 +124,9 @@ A couple attributes can be used to enable validation using the [Constraint Valid
     required 
     pattern="[A-Za-z]{1}[0-9]{3}" 
     format="#–###"
-  ></quiet-passcode><br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  ></ichabod-passcode><br>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 ```
 
@@ -140,22 +140,22 @@ Use the `setCustomValidity()` method to make the passcode invalid and show a cus
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" id="passcode__custom-validation">
-  <quiet-passcode
+  <ichabod-passcode
     name="code"
     label="Authorization code"
     description="This field will be invalid until custom validation is removed"
-  ></quiet-passcode>
+  ></ichabod-passcode>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
 </form>
 
 <script type="module">
-  import { allDefined } from '/dist/quiet.js';
+  import { allDefined } from '/dist/ichabod.js';
 
   await allDefined();
 
   const form = document.getElementById('passcode__custom-validation');
-  const passcode = form.querySelector('quiet-passcode');
+  const passcode = form.querySelector('ichabod-passcode');
 
   passcode.setCustomValidity('Not so fast, bubba!');
 </script>
@@ -167,26 +167,26 @@ You can style valid and invalid passcodes using the `:valid` and `:invalid` pseu
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="passcode__validation-pseudo">
-  <quiet-passcode
+  <ichabod-passcode
     name="name"
     label="Authorization code"
     description="This field is required"
     required
-  ></quiet-passcode>
+  ></ichabod-passcode>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .passcode__validation-pseudo {
-    quiet-passcode:valid {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-passcode:valid {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-passcode:invalid {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-passcode:invalid {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: .5rem;
     }
   }
@@ -197,26 +197,26 @@ However, these selectors will match even before the user has had a chance to fil
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="passcode__validation-custom">
-  <quiet-passcode
+  <ichabod-passcode
     name="name"
     label="Authorization code"
     description="This field is required"
     required
-  ></quiet-passcode>
+  ></ichabod-passcode>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .passcode__validation-custom {
-    quiet-passcode:state(user-valid) {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-passcode:state(user-valid) {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-passcode:state(user-invalid) {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-passcode:state(user-invalid) {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: .5rem;
     }
   }
@@ -228,19 +228,19 @@ However, these selectors will match even before the user has had a chance to fil
 Passcodes are styled like form controls for consistency, but feel free to customize them to your liking. Here's an example using a [card](/docs/components/card) and some custom CSS.
 
 ```html {.example}
-<quiet-card class="passcode__centered">
-  <quiet-passcode 
+<ichabod-card class="passcode__centered">
+  <ichabod-passcode 
     name="code"
     label="Access code"
     description="Enter the code we just texted you."
     format="### ###"
     class=""
-  ></quiet-passcode>
-  <quiet-button variant="primary">Submit</quiet-button>
-</quiet-card>
+  ></ichabod-passcode>
+  <ichabod-button variant="primary">Submit</ichabod-button>
+</ichabod-card>
 
 <style>
-  quiet-card.passcode__centered {
+  ichabod-card.passcode__centered {
     max-width: 360px;
     margin-inline: auto;
 
@@ -248,7 +248,7 @@ Passcodes are styled like form controls for consistency, but feel free to custom
       padding: 2.5rem 3rem 3rem 3rem;
     }
 
-    quiet-passcode {
+    ichabod-passcode {
       text-align: center;
       margin-block-end: 3rem;
 
@@ -266,7 +266,7 @@ Passcodes are styled like form controls for consistency, but feel free to custom
       }
     }
 
-    quiet-button {
+    ichabod-button {
       width: 100%;
     }
   }

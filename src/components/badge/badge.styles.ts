@@ -14,35 +14,35 @@ export default css`
     height: 2em;
     padding: 0 0.75em;
     gap: 0.33em;
-    border-radius: var(--quiet-border-radius-pill);
-    font-weight: var(--quiet-font-weight-semibold);
+    border-radius: var(--ichabod-border-radius-pill);
+    font-weight: var(--ichabod-font-weight-semibold);
     font-size: 0.75em;
   }
 
   /* Icons */
-  ::slotted(quiet-icon) {
+  ::slotted(ichabod-icon) {
     scale: 1.25 !important;
   }
 
   /* Normal badges */
   :host([appearance='normal'][variant='neutral']) {
-    background-color: var(--quiet-neutral-fill-softer);
-    color: var(--quiet-primary-text-on-soft);
+    background-color: var(--ichabod-neutral-fill-softer);
+    color: var(--ichabod-primary-text-on-soft);
   }
 
   :host([appearance='normal'][variant='primary']) {
-    background-color: var(--quiet-primary-fill-mid);
-    color: var(--quiet-primary-text-on-mid);
+    background-color: var(--ichabod-primary-fill-mid);
+    color: var(--ichabod-primary-text-on-mid);
   }
 
   :host([appearance='normal'][variant='constructive']) {
-    background-color: var(--quiet-constructive-fill-mid);
-    color: var(--quiet-constructive-text-on-mid);
+    background-color: var(--ichabod-constructive-fill-mid);
+    color: var(--ichabod-constructive-text-on-mid);
   }
 
   :host([appearance='normal'][variant='destructive']) {
-    background-color: var(--quiet-destructive-fill-mid);
-    color: var(--quiet-destructive-text-on-mid);
+    background-color: var(--ichabod-destructive-fill-mid);
+    color: var(--ichabod-destructive-text-on-mid);
   }
 
   /* Outline badges */
@@ -52,23 +52,23 @@ export default css`
   }
 
   :host([appearance='outline'][variant='neutral']) {
-    border-color: var(--quiet-neutral-stroke-loud);
-    color: var(--quiet-neutral-text-colorful);
+    border-color: var(--ichabod-neutral-stroke-loud);
+    color: var(--ichabod-neutral-text-colorful);
   }
 
   :host([appearance='outline'][variant='primary']) {
-    border-color: var(--quiet-primary-stroke-loud);
-    color: var(--quiet-primary-text-colorful);
+    border-color: var(--ichabod-primary-stroke-loud);
+    color: var(--ichabod-primary-text-colorful);
   }
 
   :host([appearance='outline'][variant='constructive']) {
-    border-color: var(--quiet-constructive-stroke-loud);
-    color: var(--quiet-constructive-text-colorful);
+    border-color: var(--ichabod-constructive-stroke-loud);
+    color: var(--ichabod-constructive-text-colorful);
   }
 
   :host([appearance='outline'][variant='destructive']) {
-    border-color: var(--quiet-destructive-stroke-loud);
-    color: var(--quiet-destructive-text-colorful);
+    border-color: var(--ichabod-destructive-stroke-loud);
+    color: var(--ichabod-destructive-text-colorful);
   }
 
   /* Attention */

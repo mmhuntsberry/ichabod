@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietListbox } from './listbox.js';
+import type { IchabodListbox } from './listbox.js';
 
-describe('<quiet-listbox>', () => {
+describe('<ichabod-listbox>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietListbox>(html` <quiet-listbox></quiet-listbox> `);
+    const el = await fixture<IchabodListbox>(html` <ichabod-listbox></ichabod-listbox> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

@@ -4,39 +4,39 @@ import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
-import { QuietBlurEvent, QuietChangeEvent, QuietFocusEvent, QuietInputEvent } from '../../events/form.js';
+import { IchabodBlurEvent, IchabodChangeEvent, IchabodFocusEvent, IchabodInputEvent } from '../../events/form.js';
 import formControlStyles from '../../styles/form-control.styles.js';
 import hostStyles from '../../styles/host.styles.js';
 import { getSlotHtml } from '../../utilities/html.js';
-import { QuietFormControlElement } from '../../utilities/quiet-element.js';
+import { IchabodFormControlElement } from '../../utilities/ichabod-element.js';
 import styles from './select.styles.js';
 
 /**
- * <quiet-select>
+ * <ichabod-select>
  *
  * @summary Allows users to choose an option from a predefined list of options.
- * @documentation https://quietui.org/docs/components/select
+ * @documentation https://ichabodui.org/docs/components/select
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-icon
+ * @dependency ichabod-icon
  *
  * @slot label - The select's label. For plain-text labels, you can use the `label` attribute instead.
  * @slot description - The select's description. For plain-text descriptions, you can use the `description` attribute
  *  instead.
- * @slot start - An icon or similar element to place before the label. Works great with `<quiet-icon>`.
- * @slot end - An icon or similar element to place after the label. Works great with `<quiet-icon>`.
+ * @slot start - An icon or similar element to place before the label. Works great with `<ichabod-icon>`.
+ * @slot end - An icon or similar element to place after the label. Works great with `<ichabod-icon>`.
  *
- * @event quiet-blur - Emitted when the select loses focus. This event does not bubble.
- * @event quiet-change - Emitted when the user commits changes to the select's value.
- * @event quiet-focus - Emitted when the select receives focus. This event does not bubble.
- * @event quiet-input - Emitted when the select receives input.
+ * @event ichabod-blur - Emitted when the select loses focus. This event does not bubble.
+ * @event ichabod-change - Emitted when the user commits changes to the select's value.
+ * @event ichabod-focus - Emitted when the select receives focus. This event does not bubble.
+ * @event ichabod-input - Emitted when the select receives input.
  *
  * @csspart label - The element that contains the select's label.
  * @csspart description - The element that contains the select's description.
  * @csspart visual-box - The element that wraps the internal text box.
  * @csspart text-box - The internal text box, a `<select>` element.
- * @csspart chevron - The chevron icon, a `<quiet-icon>` element.
+ * @csspart chevron - The chevron icon, a `<ichabod-icon>` element.
  * @csspart chevron__svg - The chevron icon's `<svg>` part.
  *
  * @cssstate disabled - Applied when the select is disabled.
@@ -45,8 +45,8 @@ import styles from './select.styles.js';
  * @cssstate user-valid - Applied when the select is valid and the user has sufficiently interacted with it.
  * @cssstate user-invalid - Applied when the select is invalid and the user has sufficiently interacted with it.
  */
-@customElement('quiet-select')
-export class QuietSelect extends QuietFormControlElement {
+@customElement('ichabod-select')
+export class IchabodSelect extends IchabodFormControlElement {
   static formAssociated = true;
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, formControlStyles, styles];
@@ -174,7 +174,7 @@ export class QuietSelect extends QuietFormControlElement {
 
   private handleBlur() {
     this.customStates.set('focused', false);
-    this.dispatchEvent(new QuietBlurEvent());
+    this.dispatchEvent(new IchabodBlurEvent());
   }
 
   private handleVisualBoxPointerDown(event: PointerEvent) {
@@ -192,7 +192,7 @@ export class QuietSelect extends QuietFormControlElement {
 
   private handleChange() {
     this.hadUserInteraction = true;
-    this.dispatchEvent(new QuietChangeEvent());
+    this.dispatchEvent(new IchabodChangeEvent());
 
     // The native change event isn't composed, so we need to dispatch it ourselves
     this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
@@ -200,7 +200,7 @@ export class QuietSelect extends QuietFormControlElement {
 
   private handleFocus() {
     this.customStates.set('focused', true);
-    this.dispatchEvent(new QuietFocusEvent());
+    this.dispatchEvent(new IchabodFocusEvent());
   }
 
   private handleHostInvalid() {
@@ -216,7 +216,7 @@ export class QuietSelect extends QuietFormControlElement {
   private async handleInput() {
     this.value = this.textBox.value;
     await this.updateComplete;
-    this.dispatchEvent(new QuietInputEvent());
+    this.dispatchEvent(new IchabodInputEvent());
   }
 
   private syncOptions() {
@@ -329,13 +329,13 @@ export class QuietSelect extends QuietFormControlElement {
 
         <slot name="end"></slot>
 
-        <quiet-icon
+        <ichabod-icon
           id="chevron"
           part="chevron"
           exportparts="svg:chevron__svg"
           library="system"
           name="selector"
-        ></quiet-icon>
+        ></ichabod-icon>
       </div>
     `;
   }
@@ -343,10 +343,10 @@ export class QuietSelect extends QuietFormControlElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-select': QuietSelect;
+    'ichabod-select': IchabodSelect;
   }
 }
 
 // The synchronization of options must occur on firstUpdate and is essential for the control to function, so some
 // updates can only be scheduled as a side effect of the previous update. This disables that Lit dev warning about it.
-QuietSelect.disableWarning?.('change-in-update');
+IchabodSelect.disableWarning?.('change-in-update');

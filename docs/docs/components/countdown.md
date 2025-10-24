@@ -4,13 +4,13 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-countdown
+<ichabod-countdown
   label="Feeding schedule"
   max-unit="hours"
   delimiter=":"
   style="font-size: 2.5rem;"
   id="countdown__overview"
-></quiet-countdown>
+></ichabod-countdown>
 
 <script>
   const countdown = document.getElementById('countdown__overview');
@@ -31,13 +31,13 @@ If you pass a string to the `date` attribute, always use the [ISO 8601 format](h
 You must provide the date when the countdown ends. You can pass an ISO 8601-formatted date string, e.g. via [`Date.toISOString()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString) to the `date` attribute.
 
 ```html
-<quiet-countdown date="2028-04-02T00:00:00.000Z"></quiet-countdown>
+<ichabod-countdown date="2028-04-02T00:00:00.000Z"></ichabod-countdown>
 ```
 
 Alternatively, you can set the `date` property to a [`Date`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) object using JavaScript.
 
 ```ts
-const countdown = document.querySelector('quiet-countdown');
+const countdown = document.querySelector('ichabod-countdown');
 
 // Quick way to calculate seven days from now
 countdown.date = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
@@ -48,12 +48,12 @@ countdown.date = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
 Use the `label` attribute to give the countdown an accessible label. This won't be displayed on the screen, but it will be announced by assistive devices.
 
 ```html {.example}
-<quiet-countdown
+<ichabod-countdown
   label="Rest timer"
   date="2025-04-05 09:00:00"
   max-unit="hours"
   id="countdown__label"
-></quiet-countdown>
+></ichabod-countdown>
 
 <script>
   const countdown = document.getElementById('countdown__label');
@@ -68,13 +68,13 @@ Use the `label` attribute to give the countdown an accessible label. This won't 
 Use the `min-unit` and `max-unit` attributes to control the smallest and largest units that will be displayed. Remaining time will be rolled over to the highest visible unit, e.g. two days will show as 48 hours when `max-unit="hours"`.
 
 ```html {.example}
-<quiet-countdown
+<ichabod-countdown
   label="Play session"
   date="2025-04-05 09:00:00"
   min-unit="minutes"
   max-unit="hours"
   id="countdown__min-max"
-></quiet-countdown>
+></ichabod-countdown>
 
 <script>
   const countdown = document.getElementById('countdown__min-max');
@@ -89,13 +89,13 @@ Use the `min-unit` and `max-unit` attributes to control the smallest and largest
 Countdowns are sized relative to the current font size. To change the size, set the `font-size` property on the countdown or an ancestor element.
 
 ```html {.example}
-<quiet-countdown
+<ichabod-countdown
   label="Appointment"
   date="2025-04-03 14:20:00"
   max-unit="minutes"
   style="font-size: 3rem;"
   id="countdown__size"
-></quiet-countdown>
+></ichabod-countdown>
 
 <script>
   const countdown = document.getElementById('countdown__size');
@@ -110,7 +110,7 @@ Countdowns are sized relative to the current font size. To change the size, set 
 The default unit labels are localized using [`Intl.DisplayNames`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DisplayNames). To show custom labels, provide your own using the appropriate slots.
 
 ```html {.example}
-<quiet-countdown
+<ichabod-countdown
   label="Delivery estimate"
   date="2025-04-03 14:40:00"
   max-unit="hours"
@@ -119,7 +119,7 @@ The default unit labels are localized using [`Intl.DisplayNames`](https://develo
   <span slot="hours">H</span>
   <span slot="minutes">M</span>
   <span slot="seconds">S</span>
-</quiet-countdown>
+</ichabod-countdown>
 
 <script>
   const countdown = document.getElementById('countdown__unit-labels');
@@ -134,13 +134,13 @@ The default unit labels are localized using [`Intl.DisplayNames`](https://develo
 Use the `delimiter` attribute to add a character such as `:` between each unit.
 
 ```html {.example}
-<quiet-countdown
+<ichabod-countdown
   label="Litter box reminder"
   date="2025-04-04 12:40:00"
   max-unit="hours"
   delimiter=":"
   id="countdown__delimiter"
-></quiet-countdown>
+></ichabod-countdown>
 
 <script>
   const countdown = document.getElementById('countdown__delimiter');
@@ -156,21 +156,21 @@ Use the `start()` and `stop()` methods to control the countdown. When calling `s
 
 ```html {.example}
 <div id="countdown__starting">
-  <quiet-countdown
+  <ichabod-countdown
     label="Treat time"
     date="2025-04-04 12:40:00"
     max-unit="hours"
-  ></quiet-countdown>
+  ></ichabod-countdown>
 
   <br><br>
 
-  <quiet-button toggle="off">Pause</quiet-button>
+  <ichabod-button toggle="off">Pause</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('countdown__starting');
-  const countdown = container.querySelector('quiet-countdown');
-  const button = container.querySelector('quiet-button');
+  const countdown = container.querySelector('ichabod-countdown');
+  const button = container.querySelector('ichabod-button');
 
   // 25 minutes from now
   countdown.date = new Date(Date.now() + 25 * 60 * 1000);
@@ -190,13 +190,13 @@ Use the `start()` and `stop()` methods to control the countdown. When calling `s
 You can set the `lang` attribute on the countdown to localize the value. Use `grouping` and `valueFormatter` for additional control over formatting. 
 
 ```html {.example}
-<quiet-countdown
+<ichabod-countdown
   lang="de"
   label="Trainingseinheit"
   date="2025-04-04 12:40:00"
   max-unit="hours"
   id="countdown__localizing"
-></quiet-countdown>
+></ichabod-countdown>
 
 <script>
   const countdown = document.getElementById('countdown__localizing');
@@ -211,7 +211,7 @@ You can set the `lang` attribute on the countdown to localize the value. Use `gr
 Countdowns come with a simple, minimal appearance. Feel free to customize them with your own styles. This one is inspired by [Rocket Blaster](https://rocketblaster.app/).
 
 ```html {.example}
-<quiet-countdown
+<ichabod-countdown
   label="It's the final countdown 🎶"
   date="2025-04-03 14:40:00"
   max-unit="hours"
@@ -221,7 +221,7 @@ Countdowns come with a simple, minimal appearance. Feel free to customize them w
   <span slot="hours">HR</span>
   <span slot="minutes">MIN</span>
   <span slot="seconds">SEC</span>
-</quiet-countdown>
+</ichabod-countdown>
 
 <script>
   const countdown = document.getElementById('countdown__styling');

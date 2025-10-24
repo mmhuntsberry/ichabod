@@ -4,34 +4,34 @@ import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
-import { QuietBlurEvent, QuietChangeEvent, QuietFocusEvent, QuietInputEvent } from '../../events/form.js';
+import { IchabodBlurEvent, IchabodChangeEvent, IchabodFocusEvent, IchabodInputEvent } from '../../events/form.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietFormControlElement } from '../../utilities/quiet-element.js';
+import { IchabodFormControlElement } from '../../utilities/ichabod-element.js';
 import '../icon/icon.js';
 import styles from './checkbox.styles.js';
 
 /**
- * <quiet-checkbox>
+ * <ichabod-checkbox>
  *
  * @summary Allows users to select one or more options from a list or toggle single options on and off.
- * @documentation https://quietui.org/docs/components/checkbox
+ * @documentation https://ichabodui.org/docs/components/checkbox
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-icon
+ * @dependency ichabod-icon
  *
  * @slot - The checkbox's label. For plain-text labels, you can use the `label` attribute instead.
  *
- * @event quiet-blur - Emitted when the checkbox loses focus. This event does not bubble.
- * @event quiet-change - Emitted when the user commits changes to the checkbox's value.
- * @event quiet-focus - Emitted when the checkbox receives focus. This event does not bubble.
- * @event quiet-input - Emitted when the checkbox receives input.
+ * @event ichabod-blur - Emitted when the checkbox loses focus. This event does not bubble.
+ * @event ichabod-change - Emitted when the user commits changes to the checkbox's value.
+ * @event ichabod-focus - Emitted when the checkbox receives focus. This event does not bubble.
+ * @event ichabod-input - Emitted when the checkbox receives input.
  *
  * @csspart label - The `<label>` that wraps the entire control.
  * @csspart visual-box - The element that wraps the internal checkbox.
- * @csspart check-icon - The check icon, a `<quiet-icon>` element.
+ * @csspart check-icon - The check icon, a `<ichabod-icon>` element.
  * @csspart check-icon__svg - The check icon's `svg` part.
- * @csspart indeterminate-icon - The indeterminate icon, a `<quiet-icon>` element.
+ * @csspart indeterminate-icon - The indeterminate icon, a `<ichabod-icon>` element.
  * @csspart indeterminate-icon__svg - The indeterminate icon's `<svg>` part.
  *
  * @cssstate checked - Applied when the checkbox is checked.
@@ -40,8 +40,8 @@ import styles from './checkbox.styles.js';
  * @cssstate user-valid - Applied when the checkbox is valid and the user has sufficiently interacted with it.
  * @cssstate user-invalid - Applied when the checkbox is invalid and the user has sufficiently interacted with it.
  */
-@customElement('quiet-checkbox')
-export class QuietCheckbox extends QuietFormControlElement {
+@customElement('ichabod-checkbox')
+export class IchabodCheckbox extends IchabodFormControlElement {
   static formAssociated = true;
   static styles: CSSResultGroup = [hostStyles, styles];
 
@@ -152,24 +152,24 @@ export class QuietCheckbox extends QuietFormControlElement {
 
   private handleBlur() {
     this.customStates.set('focused', false);
-    this.dispatchEvent(new QuietBlurEvent());
+    this.dispatchEvent(new IchabodBlurEvent());
   }
 
   private handleChange() {
     this.hadUserInteraction = true;
-    this.dispatchEvent(new QuietChangeEvent());
+    this.dispatchEvent(new IchabodChangeEvent());
 
     // The native change event isn't composed, so we need to dispatch it ourselves
     this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
   }
 
   private handleInput() {
-    this.dispatchEvent(new QuietInputEvent());
+    this.dispatchEvent(new IchabodInputEvent());
   }
 
   private handleFocus() {
     this.customStates.set('focused', true);
-    this.dispatchEvent(new QuietFocusEvent());
+    this.dispatchEvent(new IchabodFocusEvent());
   }
 
   private handleHostInvalid() {
@@ -242,20 +242,20 @@ export class QuietCheckbox extends QuietFormControlElement {
             @focus=${this.handleFocus}
             @blur=${this.handleBlur}
           />
-          <quiet-icon
+          <ichabod-icon
             id="check-icon"
             part="check-icon"
             exportparts="svg:check-icon__svg"
             library="system"
             name="check"
-          ></quiet-icon>
-          <quiet-icon
+          ></ichabod-icon>
+          <ichabod-icon
             id="indeterminate-icon"
             part="indeterminate-icon"
             exportparts="svg:indeterminate-icon__svg"
             library="system"
             name="minus"
-          ></quiet-icon>
+          ></ichabod-icon>
         </div>
         <slot>${this.label}</slot>
       </label>
@@ -265,6 +265,6 @@ export class QuietCheckbox extends QuietFormControlElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-checkbox': QuietCheckbox;
+    'ichabod-checkbox': IchabodCheckbox;
   }
 }

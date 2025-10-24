@@ -1,17 +1,17 @@
-import type { QuietTransitionAnimation } from '@quietui/scurry';
+import type { QuietTransitionAnimation } from '@ichabodui/scurry';
 import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html, render } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
-import type { QuietContentChangedEvent } from '../../events/content.js';
-import { QuietBeforeCloseEvent, QuietCloseEvent } from '../../events/open-close.js';
+import type { IchabodContentChangedEvent } from '../../events/content.js';
+import { IchabodBeforeCloseEvent, IchabodCloseEvent } from '../../events/open-close.js';
 import hostStyles from '../../styles/host.styles.js';
 import { escapeHtml } from '../../utilities/html.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import '../toast-item/toast-item.js';
-import type { QuietToastItem } from '../toast-item/toast-item.js';
+import type { IchabodToastItem } from '../toast-item/toast-item.js';
 import '../transition-group/transition-group.js';
-import type { QuietTransitionGroup } from '../transition-group/transition-group.js';
+import type { IchabodTransitionGroup } from '../transition-group/transition-group.js';
 import styles from './toast.styles.js';
 
 export interface CreateOptions {
@@ -36,30 +36,30 @@ export interface CreateOptions {
 }
 
 /**
- * <quiet-toast>
+ * <ichabod-toast>
  *
  * @summary A mechanism for showing temporary, non-intrusive notifications that appear above the page's content.
- * @documentation https://quietui.org/docs/components/toast
+ * @documentation https://ichabodui.org/docs/components/toast
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-toast-item
- * @dependency quiet-transition-group
+ * @dependency ichabod-toast-item
+ * @dependency ichabod-transition-group
  *
  * @cssstate visible - Applied when the toast stack is visible.
  */
-@customElement('quiet-toast')
-export class QuietToast extends QuietElement {
+@customElement('ichabod-toast')
+export class IchabodToast extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private isStackShowing = false;
 
-  @query('#stack') stack: QuietTransitionGroup;
-  @query('quiet-transition-group') transitionGroup: QuietTransitionGroup;
+  @query('#stack') stack: IchabodTransitionGroup;
+  @query('ichabod-transition-group') transitionGroup: IchabodTransitionGroup;
 
   /**
    * A custom animation to use for enter/exit transitions. This gets passed through to the internal transition group.
-   * Works well with animations from `@quietui/scurry`. (Property only)
+   * Works well with animations from `@ichabodui/scurry`. (Property only)
    */
   @state() public transitionAnimation?: QuietTransitionAnimation;
 
@@ -97,16 +97,16 @@ export class QuietToast extends QuietElement {
   }
 
   /** Called when the transition group detects content changes. */
-  private handleContentChanged(event: QuietContentChangedEvent) {
+  private handleContentChanged(event: IchabodContentChangedEvent) {
     const mutations = event.detail.mutations;
 
     // Look for removed toast items and dispatch close events on their behalf
     mutations.forEach(mutation => {
       mutation.removedNodes.forEach(async node => {
-        if (node instanceof Element && node.localName === 'quiet-toast-item') {
-          node.dispatchEvent(new QuietBeforeCloseEvent({ source: null }, { cancelable: false }));
+        if (node instanceof Element && node.localName === 'ichabod-toast-item') {
+          node.dispatchEvent(new IchabodBeforeCloseEvent({ source: null }, { cancelable: false }));
           await this.stack.transitionComplete();
-          node.dispatchEvent(new QuietCloseEvent());
+          node.dispatchEvent(new IchabodCloseEvent());
         }
       });
     });
@@ -173,9 +173,9 @@ export class QuietToast extends QuietElement {
     };
 
     const toastItemHtml = html`
-      <quiet-toast-item variant=${opts.variant} duration=${opts.duration} ?without-close=${opts.noCloseButton}>
+      <ichabod-toast-item variant=${opts.variant} duration=${opts.duration} ?without-close=${opts.noCloseButton}>
         ${opts.allowHtml ? unsafeHTML(content) : content}
-      </quiet-toast-item>
+      </ichabod-toast-item>
     `;
 
     // Show the stack and wait for the transition group to be ready
@@ -185,7 +185,7 @@ export class QuietToast extends QuietElement {
     // Render the notification
     const tempDiv = document.createElement('div');
     render(toastItemHtml, tempDiv);
-    const toastItem = tempDiv.firstElementChild! as QuietToastItem;
+    const toastItem = tempDiv.firstElementChild! as IchabodToastItem;
 
     // Add it to the stack and start the timer
     this.prepend(toastItem);
@@ -195,7 +195,7 @@ export class QuietToast extends QuietElement {
   }
 
   /**
-   * Creates a toast notification using an existing `<quiet-toast-item>` element. Useful if you want to create your own
+   * Creates a toast notification using an existing `<ichabod-toast-item>` element. Useful if you want to create your own
    * toast items declaratively. Returns a reference to the cloned toast item.
    */
   public async createFromTemplate(template: HTMLTemplateElement) {
@@ -207,11 +207,11 @@ export class QuietToast extends QuietElement {
 
     // Clone the template and fetch the toast item
     const clone = template.content.cloneNode(true) as DocumentFragment;
-    const toastItem = clone.querySelector('quiet-toast-item') as QuietToastItem;
+    const toastItem = clone.querySelector('ichabod-toast-item') as IchabodToastItem;
 
     // Ensure it's a valid toast item
-    if (toastItem?.localName !== 'quiet-toast-item') {
-      console.warn('No <quiet-toast-item> element was found in the template passed to createFromTemplate().', this);
+    if (toastItem?.localName !== 'ichabod-toast-item') {
+      console.warn('No <ichabod-toast-item> element was found in the template passed to createFromTemplate().', this);
       return;
     }
 
@@ -242,22 +242,22 @@ export class QuietToast extends QuietElement {
     return html`
       <slot></slot>
 
-      <quiet-transition-group
+      <ichabod-transition-group
         id="stack"
         role="log"
         aria-relevant="additions"
         .transitionAnimation=${this.transitionAnimation}
         .transitionContainer=${this}
         @click=${this.handleClick}
-        @quiet-transition-end=${this.handleTransitionEnd}
-        @quiet-content-changed=${this.handleContentChanged}
-      ></quiet-transition-group>
+        @ichabod-transition-end=${this.handleTransitionEnd}
+        @ichabod-content-changed=${this.handleContentChanged}
+      ></ichabod-transition-group>
     `;
   }
 }
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-toast': QuietToast;
+    'ichabod-toast': IchabodToast;
   }
 }

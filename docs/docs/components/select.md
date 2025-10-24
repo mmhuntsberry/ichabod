@@ -6,7 +6,7 @@ layout: component
 This component works very similar to the `<select>` element. You can add `<option>`, `<optgroup>`, and `<hr>` elements to it to group and provide options, which are then copied into the component's shadow root.
 
 ```html {.example}
-<quiet-select 
+<ichabod-select 
   name="cat" 
   label="Wild cats" 
   description="Select your favorite type of cat from the wild"
@@ -21,7 +21,7 @@ This component works very similar to the `<select>` element. You can add `<optio
     <option value="lion">Lion</option>
     <option value="tiger">Tiger</option>
   </optgroup>
-</quiet-select>
+</ichabod-select>
 ```
 
 ## Examples
@@ -31,7 +31,7 @@ This component works very similar to the `<select>` element. You can add `<optio
 You can use the `label` and `description` attributes to provide plain text labels and descriptions for the select. If you want to provide HTML, use the `label` and `description` slots instead.
 
 ```html {.example}
-<quiet-select name="zzz" label="Where to sleep">
+<ichabod-select name="zzz" label="Where to sleep">
   <span slot="description">
     For more information, <a href="https://example.com/" target="_blank">visit our website</a>.
   </span>
@@ -40,7 +40,7 @@ You can use the `label` and `description` attributes to provide plain text label
   <option value="laundry">Laundry</option>
   <option value="pillow">Pillow</option>
   <option value="sunbeam">Sunbeam</option>  
-</quiet-select>
+</ichabod-select>
 ```
 
 ### Providing an initial value
@@ -48,42 +48,42 @@ You can use the `label` and `description` attributes to provide plain text label
 Use the `value` attribute to provide an initial value for the select.
 
 ```html {.example}
-<quiet-select name="size" label="Select a size" value="md">
+<ichabod-select name="size" label="Select a size" value="md">
   <option value="xs">Extra small</option>
   <option value="sm">Small</option>
   <option value="md">Medium</option>
   <option value="lg">Large</option>
   <option value="xl">Extra large</option>
-</quiet-select>
+</ichabod-select>
 ```
 
 :::info
-This behavior is different from native selects that use the option's `selected` attribute to set the value. With `<quiet-select>`, always use the `value` attribute to set the value.
+This behavior is different from native selects that use the option's `selected` attribute to set the value. With `<ichabod-select>`, always use the `value` attribute to set the value.
 :::
 
 ### Start and end content
 
-Use the `start` and `end` slots to add presentational icons or text. Avoid interactive elements such as buttons, links, etc. Works well with [`<quiet-icon>`](/docs/components/icon) and `<svg>` elements.
+Use the `start` and `end` slots to add presentational icons or text. Avoid interactive elements such as buttons, links, etc. Works well with [`<ichabod-icon>`](/docs/components/icon) and `<svg>` elements.
 
 ```html {.example}
-<quiet-select name="account" label="Account type">
-  <quiet-icon slot="start" name="user"></quiet-icon>
+<ichabod-select name="account" label="Account type">
+  <ichabod-icon slot="start" name="user"></ichabod-icon>
   <option value="owner">Owner</option>
   <option value="admin">Administrator</option>
   <option value="user">User</option>
   <option value="guest">Guest</option>
-</quiet-select>
+</ichabod-select>
 
 <br>
 
-<quiet-select name="contact" label="Preferred method of contact">
-  <quiet-icon slot="end" name="mail"></quiet-icon>
+<ichabod-select name="contact" label="Preferred method of contact">
+  <ichabod-icon slot="end" name="mail"></ichabod-icon>
   <option value="email">Email</option>
   <option value="phone">Phone</option>
   <option value="mail">Regular Mail</option>
   <option value="text">Text Message</option>
   <option value="none">None</option>
-</quiet-select>
+</ichabod-select>
 ```
 
 ### Filled and unstyled selects
@@ -91,23 +91,23 @@ Use the `start` and `end` slots to add presentational icons or text. Avoid inter
 Set the `appearance` attribute to `normal`, `filled`, or `unstyled` to change the select's appearance.
 
 ```html {.example}
-<quiet-select appearance="normal" label="Normal select" value="normal">
+<ichabod-select appearance="normal" label="Normal select" value="normal">
   <option value="normal">Normal</option>
   <option value="filled">Filled</option>
   <option value="unstyled">Unstyled</option>
-</quiet-select><br>
+</ichabod-select><br>
 
-<quiet-select appearance="filled" label="Filled select" value="filled">
+<ichabod-select appearance="filled" label="Filled select" value="filled">
   <option value="normal">Normal</option>
   <option value="filled">Filled</option>
   <option value="unstyled">Unstyled</option>
-</quiet-select><br>
+</ichabod-select><br>
 
-<quiet-select appearance="unstyled" label="Unstyled select" value="unstyled">
+<ichabod-select appearance="unstyled" label="Unstyled select" value="unstyled">
   <option value="normal">Normal</option>
   <option value="filled">Filled</option>
   <option value="unstyled">Unstyled</option>
-</quiet-select>
+</ichabod-select>
 ```
 
 ### Pill-shaped selects
@@ -115,11 +115,11 @@ Set the `appearance` attribute to `normal`, `filled`, or `unstyled` to change th
 Selects can be rendered with pill-shaped edges by adding the `pill` attribute.
 
 ```html {.example}
-<quiet-select pill label="Pill-shaped">
+<ichabod-select pill label="Pill-shaped">
   <option value="1">One</option>
   <option value="2">Two</option>
   <option value="3">Three</option>
-</quiet-select>
+</ichabod-select>
 ```
 
 ### Changing the size
@@ -127,45 +127,45 @@ Selects can be rendered with pill-shaped edges by adding the `pill` attribute.
 Use the `size` attribute to change the select's size.
 
 ```html {.example}
-<quiet-select size="xs" label="Extra small" value="xs">
+<ichabod-select size="xs" label="Extra small" value="xs">
   <option value="xs">Extra small</option>
   <option value="sm">Small</option>
   <option value="md">Medium</option>
   <option value="lg">Large</option>
   <option value="xl">Extra large</option>
-</quiet-select><br>
+</ichabod-select><br>
 
-<quiet-select size="sm" label="Small" value="sm">
+<ichabod-select size="sm" label="Small" value="sm">
   <option value="xs">Extra small</option>
   <option value="sm">Small</option>
   <option value="md">Medium</option>
   <option value="lg">Large</option>
   <option value="xl">Extra large</option>
-</quiet-select><br>
+</ichabod-select><br>
 
-<quiet-select size="md" label="Medium" value="md">
+<ichabod-select size="md" label="Medium" value="md">
   <option value="xs">Extra small</option>
   <option value="sm">Small</option>
   <option value="md">Medium</option>
   <option value="lg">Large</option>
   <option value="xl">Extra large</option>
-</quiet-select><br>
+</ichabod-select><br>
 
-<quiet-select size="lg" label="Large" value="lg">
+<ichabod-select size="lg" label="Large" value="lg">
   <option value="xs">Extra small</option>
   <option value="sm">Small</option>
   <option value="md">Medium</option>
   <option value="lg">Large</option>
   <option value="xl">Extra large</option>
-</quiet-select><br>
+</ichabod-select><br>
 
-<quiet-select size="xl" label="Extra large" value="xl">
+<ichabod-select size="xl" label="Extra large" value="xl">
   <option value="xs">Extra small</option>
   <option value="sm">Small</option>
   <option value="md">Medium</option>
   <option value="lg">Large</option>
   <option value="xl">Extra large</option>
-</quiet-select>
+</ichabod-select>
 ```
 
 ### Adding option groups
@@ -173,7 +173,7 @@ Use the `size` attribute to change the select's size.
 Use `<optgroup>` elements to add option groups. Set the `label` attribute to an appropriate label.
 
 ```html {.example}
-<quiet-select name="cat" label="Wild cats">
+<ichabod-select name="cat" label="Wild cats">
   <optgroup label="Small cats">
     <option value="bobcat">Bobcat</option>
     <option value="sand-cat">Sand cat</option>
@@ -184,7 +184,7 @@ Use `<optgroup>` elements to add option groups. Set the `label` attribute to an 
     <option value="lion">Lion</option>
     <option value="tiger">Tiger</option>
   </optgroup>
-</quiet-select>
+</ichabod-select>
 ```
 
 ### Adding dividers
@@ -192,14 +192,14 @@ Use `<optgroup>` elements to add option groups. Set the `label` attribute to an 
 Use `<hr>` to add dividers between options.
 
 ```html {.example}
-<quiet-select name="animal" label="Animal">
+<ichabod-select name="animal" label="Animal">
   <option value="bird">Bird</option>
   <option value="cat">Cat</option>
   <option value="dog">Dog</option>
   <option value="lizard">Lizard</option>
   <hr>
   <option value="other">Other</option>
-</quiet-select>
+</ichabod-select>
 ```
 
 ### Disabling options
@@ -207,12 +207,12 @@ Use `<hr>` to add dividers between options.
 Use the `disabled` attribute to disable individual options.
 
 ```html {.example}
-<quiet-select label="Disabled options">
+<ichabod-select label="Disabled options">
   <option value="bird">Bird</option>
   <option value="cat">Cat</option>
   <option value="dog" disabled>Dog</option>
   <option value="lizard">Lizard</option>
-</quiet-select>
+</ichabod-select>
 ```
 
 ### Disabling option groups
@@ -220,7 +220,7 @@ Use the `disabled` attribute to disable individual options.
 Use the `disabled` attribute to disable an option group.
 
 ```html {.example}
-<quiet-select label="Disabled option groups">
+<ichabod-select label="Disabled option groups">
   <optgroup label="Group one">
     <option value="morning-1">Morning</option>
     <option value="afternoon-1">Afternoon</option>
@@ -231,7 +231,7 @@ Use the `disabled` attribute to disable an option group.
     <option value="afternoon-2">Afternoon</option>
     <option value="evening-2">Evening</option>
   </optgroup>
-</quiet-select>
+</ichabod-select>
 ```
 
 :::warn
@@ -243,21 +243,21 @@ Disabled option groups [don't currently work](https://bugs.webkit.org/show_bug.c
 Use the `disabled` attribute to disable the select.
 
 ```html {.example}
-<quiet-select label="Disabled" disabled>
+<ichabod-select label="Disabled" disabled>
   <option value="bird">Bird</option>
   <option value="cat">Cat</option>
   <option value="dog">Dog</option>
   <option value="lizard">Lizard</option>
-</quiet-select>
+</ichabod-select>
 ```
 
 ### Showing labels on the side
 
-With the [`quiet-side-label`](/docs/css-utilities/#showing-labels-on-the-side) utility, you can show labels on the side instead of on top of the select. You can control the width of the label by setting the `--label-width` custom property.
+With the [`ichabod-side-label`](/docs/css-utilities/#showing-labels-on-the-side) utility, you can show labels on the side instead of on top of the select. You can control the width of the label by setting the `--label-width` custom property.
 
 ```html {.example}
-<quiet-select 
-  class="quiet-side-label" 
+<ichabod-select 
+  class="ichabod-side-label" 
   style="--label-width: 8ch;"
   name="quantity" 
   label="Quantity" 
@@ -268,10 +268,10 @@ With the [`quiet-side-label`](/docs/css-utilities/#showing-labels-on-the-side) u
   <option value="3">3</option>
   <option value="4">4</option>
   <option value="5">5</option>
-</quiet-select>
+</ichabod-select>
 <br>
-<quiet-select 
-  class="quiet-side-label" 
+<ichabod-select 
+  class="ichabod-side-label" 
   style="--label-width: 8ch;"
   name="delivery" 
   label="Delivery" 
@@ -280,7 +280,7 @@ With the [`quiet-side-label`](/docs/css-utilities/#showing-labels-on-the-side) u
   <option value="next">Next-day</option>
   <option value="priority">Priority</option>
   <option value="ground">Ground</option>
-</quiet-select>
+</ichabod-select>
 ```
 
 ### Validation
@@ -290,16 +290,16 @@ The `required` attribute can be applied to enable validation using the [Constrai
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank">
-  <quiet-select name="required" label="Required" required>
+  <ichabod-select name="required" label="Required" required>
     <option value=""></option>
     <option value="bird">Bird</option>
     <option value="cat">Cat</option>
     <option value="dog">Dog</option>
     <option value="lizard">Lizard</option>
-  </quiet-select>
+  </ichabod-select>
   <br>
-  <quiet-button type="submit">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 ```
 
@@ -309,7 +309,7 @@ Use the `setCustomValidity()` method to make the select invalid and show a custo
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" id="select__custom-validation">
-  <quiet-select 
+  <ichabod-select 
     name="animal"
     label="Animal"
     description="This field will be invalid until custom validation is removed"
@@ -318,18 +318,18 @@ Use the `setCustomValidity()` method to make the select invalid and show a custo
     <option value="cat">Cat</option>
     <option value="dog">Dog</option>
     <option value="lizard">Lizard</option>
-  </quiet-select>
+  </ichabod-select>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
 </form>
 
 <script type="module">
-  import { allDefined } from '/dist/quiet.js';
+  import { allDefined } from '/dist/ichabod.js';
 
   await allDefined();
 
   const form = document.getElementById('select__custom-validation');
-  const select = form.querySelector('quiet-select');
+  const select = form.querySelector('ichabod-select');
 
   select.setCustomValidity('Not so fast, bubba!');
 </script>
@@ -341,7 +341,7 @@ You can style valid and invalid selects using the `:valid` and `:invalid` pseudo
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="select__validation-pseudo">
-  <quiet-select 
+  <ichabod-select 
     name="animal"
     label="Animal"
     description="This field is required"
@@ -352,21 +352,21 @@ You can style valid and invalid selects using the `:valid` and `:invalid` pseudo
     <option value="cat">Cat</option>
     <option value="dog">Dog</option>
     <option value="lizard">Lizard</option>
-  </quiet-select>
+  </ichabod-select>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .select__validation-pseudo {
-    quiet-select:valid {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-select:valid {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-select:invalid {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-select:invalid {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: .5rem;
     }
   }
@@ -377,7 +377,7 @@ However, these selectors will match even before the user has had a chance to fil
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="select__validation-custom">
-  <quiet-select 
+  <ichabod-select 
     name="animal"
     label="Animal"
     description="This field is required"
@@ -388,21 +388,21 @@ However, these selectors will match even before the user has had a chance to fil
     <option value="cat">Cat</option>
     <option value="dog">Dog</option>
     <option value="lizard">Lizard</option>
-  </quiet-select>
+  </ichabod-select>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .select__validation-custom {
-    quiet-select:state(user-valid) {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-select:state(user-valid) {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-select:state(user-invalid) {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-select:state(user-invalid) {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: .5rem;
     }
   }

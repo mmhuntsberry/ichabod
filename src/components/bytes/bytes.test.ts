@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietBytes } from './bytes.js';
+import type { IchabodBytes } from './bytes.js';
 
-describe('<quiet-bytes>', () => {
+describe('<ichabod-bytes>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietBytes>(html` <quiet-bytes>Click me</quiet-bytes> `);
+    const el = await fixture<IchabodBytes>(html` <ichabod-bytes>Click me</ichabod-bytes> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

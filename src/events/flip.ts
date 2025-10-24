@@ -1,20 +1,20 @@
 /** Emitted immediately before a card is flipped. */
-export class QuietBeforeFlipEvent extends Event {
+export class IchabodBeforeFlipEvent extends Event {
   constructor() {
-    super('quiet-before-flip', { bubbles: true, cancelable: true, composed: true });
+    super('ichabod-before-flip', { bubbles: true, cancelable: true, composed: true });
   }
 }
 
 /** Emitted when one or more elements are selected. */
-export class QuietFlipEvent extends Event {
+export class IchabodFlipEvent extends Event {
   constructor() {
-    super('quiet-flip', { bubbles: true, cancelable: false, composed: true });
+    super('ichabod-flip', { bubbles: true, cancelable: false, composed: true });
   }
 }
 
 declare global {
   interface GlobalEventHandlersEventMap {
-    'quiet-before-flip': QuietBeforeFlipEvent;
-    'quiet-flip': QuietBeforeFlipEvent;
+    'ichabod-before-flip': IchabodBeforeFlipEvent;
+    'ichabod-flip': IchabodBeforeFlipEvent;
   }
 }

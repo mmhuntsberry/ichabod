@@ -4,37 +4,37 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-flip-card id="flip-card__overview">
-  <quiet-card slot="front">
-    <quiet-avatar image="https://images.unsplash.com/photo-1672487209629-4d52e0c043d0?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></quiet-avatar>
+<ichabod-flip-card id="flip-card__overview">
+  <ichabod-card slot="front">
+    <ichabod-avatar image="https://images.unsplash.com/photo-1672487209629-4d52e0c043d0?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></ichabod-avatar>
     <h3 class="name">Meowy McGee</h3>
     <div class="tagline">Freedom's just another word for nothing left to lose.</div>
     <div class="buttons">
-      <quiet-button data-flip-card="toggle">
-        <quiet-icon slot="start" name="edit"></quiet-icon>
+      <ichabod-button data-flip-card="toggle">
+        <ichabod-icon slot="start" name="edit"></ichabod-icon>
         Edit
-      </quiet-button>
+      </ichabod-button>
     </div>
-  </quiet-card>
+  </ichabod-card>
 
-  <quiet-card slot="back">
+  <ichabod-card slot="back">
     <form>
-      <quiet-text-field label="Name" name="name" value="Meowy McGee"></quiet-text-field>
-      <quiet-text-area label="Tagline" name="tagline" value="Freedom's just another word for nothing left to lose."></quiet-text-area>
+      <ichabod-text-field label="Name" name="name" value="Meowy McGee"></ichabod-text-field>
+      <ichabod-text-area label="Tagline" name="tagline" value="Freedom's just another word for nothing left to lose."></ichabod-text-area>
       <div class="buttons">
-        <quiet-button type="submit" variant="primary">
+        <ichabod-button type="submit" variant="primary">
           Update
-        </quiet-button>
+        </ichabod-button>
       </div>
     </form>
-  </quiet-card>
-</quiet-flip-card>
+  </ichabod-card>
+</ichabod-flip-card>
 
 <script>
   const flipCard = document.getElementById('flip-card__overview');
   const form = flipCard.querySelector('form');
-  const nameTextField = form.querySelector('quiet-text-field[name="name"]');
-  const tagLineTextArea = form.querySelector('quiet-text-area[name="tagline"]');
+  const nameTextField = form.querySelector('ichabod-text-field[name="name"]');
+  const tagLineTextArea = form.querySelector('ichabod-text-area[name="tagline"]');
 
   form.addEventListener('submit', event => {
     flipCard.querySelectorAll('.name').forEach(el => el.textContent = nameTextField.value);
@@ -49,7 +49,7 @@ layout: component
     max-width: 20rem;
 
     /* Front */
-    quiet-card:not([slot="back"]) {
+    ichabod-card:not([slot="back"]) {
       &::part(body) {
         flex: 1 1 auto;
         display: flex;
@@ -60,7 +60,7 @@ layout: component
         gap: 0.5rem;
       }
 
-      quiet-avatar {
+      ichabod-avatar {
         --size: 5rem;
       }
 
@@ -74,8 +74,8 @@ layout: component
     }
 
     /* Back */
-    quiet-card[slot="back"] {
-      background: var(--quiet-paper-color);
+    ichabod-card[slot="back"] {
+      background: var(--ichabod-paper-color);
 
       &::part(body) {
         margin-block: auto;
@@ -104,10 +104,10 @@ Flip cards span the full width of their container, by default. The height is det
 The most basic flip card requires two child elements. Content in the `front` slot will be shown on the card's front side and content in the `back` slot will be shown on the card's back side.
 
 ```html
-<quiet-flip-card>
+<ichabod-flip-card>
   <div slot="front">Front content</div>
   <div slot="back">Back content</div>
-</quiet-flip-card>
+</ichabod-flip-card>
 ```
 
 Flip cards work with any content, but they work exceptionally well with [cards](/docs/components/card).
@@ -121,7 +121,7 @@ If your flip card appears empty, make sure you've included `slot="front"` as sho
 You can flip a card programmatically by obtaining a reference to it and setting the `flipped` property to `true` or `false`.
 
 ```js
-const flipCard = document.querySelector('quiet-flip-card');
+const flipCard = document.querySelector('ichabod-flip-card');
 
 // Flip the card
 flipCard.flipped = true;
@@ -133,14 +133,14 @@ flipCard.flipped = false;
 However, it's often more convenient for a button to control the flip card _without_ additional scripting. In this case, you can add the `data-flip-card="toggle *"` attribute to any button in the document, where `*` is the target flip card's `id`. If the button is inside of a flip card, the ID can be omitted.
 
 ```html {.example}
-<quiet-flip-card id="flip-card__toggle">
-  <quiet-card slot="front">Front content</quiet-card>
-  <quiet-card slot="back">Back content</quiet-card>
-</quiet-flip-card>
+<ichabod-flip-card id="flip-card__toggle">
+  <ichabod-card slot="front">Front content</ichabod-card>
+  <ichabod-card slot="back">Back content</ichabod-card>
+</ichabod-flip-card>
 
-<quiet-button data-flip-card="toggle flip-card__toggle">
+<ichabod-button data-flip-card="toggle flip-card__toggle">
   Toggle
-</quiet-button>
+</ichabod-button>
 
 <style>
   #flip-card__toggle {
@@ -153,18 +153,18 @@ However, it's often more convenient for a button to control the flip card _witho
 To flip the card to a specific side, use `data-flip-card="front *"` or `data-flip-card="back *"`. Again, the ID can be omitted if the button is inside the flip card.
 
 ```html {.example}
-<quiet-flip-card id="flip-card__sides">
-  <quiet-card slot="front">Front content</quiet-card>
-  <quiet-card slot="back">Back content</quiet-card>
-</quiet-flip-card>
+<ichabod-flip-card id="flip-card__sides">
+  <ichabod-card slot="front">Front content</ichabod-card>
+  <ichabod-card slot="back">Back content</ichabod-card>
+</ichabod-flip-card>
 
-<quiet-button data-flip-card="front flip-card__sides">
+<ichabod-button data-flip-card="front flip-card__sides">
   Show the front
-</quiet-button>
+</ichabod-button>
 
-<quiet-button data-flip-card="back flip-card__sides">
+<ichabod-button data-flip-card="back flip-card__sides">
   Show the back
-</quiet-button>
+</ichabod-button>
 
 <style>
   #flip-card__sides {
@@ -179,34 +179,34 @@ To flip the card to a specific side, use `data-flip-card="front *"` or `data-fli
 Use the `orientation` attribute to set the flip animation to `horizontal` (default) or `vertical`.
 
 ```html {.example}
-<quiet-flip-card orientation="vertical" style="max-width: 300px;" id="flip-card__vertical">
-  <quiet-card slot="front">
+<ichabod-flip-card orientation="vertical" style="max-width: 300px;" id="flip-card__vertical">
+  <ichabod-card slot="front">
     <img slot="media" src="https://images.unsplash.com/photo-1734654901149-02a9a5f7993b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A beautiful food dish surrounded by kibbles">
     <h3>Kitty Bowl</h3>
     <p>Our signature dinner plate.</p>
     <p><strong>$9.99</strong></p>
     <button type="button" data-flip-card="toggle">View features</button>
-  </quiet-card>
+  </ichabod-card>
 
-  <quiet-card slot="back">
+  <ichabod-card slot="back">
     <h3>Features</h3>
     <ul>
-      <li><quiet-icon name="check"></quiet-icon> Stylish design</li>
-      <li><quiet-icon name="check"></quiet-icon> Durable ceramic</li>
-      <li><quiet-icon name="check"></quiet-icon> Easy to clean</li>
-      <li><quiet-icon name="check"></quiet-icon> Dishwasher safe</li>
-      <li><quiet-icon name="check"></quiet-icon> Perfect for treats</li>
-      <li><quiet-icon name="check"></quiet-icon> Made in the USA</li>
+      <li><ichabod-icon name="check"></ichabod-icon> Stylish design</li>
+      <li><ichabod-icon name="check"></ichabod-icon> Durable ceramic</li>
+      <li><ichabod-icon name="check"></ichabod-icon> Easy to clean</li>
+      <li><ichabod-icon name="check"></ichabod-icon> Dishwasher safe</li>
+      <li><ichabod-icon name="check"></ichabod-icon> Perfect for treats</li>
+      <li><ichabod-icon name="check"></ichabod-icon> Made in the USA</li>
     </ul>
-    <quiet-button data-flip-card="toggle" icon-label="Close" appearance="text">
-      <quiet-icon name="x"></quiet-icon>
-    </quiet-button>
-  </quiet-card>
-</quiet-flip-card>
+    <ichabod-button data-flip-card="toggle" icon-label="Close" appearance="text">
+      <ichabod-icon name="x"></ichabod-icon>
+    </ichabod-button>
+  </ichabod-card>
+</ichabod-flip-card>
 
 <style>
   #flip-card__vertical {
-    quiet-card  {
+    ichabod-card  {
       text-align: center;
 
       h3 {
@@ -232,12 +232,12 @@ Use the `orientation` attribute to set the flip animation to `horizontal` (defau
       list-style: none;
     }
 
-    li quiet-icon {
+    li ichabod-icon {
       color: #60914a;
       vertical-align: -2px;
     }
 
-    quiet-card[slot="back"] {
+    ichabod-card[slot="back"] {
       &::part(body) {
         display: flex;
         flex-direction: column;
@@ -245,7 +245,7 @@ Use the `orientation` attribute to set the flip animation to `horizontal` (defau
         justify-content: center;
       }
 
-      quiet-button {
+      ichabod-button {
         position: absolute;
         top: 1rem;
         right: 1rem;
@@ -260,18 +260,18 @@ Use the `orientation` attribute to set the flip animation to `horizontal` (defau
 Add the `flipped` attribute to show the back of the flip card initially.
 
 ```html {.example}
-<quiet-flip-card id="flip-card__back" orientation="vertical" flipped>
+<ichabod-flip-card id="flip-card__back" orientation="vertical" flipped>
   <div slot="front" class="front" aria-label="Ace of hearts">
-    <span class="corner" aria-hidden="true">A<br><quiet-icon name="heart" family="filled"></quiet-icon></span>
-    <span class="corner" aria-hidden="true">A<br><quiet-icon name="heart" family="filled"></quiet-icon></span>
-    <quiet-icon name="heart" family="filled" aria-hidden="true"></quiet-icon>
+    <span class="corner" aria-hidden="true">A<br><ichabod-icon name="heart" family="filled"></ichabod-icon></span>
+    <span class="corner" aria-hidden="true">A<br><ichabod-icon name="heart" family="filled"></ichabod-icon></span>
+    <ichabod-icon name="heart" family="filled" aria-hidden="true"></ichabod-icon>
   </div>
   <div slot="back" class="back" aria-label="Flip the card to reveal what it is"></div>
-</quiet-flip-card>
+</ichabod-flip-card>
 
-<quiet-button data-flip-card="toggle flip-card__back">
+<ichabod-button data-flip-card="toggle flip-card__back">
   Flip
-</quiet-button>
+</ichabod-button>
 
 <style>
   #flip-card__back {
@@ -319,7 +319,7 @@ Add the `flipped` attribute to show the back of the flip card initially.
           scale: 1 -1;
         }
 
-        quiet-icon {
+        ichabod-icon {
           font-size: 1.25rem;
         }
       }      
@@ -333,19 +333,19 @@ Add the `flipped` attribute to show the back of the flip card initially.
 Use the `autofocus` attribute to assign focus to a specific element when the flip card turns over.
 
 ```html {.example}
-<quiet-flip-card id="flip-card__autofocus">
-  <quiet-card slot="front">
+<ichabod-flip-card id="flip-card__autofocus">
+  <ichabod-card slot="front">
     Flip the card to observe autofocus. The text field will receive focus as soon as you flip it.
-  </quiet-card>
+  </ichabod-card>
 
-  <quiet-card slot="back">
-    <quiet-text-field label="Enter a value" autofocus></quiet-text-field>
-  </quiet-card>
-</quiet-flip-card>
+  <ichabod-card slot="back">
+    <ichabod-text-field label="Enter a value" autofocus></ichabod-text-field>
+  </ichabod-card>
+</ichabod-flip-card>
 
-<quiet-button data-flip-card="toggle flip-card__autofocus">
+<ichabod-button data-flip-card="toggle flip-card__autofocus">
   Flip
-</quiet-button>
+</ichabod-button>
 
 <style>
   #flip-card__autofocus {
@@ -360,25 +360,25 @@ Use the `autofocus` attribute to assign focus to a specific element when the fli
 The height of a flip card is the height of its tallest side. If you're using [cards](/docs/components/card), you can vertically center the shorter side with a few lines of CSS applied to the card's `body` part.
 
 ```html {.example}
-<quiet-flip-card id="flip-card__centering">
-  <quiet-card slot="front">
+<ichabod-flip-card id="flip-card__centering">
+  <ichabod-card slot="front">
     Front content, nicely centered
-  </quiet-card>
-  <quiet-card slot="back">
+  </ichabod-card>
+  <ichabod-card slot="back">
   Playful kittens chase sunbeams dancing across wooden floors while their mother watches contentedly. Determined hunters stalk imaginary prey through tall grass and behind rustling leaves. Silent paws explore moonlit windowsills at midnight.
-  </quiet-card>
-</quiet-flip-card>
+  </ichabod-card>
+</ichabod-flip-card>
 
-<quiet-button data-flip-card="toggle flip-card__centering">
+<ichabod-button data-flip-card="toggle flip-card__centering">
   Flip
-</quiet-button>
+</ichabod-button>
 
 <style>
   #flip-card__centering {
     max-width: 20rem;
     margin-block-end: 1rem;
 
-    quiet-card::part(body) {
+    ichabod-card::part(body) {
       display: flex;
       align-items: center;
       justify-content: center;

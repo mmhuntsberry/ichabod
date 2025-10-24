@@ -1,10 +1,10 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import '../../../dist/quiet.js';
-import type { QuietDialog } from './dialog.js';
+import '../../../dist/ichabod.js';
+import type { IchabodDialog } from './dialog.js';
 
-describe('<quiet-dialog>', () => {
+describe('<ichabod-dialog>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietDialog>(html` <quiet-dialog>Click me</quiet-dialog> `);
+    const el = await fixture<IchabodDialog>(html` <ichabod-dialog>Click me</ichabod-dialog> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

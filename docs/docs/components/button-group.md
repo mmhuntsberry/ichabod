@@ -4,24 +4,24 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-button-group>
-  <quiet-button>
-    <quiet-icon slot="start" name="plus"></quiet-icon>
+<ichabod-button-group>
+  <ichabod-button>
+    <ichabod-icon slot="start" name="plus"></ichabod-icon>
     New
-  </quiet-button>
-  <quiet-button>
-    <quiet-icon slot="start" name="folder-open"></quiet-icon>
+  </ichabod-button>
+  <ichabod-button>
+    <ichabod-icon slot="start" name="folder-open"></ichabod-icon>
     Open
-  </quiet-button>
-  <quiet-button>
-    <quiet-icon slot="start" name="device-floppy"></quiet-icon>
+  </ichabod-button>
+  <ichabod-button>
+    <ichabod-icon slot="start" name="device-floppy"></ichabod-icon>
     Save
-  </quiet-button>
-  <quiet-button>
-    <quiet-icon slot="start" name="printer"></quiet-icon>
+  </ichabod-button>
+  <ichabod-button>
+    <ichabod-icon slot="start" name="printer"></ichabod-icon>
     Print
-  </quiet-button>
-</quiet-button-group>
+  </ichabod-button>
+</ichabod-button-group>
 ```
 
 :::info
@@ -35,27 +35,27 @@ Button groups work really well in conjunction with the [toolbar component](/docs
 You can nest [dropdowns](/docs/components/dropdown) inside button groups to give users additional options.
 
 ```html {.example}
-<quiet-button-group label="Options">
-  <quiet-button>
-    <quiet-icon slot="start" name="photo"></quiet-icon>
+<ichabod-button-group label="Options">
+  <ichabod-button>
+    <ichabod-icon slot="start" name="photo"></ichabod-icon>
     Details
-  </quiet-button>
-  <quiet-button>
-    <quiet-icon slot="start" name="message-circle"></quiet-icon>
+  </ichabod-button>
+  <ichabod-button>
+    <ichabod-icon slot="start" name="message-circle"></ichabod-icon>
     Comments
-  </quiet-button>
-  <quiet-dropdown>
-    <quiet-button slot="trigger" with-caret>
-      <quiet-icon slot="start" name="download"></quiet-icon>
+  </ichabod-button>
+  <ichabod-dropdown>
+    <ichabod-button slot="trigger" with-caret>
+      <ichabod-icon slot="start" name="download"></ichabod-icon>
       Download
-    </quiet-button>
-    <quiet-dropdown-item value="sm">Small <span slot="details">640&times;480</span></quiet-dropdown-item>
-    <quiet-dropdown-item value="md">Medium <span slot="details">800&times;600</span></quiet-dropdown-item>
-    <quiet-dropdown-item value="lg">Large <span slot="details">1280&times;1024</span></quiet-dropdown-item>
-    <quiet-divider></quiet-divider>
-    <quiet-dropdown-item value="og">Custom…</quiet-dropdown-item>
-  </quiet-dropdown>  
-</quiet-button-group>
+    </ichabod-button>
+    <ichabod-dropdown-item value="sm">Small <span slot="details">640&times;480</span></ichabod-dropdown-item>
+    <ichabod-dropdown-item value="md">Medium <span slot="details">800&times;600</span></ichabod-dropdown-item>
+    <ichabod-dropdown-item value="lg">Large <span slot="details">1280&times;1024</span></ichabod-dropdown-item>
+    <ichabod-divider></ichabod-divider>
+    <ichabod-dropdown-item value="og">Custom…</ichabod-dropdown-item>
+  </ichabod-dropdown>  
+</ichabod-button-group>
 ```
 
 ### Adding tooltips
@@ -63,21 +63,21 @@ You can nest [dropdowns](/docs/components/dropdown) inside button groups to give
 You can add [tooltips](/docs/components/tooltip) to improve the user experience of your button groups.
 
 ```html {.example}
-<quiet-button-group label="Options">
-  <quiet-button icon-label="View image details" id="button-group__tooltip-image">
-    <quiet-icon name="photo"></quiet-icon>
-  </quiet-button>
-  <quiet-button icon-label="Leave a comment" id="button-group__tooltip-comments">
-    <quiet-icon name="message-circle"></quiet-icon>
-  </quiet-button>
-  <quiet-button icon-label="Save this image" id="button-group__tooltip-download">
-    <quiet-icon name="download"></quiet-icon>
-  </quiet-button>
-</quiet-button-group>
+<ichabod-button-group label="Options">
+  <ichabod-button icon-label="View image details" id="button-group__tooltip-image">
+    <ichabod-icon name="photo"></ichabod-icon>
+  </ichabod-button>
+  <ichabod-button icon-label="Leave a comment" id="button-group__tooltip-comments">
+    <ichabod-icon name="message-circle"></ichabod-icon>
+  </ichabod-button>
+  <ichabod-button icon-label="Save this image" id="button-group__tooltip-download">
+    <ichabod-icon name="download"></ichabod-icon>
+  </ichabod-button>
+</ichabod-button-group>
 
-<quiet-tooltip for="button-group__tooltip-image">Details</quiet-tooltip>
-<quiet-tooltip for="button-group__tooltip-comments">Comments</quiet-tooltip>
-<quiet-tooltip for="button-group__tooltip-download">Download</quiet-tooltip>
+<ichabod-tooltip for="button-group__tooltip-image">Details</ichabod-tooltip>
+<ichabod-tooltip for="button-group__tooltip-comments">Comments</ichabod-tooltip>
+<ichabod-tooltip for="button-group__tooltip-download">Download</ichabod-tooltip>
 ```
 
 ### Vertical button groups
@@ -85,24 +85,24 @@ You can add [tooltips](/docs/components/tooltip) to improve the user experience 
 To make a vertical button group, set the `orientation` attribute to `vertical`.
 
 ```html {.example}
-<quiet-button-group orientation="vertical" label="Options" style="max-width: 60px;">
-  <quiet-button>
-    <quiet-icon slot="start" name="plus"></quiet-icon>
+<ichabod-button-group orientation="vertical" label="Options" style="max-width: 60px;">
+  <ichabod-button>
+    <ichabod-icon slot="start" name="plus"></ichabod-icon>
     New
-  </quiet-button>
-  <quiet-button>
-    <quiet-icon slot="start" name="folder-open"></quiet-icon>
+  </ichabod-button>
+  <ichabod-button>
+    <ichabod-icon slot="start" name="folder-open"></ichabod-icon>
     Open
-  </quiet-button>
-  <quiet-button>
-    <quiet-icon slot="start" name="device-floppy"></quiet-icon>
+  </ichabod-button>
+  <ichabod-button>
+    <ichabod-icon slot="start" name="device-floppy"></ichabod-icon>
     Save
-  </quiet-button>
-  <quiet-button>
-    <quiet-icon slot="start" name="printer"></quiet-icon>
+  </ichabod-button>
+  <ichabod-button>
+    <ichabod-icon slot="start" name="printer"></ichabod-icon>
     Print
-  </quiet-button>
-</quiet-button-group>
+  </ichabod-button>
+</ichabod-button-group>
 ```
 
 ### Making a split button
@@ -110,18 +110,18 @@ To make a vertical button group, set the `orientation` attribute to `vertical`.
 Create a split button by placing a [button](/docs/components/button) and a [dropdown](/docs/components/dropdown) inside a button group.
 
 ```html {.example}
-<quiet-button-group label="Options">
-  <quiet-button>
-    <quiet-icon name="share-2" slot="start"></quiet-icon>
+<ichabod-button-group label="Options">
+  <ichabod-button>
+    <ichabod-icon name="share-2" slot="start"></ichabod-icon>
     Share
-  </quiet-button>
-  <quiet-dropdown placement="bottom-end">
-    <quiet-button slot="trigger" icon-label="Save options" with-caret></quiet-button>
-    <quiet-dropdown-item value="cats">Share with cats</quiet-dropdown-item>
-    <quiet-dropdown-item value="dogs" disabled>Share with dogs</quiet-dropdown-item>
-    <quiet-divider></quiet-divider>
-    <quiet-dropdown-item value="url">Copy URL</quiet-dropdown-item>
-    <quiet-dropdown-item value="embed">Copy embed code</quiet-dropdown-item>
-  </quiet-dropdown>  
-</quiet-button-group>
+  </ichabod-button>
+  <ichabod-dropdown placement="bottom-end">
+    <ichabod-button slot="trigger" icon-label="Save options" with-caret></ichabod-button>
+    <ichabod-dropdown-item value="cats">Share with cats</ichabod-dropdown-item>
+    <ichabod-dropdown-item value="dogs" disabled>Share with dogs</ichabod-dropdown-item>
+    <ichabod-divider></ichabod-divider>
+    <ichabod-dropdown-item value="url">Copy URL</ichabod-dropdown-item>
+    <ichabod-dropdown-item value="embed">Copy embed code</ichabod-dropdown-item>
+  </ichabod-dropdown>  
+</ichabod-button-group>
 ```

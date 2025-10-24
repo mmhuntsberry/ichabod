@@ -3,28 +3,28 @@ import { customElement, property } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { html, literal } from 'lit/static-html.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './breadcrumb-item.styles.js';
 
 /**
- * <quiet-breadcrumb-item>
+ * <ichabod-breadcrumb-item>
  *
  * @summary Represents a single link or step in the hierarchical structure of an app or website.
- * @documentation https://quietui.org/docs/components/breadcrumb-item
+ * @documentation https://ichabodui.org/docs/components/breadcrumb-item
  * @status stable
  * @since 1.0
  *
  * @slot - The default slot.
- * @slot start - An icon or similar element to place before the breadcrumb item. Works great with `<quiet-icon>`.
- * @slot end - An icon or similar element to place after the breadcrumb item. Works great with `<quiet-icon>`.
- * @slot separator - A custom separator to show instead of the default. Works great with `<quiet-icon>`.
+ * @slot start - An icon or similar element to place before the breadcrumb item. Works great with `<ichabod-icon>`.
+ * @slot end - An icon or similar element to place after the breadcrumb item. Works great with `<ichabod-icon>`.
+ * @slot separator - A custom separator to show instead of the default. Works great with `<ichabod-icon>`.
  *
  * @csspart label - The breadcrumb's label, an `<a>` element if `href` is set or a `<span>` element otherwise.
  * @csspart separator - The container that wraps the breadcrumb's separator, a `span` element.
  */
-@customElement('quiet-breadcrumb-item')
-export class QuietBreadcrumbItem extends QuietElement {
-  static shadowRootOptions = { ...QuietElement.shadowRootOptions, delegatesFocus: true };
+@customElement('ichabod-breadcrumb-item')
+export class IchabodBreadcrumbItem extends IchabodElement {
+  static shadowRootOptions = { ...IchabodElement.shadowRootOptions, delegatesFocus: true };
   static styles: CSSResultGroup = [hostStyles, styles];
 
   /** Indicates that this item is the current page or view. */
@@ -79,7 +79,7 @@ export class QuietBreadcrumbItem extends QuietElement {
 
       <span id="separator" part="separator">
         <slot name="separator">
-          <quiet-icon library="system" name="chevron-right"></quiet-icon>
+          <ichabod-icon library="system" name="chevron-right"></ichabod-icon>
         </slot>
       </span>
     `;
@@ -88,6 +88,6 @@ export class QuietBreadcrumbItem extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-breadcrumb-item': QuietBreadcrumbItem;
+    'ichabod-breadcrumb-item': IchabodBreadcrumbItem;
   }
 }

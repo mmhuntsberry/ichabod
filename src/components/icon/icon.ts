@@ -1,9 +1,9 @@
 import type { CSSResultGroup, PropertyValues } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { QuietLoadedEvent, QuietLoadErrorEvent } from '../../events/load.js';
+import { IchabodLoadedEvent, IchabodLoadErrorEvent } from '../../events/load.js';
 import hostStyles from '../../styles/host.styles.js';
 import { connectIcon, disconnectIcon, getLibrary } from '../../utilities/icon-library.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './icon.styles.js';
 
 /**
@@ -13,20 +13,20 @@ import styles from './icon.styles.js';
 const requests = new Map<string, Promise<string>>();
 
 /**
- * <quiet-icon>
+ * <ichabod-icon>
  *
  * @summary Provides a visual representation of an object, action, or idea.
- * @documentation https://quietui.org/docs/components/icon
+ * @documentation https://ichabodui.org/docs/components/icon
  * @status stable
  * @since 1.0
  *
- * @event quiet-loaded - The icon has reloaded and rendered. This event does not bubble.
- * @event quiet-load-error - The icon failed to load. This event does not bubble.
+ * @event ichabod-loaded - The icon has reloaded and rendered. This event does not bubble.
+ * @event ichabod-load-error - The icon failed to load. This event does not bubble.
  *
  * @csspart svg - The internal SVG element.
  */
-@customElement('quiet-icon')
-export class QuietIcon extends QuietElement {
+@customElement('ichabod-icon')
+export class IchabodIcon extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   @state() svg?: SVGSVGElement;
@@ -99,12 +99,12 @@ export class QuietIcon extends QuietElement {
     try {
       this.svg = await this.fetchIcon();
       await this.updateComplete;
-      this.dispatchEvent(new QuietLoadedEvent());
+      this.dispatchEvent(new IchabodLoadedEvent());
     } catch (err: unknown) {
       this.svg = undefined;
       await this.updateComplete;
       this.dispatchEvent(
-        new QuietLoadErrorEvent({
+        new IchabodLoadErrorEvent({
           error: new Error(`Failed to load "${this.name}" from the "${this.library}" library.`)
         })
       );
@@ -158,6 +158,6 @@ export class QuietIcon extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-icon': QuietIcon;
+    'ichabod-icon': IchabodIcon;
   }
 }

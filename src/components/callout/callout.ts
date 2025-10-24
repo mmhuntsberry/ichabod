@@ -2,25 +2,25 @@ import type { CSSResultGroup } from 'lit';
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './callout.styles.js';
 
 /**
- * <quiet-callout>
+ * <ichabod-callout>
  *
  * @summary Draws attention to important information, provides context, or prompts users to take action.
- * @documentation https://quietui.org/docs/components/callout
+ * @documentation https://ichabodui.org/docs/components/callout
  * @status stable
  * @since 1.0
  *
  * @slot - Content to show in the callout.
- * @slot icon - An optional icon to show in the callout. Works well with `<quiet-icon>` and `<svg>` elements.
+ * @slot icon - An optional icon to show in the callout. Works well with `<ichabod-icon>` and `<svg>` elements.
  *
  * @csspart icon - The container the wraps the icon.
  * @csspart body - The container that wraps the callout's content.
  */
-@customElement('quiet-callout')
-export class QuietCallout extends QuietElement {
+@customElement('ichabod-callout')
+export class IchabodCallout extends IchabodElement {
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, styles];
 
@@ -51,6 +51,6 @@ export class QuietCallout extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-callout': QuietCallout;
+    'ichabod-callout': IchabodCallout;
   }
 }

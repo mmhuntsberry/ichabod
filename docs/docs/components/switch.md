@@ -4,7 +4,7 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-switch name="mode" value="kitten">Kitten mode</quiet-switch>
+<ichabod-switch name="mode" value="kitten">Kitten mode</ichabod-switch>
 ```
 
 ## Examples
@@ -14,7 +14,7 @@ layout: component
 Add the `checked` attribute to check the switch initially.
 
 ```html {.example}
-<quiet-switch name="mode" value="kitten" checked>Kitten mode</quiet-switch>
+<ichabod-switch name="mode" value="kitten" checked>Kitten mode</ichabod-switch>
 ```
 
 ## Adding inner labels
@@ -22,17 +22,17 @@ Add the `checked` attribute to check the switch initially.
 Use the `on` and `off` slots to show inner labels or icons that align with the switch's checked state. Space is very limited, so make sure the labels are short enough to fit.
 
 ```html {.example .flex-col}
-<quiet-switch name="mode" value="kitten">
+<ichabod-switch name="mode" value="kitten">
   Kitten mode
   <span slot="on-label">on</span>
   <span slot="off-label">off</span>
-</quiet-switch>
+</ichabod-switch>
 
-<quiet-switch name="mode" value="kitten">
+<ichabod-switch name="mode" value="kitten">
   Kitten mode
-  <quiet-icon slot="on-label" name="check" label="On"></quiet-icon>
-  <quiet-icon slot="off-label" name="x" label="Off"></quiet-icon>
-</quiet-switch>
+  <ichabod-icon slot="on-label" name="check" label="On"></ichabod-icon>
+  <ichabod-icon slot="off-label" name="x" label="Off"></ichabod-icon>
+</ichabod-switch>
 ```
 
 ### Changing the size
@@ -40,11 +40,11 @@ Use the `on` and `off` slots to show inner labels or icons that align with the s
 Use the `size` attribute to change the text field's size.
 
 ```html {.example .flex-col}
-<quiet-switch size="xs">Extra small</quiet-switch>
-<quiet-switch size="sm">Small</quiet-switch>
-<quiet-switch size="md">Medium</quiet-switch>
-<quiet-switch size="lg">Large</quiet-switch>
-<quiet-switch size="xl">Extra large</quiet-switch>
+<ichabod-switch size="xs">Extra small</ichabod-switch>
+<ichabod-switch size="sm">Small</ichabod-switch>
+<ichabod-switch size="md">Medium</ichabod-switch>
+<ichabod-switch size="lg">Large</ichabod-switch>
+<ichabod-switch size="xl">Extra large</ichabod-switch>
 ```
 
 ### Disabling
@@ -52,8 +52,8 @@ Use the `size` attribute to change the text field's size.
 Use the `disabled` attribute to disable the switch.
 
 ```html {.example .flex-col}
-<quiet-switch disabled>Unchecked and disabled</quiet-switch><br>
-<quiet-switch checked disabled>Checked and disabled</quiet-switch>
+<ichabod-switch disabled>Unchecked and disabled</ichabod-switch><br>
+<ichabod-switch checked disabled>Checked and disabled</ichabod-switch>
 ```
 
 ### Validation
@@ -62,10 +62,10 @@ The `required` attribute can be applied to enable validation using the [Constrai
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank">
-  <quiet-switch name="sleep" value="zzz" required>Sleep mode</quiet-switch>
+  <ichabod-switch name="sleep" value="zzz" required>Sleep mode</ichabod-switch>
   <br><br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 ```
 
@@ -75,19 +75,19 @@ Use the `setCustomValidity()` method to make the switch invalid and show a custo
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" id="switch__custom-validation">
-  <quiet-switch name="sleep" value="zzz" required>Sleep mode</quiet-switch>
+  <ichabod-switch name="sleep" value="zzz" required>Sleep mode</ichabod-switch>
   <br><br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <script type="module">
-  import { allDefined } from '/dist/quiet.js';
+  import { allDefined } from '/dist/ichabod.js';
 
   await allDefined();
 
   const form = document.getElementById('switch__custom-validation');
-  const toggle = form.querySelector('quiet-switch');
+  const toggle = form.querySelector('ichabod-switch');
 
   toggle.setCustomValidity('Have you taken a nap first?');
 </script>
@@ -99,21 +99,21 @@ You can style valid and invalid switches using the `:valid` and `:invalid` pseud
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="switch__validation-pseudo">
-  <quiet-switch name="sleep" value="zzz" required>Sleep mode</quiet-switch>
+  <ichabod-switch name="sleep" value="zzz" required>Sleep mode</ichabod-switch>
   <br><br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .switch__validation-pseudo {
-    quiet-switch:valid {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-switch:valid {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-switch:invalid {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-switch:invalid {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: .5rem;
     }
   }
@@ -124,21 +124,21 @@ However, these selectors will match even before the user has had a chance to fil
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="switch__validation-custom">
-  <quiet-switch name="sleep" value="zzz" required>Sleep mode</quiet-switch>
+  <ichabod-switch name="sleep" value="zzz" required>Sleep mode</ichabod-switch>
   <br><br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .switch__validation-custom {
-    quiet-switch:state(user-valid) {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-switch:state(user-valid) {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-switch:state(user-invalid) {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-switch:state(user-invalid) {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: .5rem;
     }
   }

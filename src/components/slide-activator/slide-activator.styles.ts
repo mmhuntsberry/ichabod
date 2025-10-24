@@ -2,10 +2,10 @@ import { css } from 'lit';
 
 export default css`
   :host {
-    --border-radius: var(--quiet-border-radius-lg);
+    --border-radius: var(--ichabod-border-radius-lg);
     --thumb-width: 4em;
     --thumb-inset: 0.125em;
-    --shimmer-color: color-mix(in oklab, var(--quiet-strident) 12.5%, transparent) 50%;
+    --shimmer-color: color-mix(in oklab, var(--ichabod-strident) 12.5%, transparent) 50%;
 
     display: flex;
     position: relative;
@@ -13,8 +13,8 @@ export default css`
     min-width: calc(var(--thumb-width) * 3); /* three thumb widths to ensure space for a small label */
     height: 3em;
     border-radius: var(--border-radius);
-    background: var(--quiet-neutral-fill-soft);
-    color: var(--quiet-neutral-text-on-soft);
+    background: var(--ichabod-neutral-fill-soft);
+    color: var(--ichabod-neutral-text-on-soft);
     transition:
       250ms background-color,
       250ms color;
@@ -33,15 +33,15 @@ export default css`
 
   /* Activated */
   :host(:state(activated)) {
-    background-color: var(--quiet-primary-fill-mid);
-    color: var(--quiet-primary-text-on-mid);
+    background-color: var(--ichabod-primary-fill-mid);
+    color: var(--ichabod-primary-text-on-mid);
     animation: activated 0.3s ease-out;
   }
 
   /* Focus */
   :host:has(:focus-visible) {
-    outline: var(--quiet-border-style) calc(var(--quiet-border-width) + 1px) var(--quiet-focus-color);
-    outline-offset: var(--quiet-border-width);
+    outline: var(--ichabod-border-style) calc(var(--ichabod-border-width) + 1px) var(--ichabod-focus-color);
+    outline-offset: var(--ichabod-border-width);
   }
 
   /* Label */
@@ -56,8 +56,8 @@ export default css`
     overflow: hidden;
     border-radius: inherit;
 
-    quiet-icon,
-    ::slotted(quiet-icon) {
+    ichabod-icon,
+    ::slotted(ichabod-icon) {
       font-size: 1.25em;
     }
   }
@@ -97,7 +97,7 @@ export default css`
       )
     );
     border-radius: calc(var(--border-radius) - var(--thumb-inset));
-    background-color: var(--quiet-primary-text-on-mid); /* always white, same as checkbox icons */
+    background-color: var(--ichabod-primary-text-on-mid); /* always white, same as checkbox icons */
     color: black;
     cursor: grab;
     touch-action: none;
@@ -153,20 +153,20 @@ export default css`
       }
     }
 
-    quiet-icon,
-    ::slotted(quiet-icon) {
+    ichabod-icon,
+    ::slotted(ichabod-icon) {
       font-size: 1.25em;
     }
 
-    &.activated quiet-icon[name='chevrons-right'] {
+    &.activated ichabod-icon[name='chevrons-right'] {
       display: none;
     }
 
-    &:not(.activated) quiet-icon[name='check'] {
+    &:not(.activated) ichabod-icon[name='check'] {
       display: none;
     }
 
-    &.rtl quiet-icon[name='chevrons-right'] {
+    &.rtl ichabod-icon[name='chevrons-right'] {
       scale: -1;
     }
   }

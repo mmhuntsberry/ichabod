@@ -1,0 +1,435 @@
+@layer ichabod {
+  /*////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //
+  //  Light & dark shared properties
+  //
+  ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////*/
+  :root,
+  .ichabod-light,
+  .ichabod-dark {
+    /*//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    //
+    //  These base tokens are used to seed the color palettes. For best results, always use a midtone color such as any
+    //  of the 500-level colors from:
+    //
+    //  https://color.surf/
+    //
+    //  For best results, avoid using seed colors in your own stylesheets!
+    //
+    //////////////////////////////////////////////////////////////////////////////////////////////////////////////////*/
+
+    --ichabod-primary-seed: #989cff;
+    --ichabod-neutral-seed: #8b8c93;
+    --ichabod-constructive-seed: #5dbb55;
+    --ichabod-destructive-seed: #ef5655;
+
+    /*//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    //
+    //  The following design tokens are shared by both the light and dark theme. Color tokens are specific to light and
+    //  dark mode, so they appear later on.
+    //
+    //////////////////////////////////////////////////////////////////////////////////////////////////////////////////*/
+
+    --ichabod-content-spacing: 1.75rem;
+    --ichabod-font-family: system-ui, sans-serif;
+    --ichabod-font-family-heading: var(--ichabod-font-family);
+    --ichabod-font-family-code: SFMono-Regular, Consolas, Menlo, Monaco, 'liberation mono', 'Courier New', monospace;
+    --ichabod-font-size: 16px;
+    --ichabod-font-weight-normal: 400;
+    --ichabod-font-weight-semibold: 500;
+    --ichabod-font-weight-bold: 700;
+    --ichabod-line-height: 1.6;
+    --ichabod-focus-width: 3px;
+    --ichabod-focus-offset: 1px;
+    --ichabod-backdrop-filter: blur(6px);
+
+    /* Border tokens */
+    --ichabod-border-style: solid;
+    --ichabod-border-width: 1px;
+    --ichabod-border-radius-xs: 0.1875rem; /* 3px */
+    --ichabod-border-radius-sm: 0.25rem; /* 4px */
+    --ichabod-border-radius-md: 0.375rem; /* 6px */
+    --ichabod-border-radius-lg: 0.5625rem; /* 9px */
+    --ichabod-border-radius-xl: 0.75rem; /* 12px */
+    --ichabod-border-radius-pill: 9999px;
+    --ichabod-border-radius-circle: 50%;
+
+    /* Form control tokens */
+    --ichabod-form-control-height-xs: 1.75rem;
+    --ichabod-form-control-height-sm: 2.25rem;
+    --ichabod-form-control-height-md: 2.75rem;
+    --ichabod-form-control-height-lg: 3.25rem;
+    --ichabod-form-control-height-xl: 3.75rem;
+    --ichabod-form-control-font-size-xs: 0.75rem;
+    --ichabod-form-control-font-size-sm: 0.875rem;
+    --ichabod-form-control-font-size-md: 1rem;
+    --ichabod-form-control-font-size-lg: 1.25rem;
+    --ichabod-form-control-font-size-xl: 1.5rem;
+    --ichabod-form-control-required-content: '*';
+    --ichabod-form-control-placeholder-color: color-mix(in oklab, var(--ichabod-text-muted), transparent 25%);
+    --ichabod-button-active-offset: 1.5px;
+
+    /*//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    //
+    //  The color palettes below are generated from the seed colors. The palettes remain static in both light and dark
+    //  mode, so 100 is always light and 900 is always dark. If you plan on supporting dark mode, you should avoid using
+    //  these primitives and use the color tokens shown in the docs instead.
+    //
+    //  You probably shouldn't think about changing these but, but if you do venture into such territory, it will
+    //  probably be helpful to use the palettes from:
+    //
+    //  https://color.surf/
+    //
+    //////////////////////////////////////////////////////////////////////////////////////////////////////////////////*/
+
+    --ichabod-primary-50: color-mix(in oklab, var(--ichabod-primary-seed), white 95%);
+    --ichabod-primary-100: color-mix(in oklab, var(--ichabod-primary-seed), white 87%);
+    --ichabod-primary-200: color-mix(in oklab, var(--ichabod-primary-seed), white 70%);
+    --ichabod-primary-300: color-mix(in oklab, var(--ichabod-primary-seed), white 47%);
+    --ichabod-primary-400: color-mix(in oklab, var(--ichabod-primary-seed), white 23%);
+    --ichabod-primary-500: var(--ichabod-primary-seed);
+    --ichabod-primary-600: color-mix(in oklab, var(--ichabod-primary-seed), black 15.5%);
+    --ichabod-primary-700: color-mix(in oklab, var(--ichabod-primary-seed), black 28.25%);
+    --ichabod-primary-800: color-mix(in oklab, var(--ichabod-primary-seed), black 43.5%);
+    --ichabod-primary-900: color-mix(in oklab, var(--ichabod-primary-seed), black 58.5%);
+    --ichabod-primary-950: color-mix(in oklab, var(--ichabod-primary-seed), black 73.75%);
+
+    --ichabod-neutral-50: color-mix(in oklab, var(--ichabod-neutral-seed), white 95%);
+    --ichabod-neutral-100: color-mix(in oklab, var(--ichabod-neutral-seed), white 87%);
+    --ichabod-neutral-200: color-mix(in oklab, var(--ichabod-neutral-seed), white 70%);
+    --ichabod-neutral-300: color-mix(in oklab, var(--ichabod-neutral-seed), white 47%);
+    --ichabod-neutral-400: color-mix(in oklab, var(--ichabod-neutral-seed), white 23%);
+    --ichabod-neutral-500: var(--ichabod-neutral-seed);
+    --ichabod-neutral-600: color-mix(in oklab, var(--ichabod-neutral-seed), black 15.5%);
+    --ichabod-neutral-700: color-mix(in oklab, var(--ichabod-neutral-seed), black 28.25%);
+    --ichabod-neutral-800: color-mix(in oklab, var(--ichabod-neutral-seed), black 43.5%);
+    --ichabod-neutral-900: color-mix(in oklab, var(--ichabod-neutral-seed), black 58.5%);
+    --ichabod-neutral-950: color-mix(in oklab, var(--ichabod-neutral-seed), black 73.75%);
+
+    --ichabod-constructive-50: color-mix(in oklab, var(--ichabod-constructive-seed), white 95%);
+    --ichabod-constructive-100: color-mix(in oklab, var(--ichabod-constructive-seed), white 87%);
+    --ichabod-constructive-200: color-mix(in oklab, var(--ichabod-constructive-seed), white 70%);
+    --ichabod-constructive-300: color-mix(in oklab, var(--ichabod-constructive-seed), white 47%);
+    --ichabod-constructive-400: color-mix(in oklab, var(--ichabod-constructive-seed), white 23%);
+    --ichabod-constructive-500: var(--ichabod-constructive-seed);
+    --ichabod-constructive-600: color-mix(in oklab, var(--ichabod-constructive-seed), black 15.5%);
+    --ichabod-constructive-700: color-mix(in oklab, var(--ichabod-constructive-seed), black 28.25%);
+    --ichabod-constructive-800: color-mix(in oklab, var(--ichabod-constructive-seed), black 43.5%);
+    --ichabod-constructive-900: color-mix(in oklab, var(--ichabod-constructive-seed), black 58.5%);
+    --ichabod-constructive-950: color-mix(in oklab, var(--ichabod-constructive-seed), black 73.75%);
+
+    --ichabod-destructive-50: color-mix(in oklab, var(--ichabod-destructive-seed), white 95%);
+    --ichabod-destructive-100: color-mix(in oklab, var(--ichabod-destructive-seed), white 87%);
+    --ichabod-destructive-200: color-mix(in oklab, var(--ichabod-destructive-seed), white 70%);
+    --ichabod-destructive-300: color-mix(in oklab, var(--ichabod-destructive-seed), white 47%);
+    --ichabod-destructive-400: color-mix(in oklab, var(--ichabod-destructive-seed), white 23%);
+    --ichabod-destructive-500: var(--ichabod-destructive-seed);
+    --ichabod-destructive-600: color-mix(in oklab, var(--ichabod-destructive-seed), black 15.5%);
+    --ichabod-destructive-700: color-mix(in oklab, var(--ichabod-destructive-seed), black 28.25%);
+    --ichabod-destructive-800: color-mix(in oklab, var(--ichabod-destructive-seed), black 43.5%);
+    --ichabod-destructive-900: color-mix(in oklab, var(--ichabod-destructive-seed), black 58.5%);
+    --ichabod-destructive-950: color-mix(in oklab, var(--ichabod-destructive-seed), black 73.75%);
+  }
+
+  /*////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //
+  //  Light theme colors
+  //
+  ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////*/
+
+  :root,
+  .ichabod-light {
+    color-scheme: light;
+
+    --ichabod-silent: white;
+    --ichabod-strident: black;
+    --ichabod-background-color: white;
+    --ichabod-paper-color: white;
+    --ichabod-text-body: var(--ichabod-neutral-900);
+    --ichabod-text-muted: var(--ichabod-neutral-600);
+    --ichabod-focus-color: var(--ichabod-primary-fill-mid);
+    --ichabod-focus-ring: var(--ichabod-border-style) var(--ichabod-focus-width) var(--ichabod-focus-color);
+    --ichabod-backdrop-color: rgb(0 0 0 / 0.25);
+    --ichabod-selection-background-color: var(--ichabod-primary-300);
+    --ichabod-selection-color: var(--ichabod-text-body);
+    --ichabod-shadow-color: black;
+    --ichabod-shadow-softer: 0 0.0625rem 0.0625rem color-mix(in oklab, transparent, var(--ichabod-shadow-color) 4%);
+    --ichabod-shadow-soft: 0 0.125rem 0.1875rem color-mix(in oklab, transparent, var(--ichabod-shadow-color) 8%);
+    --ichabod-shadow-mid: 0 0.1875rem 0.375rem color-mix(in oklab, transparent, var(--ichabod-shadow-color) 10%);
+    --ichabod-shadow-loud: 0 0.375rem 0.75rem color-mix(in oklab, transparent, var(--ichabod-shadow-color) 12%);
+    --ichabod-shadow-louder: 0 0.5rem 1rem color-mix(in oklab, transparent, var(--ichabod-shadow-color) 14%);
+    --ichabod-inset-shadow-softer: inset 0 0.125rem 0.125rem -0.125rem color-mix(in oklab, black, transparent 94%);
+    --ichabod-inset-shadow-soft: inset 0 0.25rem 0.25rem -0.25rem color-mix(in oklab, black, transparent 90%);
+    --ichabod-inset-shadow-mid: inset 0 0.5rem 0.5rem -0.5rem color-mix(in oklab, black, transparent 88%);
+    --ichabod-inset-shadow-loud: inset 0 1rem 1rem -1rem color-mix(in oklab, black, transparent 85%);
+    --ichabod-inset-shadow-louder: inset 0 1.5rem 1.5rem -1.5rem color-mix(in oklab, black, transparent 82%);
+
+    /* Primary */
+    --ichabod-primary-fill-softer: var(--ichabod-primary-100);
+    --ichabod-primary-fill-soft: var(--ichabod-primary-200);
+    --ichabod-primary-fill-mid: color-mix(in oklab, var(--ichabod-primary-600), black 2.5%);
+    --ichabod-primary-fill-loud: var(--ichabod-primary-800);
+    --ichabod-primary-fill-louder: var(--ichabod-primary-900);
+    --ichabod-primary-text-on-soft: var(--ichabod-primary-900);
+    --ichabod-primary-text-on-mid: white;
+    --ichabod-primary-text-on-loud: white;
+    --ichabod-primary-text-colorful: color-mix(in oklab, var(--ichabod-primary-600), black 12.5%);
+    --ichabod-primary-stroke-softer: color-mix(in oklab, var(--ichabod-primary-100), black 3%);
+    --ichabod-primary-stroke-soft: var(--ichabod-primary-300);
+    --ichabod-primary-stroke-mid: var(--ichabod-primary-500);
+
+    /* Neutral */
+    --ichabod-neutral-fill-softer: var(--ichabod-neutral-100);
+    --ichabod-neutral-fill-soft: var(--ichabod-neutral-200);
+    --ichabod-neutral-fill-mid: color-mix(in oklab, var(--ichabod-neutral-600), black 2.5%);
+    --ichabod-neutral-fill-loud: var(--ichabod-neutral-800);
+    --ichabod-neutral-fill-louder: var(--ichabod-neutral-900);
+    --ichabod-neutral-text-on-soft: var(--ichabod-neutral-900);
+    --ichabod-neutral-text-on-mid: white;
+    --ichabod-neutral-text-on-loud: white;
+    --ichabod-neutral-text-colorful: color-mix(in oklab, var(--ichabod-neutral-600), black 12.5%);
+    --ichabod-neutral-stroke-softer: color-mix(in oklab, var(--ichabod-neutral-100), black 3%);
+    --ichabod-neutral-stroke-soft: var(--ichabod-neutral-300);
+    --ichabod-neutral-stroke-mid: var(--ichabod-neutral-500);
+
+    /* Constructive */
+    --ichabod-constructive-fill-softer: var(--ichabod-constructive-100);
+    --ichabod-constructive-fill-soft: var(--ichabod-constructive-200);
+    --ichabod-constructive-fill-mid: color-mix(in oklab, var(--ichabod-constructive-600), black 2.5%);
+    --ichabod-constructive-fill-loud: var(--ichabod-constructive-800);
+    --ichabod-constructive-fill-louder: var(--ichabod-constructive-900);
+    --ichabod-constructive-text-on-soft: var(--ichabod-constructive-900);
+    --ichabod-constructive-text-on-mid: white;
+    --ichabod-constructive-text-on-loud: white;
+    --ichabod-constructive-text-colorful: color-mix(in oklab, var(--ichabod-constructive-600), black 12.5%);
+    --ichabod-constructive-stroke-softer: color-mix(in oklab, var(--ichabod-constructive-100), black 3%);
+    --ichabod-constructive-stroke-soft: var(--ichabod-constructive-300);
+    --ichabod-constructive-stroke-mid: var(--ichabod-constructive-500);
+
+    /* Destructive */
+    --ichabod-destructive-fill-softer: var(--ichabod-destructive-100);
+    --ichabod-destructive-fill-soft: var(--ichabod-destructive-200);
+    --ichabod-destructive-fill-mid: color-mix(in oklab, var(--ichabod-destructive-600), black 2.5%);
+    --ichabod-destructive-fill-loud: var(--ichabod-destructive-800);
+    --ichabod-destructive-fill-louder: var(--ichabod-destructive-900);
+    --ichabod-destructive-text-on-soft: var(--ichabod-destructive-900);
+    --ichabod-destructive-text-on-mid: white;
+    --ichabod-destructive-text-on-loud: white;
+    --ichabod-destructive-text-colorful: color-mix(in oklab, var(--ichabod-destructive-600), black 12.5%);
+    --ichabod-destructive-stroke-softer: color-mix(in oklab, var(--ichabod-destructive-100), black 3%);
+    --ichabod-destructive-stroke-soft: var(--ichabod-destructive-300);
+    --ichabod-destructive-stroke-mid: var(--ichabod-destructive-500);
+  }
+
+  /*////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //
+  //  Dark theme colors
+  //
+  ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////*/
+
+  .ichabod-dark {
+    color-scheme: dark;
+
+    --ichabod-silent: black;
+    --ichabod-strident: white;
+    --ichabod-background-color: var(--ichabod-neutral-950);
+    --ichabod-paper-color: color-mix(in oklab, var(--ichabod-neutral-950), white 2.5%);
+    --ichabod-text-body: var(--ichabod-neutral-200);
+    --ichabod-text-muted: var(--ichabod-neutral-500);
+    --ichabod-focus-color: var(--ichabod-primary-fill-mid);
+    --ichabod-focus-ring: var(--ichabod-border-style) var(--ichabod-focus-width) var(--ichabod-focus-color);
+    --ichabod-backdrop-color: rgb(0 0 0 / 0.5);
+    --ichabod-selection-background-color: var(--ichabod-primary-700);
+    --ichabod-selection-color: var(--ichabod-text-body);
+    --ichabod-shadow-color: black;
+    --ichabod-shadow-softer: 0 1px 2px color-mix(in oklab, transparent, var(--ichabod-shadow-color) 8%);
+    --ichabod-shadow-soft: 0 2px 4px color-mix(in oklab, transparent, var(--ichabod-shadow-color) 12%);
+    --ichabod-shadow-mid: 0 4px 8px color-mix(in oklab, transparent, var(--ichabod-shadow-color) 16%);
+    --ichabod-shadow-loud: 0 8px 16px color-mix(in oklab, transparent, var(--ichabod-shadow-color) 20%);
+    --ichabod-shadow-louder: 0 12px 20px color-mix(in oklab, transparent, var(--ichabod-shadow-color) 24%);
+
+    /* Primary */
+    --ichabod-primary-fill-softer: color-mix(in oklab, var(--ichabod-primary-900), white 1%);
+    --ichabod-primary-fill-soft: var(--ichabod-primary-800);
+    --ichabod-primary-fill-mid: color-mix(in oklab, var(--ichabod-primary-600), black 7.5%);
+    --ichabod-primary-fill-loud: var(--ichabod-primary-200);
+    --ichabod-primary-fill-louder: var(--ichabod-primary-100);
+    --ichabod-primary-text-on-soft: var(--ichabod-primary-100);
+    --ichabod-primary-text-on-mid: white;
+    --ichabod-primary-text-on-loud: black;
+    --ichabod-primary-text-colorful: var(--ichabod-primary-500);
+    --ichabod-primary-stroke-softer: color-mix(in oklab, var(--ichabod-primary-900), white 7.5%);
+    --ichabod-primary-stroke-soft: var(--ichabod-primary-800);
+    --ichabod-primary-stroke-mid: var(--ichabod-primary-600);
+
+    /* Neutral */
+    --ichabod-neutral-fill-softer: color-mix(in oklab, var(--ichabod-neutral-900), white 1%);
+    --ichabod-neutral-fill-soft: var(--ichabod-neutral-800);
+    --ichabod-neutral-fill-mid: color-mix(in oklab, var(--ichabod-neutral-600), black 7.5%);
+    --ichabod-neutral-fill-loud: var(--ichabod-neutral-200);
+    --ichabod-neutral-fill-louder: var(--ichabod-neutral-100);
+    --ichabod-neutral-text-on-soft: var(--ichabod-neutral-100);
+    --ichabod-neutral-text-on-mid: white;
+    --ichabod-neutral-text-on-loud: black;
+    --ichabod-neutral-text-colorful: var(--ichabod-neutral-500);
+    --ichabod-neutral-stroke-softer: color-mix(in oklab, var(--ichabod-neutral-900), white 7.5%);
+    --ichabod-neutral-stroke-soft: var(--ichabod-neutral-800);
+    --ichabod-neutral-stroke-mid: var(--ichabod-neutral-600);
+
+    /* Constructive */
+    --ichabod-constructive-fill-softer: color-mix(in oklab, var(--ichabod-constructive-900), white 1%);
+    --ichabod-constructive-fill-soft: var(--ichabod-constructive-800);
+    --ichabod-constructive-fill-mid: color-mix(in oklab, var(--ichabod-constructive-600), black 8%);
+    --ichabod-constructive-fill-loud: var(--ichabod-constructive-200);
+    --ichabod-constructive-fill-louder: var(--ichabod-constructive-100);
+    --ichabod-constructive-text-on-soft: var(--ichabod-constructive-100);
+    --ichabod-constructive-text-on-mid: white;
+    --ichabod-constructive-text-on-loud: black;
+    --ichabod-constructive-text-colorful: var(--ichabod-constructive-500);
+    --ichabod-constructive-stroke-softer: color-mix(in oklab, var(--ichabod-constructive-900), white 7.5%);
+    --ichabod-constructive-stroke-soft: var(--ichabod-constructive-800);
+    --ichabod-constructive-stroke-mid: var(--ichabod-constructive-600);
+
+    /* Destructive */
+    --ichabod-destructive-fill-softer: color-mix(in oklab, var(--ichabod-destructive-900), white 1%);
+    --ichabod-destructive-fill-soft: var(--ichabod-destructive-800);
+    --ichabod-destructive-fill-mid: color-mix(in oklab, var(--ichabod-destructive-600), black 7.5%);
+    --ichabod-destructive-fill-loud: var(--ichabod-destructive-200);
+    --ichabod-destructive-fill-louder: var(--ichabod-destructive-100);
+    --ichabod-destructive-text-on-soft: var(--ichabod-destructive-100);
+    --ichabod-destructive-text-on-mid: white;
+    --ichabod-destructive-text-on-loud: black;
+    --ichabod-destructive-text-colorful: var(--ichabod-destructive-500);
+    --ichabod-destructive-stroke-softer: color-mix(in oklab, var(--ichabod-destructive-900), white 7.5%);
+    --ichabod-destructive-stroke-soft: var(--ichabod-destructive-800);
+    --ichabod-destructive-stroke-mid: var(--ichabod-destructive-600);
+  }
+
+  /*////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //
+  //  Global styles to support nested themes
+  //
+  ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////*/
+
+  /* Ensure the body color is set correctly when applying these classes to specific elements */
+  .ichabod-light,
+  .ichabod-dark {
+    color: var(--ichabod-text-body);
+  }
+
+  /*////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //
+  //  Guaranteed utilities
+  //
+  ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////*/
+
+  /*
+    The cloak utility to reduce FOUCE when using the autoloader. This approach hides any element with the `ichabod-cloak`
+    class that has an undefined custom element until a) all elements are defined or b) two seconds has elapsed, ensuring
+    the content is never hidden for too long in the case of slow or troublesome networks.
+  */
+  .ichabod-cloak:has(:not(:defined)) {
+    animation: 2s step-end ichabodCloakAnimation;
+  }
+
+  @keyframes ichabodCloakAnimation {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /*////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  //
+  //  Built-in presets
+  //
+  ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////*/
+
+  .ichabod-default {
+    --ichabod-primary-seed: #989cff;
+  }
+
+  .ichabod-red {
+    --ichabod-primary-seed: #ef5655;
+    --ichabod-destructive-seed: #e89a26; /* to differentiate better */
+  }
+
+  .ichabod-orange {
+    --ichabod-primary-seed: #f08039;
+  }
+
+  .ichabod-amber {
+    --ichabod-primary-seed: #e89a26;
+  }
+
+  .ichabod-yellow {
+    --ichabod-primary-seed: #dcb31e;
+  }
+
+  .ichabod-lime {
+    --ichabod-primary-seed: #9abb28;
+  }
+
+  .ichabod-green {
+    --ichabod-primary-seed: #5dbb55;
+  }
+
+  .ichabod-emerald {
+    --ichabod-primary-seed: #47b873;
+  }
+
+  .ichabod-teal {
+    --ichabod-primary-seed: #37b995;
+  }
+
+  .ichabod-cyan {
+    --ichabod-primary-seed: #20b8bc;
+  }
+
+  .ichabod-sky {
+    --ichabod-primary-seed: #1caedd;
+  }
+
+  .ichabod-blue {
+    --ichabod-primary-seed: #4a97f4;
+  }
+
+  .ichabod-indigo {
+    --ichabod-primary-seed: #6e85f8;
+  }
+
+  .ichabod-violet {
+    --ichabod-primary-seed: #927cfb;
+  }
+
+  .ichabod-purple {
+    --ichabod-primary-seed: #ae75f6;
+  }
+
+  .ichabod-fuchsia {
+    --ichabod-primary-seed: #d26ae8;
+  }
+
+  .ichabod-pink {
+    --ichabod-primary-seed: #e468b0;
+  }
+
+  .ichabod-rose {
+    --ichabod-primary-seed: #ee6383;
+    --ichabod-destructive-seed: #e89a26; /* to differentiate better */
+  }
+
+  .ichabod-slate {
+    --ichabod-primary-seed: #848da0;
+  }
+
+  .ichabod-zinc {
+    --ichabod-primary-seed: #8b8c93;
+  }
+
+  .ichabod-stone {
+    --ichabod-primary-seed: #918c87;
+  }
+}

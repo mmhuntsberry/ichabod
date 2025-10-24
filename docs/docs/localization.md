@@ -1,14 +1,14 @@
 ---
 title: Localization
-description: Use Quiet in your native tongue.
+description: Use Ichabod in your native tongue.
 layout: docs
 ---
 
-Quiet components are fully localized using a tiny in-house library called [Squeak](https://github.com/quietui/squeak). Squeak was designed specifically for custom elements. It uses the standard `lang` and `dir` attributes to determine which language and directionality to use, making it easy to plug into existing apps.
+Ichabod components are fully localized using a tiny in-house library called [Squeak](https://github.com/ichabodui/squeak). Squeak was designed specifically for custom elements. It uses the standard `lang` and `dir` attributes to determine which language and directionality to use, making it easy to plug into existing apps.
 
 ## Registering translations
 
-The default language is English (US), which doesn't need to be registered. Additional languages can be registered by importing the appropriate [translation files](https://github.com/quietui/quiet/tree/main/src/translations).
+The default language is English (US), which doesn't need to be registered. Additional languages can be registered by importing the appropriate [translation files](https://github.com/ichabodui/ichabod/tree/main/src/translations).
 
 ```js
 import '/dist/translations/es.js';
@@ -60,7 +60,7 @@ You can use multiple languages on the same page. Start by setting the default la
 ```html
 <html lang="en">
   ...
-  <quiet-spinner lang="ru"></quiet-spinner>
+  <ichabod-spinner lang="ru"></ichabod-spinner>
 </html>
 ```
 
@@ -68,7 +68,7 @@ For performance reasons, the attributes must be set directly on the components. 
 
 ## Contributing new translations
 
-New translations and improvements can be [submitted through GitHub](https://github.com/quietui/quiet/tree/main/src/translations). Note that translations are authored in TypeScript, not XLIFF. However, you might be pleasantly surprised at how simple the syntax is.
+New translations and improvements can be [submitted through GitHub](https://github.com/ichabodui/ichabod/tree/main/src/translations). Note that translations are authored in TypeScript, not XLIFF. However, you might be pleasantly surprised at how simple the syntax is.
 
 If you're not comfortable making a pull request, feel free to ask for help.
 
@@ -76,12 +76,12 @@ If you're not comfortable making a pull request, feel free to ask for help.
 
 You can register your own translation by creating a new JavaScript or TypeScript file as shown below. TypeScript is recommended, as translations are strongly typed to help you identify missing or outdated terms.
 
-Refer to the [default translation](https://github.com/quietui/quiet/tree/main/src/translations/en.ts) to see all terms that need to be translated.
+Refer to the [default translation](https://github.com/ichabodui/ichabod/tree/main/src/translations/en.ts) to see all terms that need to be translated.
 
-<quiet-tab-list label="Select your flavor">
-<quiet-tab panel="ts">TypeScript</quiet-tab>
-<quiet-tab panel="js">JavaScript</quiet-tab>
-<quiet-tab-panel name="ts">
+<ichabod-tab-list label="Select your flavor">
+<ichabod-tab panel="ts">TypeScript</ichabod-tab>
+<ichabod-tab panel="js">JavaScript</ichabod-tab>
+<ichabod-tab-panel name="ts">
 
 ```ts
 import { registerTranslation } from '/dist/utilities/localize.js';
@@ -100,8 +100,8 @@ registerTranslation(translation);
 export default translation;
 ```
 
-</quiet-tab-panel>
-<quiet-tab-panel name="js">
+</ichabod-tab-panel>
+<ichabod-tab-panel name="js">
 
 ```js
 import { registerTranslation } from '/dist/utilities/localize.js';
@@ -119,8 +119,8 @@ registerTranslation(translation);
 export default translation;
 ```
 
-</quiet-tab-panel>
-</quiet-tab-list>
+</ichabod-tab-panel>
+</ichabod-tab-list>
 
 <img class="whiskers-center" src="/assets/images/whiskers/whistling.svg" alt="Whiskers the mouse whistling">
 

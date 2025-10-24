@@ -24,18 +24,18 @@ export default css`
     inset-block-start: 0;
     padding: 0;
     border: none;
-    border-radius: var(--quiet-border-radius-md);
-    background: var(--quiet-paper-color);
-    box-shadow: var(--quiet-shadow-loud);
+    border-radius: var(--ichabod-border-radius-md);
+    background: var(--ichabod-paper-color);
+    box-shadow: var(--ichabod-shadow-loud);
 
     &::backdrop {
-      backdrop-filter: var(--quiet-backdrop-filter);
-      -webkit-backdrop-filter: var(--quiet-backdrop-filter, blur(6px));
+      backdrop-filter: var(--ichabod-backdrop-filter);
+      -webkit-backdrop-filter: var(--ichabod-backdrop-filter, blur(6px));
       /*
         NOTE: the ::backdrop element doesn't inherit properly in Safari yet, but it will in 17.4! At that time, we can
         remove the fallback values here.
       */
-      background-color: var(--quiet-backdrop-color, rgb(0 0 0 / 0.25));
+      background-color: var(--ichabod-backdrop-color, rgb(0 0 0 / 0.25));
     }
 
     &:focus,
@@ -241,7 +241,7 @@ export default css`
     padding-block-start: calc(var(--spacing) / 2);
     padding-block-end: calc(var(--spacing) / 2);
     gap: calc(var(--spacing) / 4);
-    background: var(--quiet-paper-color);
+    background: var(--ichabod-paper-color);
   }
 
   #actions {
@@ -256,7 +256,7 @@ export default css`
     padding-inline: var(--spacing);
     padding-block: calc(var(--spacing) / 2);
     overflow: auto;
-    scrollbar-color: var(--quiet-neutral-fill-mid) transparent;
+    scrollbar-color: var(--ichabod-neutral-fill-mid) transparent;
     scrollbar-width: thin;
   }
 
@@ -278,7 +278,7 @@ export default css`
     padding-inline: var(--spacing);
     padding-block: var(--spacing);
     gap: calc(var(--spacing) / 4);
-    background: var(--quiet-paper-color);
+    background: var(--ichabod-paper-color);
   }
 
   @keyframes show-from-center {

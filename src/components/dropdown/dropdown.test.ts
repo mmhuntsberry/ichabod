@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietDropdown } from './dropdown.js';
+import type { IchabodDropdown } from './dropdown.js';
 
-describe('<quiet-dropdown>', () => {
+describe('<ichabod-dropdown>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietDropdown>(html` <quiet-dropdown>Click me</quiet-dropdown> `);
+    const el = await fixture<IchabodDropdown>(html` <ichabod-dropdown>Click me</ichabod-dropdown> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

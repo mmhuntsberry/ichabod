@@ -4,7 +4,7 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-text-field name="name" label="Name"></quiet-text-field>
+<ichabod-text-field name="name" label="Name"></ichabod-text-field>
 ```
 
 ## Examples
@@ -14,11 +14,11 @@ layout: component
 You can use the `label` and `description` attributes to provide plain text labels and descriptions for the text field. If you want to provide HTML, use the `label` and `description` slots instead.
 
 ```html {.example}
-<quiet-text-field name="name" label="Name">
+<ichabod-text-field name="name" label="Name">
   <span slot="description">
     For more information, <a href="https://example.com/" target="_blank">visit our website</a>.
   </span>
-</quiet-text-field>
+</ichabod-text-field>
 ```
 
 ### Providing an initial value
@@ -26,7 +26,7 @@ You can use the `label` and `description` attributes to provide plain text label
 Use the `value` attribute to provide an initial value for the text field.
 
 ```html {.example}
-<quiet-text-field name="name" label="Name" value="Meowy McGee"></quiet-text-field>
+<ichabod-text-field name="name" label="Name" value="Meowy McGee"></ichabod-text-field>
 ```
 
 ### Changing the type
@@ -34,11 +34,11 @@ Use the `value` attribute to provide an initial value for the text field.
 Text fields support more than just text. Use the `type` attribute to change the type of input they accept.
 
 ```html {.example}
-<quiet-text-field type="color" label="Color" value="#787acf"></quiet-text-field><br>
-<quiet-text-field type="date" label="Date" value="1989-03-12"></quiet-text-field><br>
-<quiet-text-field type="time" label="Time" value="12:00:00"></quiet-text-field><br>
-<quiet-text-field type="number" label="Number" value="42" inputmode="numeric"></quiet-text-field><br>
-<quiet-text-field type="password" label="Password" value="hunter2"></quiet-text-field>
+<ichabod-text-field type="color" label="Color" value="#787acf"></ichabod-text-field><br>
+<ichabod-text-field type="date" label="Date" value="1989-03-12"></ichabod-text-field><br>
+<ichabod-text-field type="time" label="Time" value="12:00:00"></ichabod-text-field><br>
+<ichabod-text-field type="number" label="Number" value="42" inputmode="numeric"></ichabod-text-field><br>
+<ichabod-text-field type="password" label="Password" value="hunter2"></ichabod-text-field>
 ```
 
 ### Adding a placeholder
@@ -46,46 +46,46 @@ Text fields support more than just text. Use the `type` attribute to change the 
 Use the `placeholder` attribute to show a placeholder in the text field when it's empty.
 
 ```html {.example}
-<quiet-text-field 
+<ichabod-text-field 
   type="email"
   label="Email"
   placeholder="you@example.com"
-></quiet-text-field>
+></ichabod-text-field>
 ```
 
 ### Adding a clear button
 
-To add a clear button to the text field, use the `with-clear` attribute. The `quiet-input` event will be emitted when the clear button is activated.
+To add a clear button to the text field, use the `with-clear` attribute. The `ichabod-input` event will be emitted when the clear button is activated.
 
 ```html {.example}
-<quiet-text-field 
+<ichabod-text-field 
   name="name" 
   label="Name" 
   value="Meowy McGee"
   with-clear
-></quiet-text-field>
+></ichabod-text-field>
 ```
 
 ### Start and end content
 
-Use the `start` and `end` slots to add presentational icons or text. Avoid interactive elements such as buttons, links, etc. Works well with [`<quiet-icon>`](/docs/components/icon) and `<svg>` elements.
+Use the `start` and `end` slots to add presentational icons or text. Avoid interactive elements such as buttons, links, etc. Works well with [`<ichabod-icon>`](/docs/components/icon) and `<svg>` elements.
 
 ```html {.example}
-<quiet-text-field name="search" label="Search">
-  <quiet-icon slot="start" name="search"></quiet-icon>
-</quiet-text-field>
+<ichabod-text-field name="search" label="Search">
+  <ichabod-icon slot="start" name="search"></ichabod-icon>
+</ichabod-text-field>
 
 <br>
 
-<quiet-text-field type="email" name="email" label="Email">
-  <quiet-icon slot="end" name="mail"></quiet-icon>
-</quiet-text-field>
+<ichabod-text-field type="email" name="email" label="Email">
+  <ichabod-icon slot="end" name="mail"></ichabod-icon>
+</ichabod-text-field>
 
 <br>
 
-<quiet-text-field type="url" name="url" label="URL">
+<ichabod-text-field type="url" name="url" label="URL">
   <span slot="start">https://</span>
-</quiet-text-field>
+</ichabod-text-field>
 ```
 
 ### Autocomplete
@@ -93,7 +93,7 @@ Use the `start` and `end` slots to add presentational icons or text. Avoid inter
 Slot a [`<datalist>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/datalist) into the text field's default slot to show a list of autocomplete options. Unlike native `<input>` elements, there's no need to provide a `list` attribute.
 
 ```html {.example}
-<quiet-text-field label="Browser" name="browser">
+<ichabod-text-field label="Browser" name="browser">
   <datalist>
     <option value="Chrome"></option>
     <option value="Firefox"></option>
@@ -102,7 +102,7 @@ Slot a [`<datalist>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/
     <option value="Opera"></option>
     <option value="Other"></option>
   </datalist>
-</quiet-text-field>
+</ichabod-text-field>
 ```
 
 ### Filled and unstyled text fields
@@ -110,9 +110,9 @@ Slot a [`<datalist>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/
 Set the `appearance` attribute to `normal`, `filled`, or `unstyled` to change the text field's appearance.
 
 ```html {.example}
-<quiet-text-field appearance="normal" label="Normal text field" placeholder="Enter some text"></quiet-text-field><br>
-<quiet-text-field appearance="filled" label="Filled text field" placeholder="Enter some text"></quiet-text-field><br>
-<quiet-text-field appearance="unstyled" label="Unstyled text field" placeholder="Enter some text"></quiet-text-field>
+<ichabod-text-field appearance="normal" label="Normal text field" placeholder="Enter some text"></ichabod-text-field><br>
+<ichabod-text-field appearance="filled" label="Filled text field" placeholder="Enter some text"></ichabod-text-field><br>
+<ichabod-text-field appearance="unstyled" label="Unstyled text field" placeholder="Enter some text"></ichabod-text-field>
 ```
 
 ### Pill-shaped text fields
@@ -120,7 +120,7 @@ Set the `appearance` attribute to `normal`, `filled`, or `unstyled` to change th
 Text fields can be rendered with pill-shaped edges by adding the `pill` attribute.
 
 ```html {.example}
-<quiet-text-field pill label="Pill-shaped"></quiet-text-field>
+<ichabod-text-field pill label="Pill-shaped"></ichabod-text-field>
 ```
 
 ### Changing the size
@@ -128,11 +128,11 @@ Text fields can be rendered with pill-shaped edges by adding the `pill` attribut
 Use the `size` attribute to change the text field's size.
 
 ```html {.example}
-<quiet-text-field size="xs" label="Extra small"></quiet-text-field><br>
-<quiet-text-field size="sm" label="Small"></quiet-text-field><br>
-<quiet-text-field size="md" label="Medium"></quiet-text-field><br>
-<quiet-text-field size="lg" label="Large"></quiet-text-field><br>
-<quiet-text-field size="xl" label="Extra large"></quiet-text-field>
+<ichabod-text-field size="xs" label="Extra small"></ichabod-text-field><br>
+<ichabod-text-field size="sm" label="Small"></ichabod-text-field><br>
+<ichabod-text-field size="md" label="Medium"></ichabod-text-field><br>
+<ichabod-text-field size="lg" label="Large"></ichabod-text-field><br>
+<ichabod-text-field size="xl" label="Extra large"></ichabod-text-field>
 ```
 
 ### Disabling
@@ -140,30 +140,30 @@ Use the `size` attribute to change the text field's size.
 Use the `disabled` attribute to disable the text field.
 
 ```html {.example}
-<quiet-text-field label="Disabled" disabled></quiet-text-field>
+<ichabod-text-field label="Disabled" disabled></ichabod-text-field>
 ```
 
 ### Showing labels on the side
 
-With the [`quiet-side-label`](/docs/css-utilities/#showing-labels-on-the-side) utility, you can show labels on the side instead of on top of the text field. You can control the width of the label by setting the `--label-width` custom property.
+With the [`ichabod-side-label`](/docs/css-utilities/#showing-labels-on-the-side) utility, you can show labels on the side instead of on top of the text field. You can control the width of the label by setting the `--label-width` custom property.
 
 ```html {.example}
-<quiet-text-field
-  class="quiet-side-label"
+<ichabod-text-field
+  class="ichabod-side-label"
   style="--label-width: 8ch;"
   name="name" 
   label="Name" 
   description="What do people call you?"
-></quiet-text-field>
+></ichabod-text-field>
 <br>
-<quiet-text-field
-  class="quiet-side-label"
+<ichabod-text-field
+  class="ichabod-side-label"
   style="--label-width: 8ch;"
   type="email" 
   name="email" 
   label="Email" 
   description="How can we get in touch?"
-></quiet-text-field>
+></ichabod-text-field>
 ```
 
 ### Validation
@@ -172,12 +172,12 @@ A number of attributes can be used to enable validation using the [Constraint Va
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank">
-  <quiet-text-field name="required" label="Required" required></quiet-text-field><br>
-  <quiet-text-field name="minlength" label="Minimum length (enter at least five characters)" required minlength="5"></quiet-text-field><br>
-  <quiet-text-field name="maxlength" label="Maximum length (enter no more than five characters)" required maxlength="5"></quiet-text-field><br>
-  <quiet-text-field name="pattern" label="Pattern (enter three to five letters)" required pattern="[A-Za-z]{3,5}"></quiet-text-field><br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-text-field name="required" label="Required" required></ichabod-text-field><br>
+  <ichabod-text-field name="minlength" label="Minimum length (enter at least five characters)" required minlength="5"></ichabod-text-field><br>
+  <ichabod-text-field name="maxlength" label="Maximum length (enter no more than five characters)" required maxlength="5"></ichabod-text-field><br>
+  <ichabod-text-field name="pattern" label="Pattern (enter three to five letters)" required pattern="[A-Za-z]{3,5}"></ichabod-text-field><br>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 ```
 
@@ -187,22 +187,22 @@ Use the `setCustomValidity()` method to make the text field invalid and show a c
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" id="text-field__custom-validation">
-  <quiet-text-field 
+  <ichabod-text-field 
     name="name"
     label="Name"
     description="This field will be invalid until custom validation is removed"
-  ></quiet-text-field>
+  ></ichabod-text-field>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
 </form>
 
 <script type="module">
-  import { allDefined } from '/dist/quiet.js';
+  import { allDefined } from '/dist/ichabod.js';
 
   await allDefined();
 
   const form = document.getElementById('text-field__custom-validation');
-  const textField = form.querySelector('quiet-text-field');
+  const textField = form.querySelector('ichabod-text-field');
 
   textField.setCustomValidity('Not so fast, bubba!');
 </script>
@@ -214,26 +214,26 @@ You can style valid and invalid text fields using the `:valid` and `:invalid` ps
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="text-field__validation-pseudo">
-  <quiet-text-field 
+  <ichabod-text-field 
     name="name"
     label="Name"
     description="This field is required"
     required
-  ></quiet-text-field>
+  ></ichabod-text-field>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .text-field__validation-pseudo {
-    quiet-text-field:valid {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-text-field:valid {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-text-field:invalid {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-text-field:invalid {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: .5rem;
     }
   }
@@ -244,26 +244,26 @@ However, these selectors will match even before the user has had a chance to fil
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="text-field__validation-custom">
-  <quiet-text-field 
+  <ichabod-text-field 
     name="name"
     label="Name"
     description="This field is required"
     required
-  ></quiet-text-field>
+  ></ichabod-text-field>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .text-field__validation-custom {
-    quiet-text-field:state(user-valid) {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-text-field:state(user-valid) {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-text-field:state(user-invalid) {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-text-field:state(user-invalid) {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: .5rem;
     }
   }

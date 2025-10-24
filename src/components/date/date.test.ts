@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietDate } from './date.js';
+import type { IchabodDate } from './date.js';
 
-describe('<quiet-date>', () => {
+describe('<ichabod-date>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietDate>(html` <quiet-date>Click me</quiet-date> `);
+    const el = await fixture<IchabodDate>(html` <ichabod-date>Click me</ichabod-date> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

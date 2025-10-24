@@ -1,16 +1,16 @@
 import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
-import { QuietTabHiddenEvent, QuietTabShownEvent } from '../../events/tabs.js';
+import { IchabodTabHiddenEvent, IchabodTabShownEvent } from '../../events/tabs.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
 import { createId } from '../../utilities/math.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import '../scroller/scroller.js';
 import '../tab-panel/tab-panel.js';
-import type { QuietTabPanel } from '../tab-panel/tab-panel.js';
+import type { IchabodTabPanel } from '../tab-panel/tab-panel.js';
 import '../tab/tab.js';
-import type { QuietTab } from '../tab/tab.js';
+import type { IchabodTab } from '../tab/tab.js';
 import styles from './tab-list.styles.js';
 
 interface GetTabsOptions {
@@ -18,34 +18,34 @@ interface GetTabsOptions {
 }
 
 /**
- * <quiet-tab-list>
+ * <ichabod-tab-list>
  *
  * @summary Allows users to switch between different sections of content without leaving the page, providing a clean and
  *  organized interface.
- * @documentation https://quietui.org/docs/components/tab-list
+ * @documentation https://ichabodui.org/docs/components/tab-list
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-scroller
- * @dependency quiet-tab
- * @dependency quiet-tab-panel
+ * @dependency ichabod-scroller
+ * @dependency ichabod-tab
+ * @dependency ichabod-tab-panel
  *
- * @slot - One or more `<quiet-tab-panel>` elements, each with a `name` attribute unique to the tab list.
- * @slot tab - One or more `<quiet-tab>` elements, each with a `panel` attribute linked to the `name` of a tab panel.
+ * @slot - One or more `<ichabod-tab-panel>` elements, each with a `name` attribute unique to the tab list.
+ * @slot tab - One or more `<ichabod-tab>` elements, each with a `panel` attribute linked to the `name` of a tab panel.
  *  Note that tabs will automatically apply this slot to themselves, so you can safely omit `slot="tab"` in your markup.
  *  Also useful for adding close buttons to tabs.
  *
- * @event quiet-tab-shown - Emitted after a tab is shown. The event will include a `detail` object with `tab` and
+ * @event ichabod-tab-shown - Emitted after a tab is shown. The event will include a `detail` object with `tab` and
  *  `panel`properties that reference the respective tab and panel elements.
- * @event quiet-tab-hidden - Emitted after a tab is hidden. The event will include a `detail` object with `tab` and
+ * @event ichabod-tab-hidden - Emitted after a tab is hidden. The event will include a `detail` object with `tab` and
  *  `panel` properties that reference the respective tab and panel elements.
  *
- * @csspart tabs - The container that holds all of the tabs, a `<quiet-scroller>` element.
+ * @csspart tabs - The container that holds all of the tabs, a `<ichabod-scroller>` element.
  * @csspart tabs-content - The scroller's `content` part.
  * @csspart panels - The container that holds all of the tab panels.
  */
-@customElement('quiet-tab-list')
-export class QuietTabList extends QuietElement {
+@customElement('ichabod-tab-list')
+export class IchabodTabList extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private localize = new Localize(this);
@@ -85,23 +85,23 @@ export class QuietTabList extends QuietElement {
 
   /** Gets an array of tabs slotted into the tab list. */
   private getTabs(options?: Partial<GetTabsOptions>) {
-    const tabs = this.tabSlot.assignedElements({ flatten: true }) as QuietTab[];
+    const tabs = this.tabSlot.assignedElements({ flatten: true }) as IchabodTab[];
 
     if (options?.includeDisabled) {
-      return tabs.filter(tab => tab.localName === 'quiet-tab');
+      return tabs.filter(tab => tab.localName === 'ichabod-tab');
     } else {
-      return tabs.filter(tab => tab.localName === 'quiet-tab' && !tab.disabled);
+      return tabs.filter(tab => tab.localName === 'ichabod-tab' && !tab.disabled);
     }
   }
 
   private getPanels() {
-    const panels = this.panelSlot.assignedElements({ flatten: true }) as QuietTabPanel[];
-    return panels.filter(panel => panel.localName === 'quiet-tab-panel');
+    const panels = this.panelSlot.assignedElements({ flatten: true }) as IchabodTabPanel[];
+    return panels.filter(panel => panel.localName === 'ichabod-tab-panel');
   }
 
   private handleTabsClick(event: MouseEvent) {
     const target = event.target as HTMLElement;
-    const tab = target.closest<QuietTab>('quiet-tab');
+    const tab = target.closest<IchabodTab>('ichabod-tab');
 
     if (tab?.panel && !tab.disabled) {
       this.tab = tab.panel || '';
@@ -114,7 +114,7 @@ export class QuietTabList extends QuietElement {
     const activeTabIndex = activeTab ? tabs.indexOf(activeTab) : 0;
     const isRtl = this.localize.dir() === 'rtl';
     const isVertical = ['start', 'end'].includes(this.placement);
-    let targetTab: QuietTab | undefined;
+    let targetTab: IchabodTab | undefined;
 
     // Previous tab
     if (
@@ -158,8 +158,8 @@ export class QuietTabList extends QuietElement {
     const panels = this.getPanels();
 
     // Ensure tabs and panels have IDs
-    tabs.forEach(tab => (tab.id = tab.id || createId('quiet-tab-')));
-    panels.forEach(panel => (panel.id = panel.id || createId('quiet-tab-panel-')));
+    tabs.forEach(tab => (tab.id = tab.id || createId('ichabod-tab-')));
+    panels.forEach(panel => (panel.id = panel.id || createId('ichabod-tab-panel-')));
 
     // Link tabs and panels
     tabs.forEach(tab => {
@@ -196,10 +196,10 @@ export class QuietTabList extends QuietElement {
 
       if (panel.name === name && linkedTab && !linkedTab.disabled) {
         panel.visible = true;
-        this.dispatchEvent(new QuietTabShownEvent({ tab: linkedTab, panel }));
+        this.dispatchEvent(new IchabodTabShownEvent({ tab: linkedTab, panel }));
       } else if (linkedTab && panel.visible) {
         panel.visible = false;
-        this.dispatchEvent(new QuietTabHiddenEvent({ tab: linkedTab, panel }));
+        this.dispatchEvent(new IchabodTabHiddenEvent({ tab: linkedTab, panel }));
       }
     }
   }
@@ -217,7 +217,7 @@ export class QuietTabList extends QuietElement {
 
   render() {
     return html`
-      <quiet-scroller
+      <ichabod-scroller
         id="tabs"
         part="tabs"
         exportparts="content:tabs-content"
@@ -226,7 +226,7 @@ export class QuietTabList extends QuietElement {
         @keydown=${this.handleTabsKeyDown}
       >
         <slot name="tab" @slotchange=${this.handleSlotChange}></slot>
-      </quiet-scroller>
+      </ichabod-scroller>
 
       <div id="panels" part="panels">
         <slot @slotchange=${this.handleSlotChange}></slot>
@@ -237,6 +237,6 @@ export class QuietTabList extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-tab-list': QuietTabList;
+    'ichabod-tab-list': IchabodTabList;
   }
 }

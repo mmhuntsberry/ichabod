@@ -8,60 +8,60 @@ Toolbars follows the [ARIA APG toolbar pattern](https://www.w3.org/WAI/ARIA/apg/
 By grouping related [buttons](/docs/components/button) and [button groups](/docs/components/button-group) into toolbars, the number of tab stops in the keyboard interface is reduced, resulting in a more user-friendly experience.
 
 ```html {.example}
-<quiet-toolbar>
-  <quiet-button-group>
-    <quiet-button icon-label="Undo"><quiet-icon name="arrow-back-up"></quiet-icon></quiet-button>
-    <quiet-button icon-label="Redo"><quiet-icon name="arrow-forward-up"></quiet-icon></quiet-button>
-  </quiet-button-group>
+<ichabod-toolbar>
+  <ichabod-button-group>
+    <ichabod-button icon-label="Undo"><ichabod-icon name="arrow-back-up"></ichabod-icon></ichabod-button>
+    <ichabod-button icon-label="Redo"><ichabod-icon name="arrow-forward-up"></ichabod-icon></ichabod-button>
+  </ichabod-button-group>
 
-  <quiet-button-group>
-    <quiet-button icon-label="Bold"><quiet-icon name="bold"></quiet-icon></quiet-button>
-    <quiet-button icon-label="Italic"><quiet-icon name="italic"></quiet-icon></quiet-button>
-    <quiet-button icon-label="Underline"><quiet-icon name="underline"></quiet-icon></quiet-button>
-  </quiet-button-group>
+  <ichabod-button-group>
+    <ichabod-button icon-label="Bold"><ichabod-icon name="bold"></ichabod-icon></ichabod-button>
+    <ichabod-button icon-label="Italic"><ichabod-icon name="italic"></ichabod-icon></ichabod-button>
+    <ichabod-button icon-label="Underline"><ichabod-icon name="underline"></ichabod-icon></ichabod-button>
+  </ichabod-button-group>
 
-  <quiet-button-group>
-    <quiet-button icon-label="Align left"><quiet-icon name="align-left"></quiet-icon></quiet-button>
-    <quiet-button icon-label="Align center"><quiet-icon name="align-center"></quiet-icon></quiet-button>
-    <quiet-button icon-label="Align right"><quiet-icon name="align-right"></quiet-icon></quiet-button>
-    <quiet-button icon-label="Justify"><quiet-icon name="align-justified"></quiet-icon></quiet-button>
-  </quiet-button-group>
-</quiet-toolbar>
+  <ichabod-button-group>
+    <ichabod-button icon-label="Align left"><ichabod-icon name="align-left"></ichabod-icon></ichabod-button>
+    <ichabod-button icon-label="Align center"><ichabod-icon name="align-center"></ichabod-icon></ichabod-button>
+    <ichabod-button icon-label="Align right"><ichabod-icon name="align-right"></ichabod-icon></ichabod-button>
+    <ichabod-button icon-label="Justify"><ichabod-icon name="align-justified"></ichabod-icon></ichabod-button>
+  </ichabod-button-group>
+</ichabod-toolbar>
 ```
 
 ## Examples
 
 ### Toolbars with various components
 
-Toolbars can be used with a mixture of buttons, button groups, and dropdowns that have a `<quiet-button>` trigger. Keyboard users will be able to cycle through all buttons with [[Left]] and [[Right]], as expected.
+Toolbars can be used with a mixture of buttons, button groups, and dropdowns that have a `<ichabod-button>` trigger. Keyboard users will be able to cycle through all buttons with [[Left]] and [[Right]], as expected.
 
 ```html {.example}
-<quiet-toolbar>
-  <quiet-button variant="primary">
-    <quiet-icon slot="start" name="plus"></quiet-icon>
+<ichabod-toolbar>
+  <ichabod-button variant="primary">
+    <ichabod-icon slot="start" name="plus"></ichabod-icon>
     New
-  </quiet-button>
+  </ichabod-button>
 
-  <quiet-button-group>
-    <quiet-button icon-label="Bold"><quiet-icon name="bold"></quiet-icon></quiet-button>
-    <quiet-button icon-label="Italic"><quiet-icon name="italic"></quiet-icon></quiet-button>
-    <quiet-button icon-label="Underline"><quiet-icon name="underline"></quiet-icon></quiet-button>
-  </quiet-button-group>
+  <ichabod-button-group>
+    <ichabod-button icon-label="Bold"><ichabod-icon name="bold"></ichabod-icon></ichabod-button>
+    <ichabod-button icon-label="Italic"><ichabod-icon name="italic"></ichabod-icon></ichabod-button>
+    <ichabod-button icon-label="Underline"><ichabod-icon name="underline"></ichabod-icon></ichabod-button>
+  </ichabod-button-group>
 
-    <quiet-dropdown id="dropdown__checkboxes">
-      <quiet-button slot="trigger" with-caret>View</quiet-button>
-      <quiet-dropdown-item type="checkbox" value="canvas" checked>Show canvas</quiet-dropdown-item>
-      <quiet-dropdown-item type="checkbox" value="grid" checked>Show grid</quiet-dropdown-item>
-      <quiet-dropdown-item type="checkbox" value="source">Show source</quiet-dropdown-item>
-      <quiet-divider></quiet-divider>
-      <quiet-dropdown-item value="preferences">Preferences…</quiet-dropdown-item>
-    </quiet-dropdown>    
-  </quiet-button-group>
+    <ichabod-dropdown id="dropdown__checkboxes">
+      <ichabod-button slot="trigger" with-caret>View</ichabod-button>
+      <ichabod-dropdown-item type="checkbox" value="canvas" checked>Show canvas</ichabod-dropdown-item>
+      <ichabod-dropdown-item type="checkbox" value="grid" checked>Show grid</ichabod-dropdown-item>
+      <ichabod-dropdown-item type="checkbox" value="source">Show source</ichabod-dropdown-item>
+      <ichabod-divider></ichabod-divider>
+      <ichabod-dropdown-item value="preferences">Preferences…</ichabod-dropdown-item>
+    </ichabod-dropdown>    
+  </ichabod-button-group>
 
 
-  <quiet-button icon-label="Print"><quiet-icon name="printer"></quiet-icon></quiet-button>
-  <quiet-button icon-label="Share"><quiet-icon name="share-2"></quiet-icon></quiet-button>
-</quiet-toolbar>
+  <ichabod-button icon-label="Print"><ichabod-icon name="printer"></ichabod-icon></ichabod-button>
+  <ichabod-button icon-label="Share"><ichabod-icon name="share-2"></ichabod-icon></ichabod-button>
+</ichabod-toolbar>
 ```
 
 ### Vertical toolbars
@@ -69,24 +69,24 @@ Toolbars can be used with a mixture of buttons, button groups, and dropdowns tha
 To make a vertical toolbar, set the `orientation` attribute to `vertical`. Keyboard users will be able to use [[Up]] and [[Down]] instead of [[Left]] and [[Right]]. Button groups will automatically assume the correct orientation.
 
 ```html {.example}
-<quiet-toolbar orientation="vertical" style="max-width: 60px;">
-  <quiet-button-group>
-    <quiet-button>
-      <quiet-icon slot="start" name="plus"></quiet-icon>
+<ichabod-toolbar orientation="vertical" style="max-width: 60px;">
+  <ichabod-button-group>
+    <ichabod-button>
+      <ichabod-icon slot="start" name="plus"></ichabod-icon>
       New
-    </quiet-button>
-    <quiet-button>
-      <quiet-icon slot="start" name="folder-open"></quiet-icon>
+    </ichabod-button>
+    <ichabod-button>
+      <ichabod-icon slot="start" name="folder-open"></ichabod-icon>
       Open
-    </quiet-button>
-    <quiet-button>
-      <quiet-icon slot="start" name="device-floppy"></quiet-icon>
+    </ichabod-button>
+    <ichabod-button>
+      <ichabod-icon slot="start" name="device-floppy"></ichabod-icon>
       Save
-    </quiet-button>
-    <quiet-button>
-      <quiet-icon slot="start" name="printer"></quiet-icon>
+    </ichabod-button>
+    <ichabod-button>
+      <ichabod-icon slot="start" name="printer"></ichabod-icon>
       Print
-    </quiet-button>
-  </quiet-button-group>
-</quiet-toolbar>
+    </ichabod-button>
+  </ichabod-button-group>
+</ichabod-toolbar>
 ```

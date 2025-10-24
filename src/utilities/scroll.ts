@@ -5,7 +5,7 @@ const locks = new Set();
 const stylesheet = new CSSStyleSheet();
 
 stylesheet.replaceSync(`
-  .quiet-scroll-lock {
+  .ichabod-scroll-lock {
     scrollbar-gutter: stable !important;
     overflow: hidden !important;
   }
@@ -17,7 +17,7 @@ stylesheet.replaceSync(`
  */
 export function lockScrolling(el: Element) {
   locks.add(el);
-  document.documentElement.classList.add('quiet-scroll-lock');
+  document.documentElement.classList.add('ichabod-scroll-lock');
 
   // Add the stylesheet to the document
   if (!document.adoptedStyleSheets.includes(stylesheet)) {
@@ -30,7 +30,7 @@ export function unlockScrolling(el: Element) {
   locks.delete(el);
 
   if (locks.size === 0) {
-    document.documentElement.classList.remove('quiet-scroll-lock');
+    document.documentElement.classList.remove('ichabod-scroll-lock');
 
     // Remove the stylesheet from the document
     const index = document.adoptedStyleSheets.indexOf(stylesheet);

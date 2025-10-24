@@ -5,28 +5,28 @@ import { customElement, property, query } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
 import { animateWithClass } from '../../utilities/animate.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import copyStyles from '../copy/copy.styles.js';
 import styles from './share.styles.js';
 
 /**
- * <quiet-share>
+ * <ichabod-share>
  *
  * @summary Allows users to share links, files and text via their operating system's share interface.
- * @documentation https://quietui.org/docs/components/share
+ * @documentation https://ichabodui.org/docs/components/share
  * @status stable
  * @since 1.0
  *
  * @slot - A custom button to use instead of the default.
  *
- * @csspart share-button - The default share button, a `<quiet-button>` element.
+ * @csspart share-button - The default share button, a `<ichabod-button>` element.
  * @csspart share-button__button - The default share button's `button` part.
- * @csspart share-icon - The default share icon, a `<quiet-icon>` element.
+ * @csspart share-icon - The default share icon, a `<ichabod-icon>` element.
  * @csspart share-icon__svg - The share icon's `svg` part.
  * @csspart feedback - The feedback that shows when copying (e.g. when the Web Share API is unsupported).
  */
-@customElement('quiet-share')
-export class QuietShare extends QuietElement {
+@customElement('ichabod-share')
+export class IchabodShare extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, copyStyles, styles];
 
   private localize = new Localize(this);
@@ -65,7 +65,7 @@ export class QuietShare extends QuietElement {
     // Handle disabled
     if (changedProperties.has('disabled')) {
       // If the user has slotted in a button, sync its disabled state
-      const button = this.querySelector('quiet-button, button');
+      const button = this.querySelector('ichabod-button, button');
       if (button) {
         (button as HTMLButtonElement).disabled = this.disabled;
       }
@@ -142,15 +142,15 @@ export class QuietShare extends QuietElement {
   render() {
     return html`
       <slot @click=${this.handleClick}>
-        <quiet-button
+        <ichabod-button
           part="share-button"
           exportparts="button:share-button__button"
           appearance="text"
           icon-label=${this.localize.term('share')}
           ?disabled=${this.disabled}
         >
-          <quiet-icon part="share-icon" exportparts="svg:share-icon__svg" library="system" name="share-3"></quiet-icon>
-        </quiet-button>
+          <ichabod-icon part="share-icon" exportparts="svg:share-icon__svg" library="system" name="share-3"></ichabod-icon>
+        </ichabod-button>
       </slot>
 
       <div
@@ -167,6 +167,6 @@ export class QuietShare extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-share': QuietShare;
+    'ichabod-share': IchabodShare;
   }
 }

@@ -48,10 +48,10 @@ export default css`
     z-index: 2;
     max-width: var(--max-width);
     padding: 1rem;
-    border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-soft);
-    border-radius: var(--quiet-border-radius-md);
-    background-color: var(--quiet-paper-color);
-    box-shadow: var(--quiet-shadow-mid);
+    border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-soft);
+    border-radius: var(--ichabod-border-radius-md);
+    background-color: var(--ichabod-paper-color);
+    box-shadow: var(--ichabod-shadow-mid);
   }
 
   #arrow {
@@ -59,9 +59,9 @@ export default css`
     position: absolute;
     width: calc(var(--arrow-diagonal-size) * 2);
     height: calc(var(--arrow-diagonal-size) * 2);
-    border-right: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-soft);
-    border-bottom: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-soft);
-    background-color: var(--quiet-paper-color);
+    border-right: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-soft);
+    border-bottom: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-soft);
+    background-color: var(--ichabod-paper-color);
   }
 
   /* Prevent the popover from touching the edge of the viewport */

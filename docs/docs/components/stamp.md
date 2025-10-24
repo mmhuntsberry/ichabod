@@ -11,47 +11,47 @@ When you need to make changes to repetitive content, stamps make it easy by lett
 <div id="stamp__overview">
   <!-- Template -->
   <template id="user-card">
-    <quiet-card class="user" orientation="horizontal">
-      <quiet-avatar slot="header" label="{label}" image="{image}"></quiet-avatar>        
+    <ichabod-card class="user" orientation="horizontal">
+      <ichabod-avatar slot="header" label="{label}" image="{image}"></ichabod-avatar>        
       <div class="info">
         <h3>{name}</h3>
         <p>{tagline}</p>
       </div>
-      <quiet-button slot="footer" if="{canEdit}" icon-label="Edit" pill>
-        <quiet-icon name="edit"></quiet-icon>
-      </quiet-button>
-    </quiet-card>
+      <ichabod-button slot="footer" if="{canEdit}" icon-label="Edit" pill>
+        <ichabod-icon name="edit"></ichabod-icon>
+      </ichabod-button>
+    </ichabod-card>
   </template>
 
   <!-- First stamp -->
-  <quiet-stamp 
+  <ichabod-stamp 
     template="user-card"
     data-name="Meowy McGee"
     data-tagline="Freedom's just another word for nothing left to lose."
     data-label="Profile pic"
     data-can-edit="true"
     data-image="https://images.unsplash.com/photo-1672487209629-4d52e0c043d0?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-  ></quiet-stamp>
+  ></ichabod-stamp>
 
   <!-- Second stamp -->
-  <quiet-stamp 
+  <ichabod-stamp 
     template="user-card"
     data-name="Lady Pawington"
     data-tagline="Professional sunbeam chaser and nap enthusiast."
     data-label="Profile pic"
     data-can-edit="true"
     data-image="https://images.unsplash.com/photo-1516310789627-2ff305829fbb?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-  ></quiet-stamp>
+  ></ichabod-stamp>
 
   <!-- Third stamp -->
-  <quiet-stamp 
+  <ichabod-stamp 
     template="user-card"
     data-name="Sir Whiskertons III"
     data-tagline="Living all nine lives to the fullest, one treat at a time."
     data-label="Profile pic"
     data-can-edit="false"
     data-image="https://images.unsplash.com/photo-1569591159212-b02ea8a9f239?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-  ></quiet-stamp>  
+  ></ichabod-stamp>  
 </div>
 
 <style>
@@ -88,7 +88,7 @@ When you need to make changes to repetitive content, stamps make it easy by lett
 
 ### Writing templates
 
-Before using a stamp, you must create a `<template>` with an ID of your choice. Templates can include just about any HTML you want. To render a template, add a `<quiet-stamp>` element and set the `template` attribute to the template's ID. The rendered template will be appended to the DOM inside the stamp component.
+Before using a stamp, you must create a `<template>` with an ID of your choice. Templates can include just about any HTML you want. To render a template, add a `<ichabod-stamp>` element and set the `template` attribute to the template's ID. The rendered template will be appended to the DOM inside the stamp component.
 
 In most cases, templates aren't very useful without data. To pass data to a stamp, add one or more [data attributes](https://developer.mozilla.org/en-US/docs/Learn/HTML/Howto/Use_data_attributes) to it. You can reference the data in the template using _expressions_ that look like `{propertyName}`, where _propertyName_ is a [dataset](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset) property name that corresponds to a data attribute you've supplied, e.g. `data-first-name` can be referenced in a template using `{firstName}`.
 
@@ -104,19 +104,19 @@ Avoid using `<script>` and `<style>` tags in your template because they'll be du
 </template>
 
 <!-- Stamp it out -->
-<quiet-stamp 
+<ichabod-stamp 
   template="user-template"
   data-name="Meowy McGee"
   data-tagline="Freedom's just another word for nothing left to lose."
-></quiet-stamp>
+></ichabod-stamp>
 
 <br>
 
-<quiet-stamp 
+<ichabod-stamp 
   template="user-template"
   data-name="Lady Pawington"
   data-tagline="Sophistication in a silk scarf and sassy whiskers."
-></quiet-stamp>
+></ichabod-stamp>
 ```
 
 :::info
@@ -138,8 +138,8 @@ A truthy comparison is done to determine if the attribute should be applied. All
   <button ?disabled="{isDisabled}">Click me</button>
 </template>
 
-<quiet-stamp template="button-template" data-is-disabled="false"></quiet-stamp>
-<quiet-stamp template="button-template" data-is-disabled="true"></quiet-stamp>
+<ichabod-stamp template="button-template" data-is-disabled="false"></ichabod-stamp>
+<ichabod-stamp template="button-template" data-is-disabled="true"></ichabod-stamp>
 ```
 
 ### HTML expressions
@@ -188,7 +188,7 @@ Like boolean attributes, all values aside from `false`, `null`, `undefined`, `""
 
 ### Replacing on render
 
-If you don't want the `<quiet-stamp>` element to remain in the DOM after rendering, use the `replace` attribute. With this option, the component will stamp out the specified template and replace itself with the content.
+If you don't want the `<ichabod-stamp>` element to remain in the DOM after rendering, use the `replace` attribute. With this option, the component will stamp out the specified template and replace itself with the content.
 
 This can be useful for controlling exactly what appears in the DOM, but it can also be confusing for developers who may not understand how the stamped content was generated.
 
@@ -201,8 +201,8 @@ This can be useful for controlling exactly what appears in the DOM, but it can a
   </p>
 </template>
 
-<quiet-stamp 
+<ichabod-stamp 
   template="replaceable-template"
   replace
-></quiet-stamp>
+></ichabod-stamp>
 ```

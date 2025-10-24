@@ -4,20 +4,20 @@ import { customElement, property, query } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import '../icon/icon.js';
 import styles from './spoiler.styles.js';
 
 /**
- * <quiet-spoiler>
+ * <ichabod-spoiler>
  *
  * @summary Conceals sensitive content and gives the user the option of showing it or not, preventing unintentional
  *  disclosure.
- * @documentation https://quietui.org/docs/components/spoiler
+ * @documentation https://ichabodui.org/docs/components/spoiler
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-icon
+ * @dependency ichabod-icon
  *
  * @slot - The spoiler's content.
  * @slot label - A custom label for the reveal text. For plain-text labels, you can use the `label` attribute instead.
@@ -26,13 +26,13 @@ import styles from './spoiler.styles.js';
  * @csspart cover - The element that covers the spoiler, a `<button>` element.
  * @csspart label - The container that wraps the label, a `<span>` element.
  * @csspart hide-button - The button that hides the spoiler, a `<button>` element containing an icon.
- * @csspart hide-icon - The hide icon, a `<quiet-icon>` element.
+ * @csspart hide-icon - The hide icon, a `<ichabod-icon>` element.
  * @csspart hide-icon__svg - The hide icon's `svg` part.
  *
  * @cssproperty [--blur=8px] - The amount of blur when using the blur effect.
  */
-@customElement('quiet-spoiler')
-export class QuietSpoiler extends QuietElement {
+@customElement('ichabod-spoiler')
+export class IchabodSpoiler extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private localize = new Localize(this);
@@ -70,7 +70,7 @@ export class QuietSpoiler extends QuietElement {
     if (changedProperties.has('visible') && this.visible && this.name) {
       const doc = this.getRootNode() as Document | ShadowRoot;
 
-      doc.querySelectorAll<QuietSpoiler>(`quiet-spoiler[name=${this.name}]`).forEach(spoiler => {
+      doc.querySelectorAll<IchabodSpoiler>(`ichabod-spoiler[name=${this.name}]`).forEach(spoiler => {
         if (spoiler !== this) spoiler.visible = false;
       });
     }
@@ -122,13 +122,13 @@ export class QuietSpoiler extends QuietElement {
               @click=${this.handleButtonClick}
               @keydown=${this.handleKeyDown}
             >
-              <quiet-icon
+              <ichabod-icon
                 part="hide-icon"
                 exportparts="svg:hide-icon__svg"
                 library="system"
                 name="x"
                 label=${this.localize.term('hide')}
-              ></quiet-icon>
+              ></ichabod-icon>
             </button>
           `}
 
@@ -141,6 +141,6 @@ export class QuietSpoiler extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-spoiler': QuietSpoiler;
+    'ichabod-spoiler': IchabodSpoiler;
   }
 }

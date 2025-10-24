@@ -1,35 +1,35 @@
 /** Emitted when copying has completed. */
-export class QuietCopyEvent extends Event {
-  readonly detail: QuietCopyEventDetail;
+export class IchabodCopyEvent extends Event {
+  readonly detail: IchabodCopyEventDetail;
 
-  constructor(detail: QuietCopyEventDetail) {
-    super('quiet-copy', { bubbles: false, cancelable: false, composed: true });
+  constructor(detail: IchabodCopyEventDetail) {
+    super('ichabod-copy', { bubbles: false, cancelable: false, composed: true });
     this.detail = detail;
   }
 }
 
-interface QuietCopyEventDetail {
+interface IchabodCopyEventDetail {
   data: string | ClipboardItem[];
 }
 
 /** Emitted when an error occurred during the copying operation. */
-export class QuietCopyErrorEvent extends Event {
-  readonly detail: QuietCopyErrorEventDetail;
+export class IchabodCopyErrorEvent extends Event {
+  readonly detail: IchabodCopyErrorEventDetail;
 
-  constructor(detail: QuietCopyErrorEventDetail) {
-    super('quiet-copy-error', { bubbles: false, cancelable: false, composed: true });
+  constructor(detail: IchabodCopyErrorEventDetail) {
+    super('ichabod-copy-error', { bubbles: false, cancelable: false, composed: true });
     this.detail = detail;
   }
 }
 
-interface QuietCopyErrorEventDetail {
+interface IchabodCopyErrorEventDetail {
   /** The error that occurred while copying. */
   error: Error;
 }
 
 declare global {
   interface GlobalEventHandlersEventMap {
-    'quiet-copy': QuietCopyEvent;
-    'quiet-copy-error': QuietCopyErrorEvent;
+    'ichabod-copy': IchabodCopyEvent;
+    'ichabod-copy-error': IchabodCopyErrorEvent;
   }
 }

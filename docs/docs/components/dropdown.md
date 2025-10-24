@@ -6,94 +6,94 @@ layout: component
 Dropdown menus appear when their trigger element is clicked. They are not modal, so no overlay is shown when open. Dropdowns will close when the user selects an item, clicks outside of them, or presses [[Escape]]. Only one dropdown can be open at a time.
 
 ```html {.example}
-<quiet-dropdown>
-  <quiet-button slot="trigger" with-caret>
-    <quiet-icon slot="start" name="mail"></quiet-icon>
+<ichabod-dropdown>
+  <ichabod-button slot="trigger" with-caret>
+    <ichabod-icon slot="start" name="mail"></ichabod-icon>
     Message
-  </quiet-button>
+  </ichabod-button>
 
   <h3>Actions</h3>
 
-  <quiet-dropdown-item value="reply">
-    <quiet-icon slot="icon" name="corner-up-left"></quiet-icon>
+  <ichabod-dropdown-item value="reply">
+    <ichabod-icon slot="icon" name="corner-up-left"></ichabod-icon>
     Reply
-    <quiet-hotkey slot="details" keys="$cmdctrl R" appearance="unstyled"></quiet-hotkey>
-  </quiet-dropdown-item>
+    <ichabod-hotkey slot="details" keys="$cmdctrl R" appearance="unstyled"></ichabod-hotkey>
+  </ichabod-dropdown-item>
 
-  <quiet-dropdown-item value="forward">
-    <quiet-icon slot="icon" name="corner-up-right"></quiet-icon>
+  <ichabod-dropdown-item value="forward">
+    <ichabod-icon slot="icon" name="corner-up-right"></ichabod-icon>
     Forward
-    <quiet-hotkey slot="details" keys="$cmdctrl F" appearance="unstyled"></quiet-hotkey>
-  </quiet-dropdown-item>
+    <ichabod-hotkey slot="details" keys="$cmdctrl F" appearance="unstyled"></ichabod-hotkey>
+  </ichabod-dropdown-item>
 
-  <quiet-dropdown-item value="archive">
-    <quiet-icon slot="icon" name="archive"></quiet-icon>
+  <ichabod-dropdown-item value="archive">
+    <ichabod-icon slot="icon" name="archive"></ichabod-icon>
     Archive
-    <quiet-hotkey slot="details" keys="$shift $cmdctrl A" appearance="unstyled"></quiet-hotkey>
-  </quiet-dropdown-item>
+    <ichabod-hotkey slot="details" keys="$shift $cmdctrl A" appearance="unstyled"></ichabod-hotkey>
+  </ichabod-dropdown-item>
 
-  <quiet-dropdown-item value="delete" variant="destructive">
-    <quiet-icon slot="icon" name="trash"></quiet-icon>
+  <ichabod-dropdown-item value="delete" variant="destructive">
+    <ichabod-icon slot="icon" name="trash"></ichabod-icon>
     Delete
     <span slot="details">Del</span>
-  </quiet-dropdown-item>
+  </ichabod-dropdown-item>
 
-  <quiet-divider></quiet-divider>
+  <ichabod-divider></ichabod-divider>
 
-  <quiet-dropdown-item value="images" type="checkbox" checked>
+  <ichabod-dropdown-item value="images" type="checkbox" checked>
     Show images
-  </quiet-dropdown-item>
+  </ichabod-dropdown-item>
 
-  <quiet-dropdown-item value="wrap" type="checkbox" checked>
+  <ichabod-dropdown-item value="wrap" type="checkbox" checked>
     Word wrap
-  </quiet-dropdown-item>
+  </ichabod-dropdown-item>
 
-  <quiet-divider></quiet-divider>
+  <ichabod-divider></ichabod-divider>
 
-   <quiet-dropdown-item>
-    <quiet-icon slot="icon" name="tag"></quiet-icon>
+   <ichabod-dropdown-item>
+    <ichabod-icon slot="icon" name="tag"></ichabod-icon>
     Labels
-    <quiet-dropdown-item slot="submenu" value="add-label">
-      <quiet-icon slot="icon" name="plus"></quiet-icon>
+    <ichabod-dropdown-item slot="submenu" value="add-label">
+      <ichabod-icon slot="icon" name="plus"></ichabod-icon>
       Add label
-    </quiet-dropdown-item>
-    <quiet-dropdown-item slot="submenu" value="manage-labels">
-      <quiet-icon slot="icon" name="edit"></quiet-icon>
+    </ichabod-dropdown-item>
+    <ichabod-dropdown-item slot="submenu" value="manage-labels">
+      <ichabod-icon slot="icon" name="edit"></ichabod-icon>
       Manage labels
-    </quiet-dropdown-item>
-  </quiet-dropdown-item> 
+    </ichabod-dropdown-item>
+  </ichabod-dropdown-item> 
 
-  <quiet-dropdown-item value="preferences">
-    <quiet-icon slot="icon" name="adjustments-horizontal"></quiet-icon>
+  <ichabod-dropdown-item value="preferences">
+    <ichabod-icon slot="icon" name="adjustments-horizontal"></ichabod-icon>
     Preferences
-  </quiet-dropdown-item>
-</quiet-dropdown>
+  </ichabod-dropdown-item>
+</ichabod-dropdown>
 ```
 
 ### Getting the selected item
 
-When an item is selected, the `quiet-select` event will be emitted by the dropdown. You can inspect `event.detail.item` to get a reference to the selected item. If you've provided a value for each [dropdown item](/docs/components/dropdown-item), it will be available in `event.detail.item.value`.
+When an item is selected, the `ichabod-select` event will be emitted by the dropdown. You can inspect `event.detail.item` to get a reference to the selected item. If you've provided a value for each [dropdown item](/docs/components/dropdown-item), it will be available in `event.detail.item.value`.
 
 ```html {.example}
-<quiet-dropdown id="dropdown__selected">
-  <quiet-button slot="trigger" with-caret>View</quiet-button>
-  <quiet-dropdown-item value="full-screen">Enter full screen</quiet-dropdown-item>
-  <quiet-dropdown-item value="actual">Actual size</quiet-dropdown-item>
-  <quiet-dropdown-item value="zoom-in">Zoom in</quiet-dropdown-item>
-  <quiet-dropdown-item value="zoom-out">Zoom out</quiet-dropdown-item>
-</quiet-dropdown>
+<ichabod-dropdown id="dropdown__selected">
+  <ichabod-button slot="trigger" with-caret>View</ichabod-button>
+  <ichabod-dropdown-item value="full-screen">Enter full screen</ichabod-dropdown-item>
+  <ichabod-dropdown-item value="actual">Actual size</ichabod-dropdown-item>
+  <ichabod-dropdown-item value="zoom-in">Zoom in</ichabod-dropdown-item>
+  <ichabod-dropdown-item value="zoom-out">Zoom out</ichabod-dropdown-item>
+</ichabod-dropdown>
 
 <script>
   const dropdown = document.getElementById('dropdown__selected');
 
-  dropdown.addEventListener('quiet-select', event => {
+  dropdown.addEventListener('ichabod-select', event => {
     console.log(event.detail.item.value);
   });
 </script>
 ```
 
 :::info
-To keep the dropdown open after selection, call `event.preventDefault()` in the `quiet-select` event's callback.
+To keep the dropdown open after selection, call `event.preventDefault()` in the `ichabod-select` event's callback.
 :::
 
 ### Showing icons
@@ -101,45 +101,45 @@ To keep the dropdown open after selection, call `event.preventDefault()` in the 
 Use the `icon` slot to add icons to [dropdown items](/docs/components/dropdown-item). This works best with [icon](/docs/components/icon) elements.
 
 ```html {.example}
-<quiet-dropdown>
-  <quiet-button slot="trigger" with-caret>Edit</quiet-button>
+<ichabod-dropdown>
+  <ichabod-button slot="trigger" with-caret>Edit</ichabod-button>
 
-  <quiet-dropdown-item value="cut">
-    <quiet-icon slot="icon" name="scissors"></quiet-icon>
+  <ichabod-dropdown-item value="cut">
+    <ichabod-icon slot="icon" name="scissors"></ichabod-icon>
       Cut
-  </quiet-dropdown-item>
+  </ichabod-dropdown-item>
 
-  <quiet-dropdown-item value="copy">
-    <quiet-icon slot="icon" name="clipboard-copy"></quiet-icon>
+  <ichabod-dropdown-item value="copy">
+    <ichabod-icon slot="icon" name="clipboard-copy"></ichabod-icon>
       Copy
-  </quiet-dropdown-item>
+  </ichabod-dropdown-item>
 
-  <quiet-dropdown-item value="paste">
-    <quiet-icon slot="icon" name="clipboard-plus"></quiet-icon>
+  <ichabod-dropdown-item value="paste">
+    <ichabod-icon slot="icon" name="clipboard-plus"></ichabod-icon>
       Paste
-  </quiet-dropdown-item>
+  </ichabod-dropdown-item>
 
-  <quiet-dropdown-item value="delete">
-    <quiet-icon slot="icon" name="backspace"></quiet-icon>
+  <ichabod-dropdown-item value="delete">
+    <ichabod-icon slot="icon" name="backspace"></ichabod-icon>
       Delete
-  </quiet-dropdown-item>
-</quiet-dropdown>
+  </ichabod-dropdown-item>
+</ichabod-dropdown>
 ```
 
 ### Showing labels & dividers
 
-Use any heading, e.g. `<h1>`–`<h6>` to add labels and the [`<quiet-divider>`](/docs/components/divider) element for separators.
+Use any heading, e.g. `<h1>`–`<h6>` to add labels and the [`<ichabod-divider>`](/docs/components/divider) element for separators.
 
 ```html {.example}
-<quiet-dropdown>
-  <quiet-button slot="trigger" with-caret>Device</quiet-button>
+<ichabod-dropdown>
+  <ichabod-button slot="trigger" with-caret>Device</ichabod-button>
   <h3>Type</h3>
-  <quiet-dropdown-item value="phone">Phone</quiet-dropdown-item>
-  <quiet-dropdown-item value="tablet">Tablet</quiet-dropdown-item>
-  <quiet-dropdown-item value="desktop">Desktop</quiet-dropdown-item>
-  <quiet-divider></quiet-divider>
-  <quiet-dropdown-item value="more">More options…</quiet-dropdown-item>
-</quiet-dropdown>
+  <ichabod-dropdown-item value="phone">Phone</ichabod-dropdown-item>
+  <ichabod-dropdown-item value="tablet">Tablet</ichabod-dropdown-item>
+  <ichabod-dropdown-item value="desktop">Desktop</ichabod-dropdown-item>
+  <ichabod-divider></ichabod-divider>
+  <ichabod-dropdown-item value="more">More options…</ichabod-dropdown-item>
+</ichabod-dropdown>
 ```
 
 ### Showing details
@@ -147,56 +147,56 @@ Use any heading, e.g. `<h1>`–`<h6>` to add labels and the [`<quiet-divider>`](
 Use the `details` slot to display details, such as keyboard shortcuts, inside [dropdown items](/docs/components/dropdown-item).
 
 ```html {.example}
-<quiet-dropdown>
-  <quiet-button slot="trigger" with-caret>Message</quiet-button>
+<ichabod-dropdown>
+  <ichabod-button slot="trigger" with-caret>Message</ichabod-button>
 
-  <quiet-dropdown-item value="reply">
+  <ichabod-dropdown-item value="reply">
     Reply
-    <quiet-hotkey slot="details" keys="$cmdctrl R" appearance="unstyled"></quiet-hotkey>
-  </quiet-dropdown-item>
+    <ichabod-hotkey slot="details" keys="$cmdctrl R" appearance="unstyled"></ichabod-hotkey>
+  </ichabod-dropdown-item>
 
-  <quiet-dropdown-item value="forward">
+  <ichabod-dropdown-item value="forward">
     Forward
-    <quiet-hotkey slot="details" keys="$cmdctrl F" appearance="unstyled"></quiet-hotkey>
-  </quiet-dropdown-item>
+    <ichabod-hotkey slot="details" keys="$cmdctrl F" appearance="unstyled"></ichabod-hotkey>
+  </ichabod-dropdown-item>
 
-  <quiet-dropdown-item value="move">
+  <ichabod-dropdown-item value="move">
     Move
-    <quiet-hotkey slot="details" keys="$cmdctrl M" appearance="unstyled"></quiet-hotkey>
-  </quiet-dropdown-item>
+    <ichabod-hotkey slot="details" keys="$cmdctrl M" appearance="unstyled"></ichabod-hotkey>
+  </ichabod-dropdown-item>
 
-  <quiet-divider></quiet-divider>
+  <ichabod-divider></ichabod-divider>
 
-  <quiet-dropdown-item value="archive">
+  <ichabod-dropdown-item value="archive">
     Archive
-    <quiet-hotkey slot="details" keys="$cmdctrl A" appearance="unstyled"></quiet-hotkey>
-  </quiet-dropdown-item>
+    <ichabod-hotkey slot="details" keys="$cmdctrl A" appearance="unstyled"></ichabod-hotkey>
+  </ichabod-dropdown-item>
 
-  <quiet-dropdown-item value="delete" variant="destructive">
+  <ichabod-dropdown-item value="delete" variant="destructive">
     Delete
     <span slot="details">Delete</span>
-  </quiet-dropdown-item>
-</quiet-dropdown>
+  </ichabod-dropdown-item>
+</ichabod-dropdown>
 ```
 
 ### Checkable items
 
-You can turn a [dropdown item](/docs/components/dropdown-item) into a checkable option by setting `type="checkbox"`. Add the `checked` attribute to make it checked initially. When clicked, the item's checked state will toggle and the dropdown will close. You can cancel the `quiet-select` event if you want to keep it open instead.
+You can turn a [dropdown item](/docs/components/dropdown-item) into a checkable option by setting `type="checkbox"`. Add the `checked` attribute to make it checked initially. When clicked, the item's checked state will toggle and the dropdown will close. You can cancel the `ichabod-select` event if you want to keep it open instead.
 
 ```html {.example}
-<quiet-dropdown id="dropdown__checkboxes">
-  <quiet-button slot="trigger" with-caret>View</quiet-button>
-  <quiet-dropdown-item type="checkbox" value="canvas" checked>Show canvas</quiet-dropdown-item>
-  <quiet-dropdown-item type="checkbox" value="grid" checked>Show grid</quiet-dropdown-item>
-  <quiet-dropdown-item type="checkbox" value="source">Show source</quiet-dropdown-item>
-  <quiet-divider></quiet-divider>
-  <quiet-dropdown-item value="preferences">Preferences…</quiet-dropdown-item>
-</quiet-dropdown>
+<ichabod-dropdown id="dropdown__checkboxes">
+  <ichabod-button slot="trigger" with-caret>View</ichabod-button>
+  <ichabod-dropdown-item type="checkbox" value="canvas" checked>Show canvas</ichabod-dropdown-item>
+  <ichabod-dropdown-item type="checkbox" value="grid" checked>Show grid</ichabod-dropdown-item>
+  <ichabod-dropdown-item type="checkbox" value="source">Show source</ichabod-dropdown-item>
+  <ichabod-divider></ichabod-divider>
+  <ichabod-dropdown-item value="preferences">Preferences…</ichabod-dropdown-item>
+</ichabod-dropdown>
 
 <script>
   const dropdown = document.getElementById('dropdown__checkboxes');
 
-  dropdown.addEventListener('quiet-select', event => {
+  dropdown.addEventListener('ichabod-select', event => {
     if (event.detail.item.type === 'checkbox') {
       // Checkbox
       console.log(
@@ -220,33 +220,33 @@ When a checkable option exists anywhere in the dropdown, all of items will recei
 Add `variant="destructive"` to any [dropdown item](/docs/components/dropdown-item) to highlight that it's a dangerous action.
 
 ```html {.example}
-<quiet-dropdown>
-  <quiet-button slot="trigger" with-caret>Project</quiet-button>
+<ichabod-dropdown>
+  <ichabod-button slot="trigger" with-caret>Project</ichabod-button>
 
-  <quiet-dropdown-item value="share">
-    <quiet-icon slot="icon" name="share-2"></quiet-icon>
+  <ichabod-dropdown-item value="share">
+    <ichabod-icon slot="icon" name="share-2"></ichabod-icon>
     Share
-  </quiet-dropdown-item>
+  </ichabod-dropdown-item>
 
-  <quiet-dropdown-item value="preferences">
-    <quiet-icon slot="icon" name="adjustments-horizontal"></quiet-icon>
+  <ichabod-dropdown-item value="preferences">
+    <ichabod-icon slot="icon" name="adjustments-horizontal"></ichabod-icon>
     Preferences
-  </quiet-dropdown-item>
+  </ichabod-dropdown-item>
 
-  <quiet-divider></quiet-divider>
+  <ichabod-divider></ichabod-divider>
 
   <h3>Danger zone</h3>
   
-  <quiet-dropdown-item value="archive">
-    <quiet-icon slot="icon" name="archive"></quiet-icon>
+  <ichabod-dropdown-item value="archive">
+    <ichabod-icon slot="icon" name="archive"></ichabod-icon>
     Archive
-  </quiet-dropdown-item>
+  </ichabod-dropdown-item>
 
-  <quiet-dropdown-item value="delete" variant="destructive">
-    <quiet-icon slot="icon" name="trash"></quiet-icon>
+  <ichabod-dropdown-item value="delete" variant="destructive">
+    <ichabod-icon slot="icon" name="trash"></ichabod-icon>
     Delete
-  </quiet-dropdown-item>
-</quiet-dropdown>
+  </ichabod-dropdown-item>
+</ichabod-dropdown>
 ```
 
 ### Link items
@@ -254,20 +254,20 @@ Add `variant="destructive"` to any [dropdown item](/docs/components/dropdown-ite
 Add `href` to any [dropdown item](/docs/components/dropdown-item) to make it behave like a link. When selected, the browser will navigate to the target URL. When creating link items, you can also use the `target`, `rel`, and `download` attributes to control how the link opens.
 
 ```html {.example}
-<quiet-dropdown>
-  <quiet-button slot="trigger" with-caret>Components</quiet-button>
-  <quiet-dropdown-item href="/docs/components/button">Button</quiet-dropdown-item>
-  <quiet-dropdown-item href="/docs/components/checkbox">Checkbox</quiet-dropdown-item>
-  <quiet-dropdown-item href="/docs/components/radio">Radio</quiet-dropdown-item>
-  <quiet-dropdown-item href="/docs/components/switch">Switch</quiet-dropdown-item>
-  <quiet-dropdown-item href="/docs/components/text-field">Text Field</quiet-dropdown-item>
-  <quiet-dropdown-item href="/docs/components/text-area">Text Area</quiet-dropdown-item>
-  <quiet-divider></quiet-divider>
-  <quiet-dropdown-item href="https://example.com/" target="_blank">
+<ichabod-dropdown>
+  <ichabod-button slot="trigger" with-caret>Components</ichabod-button>
+  <ichabod-dropdown-item href="/docs/components/button">Button</ichabod-dropdown-item>
+  <ichabod-dropdown-item href="/docs/components/checkbox">Checkbox</ichabod-dropdown-item>
+  <ichabod-dropdown-item href="/docs/components/radio">Radio</ichabod-dropdown-item>
+  <ichabod-dropdown-item href="/docs/components/switch">Switch</ichabod-dropdown-item>
+  <ichabod-dropdown-item href="/docs/components/text-field">Text Field</ichabod-dropdown-item>
+  <ichabod-dropdown-item href="/docs/components/text-area">Text Area</ichabod-dropdown-item>
+  <ichabod-divider></ichabod-divider>
+  <ichabod-dropdown-item href="https://example.com/" target="_blank">
     Visit external website
-    <quiet-icon name="external-link" slot="icon"></quiet-icon>
-  </quiet-dropdown-item>
-</quiet-dropdown>
+    <ichabod-icon name="external-link" slot="icon"></ichabod-icon>
+  </ichabod-dropdown-item>
+</ichabod-dropdown>
 ```
 
 :::info
@@ -281,55 +281,55 @@ When a link item is selected, the component renders a hidden link and dispatches
 To create submenus, nest additional [dropdown items](/docs/components/dropdown-item) in a dropdown item and assign `slot="submenu"` to them. You can also add [dividers](/docs/components/divider) as needed.
 
 ```html {.example}
-<quiet-dropdown id="dropdown__submenus">
-  <quiet-button slot="trigger" with-caret>Cat Type</quiet-button>
+<ichabod-dropdown id="dropdown__submenus">
+  <ichabod-button slot="trigger" with-caret>Cat Type</ichabod-button>
 
-  <quiet-dropdown-item>
+  <ichabod-dropdown-item>
     Domestic
-    <quiet-dropdown-item slot="submenu" value="shorthair">Shorthair</quiet-dropdown-item>
-    <quiet-dropdown-item slot="submenu" value="longhair">Longhair</quiet-dropdown-item>
-  </quiet-dropdown-item>
+    <ichabod-dropdown-item slot="submenu" value="shorthair">Shorthair</ichabod-dropdown-item>
+    <ichabod-dropdown-item slot="submenu" value="longhair">Longhair</ichabod-dropdown-item>
+  </ichabod-dropdown-item>
 
-  <quiet-dropdown-item>
+  <ichabod-dropdown-item>
     Pedigree
-    <quiet-dropdown-item slot="submenu">
+    <ichabod-dropdown-item slot="submenu">
       European
-      <quiet-dropdown-item slot="submenu" value="british">British Shorthair</quiet-dropdown-item>
-      <quiet-dropdown-item slot="submenu" value="scottish">Scottish Fold</quiet-dropdown-item>
-      <quiet-dropdown-item slot="submenu" value="chartreux">Chartreux</quiet-dropdown-item>
-    </quiet-dropdown-item>
+      <ichabod-dropdown-item slot="submenu" value="british">British Shorthair</ichabod-dropdown-item>
+      <ichabod-dropdown-item slot="submenu" value="scottish">Scottish Fold</ichabod-dropdown-item>
+      <ichabod-dropdown-item slot="submenu" value="chartreux">Chartreux</ichabod-dropdown-item>
+    </ichabod-dropdown-item>
 
-    <quiet-dropdown-item slot="submenu">
+    <ichabod-dropdown-item slot="submenu">
       Asian
-      <quiet-dropdown-item slot="submenu" value="siamese">Siamese</quiet-dropdown-item>
-      <quiet-dropdown-item slot="submenu" value="bengal">Bengal</quiet-dropdown-item>
-      <quiet-dropdown-item slot="submenu" value="burmese">Burmese</quiet-dropdown-item>
-    </quiet-dropdown-item>
+      <ichabod-dropdown-item slot="submenu" value="siamese">Siamese</ichabod-dropdown-item>
+      <ichabod-dropdown-item slot="submenu" value="bengal">Bengal</ichabod-dropdown-item>
+      <ichabod-dropdown-item slot="submenu" value="burmese">Burmese</ichabod-dropdown-item>
+    </ichabod-dropdown-item>
     
-    <quiet-dropdown-item slot="submenu" value="american">American Breeds</quiet-dropdown-item>
-  </quiet-dropdown-item>
+    <ichabod-dropdown-item slot="submenu" value="american">American Breeds</ichabod-dropdown-item>
+  </ichabod-dropdown-item>
 
-  <quiet-divider></quiet-divider>
+  <ichabod-divider></ichabod-divider>
 
-  <quiet-dropdown-item>
+  <ichabod-dropdown-item>
     Sizes
-    <quiet-dropdown-item slot="submenu" type="checkbox" value="small">Small</quiet-dropdown-item>
-    <quiet-dropdown-item slot="submenu" type="checkbox" checked value="medium">Medium</quiet-dropdown-item>
-    <quiet-dropdown-item slot="submenu" type="checkbox" value="large">Large</quiet-dropdown-item>
-  </quiet-dropdown-item>
-</quiet-dropdown>
+    <ichabod-dropdown-item slot="submenu" type="checkbox" value="small">Small</ichabod-dropdown-item>
+    <ichabod-dropdown-item slot="submenu" type="checkbox" checked value="medium">Medium</ichabod-dropdown-item>
+    <ichabod-dropdown-item slot="submenu" type="checkbox" value="large">Large</ichabod-dropdown-item>
+  </ichabod-dropdown-item>
+</ichabod-dropdown>
 
 <script>
   const dropdown = document.getElementById('dropdown__submenus');
   
-  dropdown.addEventListener('quiet-select', event => {
+  dropdown.addEventListener('ichabod-select', event => {
     console.log(event.detail.item.value);
   });
 </script>
 ```
 
 :::info
-Dropdown items that contain a submenu will not dispatch the `quiet-select` event when clicked. However, items inside of the submenu will, unless they also have a submenu.
+Dropdown items that contain a submenu will not dispatch the `ichabod-select` event when clicked. However, items inside of the submenu will, unless they also have a submenu.
 :::
 
 ### Disabling items
@@ -337,13 +337,13 @@ Dropdown items that contain a submenu will not dispatch the `quiet-select` event
 Add the `disabled` attribute to any [dropdown item](/docs/components/dropdown-item) to disabled it.
 
 ```html {.example}
-<quiet-dropdown>
-  <quiet-button slot="trigger" with-caret>Payment method</quiet-button>
-  <quiet-dropdown-item value="cash">Cash</quiet-dropdown-item>
-  <quiet-dropdown-item value="check" disabled>Personal check</quiet-dropdown-item>
-  <quiet-dropdown-item value="credit">Credit card</quiet-dropdown-item>
-  <quiet-dropdown-item value="gift-card">Gift card</quiet-dropdown-item>
-</quiet-dropdown>
+<ichabod-dropdown>
+  <ichabod-button slot="trigger" with-caret>Payment method</ichabod-button>
+  <ichabod-dropdown-item value="cash">Cash</ichabod-dropdown-item>
+  <ichabod-dropdown-item value="check" disabled>Personal check</ichabod-dropdown-item>
+  <ichabod-dropdown-item value="credit">Credit card</ichabod-dropdown-item>
+  <ichabod-dropdown-item value="gift-card">Gift card</ichabod-dropdown-item>
+</ichabod-dropdown>
 ```
 
 ### Changing the placement
@@ -351,18 +351,18 @@ Add the `disabled` attribute to any [dropdown item](/docs/components/dropdown-it
 You can set the preferred placement of the dropdown menu with the `placement` attribute. The menu will shift to a more optimal location if the preferred placement doesn't have enough room.
 
 ```html {.example}
-<quiet-dropdown placement="right">
-  <quiet-button slot="trigger">
+<ichabod-dropdown placement="right">
+  <ichabod-button slot="trigger">
     Types of cats
-    <quiet-icon slot="end" name="chevron-right"></quiet-icon>
-  </quiet-button>
-  <quiet-dropdown-item value="bengal">Bengal</quiet-dropdown-item>
-  <quiet-dropdown-item value="calico">Calico</quiet-dropdown-item>
-  <quiet-dropdown-item value="maine-coon">Maine coon</quiet-dropdown-item>
-  <quiet-dropdown-item value="siamese">Siamese</quiet-dropdown-item>
-  <quiet-dropdown-item value="tabby">Tabby</quiet-dropdown-item>
-  <quiet-dropdown-item value="tuxedo">Tuxedo</quiet-dropdown-item>
-</quiet-dropdown>
+    <ichabod-icon slot="end" name="chevron-right"></ichabod-icon>
+  </ichabod-button>
+  <ichabod-dropdown-item value="bengal">Bengal</ichabod-dropdown-item>
+  <ichabod-dropdown-item value="calico">Calico</ichabod-dropdown-item>
+  <ichabod-dropdown-item value="maine-coon">Maine coon</ichabod-dropdown-item>
+  <ichabod-dropdown-item value="siamese">Siamese</ichabod-dropdown-item>
+  <ichabod-dropdown-item value="tabby">Tabby</ichabod-dropdown-item>
+  <ichabod-dropdown-item value="tuxedo">Tuxedo</ichabod-dropdown-item>
+</ichabod-dropdown>
 ```
 
 ### Context menus
@@ -374,39 +374,39 @@ To turn a dropdown menu into a context menu, omit the trigger and set the `conte
   Right-click or long press here to show the context menu
 </div>
 
-<quiet-dropdown context-menu="dropdown__context">
-  <quiet-dropdown-item value="cut">Cut</quiet-dropdown-item>
-  <quiet-dropdown-item value="cut">Copy</quiet-dropdown-item>
-  <quiet-dropdown-item value="cut">Paste</quiet-dropdown-item>
-  <quiet-divider></quiet-divider>
-  <quiet-dropdown-item>
+<ichabod-dropdown context-menu="dropdown__context">
+  <ichabod-dropdown-item value="cut">Cut</ichabod-dropdown-item>
+  <ichabod-dropdown-item value="cut">Copy</ichabod-dropdown-item>
+  <ichabod-dropdown-item value="cut">Paste</ichabod-dropdown-item>
+  <ichabod-divider></ichabod-divider>
+  <ichabod-dropdown-item>
     Adjust
-    <quiet-dropdown-item slot="submenu" value="brightness">Brightness</quiet-dropdown-item>
-    <quiet-dropdown-item slot="submenu" value="contrast">Contrast</quiet-dropdown-item>
-  </quiet-dropdown-item>
-  <quiet-dropdown-item>
+    <ichabod-dropdown-item slot="submenu" value="brightness">Brightness</ichabod-dropdown-item>
+    <ichabod-dropdown-item slot="submenu" value="contrast">Contrast</ichabod-dropdown-item>
+  </ichabod-dropdown-item>
+  <ichabod-dropdown-item>
     Filters
-    <quiet-dropdown-item slot="submenu">
+    <ichabod-dropdown-item slot="submenu">
       Artistic
-      <quiet-dropdown-item slot="submenu" value="watercolor">Watercolor</quiet-dropdown-item>
-      <quiet-dropdown-item slot="submenu" value="oil-paint">Oil Paint</quiet-dropdown-item>
-      <quiet-dropdown-item slot="submenu" value="sketch">Sketch</quiet-dropdown-item>
-    </quiet-dropdown-item>
-    <quiet-dropdown-item slot="submenu">
+      <ichabod-dropdown-item slot="submenu" value="watercolor">Watercolor</ichabod-dropdown-item>
+      <ichabod-dropdown-item slot="submenu" value="oil-paint">Oil Paint</ichabod-dropdown-item>
+      <ichabod-dropdown-item slot="submenu" value="sketch">Sketch</ichabod-dropdown-item>
+    </ichabod-dropdown-item>
+    <ichabod-dropdown-item slot="submenu">
       Color
-      <quiet-dropdown-item slot="submenu" value="grayscale">Grayscale</quiet-dropdown-item>
-      <quiet-dropdown-item slot="submenu" value="sepia">Sepia</quiet-dropdown-item>
-      <quiet-dropdown-item slot="submenu" value="vibrance">Vibrance</quiet-dropdown-item>
-    </quiet-dropdown-item>
-    <quiet-dropdown-item slot="submenu" value="blur">Blur Effects</quiet-dropdown-item>
-  </quiet-dropdown-item>
-  <quiet-dropdown-item>
+      <ichabod-dropdown-item slot="submenu" value="grayscale">Grayscale</ichabod-dropdown-item>
+      <ichabod-dropdown-item slot="submenu" value="sepia">Sepia</ichabod-dropdown-item>
+      <ichabod-dropdown-item slot="submenu" value="vibrance">Vibrance</ichabod-dropdown-item>
+    </ichabod-dropdown-item>
+    <ichabod-dropdown-item slot="submenu" value="blur">Blur Effects</ichabod-dropdown-item>
+  </ichabod-dropdown-item>
+  <ichabod-dropdown-item>
     Transform
-    <quiet-dropdown-item slot="submenu" value="crop">Crop</quiet-dropdown-item>
-    <quiet-dropdown-item slot="submenu" value="rotate">Rotate</quiet-dropdown-item>
-    <quiet-dropdown-item slot="submenu" value="resize">Resize</quiet-dropdown-item>
-  </quiet-dropdown-item>
-</quiet-dropdown>
+    <ichabod-dropdown-item slot="submenu" value="crop">Crop</ichabod-dropdown-item>
+    <ichabod-dropdown-item slot="submenu" value="rotate">Rotate</ichabod-dropdown-item>
+    <ichabod-dropdown-item slot="submenu" value="resize">Resize</ichabod-dropdown-item>
+  </ichabod-dropdown-item>
+</ichabod-dropdown>
 
 <style>
   #dropdown__context {
@@ -415,10 +415,10 @@ To turn a dropdown menu into a context menu, omit the trigger and set the `conte
     justify-content: center;
     text-align: center;
     min-height: 200px;
-    color: var(--quiet-text-muted);
-    background-color: var(--quiet-paper-color);
-    border: dashed var(--quiet-border-width) var(--quiet-neutral-stroke-soft);
-    border-radius: var(--quiet-border-radius-md);
+    color: var(--ichabod-text-muted);
+    background-color: var(--ichabod-paper-color);
+    border: dashed var(--ichabod-border-width) var(--ichabod-neutral-stroke-soft);
+    border-radius: var(--ichabod-border-radius-md);
     padding: 1rem;
 
     &:focus {
@@ -426,8 +426,8 @@ To turn a dropdown menu into a context menu, omit the trigger and set the `conte
     }
 
     &:focus-visible {
-      outline: var(--quiet-focus-ring);
-      outline-offset: calc(var(--quiet-border-width) * -1);
+      outline: var(--ichabod-focus-ring);
+      outline-offset: calc(var(--ichabod-border-width) * -1);
     }
   }
 </style>

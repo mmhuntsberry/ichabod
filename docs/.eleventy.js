@@ -73,7 +73,7 @@ export default function (eleventyConfig) {
     return displayName;
   });
   eleventyConfig.addFilter('stripExtension', string => parse(string).name);
-  eleventyConfig.addFilter('stripQuietPrefix', content => content.replace(/^quiet-/, ''));
+  eleventyConfig.addFilter('stripIchabodPrefix', content => content.replace(/^ichabod-/, ''));
   eleventyConfig.addFilter('stripDistPrefix', content => content.replace(/^dist\//, ''));
   eleventyConfig.addFilter('splitPipes', content => {
     // Trims whitespace and pipes from the start and end of a string and replaces them with a <br> tag. Useful for CEM
@@ -95,7 +95,7 @@ export default function (eleventyConfig) {
 
   // Shortcodes - {% shortCode arg1, arg2 %}
   eleventyConfig.addShortcode('cdnUrl', location => {
-    return `https://cdn.jsdelivr.net/npm/@quietui/quiet-browser@${packageData.version}/` + location.replace(/^\//, '');
+    return `https://cdn.jsdelivr.net/npm/@ichabodui/ichabod-browser@${packageData.version}/` + location.replace(/^\//, '');
   });
 
   // Helpers
@@ -143,41 +143,41 @@ export default function (eleventyConfig) {
       // Replace [issue:1234] with a link to the issue on GitHub
       {
         replace: /\[pr:([0-9]+)\]/gs,
-        replaceWith: '<a href="https://github.com/quietui/quiet/pull/$1">#$1</a>'
+        replaceWith: '<a href="https://github.com/ichabodui/ichabod/pull/$1">#$1</a>'
       },
       // Replace [pr:1234] with a link to the pull request on GitHub
       {
         replace: /\[issue:([0-9]+)\]/gs,
-        replaceWith: '<a href="https://github.com/quietui/quiet/issues/$1">#$1</a>'
+        replaceWith: '<a href="https://github.com/ichabodui/ichabod/issues/$1">#$1</a>'
       },
       // Replace [discuss:1234] with a link to the discussion on GitHub
       {
         replace: /\[discuss:([0-9]+)\]/gs,
-        replaceWith: '<a href="https://github.com/quietui/quiet/discussions/$1">#$1</a>'
+        replaceWith: '<a href="https://github.com/ichabodui/ichabod/discussions/$1">#$1</a>'
       },
       // Replace [breaking] with a badge
       {
         replace: /\[breaking\]/gs,
-        replaceWith: '<quiet-badge variant="destructive"><quiet-icon name="urgent"></quiet-icon> breaking</quiet-badge>'
+        replaceWith: '<ichabod-badge variant="destructive"><ichabod-icon name="urgent"></ichabod-icon> breaking</ichabod-badge>'
       },
       // Replace [experimental] with a badge
       {
         replace: /\[experimental\]/gs,
         replaceWith:
-          '<quiet-badge class="experimental"><quiet-icon name="flask"></quiet-icon> experimental</quiet-badge>'
+          '<ichabod-badge class="experimental"><ichabod-icon name="flask"></ichabod-icon> experimental</ichabod-badge>'
       },
       // Replace [stable] with a badge
       {
         replace: /\[stable\]/gs,
-        replaceWith: '<quiet-badge variant="primary"><quiet-icon name="checks"></quiet-icon> stable</quiet-badge>'
+        replaceWith: '<ichabod-badge variant="primary"><ichabod-icon name="checks"></ichabod-icon> stable</ichabod-badge>'
       },
       // Replace [form] with a badge
       {
         replace: /\[form\]/gs,
         replaceWith: `
-          <quiet-badge title="This component is a form associated custom element. It will submit its value when placed inside a <form> and given a name.">
-            <quiet-icon name="forms"></quiet-icon>
-          </quiet-badge>
+          <ichabod-badge title="This component is a form associated custom element. It will submit its value when placed inside a <form> and given a name.">
+            <ichabod-icon name="forms"></ichabod-icon>
+          </ichabod-badge>
         `
       }
     ])
@@ -188,9 +188,9 @@ export default function (eleventyConfig) {
     inputDir: resolve('./docs'),
     shouldProcess: filename => filename.includes('images/whiskers/'),
     colorMap: {
-      '#7a7bbe': 'var(--quiet-primary-600, #7a7bbe)', // primary
-      '#6969a3': 'var(--quiet-primary-700, #6969a3)', // primary shade
-      '#c9cdd4': 'var(--quiet-neutral-fill-softer)' // shadows
+      '#7a7bbe': 'var(--ichabod-primary-600, #7a7bbe)', // primary
+      '#6969a3': 'var(--ichabod-primary-700, #6969a3)', // primary shade
+      '#c9cdd4': 'var(--ichabod-neutral-fill-softer)' // shadows
     }
   });
 
@@ -209,7 +209,7 @@ export default function (eleventyConfig) {
     eleventyConfig.addPlugin(formatCodePlugin());
 
     // Add privacy-friendly analytics
-    eleventyConfig.addPlugin(analyticsPlugin({ domain: 'quietui.org' }));
+    eleventyConfig.addPlugin(analyticsPlugin({ domain: 'ichabodui.org' }));
   }
 
   return {

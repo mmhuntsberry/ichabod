@@ -4,25 +4,25 @@ import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
-import { QuietBlurEvent, QuietChangeEvent, QuietFocusEvent, QuietInputEvent } from '../../events/form.js';
+import { IchabodBlurEvent, IchabodChangeEvent, IchabodFocusEvent, IchabodInputEvent } from '../../events/form.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietFormControlElement } from '../../utilities/quiet-element.js';
+import { IchabodFormControlElement } from '../../utilities/ichabod-element.js';
 import styles from './toggle-tag.styles.js';
 
 /**
- * <quiet-toggle-tag>
+ * <ichabod-toggle-tag>
  *
  * @summary Similar to checkboxes, except with tags to represent the checked and unchecked states.
- * @documentation https://quietui.org/docs/components/toggle-tag
+ * @documentation https://ichabodui.org/docs/components/toggle-tag
  * @status stable
  * @since 1.0
  *
  * @slot - The toggle tag's label. For plain-text labels, you can use the `label` attribute instead.
  *
- * @event quiet-blur - Emitted when the toggle tag loses focus. This event does not bubble.
- * @event quiet-change - Emitted when the user commits changes to the toggle tag's value.
- * @event quiet-focus - Emitted when the toggle tag receives focus. This event does not bubble.
- * @event quiet-input - Emitted when the toggle tag receives input.
+ * @event ichabod-blur - Emitted when the toggle tag loses focus. This event does not bubble.
+ * @event ichabod-change - Emitted when the user commits changes to the toggle tag's value.
+ * @event ichabod-focus - Emitted when the toggle tag receives focus. This event does not bubble.
+ * @event ichabod-input - Emitted when the toggle tag receives input.
  *
  * @csspart label - The `<label>` that wraps the entire control.
  *
@@ -32,8 +32,8 @@ import styles from './toggle-tag.styles.js';
  * @cssstate user-valid - Applied when the toggle tag is valid and the user has sufficiently interacted with it.
  * @cssstate user-invalid - Applied when the toggle tag is invalid and the user has sufficiently interacted with it.
  */
-@customElement('quiet-toggle-tag')
-export class QuietToggleTag extends QuietFormControlElement {
+@customElement('ichabod-toggle-tag')
+export class IchabodToggleTag extends IchabodFormControlElement {
   static formAssociated = true;
   static styles: CSSResultGroup = [hostStyles, styles];
 
@@ -137,24 +137,24 @@ export class QuietToggleTag extends QuietFormControlElement {
 
   private handleBlur() {
     this.customStates.set('focused', false);
-    this.dispatchEvent(new QuietBlurEvent());
+    this.dispatchEvent(new IchabodBlurEvent());
   }
 
   private handleChange() {
     this.hadUserInteraction = true;
-    this.dispatchEvent(new QuietChangeEvent());
+    this.dispatchEvent(new IchabodChangeEvent());
 
     // The native change event isn't composed, so we need to dispatch it ourselves
     this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
   }
 
   private handleInput() {
-    this.dispatchEvent(new QuietInputEvent());
+    this.dispatchEvent(new IchabodInputEvent());
   }
 
   private handleFocus() {
     this.customStates.set('focused', true);
-    this.dispatchEvent(new QuietFocusEvent());
+    this.dispatchEvent(new IchabodFocusEvent());
   }
 
   private handleHostInvalid() {
@@ -229,6 +229,6 @@ export class QuietToggleTag extends QuietFormControlElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-toggle-tag': QuietToggleTag;
+    'ichabod-toggle-tag': IchabodToggleTag;
   }
 }

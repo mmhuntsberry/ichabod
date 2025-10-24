@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietCard } from './card.js';
+import type { IchabodCard } from './card.js';
 
-describe('<quiet-card>', () => {
+describe('<ichabod-card>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietCard>(html` <quiet-card>Click me</quiet-card> `);
+    const el = await fixture<IchabodCard>(html` <ichabod-card>Click me</ichabod-card> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

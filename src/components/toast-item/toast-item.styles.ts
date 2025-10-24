@@ -9,11 +9,11 @@ export default css`
     flex-wrap: nowrap;
     width: 100%;
     padding-inline-start: calc(1.5em + var(--accent-line-width));
-    border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-soft);
-    border-radius: var(--quiet-border-radius-md);
-    background-color: var(--quiet-paper-color);
-    box-shadow: var(--quiet-shadow-loud);
-    color: var(--quiet-text-body);
+    border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-soft);
+    border-radius: var(--ichabod-border-radius-md);
+    background-color: var(--ichabod-paper-color);
+    box-shadow: var(--ichabod-shadow-loud);
+    color: var(--ichabod-text-body);
     line-height: 1.25;
     cursor: default;
     pointer-events: all;
@@ -21,19 +21,19 @@ export default css`
   }
 
   :host([variant='neutral']) {
-    --accent-color: var(--quiet-neutral-fill-mid);
+    --accent-color: var(--ichabod-neutral-fill-mid);
   }
 
   :host([variant='primary']) {
-    --accent-color: var(--quiet-primary-fill-mid);
+    --accent-color: var(--ichabod-primary-fill-mid);
   }
 
   :host([variant='constructive']) {
-    --accent-color: var(--quiet-constructive-fill-mid);
+    --accent-color: var(--ichabod-constructive-fill-mid);
   }
 
   :host([variant='destructive']) {
-    --accent-color: var(--quiet-destructive-fill-mid);
+    --accent-color: var(--ichabod-destructive-fill-mid);
   }
 
   /** Accent line */
@@ -44,7 +44,7 @@ export default css`
     bottom: var(--inset);
     left: var(--accent-line-width);
     width: var(--accent-line-width);
-    border-radius: var(--quiet-border-radius-pill);
+    border-radius: var(--ichabod-border-radius-pill);
     background-color: var(--accent-color);
     content: '';
   }
@@ -61,7 +61,7 @@ export default css`
     margin-inline-end: 1em;
     color: var(--accent-color);
 
-    ::slotted(quiet-icon) {
+    ::slotted(ichabod-icon) {
       font-size: 2em;
       stroke-width: 1.25px;
     }
@@ -92,7 +92,7 @@ export default css`
     cursor: pointer;
 
     &:active {
-      translate: 0 var(--quiet-button-active-offset);
+      translate: 0 var(--ichabod-button-active-offset);
     }
 
     &:focus {
@@ -100,18 +100,18 @@ export default css`
     }
 
     &:focus-visible {
-      outline: var(--quiet-focus-ring);
-      outline-offset: var(--quiet-focus-offset);
+      outline: var(--ichabod-focus-ring);
+      outline-offset: var(--ichabod-focus-offset);
     }
 
-    quiet-progress {
+    ichabod-progress {
       --diameter: 2.25em;
       --track-size: 0.125em;
       --indicator-color: var(--accent-color);
       font-size: inherit;
     }
 
-    quiet-icon {
+    ichabod-icon {
       font-size: 1.25em;
     }
   }

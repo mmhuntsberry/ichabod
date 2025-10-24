@@ -28,11 +28,11 @@ markdown.use(markdownItMark);
       const icon = type === 'warn' ? 'hand-stop' : 'hand-click';
       if (tokens[idx].nesting === 1) {
         return `
-          <quiet-callout variant="${variant}">
-            <quiet-icon slot="icon" name="${icon}"></quiet-icon>
+          <ichabod-callout variant="${variant}">
+            <ichabod-icon slot="icon" name="${icon}"></ichabod-icon>
         `;
       }
-      return '</quiet-callout>\n';
+      return '</ichabod-callout>\n';
     }
   });
 });

@@ -4,34 +4,34 @@ import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
-import { QuietBlurEvent, QuietChangeEvent, QuietFocusEvent, QuietInputEvent } from '../../events/form.js';
+import { IchabodBlurEvent, IchabodChangeEvent, IchabodFocusEvent, IchabodInputEvent } from '../../events/form.js';
 import formControlStyles from '../../styles/form-control.styles.js';
 import hostStyles from '../../styles/host.styles.js';
+import { IchabodFormControlElement } from '../../utilities/ichabod-element.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietFormControlElement } from '../../utilities/quiet-element.js';
 import '../icon/icon.js';
 import styles from './text-field.styles.js';
 
 /**
- * <quiet-text-field>
+ * <ichabod-text-field>
  *
  * @summary Allows users to input and edit text.
- * @documentation https://quietui.org/docs/components/text-field
+ * @documentation https://ichabodui.org/docs/components/text-field
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-icon
+ * @dependency ichabod-icon
  *
  * @slot label - The text field's label. For plain-text labels, you can use the `label` attribute instead.
  * @slot description - The text field's description. For plain-text descriptions, you can use the `description`
  *  attribute instead.
- * @slot start - An icon or similar element to place before the label. Works great with `<quiet-icon>`.
- * @slot end - An icon or similar element to place after the label. Works great with `<quiet-icon>`.
+ * @slot start - An icon or similar element to place before the label. Works great with `<ichabod-icon>`.
+ * @slot end - An icon or similar element to place after the label. Works great with `<ichabod-icon>`.
  *
- * @event quiet-blur - Emitted when the text field loses focus. This event does not bubble.
- * @event quiet-change - Emitted when the user commits changes to the text field's value.
- * @event quiet-focus - Emitted when the text field receives focus. This event does not bubble.
- * @event quiet-input - Emitted when the text field receives input.
+ * @event ichabod-blur - Emitted when the text field loses focus. This event does not bubble.
+ * @event ichabod-change - Emitted when the user commits changes to the text field's value.
+ * @event ichabod-focus - Emitted when the text field receives focus. This event does not bubble.
+ * @event ichabod-input - Emitted when the text field receives input.
  *
  * @csspart label - The element that contains the text field's label.
  * @csspart description - The element that contains the text field's description.
@@ -46,8 +46,8 @@ import styles from './text-field.styles.js';
  * @cssstate user-valid - Applied when the text field is valid and the user has sufficiently interacted with it.
  * @cssstate user-invalid - Applied when the text field is invalid and the user has sufficiently interacted with it.
  */
-@customElement('quiet-text-field')
-export class QuietTextField extends QuietFormControlElement {
+@customElement('ichabod-text-field')
+export class IchabodTextField extends IchabodFormControlElement {
   static formAssociated = true;
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, formControlStyles, styles];
@@ -157,7 +157,7 @@ export class QuietTextField extends QuietFormControlElement {
   @property() autocomplete: string;
 
   /** Turns autocorrect on or off in supported browsers. */
-  @property() autocorrect: 'off' | 'on';
+  @property({ attribute: 'autocorrect' }) autocorrectValue: 'off' | 'on' = 'on';
 
   /** Tells the browser to focus the text field when the page loads or a dialog is shown. */
   @property({ type: Boolean }) autofocus: boolean;
@@ -241,12 +241,12 @@ export class QuietTextField extends QuietFormControlElement {
 
   private handleBlur() {
     this.customStates.set('focused', false);
-    this.dispatchEvent(new QuietBlurEvent());
+    this.dispatchEvent(new IchabodBlurEvent());
   }
 
   private handleChange() {
     this.hadUserInteraction = true;
-    this.dispatchEvent(new QuietChangeEvent());
+    this.dispatchEvent(new IchabodChangeEvent());
     // The native change event isn't composed, so we need to dispatch it ourselves
     this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
   }
@@ -255,13 +255,13 @@ export class QuietTextField extends QuietFormControlElement {
     this.hadUserInteraction = true;
     this.value = '';
     this.textBox.focus();
-    this.dispatchEvent(new QuietInputEvent());
+    this.dispatchEvent(new IchabodInputEvent());
     this.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true, cancelable: false }));
   }
 
   private handleFocus() {
     this.customStates.set('focused', true);
-    this.dispatchEvent(new QuietFocusEvent());
+    this.dispatchEvent(new IchabodFocusEvent());
   }
 
   private handleHostInvalid() {
@@ -277,7 +277,7 @@ export class QuietTextField extends QuietFormControlElement {
   private async handleInput() {
     this.value = this.textBox.value;
     await this.updateComplete;
-    this.dispatchEvent(new QuietInputEvent());
+    this.dispatchEvent(new IchabodInputEvent());
   }
 
   private handleKeyDown(event: KeyboardEvent) {
@@ -465,7 +465,7 @@ export class QuietTextField extends QuietFormControlElement {
           .value=${live(this.value) /* live() is required for proper validation */}
           autocapitalize=${ifDefined(this.autocapitalize)}
           autocomplete=${ifDefined(this.autocomplete) as any}
-          autocorrect=${ifDefined(this.autocorrect)}
+          autocorrect=${ifDefined(this.autocorrectValue)}
           spellcheck=${ifDefined(this.spellcheck)}
           enterkeyhint=${ifDefined(this.enterkeyhint)}
           inputmode=${ifDefined(this.inputmode)}
@@ -490,7 +490,7 @@ export class QuietTextField extends QuietFormControlElement {
                 @pointerdown=${this.handleTextBoxButtonPointerDown}
                 @click=${this.handlePasswordToggleClick}
               >
-                <quiet-icon library="system" name=${this.isPasswordVisible ? 'eye-off' : 'eye'}></quiet-icon>
+                <ichabod-icon library="system" name=${this.isPasswordVisible ? 'eye-off' : 'eye'}></ichabod-icon>
               </button>
             `
           : ''}
@@ -506,7 +506,7 @@ export class QuietTextField extends QuietFormControlElement {
                 @pointerdown=${this.handleTextBoxButtonPointerDown}
                 @click=${this.handleClearClick}
               >
-                <quiet-icon library="system" name="circle-x"></quiet-icon>
+                <ichabod-icon library="system" name="circle-x"></ichabod-icon>
               </button>
             `
           : ''}
@@ -521,6 +521,6 @@ export class QuietTextField extends QuietFormControlElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-text-field': QuietTextField;
+    'ichabod-text-field': IchabodTextField;
   }
 }

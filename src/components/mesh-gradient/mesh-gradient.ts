@@ -3,16 +3,16 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './mesh-gradient.styles.js';
 
 type HSL = { h: number; s: number; l: number };
 
 /**
- * <quiet-mesh-gradient>
+ * <ichabod-mesh-gradient>
  *
  * @summary Generates beautiful mesh gradients with customizable colors and complexity.
- * @documentation https://quietui.org/docs/components/mesh-gradient
+ * @documentation https://ichabodui.org/docs/components/mesh-gradient
  * @status experimental
  * @since 1.0
  *
@@ -27,8 +27,8 @@ type HSL = { h: number; s: number; l: number };
  * @cssproperty [--optimal-text-color] - A readonly custom property that maps to the optimal text color (black or white)
  *  based on the gradient's base color.
  */
-@customElement('quiet-mesh-gradient')
-export class QuietMeshGradient extends QuietElement {
+@customElement('ichabod-mesh-gradient')
+export class IchabodMeshGradient extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   @state() private currentBaseColor = '';
@@ -256,10 +256,10 @@ export class QuietMeshGradient extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-mesh-gradient': QuietMeshGradient;
+    'ichabod-mesh-gradient': IchabodMeshGradient;
   }
 }
 
 // The detection of CSS variable values via computed styles is essential for the mesh gradient to function, so some
 // updates can only be scheduled as a side effect of the previous update. This disables that Lit dev warning about it.
-QuietMeshGradient.disableWarning?.('change-in-update');
+IchabodMeshGradient.disableWarning?.('change-in-update');

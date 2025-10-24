@@ -1,4 +1,4 @@
-import type { QuietIcon } from '../components/icon/icon.js';
+import type { IchabodIcon } from '../components/icon/icon.js';
 import { getLibraryPath } from './library.js';
 
 export type ResolveFunction = (name: string, family: string) => string;
@@ -10,7 +10,7 @@ export interface Library {
 }
 
 const libraries = new Map<string, Library>();
-const connectedIcons = new Set<QuietIcon>();
+const connectedIcons = new Set<IchabodIcon>();
 
 /** Registers a new icon library. */
 export function registerIconLibrary(name: string, library: Library) {
@@ -30,12 +30,12 @@ export function getLibrary(name: string) {
 }
 
 /** Call this when an icon is connected to make it reactive to changes to icon libraries. */
-export function connectIcon(el: QuietIcon) {
+export function connectIcon(el: IchabodIcon) {
   connectedIcons.add(el);
 }
 
 /** Call this when an icon is disconnected and no longer needs to be reactive. */
-export function disconnectIcon(el: QuietIcon) {
+export function disconnectIcon(el: IchabodIcon) {
   connectedIcons.delete(el);
 }
 

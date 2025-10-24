@@ -1,8 +1,8 @@
-<quiet-dialog id="site-search" light-dismiss>
+<ichabod-dialog id="site-search" light-dismiss>
   <div id="site-search-container">
     {# Header #}
     <header>
-      <quiet-text-field
+      <ichabod-text-field
         id="site-search-text-field"
         type="search"
         appearance="unstyled"
@@ -23,8 +23,8 @@
         aria-haspopup="listbox"
         aria-activedescendant
       >
-        <quiet-icon slot="start" name="search"></quiet-icon>
-      </quiet-text-field>
+        <ichabod-icon slot="start" name="search"></ichabod-icon>
+      </ichabod-text-field>
     </header>
 
     {# Body #}
@@ -34,7 +34,7 @@
         role="listbox"
         aria-label="Search results"
       ></ul>
-      <quiet-empty-state id="site-search-empty">
+      <ichabod-empty-state id="site-search-empty">
         <img
           slot="illustration"
           src="/assets/images/whiskers/on-the-lookout.svg"
@@ -42,26 +42,26 @@
           style="width: auto; max-height: 12rem;"
         >
         <p>No results found</p>
-      </quiet-empty-state>
+      </ichabod-empty-state>
     </div>
 
     {# Footer #}
     <footer>
       <small>
-        <quiet-hotkey label="Up" keys="$up"></quiet-hotkey>
-        <quiet-hotkey label="Down" keys="$down"></quiet-hotkey>
+        <ichabod-hotkey label="Up" keys="$up"></ichabod-hotkey>
+        <ichabod-hotkey label="Down" keys="$down"></ichabod-hotkey>
         Navigate
       </small>
 
       <small>
-        <quiet-hotkey label="Enter" keys="$enter"></quiet-hotkey>
+        <ichabod-hotkey label="Enter" keys="$enter"></ichabod-hotkey>
         Select
       </small>
 
       <small>
-        <quiet-hotkey label="Escape" keys="$escape"></quiet-hotkey>
+        <ichabod-hotkey label="Escape" keys="$escape"></ichabod-hotkey>
         Close
       </small>
     </footer>
   </div>
-</quiet-dialog>
+</ichabod-dialog>

@@ -3,34 +3,34 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 import {
-  QuietBeforeCloseEvent,
-  QuietBeforeOpenEvent,
-  QuietCloseEvent,
-  QuietOpenEvent
+  IchabodBeforeCloseEvent,
+  IchabodBeforeOpenEvent,
+  IchabodCloseEvent,
+  IchabodOpenEvent
 } from '../../events/open-close.js';
 import hostStyles from '../../styles/host.styles.js';
 import { animateWithClass } from '../../utilities/animate.js';
 import { createId } from '../../utilities/math.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './tooltip.styles.js';
 
-const openTooltips = new Set<QuietTooltip>();
+const openTooltips = new Set<IchabodTooltip>();
 
 /**
- * <quiet-tooltip>
+ * <ichabod-tooltip>
  *
  * @summary Provides additional information when the user hovers or focuses on an element.
- * @documentation https://quietui.org/docs/components/tooltip
+ * @documentation https://ichabodui.org/docs/components/tooltip
  * @status stable
  * @since 1.0
  *
  * @slot - The tooltip's content. Do not include interactive elements such as button, links, etc. as they won't be
  *  accessible to users inside the tooltip.
  *
- * @event quiet-before-open - Emitted when the tooltip is instructed to open but before it is shown.
- * @event quiet-open - Emitted when the tooltip has opened and the animation has completed.
- * @event quiet-before-close - Emitted when the tooltip is dismissed but before it is hidden.
- * @event quiet-close - Emitted when the tooltip has closed. and the animation has completed.
+ * @event ichabod-before-open - Emitted when the tooltip is instructed to open but before it is shown.
+ * @event ichabod-open - Emitted when the tooltip has opened and the animation has completed.
+ * @event ichabod-before-close - Emitted when the tooltip is dismissed but before it is hidden.
+ * @event ichabod-close - Emitted when the tooltip has closed. and the animation has completed.
  *
  * @cssproperty [--arrow-size=0.3125rem] - The size of the arrow. To hide the arrow, use the `without-arrow` attribute.
  * @cssproperty [--max-width=20rem] - The maximum width the tooltip can be before wrapping.
@@ -42,8 +42,8 @@ const openTooltips = new Set<QuietTooltip>();
  *
  * @cssstate open - Applied when the tooltip is open.
  */
-@customElement('quiet-tooltip')
-export class QuietTooltip extends QuietElement {
+@customElement('ichabod-tooltip')
+export class IchabodTooltip extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private anchor: Element | null;
@@ -113,7 +113,7 @@ export class QuietTooltip extends QuietElement {
   firstUpdated() {
     // Make sure the host element has an id
     if (!this.id) {
-      this.id = createId('quiet-tooltip-');
+      this.id = createId('ichabod-tooltip-');
     }
   }
 
@@ -153,9 +153,9 @@ export class QuietTooltip extends QuietElement {
           this.anchor.addEventListener('blur', this.handleAnchorBlur);
         }
 
-        if (this.anchor.localName === 'quiet-button') {
+        if (this.anchor.localName === 'ichabod-button') {
           //
-          // Until we have something like cross root aria delegation, we need to treat <quiet-button> elements a bit
+          // Until we have something like cross root aria delegation, we need to treat <ichabod-button> elements a bit
           // differently. Focus is delegated to the internal <button> and, because of that, screen readers don't
           // announce the tooltip.
           //
@@ -191,7 +191,7 @@ export class QuietTooltip extends QuietElement {
       return;
     }
 
-    const openEvent = new QuietBeforeOpenEvent();
+    const openEvent = new IchabodBeforeOpenEvent();
     this.dispatchEvent(openEvent);
     if (openEvent.defaultPrevented) {
       this.open = false;
@@ -199,7 +199,7 @@ export class QuietTooltip extends QuietElement {
     }
 
     // Insert faux tooltip
-    if (this.anchor?.localName === 'quiet-button') {
+    if (this.anchor?.localName === 'ichabod-button') {
       const button = this.anchor.shadowRoot!.querySelector('[part~="button"]');
       button?.setAttribute('aria-description', String(this.textContent));
     }
@@ -227,12 +227,12 @@ export class QuietTooltip extends QuietElement {
     this.tooltip.classList.add('visible');
     this.cleanup = autoUpdate(this.anchor, this.tooltip, () => this.reposition());
     await animateWithClass(this.tooltip, 'show');
-    this.dispatchEvent(new QuietOpenEvent());
+    this.dispatchEvent(new IchabodOpenEvent());
   }
 
   /** Hides the tooltip. This should only be called from within updated(). */
   private async hide() {
-    const closeEvent = new QuietBeforeCloseEvent({ source: this });
+    const closeEvent = new IchabodBeforeCloseEvent({ source: this });
     this.dispatchEvent(closeEvent);
     if (closeEvent.defaultPrevented) {
       this.open = true;
@@ -240,7 +240,7 @@ export class QuietTooltip extends QuietElement {
     }
 
     // Cleanup faux tooltips
-    if (this.anchor?.localName === 'quiet-button') {
+    if (this.anchor?.localName === 'ichabod-button') {
       const button = this.anchor.shadowRoot!.querySelector('[part~="button"]');
       button?.removeAttribute('aria-description');
     }
@@ -255,7 +255,7 @@ export class QuietTooltip extends QuietElement {
       await animateWithClass(this.tooltip, 'hide');
       this.tooltip.classList.remove('visible');
       this.tooltip.hidePopover();
-      this.dispatchEvent(new QuietCloseEvent());
+      this.dispatchEvent(new IchabodCloseEvent());
     }
 
     if (this.cleanup) {
@@ -426,6 +426,6 @@ export class QuietTooltip extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-tooltip': QuietTooltip;
+    'ichabod-tooltip': IchabodTooltip;
   }
 }

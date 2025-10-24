@@ -3,14 +3,14 @@ import { html } from 'lit';
 import { customElement, eventOptions, property, query, state } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './scroller.styles.js';
 
 /**
- * <quiet-scroller>
+ * <ichabod-scroller>
  *
  * @summary Adds an accessible container with visual affordances to help users identify and navigate scrolling content.
- * @documentation https://quietui.org/docs/components/scroller
+ * @documentation https://ichabodui.org/docs/components/scroller
  * @status stable
  * @since 1.0
  *
@@ -20,14 +20,14 @@ import styles from './scroller.styles.js';
  * @csspart start-shadow - The starting shadow.
  * @csspart end-shadow - The ending shadow.
  *
- * @cssproperty [--shadow-color=var(--quiet-neutral-fill-mid)] - The base color of the shadow.
+ * @cssproperty [--shadow-color=var(--ichabod-neutral-fill-mid)] - The base color of the shadow.
  * @cssproperty [--shadow-size=2rem] - The width of the shadow.
- * @cssproperty [--thumb-color=var(--quiet-neutral-fill-mid)] - The color of the scrollbar's thumb (supportive browsers
+ * @cssproperty [--thumb-color=var(--ichabod-neutral-fill-mid)] - The color of the scrollbar's thumb (supportive browsers
  *  only).
  * @cssproperty [--track-color=transparent] - The color of the scrollbar's track (supportive browsers only).
  */
-@customElement('quiet-scroller')
-export class QuietScroller extends QuietElement {
+@customElement('ichabod-scroller')
+export class IchabodScroller extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private localize = new Localize(this);
@@ -149,6 +149,6 @@ export class QuietScroller extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-scroller': QuietScroller;
+    'ichabod-scroller': IchabodScroller;
   }
 }

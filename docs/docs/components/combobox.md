@@ -6,21 +6,21 @@ layout: component
 Comboboxes implement the [ARIA APG combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) for roles and keyboard navigation, with enhanced screen reader announcements via ARIA live regions for improved context while navigating options.
 
 ```html {.example}
-<quiet-combobox
+<ichabod-combobox
   label="Select a cat breed"
   description="Type to search or select from the list"
   placeholder="Search breeds"
   with-clear
 >
-  <quiet-combobox-item value="persian">Persian</quiet-combobox-item>
-  <quiet-combobox-item value="siamese">Siamese</quiet-combobox-item>
-  <quiet-combobox-item value="tabby">Tabby</quiet-combobox-item>
-  <quiet-combobox-item value="ragdoll">Ragdoll</quiet-combobox-item>
-  <quiet-combobox-item value="bengal">Bengal</quiet-combobox-item>
-  <quiet-combobox-item value="sphynx">Sphynx</quiet-combobox-item>
-  <quiet-combobox-item value="calico">Calico</quiet-combobox-item>
-  <quiet-combobox-item value="russian">Russian Blue</quiet-combobox-item>
-</quiet-combobox>
+  <ichabod-combobox-item value="persian">Persian</ichabod-combobox-item>
+  <ichabod-combobox-item value="siamese">Siamese</ichabod-combobox-item>
+  <ichabod-combobox-item value="tabby">Tabby</ichabod-combobox-item>
+  <ichabod-combobox-item value="ragdoll">Ragdoll</ichabod-combobox-item>
+  <ichabod-combobox-item value="bengal">Bengal</ichabod-combobox-item>
+  <ichabod-combobox-item value="sphynx">Sphynx</ichabod-combobox-item>
+  <ichabod-combobox-item value="calico">Calico</ichabod-combobox-item>
+  <ichabod-combobox-item value="russian">Russian Blue</ichabod-combobox-item>
+</ichabod-combobox>
 ```
 
 ## Examples
@@ -30,60 +30,60 @@ Comboboxes implement the [ARIA APG combobox pattern](https://www.w3.org/WAI/ARIA
 You can use the `label` and `description` attributes to provide plain text labels and descriptions for the combobox. If you want to provide HTML, use the `label` and `description` slots instead.
 
 ```html {.example}
-<quiet-combobox placeholder="Type to search">
+<ichabod-combobox placeholder="Type to search">
   <span slot="label">Choose your <strong>purrfect</strong> companion</span>
   <span slot="description">
     Browse our available cats or <a href="https://example.com/" target="_blank">schedule a visit</a>.
   </span>
-  <quiet-combobox-item value="luna">Luna (Tabby, 2 years)</quiet-combobox-item>
-  <quiet-combobox-item value="milo">Milo (Orange, 1 year)</quiet-combobox-item>
-  <quiet-combobox-item value="bella">Bella (Calico, 3 years)</quiet-combobox-item>
-</quiet-combobox>
+  <ichabod-combobox-item value="luna">Luna (Tabby, 2 years)</ichabod-combobox-item>
+  <ichabod-combobox-item value="milo">Milo (Orange, 1 year)</ichabod-combobox-item>
+  <ichabod-combobox-item value="bella">Bella (Calico, 3 years)</ichabod-combobox-item>
+</ichabod-combobox>
 ```
 
 ### Providing options
 
-Create combobox options by adding `<quiet-combobox-item>` elements inside the combobox. Each item should have a `value` attribute that will be submitted with the form. If no value is provided, the text content is used.
+Create combobox options by adding `<ichabod-combobox-item>` elements inside the combobox. Each item should have a `value` attribute that will be submitted with the form. If no value is provided, the text content is used.
 
 ```html {.example}
-<quiet-combobox label="Cat personalities" placeholder="Search personalities">
-  <quiet-combobox-item value="playful">Playful and Energetic</quiet-combobox-item>
-  <quiet-combobox-item value="cuddly">Cuddly Lap Cat</quiet-combobox-item>
-  <quiet-combobox-item value="independent">Independent Spirit</quiet-combobox-item>
-  <quiet-combobox-item value="social">Social Butterfly</quiet-combobox-item>
-  <quiet-combobox-item value="curious">Curious Explorer</quiet-combobox-item>
-</quiet-combobox>
+<ichabod-combobox label="Cat personalities" placeholder="Search personalities">
+  <ichabod-combobox-item value="playful">Playful and Energetic</ichabod-combobox-item>
+  <ichabod-combobox-item value="cuddly">Cuddly Lap Cat</ichabod-combobox-item>
+  <ichabod-combobox-item value="independent">Independent Spirit</ichabod-combobox-item>
+  <ichabod-combobox-item value="social">Social Butterfly</ichabod-combobox-item>
+  <ichabod-combobox-item value="curious">Curious Explorer</ichabod-combobox-item>
+</ichabod-combobox>
 ```
 
 Combobox items can have structured content with icons and details.
 
 ```html {.example}
-<quiet-combobox label="Adoption status" placeholder="Filter by status" id="combobox__structured">
-  <quiet-combobox-item value="available">
-    <quiet-icon slot="icon" name="circle-check" variant="constructive"></quiet-icon>
+<ichabod-combobox label="Adoption status" placeholder="Filter by status" id="combobox__structured">
+  <ichabod-combobox-item value="available">
+    <ichabod-icon slot="icon" name="circle-check" variant="constructive"></ichabod-icon>
     <span>Available Now</span>
     <span slot="details">Ready for adoption</span>
-  </quiet-combobox-item>
-  <quiet-combobox-item value="pending">
-    <quiet-icon slot="icon" name="clock" variant="informative"></quiet-icon>
+  </ichabod-combobox-item>
+  <ichabod-combobox-item value="pending">
+    <ichabod-icon slot="icon" name="clock" variant="informative"></ichabod-icon>
     <span>Adoption Pending</span>
     <span slot="details">Application in review</span>
-  </quiet-combobox-item>
-  <quiet-combobox-item value="medical">
-    <quiet-icon slot="icon" name="heart" variant="critical"></quiet-icon>
+  </ichabod-combobox-item>
+  <ichabod-combobox-item value="medical">
+    <ichabod-icon slot="icon" name="heart" variant="critical"></ichabod-icon>
     <span>Medical Hold</span>
     <span slot="details">Recovering from treatment</span>
-  </quiet-combobox-item>
-  <quiet-combobox-item value="foster">
-    <quiet-icon slot="icon" name="home" variant="primary"></quiet-icon>
+  </ichabod-combobox-item>
+  <ichabod-combobox-item value="foster">
+    <ichabod-icon slot="icon" name="home" variant="primary"></ichabod-icon>
     <span>Foster Only</span>
     <span slot="details">Temporary care needed</span>
-  </quiet-combobox-item>
-</quiet-combobox>
+  </ichabod-combobox-item>
+</ichabod-combobox>
 
 <style>
   #combobox__structured {
-    quiet-combobox-item {
+    ichabod-combobox-item {
       padding-block: 0.75rem;
     }
   }
@@ -99,12 +99,12 @@ Avoid placing interactive elements such as buttons and links inside the combobox
 Add the `selected` attribute to the combobox item you want to select initially. When using `multiple`, you can apply `selected` to more than one option.
 
 ```html {.example}
-<quiet-combobox label="Preferred feeding time" placeholder="Select a time">
-  <quiet-combobox-item value="morning">Morning (6-9 AM)</quiet-combobox-item>
-  <quiet-combobox-item value="noon" selected>Noon (11 AM-1 PM)</quiet-combobox-item>
-  <quiet-combobox-item value="evening">Evening (5-7 PM)</quiet-combobox-item>
-  <quiet-combobox-item value="night">Night (8-10 PM)</quiet-combobox-item>
-</quiet-combobox>
+<ichabod-combobox label="Preferred feeding time" placeholder="Select a time">
+  <ichabod-combobox-item value="morning">Morning (6-9 AM)</ichabod-combobox-item>
+  <ichabod-combobox-item value="noon" selected>Noon (11 AM-1 PM)</ichabod-combobox-item>
+  <ichabod-combobox-item value="evening">Evening (5-7 PM)</ichabod-combobox-item>
+  <ichabod-combobox-item value="night">Night (8-10 PM)</ichabod-combobox-item>
+</ichabod-combobox>
 ```
 
 ### Getting and setting the value
@@ -113,12 +113,12 @@ The combobox's value can be accessed and modified through JavaScript. For single
 
 ```js
 // Single selection
-const combobox = document.querySelector('quiet-combobox');
+const combobox = document.querySelector('ichabod-combobox');
 console.log(combobox.value); // "persian"
 combobox.value = 'siamese';
 
 // Multiple selection
-const multiCombobox = document.querySelector('quiet-combobox[multiple]');
+const multiCombobox = document.querySelector('ichabod-combobox[multiple]');
 console.log(multiCombobox.value); // ["persian", "siamese"]
 multiCombobox.value = ['bengal', 'ragdoll'];
 ```
@@ -128,15 +128,15 @@ multiCombobox.value = ['bengal', 'ragdoll'];
 Add the `with-clear` attribute to show a clear button when the combobox has a value. This allows users to quickly clear their selection.
 
 ```html {.example}
-<quiet-combobox 
+<ichabod-combobox 
   label="With clear button"
   placeholder="Select and then clear"
   with-clear
 >
-  <quiet-combobox-item value="yes" selected>Yes, I want treats!</quiet-combobox-item>
-  <quiet-combobox-item value="no">No treats needed</quiet-combobox-item>
-  <quiet-combobox-item value="maybe">Maybe later</quiet-combobox-item>
-</quiet-combobox>
+  <ichabod-combobox-item value="yes" selected>Yes, I want treats!</ichabod-combobox-item>
+  <ichabod-combobox-item value="no">No treats needed</ichabod-combobox-item>
+  <ichabod-combobox-item value="maybe">Maybe later</ichabod-combobox-item>
+</ichabod-combobox>
 ```
 
 ### Multiple selection
@@ -144,22 +144,22 @@ Add the `with-clear` attribute to show a clear button when the combobox has a va
 Use the `multiple` attribute to enable multi-selection mode. Selected items appear as tags in the input area. Users can remove tags by clicking the × button or pressing Backspace.
 
 ```html {.example}
-<quiet-combobox
+<ichabod-combobox
   label="Cat behaviors"
   description="Select all behaviors your cat exhibits"
   placeholder="Search behaviors"
   multiple
   with-clear
 >
-  <quiet-combobox-item value="purring" selected>Purring</quiet-combobox-item>
-  <quiet-combobox-item value="kneading">Kneading (Making Biscuits)</quiet-combobox-item>
-  <quiet-combobox-item value="chirping" selected>Chirping at Birds</quiet-combobox-item>
-  <quiet-combobox-item value="head-bunting">Head Bunting</quiet-combobox-item>
-  <quiet-combobox-item value="slow-blinking">Slow Blinking</quiet-combobox-item>
-  <quiet-combobox-item value="zoomies">Midnight Zoomies</quiet-combobox-item>
-  <quiet-combobox-item value="bringing-gifts">Bringing "Gifts"</quiet-combobox-item>
-  <quiet-combobox-item value="chattering">Teeth Chattering</quiet-combobox-item>
-</quiet-combobox>
+  <ichabod-combobox-item value="purring" selected>Purring</ichabod-combobox-item>
+  <ichabod-combobox-item value="kneading">Kneading (Making Biscuits)</ichabod-combobox-item>
+  <ichabod-combobox-item value="chirping" selected>Chirping at Birds</ichabod-combobox-item>
+  <ichabod-combobox-item value="head-bunting">Head Bunting</ichabod-combobox-item>
+  <ichabod-combobox-item value="slow-blinking">Slow Blinking</ichabod-combobox-item>
+  <ichabod-combobox-item value="zoomies">Midnight Zoomies</ichabod-combobox-item>
+  <ichabod-combobox-item value="bringing-gifts">Bringing "Gifts"</ichabod-combobox-item>
+  <ichabod-combobox-item value="chattering">Teeth Chattering</ichabod-combobox-item>
+</ichabod-combobox>
 ```
 
 :::info
@@ -168,37 +168,37 @@ In multiple mode, the dropdown stays open after selecting an item, allowing user
 
 ### Start and end content
 
-Use the `start` and `end` slots to add presentational icons or text. Avoid interactive elements such as buttons, links, etc. Works well with [`<quiet-icon>`](/docs/components/icon) and `<svg>` elements.
+Use the `start` and `end` slots to add presentational icons or text. Avoid interactive elements such as buttons, links, etc. Works well with [`<ichabod-icon>`](/docs/components/icon) and `<svg>` elements.
 
 ```html {.example}
-<quiet-combobox name="breed" label="Cat breed" with-clear>
-  <quiet-icon slot="start" name="cat"></quiet-icon>
-  <quiet-combobox-item value="persian">Persian</quiet-combobox-item>
-  <quiet-combobox-item value="siamese">Siamese</quiet-combobox-item>
-  <quiet-combobox-item value="tabby">Tabby</quiet-combobox-item>
-  <quiet-combobox-item value="ragdoll">Ragdoll</quiet-combobox-item>
-</quiet-combobox>
+<ichabod-combobox name="breed" label="Cat breed" with-clear>
+  <ichabod-icon slot="start" name="cat"></ichabod-icon>
+  <ichabod-combobox-item value="persian">Persian</ichabod-combobox-item>
+  <ichabod-combobox-item value="siamese">Siamese</ichabod-combobox-item>
+  <ichabod-combobox-item value="tabby">Tabby</ichabod-combobox-item>
+  <ichabod-combobox-item value="ragdoll">Ragdoll</ichabod-combobox-item>
+</ichabod-combobox>
 
 <br>
 
-<quiet-combobox name="toy" label="Cat toy" placeholder="Choose a toy" with-clear>
-  <quiet-icon slot="end" name="gift"></quiet-icon>
-  <quiet-combobox-item value="feather-wand">Feather Wand</quiet-combobox-item>
-  <quiet-combobox-item value="laser-pointer">Laser Pointer</quiet-combobox-item>
-  <quiet-combobox-item value="catnip-mouse">Catnip Mouse</quiet-combobox-item>
-  <quiet-combobox-item value="puzzle-feeder">Puzzle Feeder</quiet-combobox-item>
-</quiet-combobox>
+<ichabod-combobox name="toy" label="Cat toy" placeholder="Choose a toy" with-clear>
+  <ichabod-icon slot="end" name="gift"></ichabod-icon>
+  <ichabod-combobox-item value="feather-wand">Feather Wand</ichabod-combobox-item>
+  <ichabod-combobox-item value="laser-pointer">Laser Pointer</ichabod-combobox-item>
+  <ichabod-combobox-item value="catnip-mouse">Catnip Mouse</ichabod-combobox-item>
+  <ichabod-combobox-item value="puzzle-feeder">Puzzle Feeder</ichabod-combobox-item>
+</ichabod-combobox>
 
 <br>
 
-<quiet-combobox name="vet-visit" label="Visit type" multiple with-clear>
-  <quiet-icon slot="start" name="cat"></quiet-icon>
-  <quiet-icon slot="end" name="clipboard-heart"></quiet-icon>
-  <quiet-combobox-item value="checkup">Annual Checkup</quiet-combobox-item>
-  <quiet-combobox-item value="vaccination">Vaccination</quiet-combobox-item>
-  <quiet-combobox-item value="dental">Dental Cleaning</quiet-combobox-item>
-  <quiet-combobox-item value="grooming">Grooming</quiet-combobox-item>
-</quiet-combobox>
+<ichabod-combobox name="vet-visit" label="Visit type" multiple with-clear>
+  <ichabod-icon slot="start" name="cat"></ichabod-icon>
+  <ichabod-icon slot="end" name="clipboard-heart"></ichabod-icon>
+  <ichabod-combobox-item value="checkup">Annual Checkup</ichabod-combobox-item>
+  <ichabod-combobox-item value="vaccination">Vaccination</ichabod-combobox-item>
+  <ichabod-combobox-item value="dental">Dental Cleaning</ichabod-combobox-item>
+  <ichabod-combobox-item value="grooming">Grooming</ichabod-combobox-item>
+</ichabod-combobox>
 ```
 
 ### Filled and unstyled comboboxes
@@ -206,39 +206,39 @@ Use the `start` and `end` slots to add presentational icons or text. Avoid inter
 Use the `appearance` attribute to change the visual style of the combobox. Options are `normal` (default), `filled`, and `unstyled`.
 
 ```html {.example}
-<quiet-combobox 
+<ichabod-combobox 
   label="Normal appearance"
   appearance="normal"
   placeholder="Select one"
 >
-  <quiet-combobox-item value="1">Fluffy</quiet-combobox-item>
-  <quiet-combobox-item value="2">Sleek</quiet-combobox-item>
-  <quiet-combobox-item value="3">Short-haired</quiet-combobox-item>
-</quiet-combobox>
+  <ichabod-combobox-item value="1">Fluffy</ichabod-combobox-item>
+  <ichabod-combobox-item value="2">Sleek</ichabod-combobox-item>
+  <ichabod-combobox-item value="3">Short-haired</ichabod-combobox-item>
+</ichabod-combobox>
 
 <br>
 
-<quiet-combobox 
+<ichabod-combobox 
   label="Filled appearance"
   appearance="filled"
   placeholder="Select one"
 >
-  <quiet-combobox-item value="1">Fluffy</quiet-combobox-item>
-  <quiet-combobox-item value="2">Sleek</quiet-combobox-item>
-  <quiet-combobox-item value="3">Short-haired</quiet-combobox-item>
-</quiet-combobox>
+  <ichabod-combobox-item value="1">Fluffy</ichabod-combobox-item>
+  <ichabod-combobox-item value="2">Sleek</ichabod-combobox-item>
+  <ichabod-combobox-item value="3">Short-haired</ichabod-combobox-item>
+</ichabod-combobox>
 
 <br>
 
-<quiet-combobox 
+<ichabod-combobox 
   label="Unstyled appearance"
   appearance="unstyled"
   placeholder="Select one"
 >
-  <quiet-combobox-item value="1">Fluffy</quiet-combobox-item>
-  <quiet-combobox-item value="2">Sleek</quiet-combobox-item>
-  <quiet-combobox-item value="3">Short-haired</quiet-combobox-item>
-</quiet-combobox>
+  <ichabod-combobox-item value="1">Fluffy</ichabod-combobox-item>
+  <ichabod-combobox-item value="2">Sleek</ichabod-combobox-item>
+  <ichabod-combobox-item value="3">Short-haired</ichabod-combobox-item>
+</ichabod-combobox>
 ```
 
 ### Pill-shaped comboboxes
@@ -246,24 +246,24 @@ Use the `appearance` attribute to change the visual style of the combobox. Optio
 Add the `pill` attribute to give the combobox rounded edges.
 
 ```html {.example}
-<quiet-combobox 
+<ichabod-combobox 
   label="Cat's favorite treat"
   placeholder="Choose a treat"
   pill
   with-clear
 >
-  <quiet-combobox-item value="salmon">Salmon Bites</quiet-combobox-item>
-  <quiet-combobox-item value="chicken">Chicken Strips</quiet-combobox-item>
-  <quiet-combobox-item value="tuna">Tuna Flakes</quiet-combobox-item>
-  <quiet-combobox-item value="catnip">Catnip Cookies</quiet-combobox-item>
-  <quiet-combobox-item value="cheese">Cheese Cubes</quiet-combobox-item>
-</quiet-combobox>
+  <ichabod-combobox-item value="salmon">Salmon Bites</ichabod-combobox-item>
+  <ichabod-combobox-item value="chicken">Chicken Strips</ichabod-combobox-item>
+  <ichabod-combobox-item value="tuna">Tuna Flakes</ichabod-combobox-item>
+  <ichabod-combobox-item value="catnip">Catnip Cookies</ichabod-combobox-item>
+  <ichabod-combobox-item value="cheese">Cheese Cubes</ichabod-combobox-item>
+</ichabod-combobox>
 ```
 
 When using `multiple`, tags become pill-shaped and the combobox will curve to wrap around them.
 
 ```html {.example}
-<quiet-combobox 
+<ichabod-combobox 
   label="Cat's daily activities"
   description="Select all that apply"
   placeholder="What does your cat enjoy?"
@@ -271,14 +271,14 @@ When using `multiple`, tags become pill-shaped and the combobox will curve to wr
   multiple
   with-clear
 >
-  <quiet-combobox-item value="window-watching" selected>Bird Watching</quiet-combobox-item>
-  <quiet-combobox-item value="sunbathing" selected>Sunbathing</quiet-combobox-item>
-  <quiet-combobox-item value="toy-hunting" selected>Toy Hunting</quiet-combobox-item>
-  <quiet-combobox-item value="box-sitting" selected>Box Sitting</quiet-combobox-item>
-  <quiet-combobox-item value="treat-begging" selected>Treat Begging</quiet-combobox-item>
-  <quiet-combobox-item value="midnight-racing" selected>Midnight Racing</quiet-combobox-item>
-  <quiet-combobox-item value="lap-napping" selected>Lap Napping</quiet-combobox-item>
-</quiet-combobox>
+  <ichabod-combobox-item value="window-watching" selected>Bird Watching</ichabod-combobox-item>
+  <ichabod-combobox-item value="sunbathing" selected>Sunbathing</ichabod-combobox-item>
+  <ichabod-combobox-item value="toy-hunting" selected>Toy Hunting</ichabod-combobox-item>
+  <ichabod-combobox-item value="box-sitting" selected>Box Sitting</ichabod-combobox-item>
+  <ichabod-combobox-item value="treat-begging" selected>Treat Begging</ichabod-combobox-item>
+  <ichabod-combobox-item value="midnight-racing" selected>Midnight Racing</ichabod-combobox-item>
+  <ichabod-combobox-item value="lap-napping" selected>Lap Napping</ichabod-combobox-item>
+</ichabod-combobox>
 ```
 
 ### Changing the size
@@ -286,15 +286,15 @@ When using `multiple`, tags become pill-shaped and the combobox will curve to wr
 Use the `size` attribute to change the combobox's size. Available sizes are `xs`, `sm`, `md` (default), `lg`, and `xl`.
 
 ```html {.example}
-<quiet-select label="Select a size" value="xs" style="max-width: 18rem; margin-block-end: 2rem;">
+<ichabod-select label="Select a size" value="xs" style="max-width: 18rem; margin-block-end: 2rem;">
   <option value="xs">Extra small</option>
   <option value="sm">Small</option>
   <option value="md">Medium</option>
   <option value="lg">Large</option>
   <option value="xl">Extra large</option>
-</quiet-select>
+</ichabod-select>
 
-<quiet-combobox 
+<ichabod-combobox 
   size="xs" 
   label="Cat coat pattern"
   description="Size changes dynamically based on selection above"
@@ -302,19 +302,19 @@ Use the `size` attribute to change the combobox's size. Available sizes are `xs`
   id="combobox__size"
   with-clear
 >
-  <quiet-combobox-item value="solid">Solid Color</quiet-combobox-item>
-  <quiet-combobox-item value="tabby">Tabby Stripes</quiet-combobox-item>
-  <quiet-combobox-item value="calico">Calico</quiet-combobox-item>
-  <quiet-combobox-item value="tortoiseshell">Tortoiseshell</quiet-combobox-item>
-  <quiet-combobox-item value="tuxedo">Tuxedo</quiet-combobox-item>
-  <quiet-combobox-item value="pointed">Pointed (Siamese)</quiet-combobox-item>
-</quiet-combobox>
+  <ichabod-combobox-item value="solid">Solid Color</ichabod-combobox-item>
+  <ichabod-combobox-item value="tabby">Tabby Stripes</ichabod-combobox-item>
+  <ichabod-combobox-item value="calico">Calico</ichabod-combobox-item>
+  <ichabod-combobox-item value="tortoiseshell">Tortoiseshell</ichabod-combobox-item>
+  <ichabod-combobox-item value="tuxedo">Tuxedo</ichabod-combobox-item>
+  <ichabod-combobox-item value="pointed">Pointed (Siamese)</ichabod-combobox-item>
+</ichabod-combobox>
 
 <script>
   const combobox = document.getElementById('combobox__size');
   const select = combobox.previousElementSibling;
 
-  select.addEventListener('quiet-change', () => {
+  select.addEventListener('ichabod-change', () => {
     combobox.size = select.value;
   });  
 </script>
@@ -325,16 +325,16 @@ Use the `size` attribute to change the combobox's size. Available sizes are `xs`
 Add the `disabled` attribute to disable the entire combobox.
 
 ```html {.example}
-<quiet-combobox 
+<ichabod-combobox 
   label="Grooming services" 
   description="Currently unavailable"
   placeholder="Service selection disabled"
   disabled
 >
-  <quiet-combobox-item value="bath">Bath & Blow-dry</quiet-combobox-item>
-  <quiet-combobox-item value="trim" selected>Nail Trim</quiet-combobox-item>
-  <quiet-combobox-item value="full">Full Grooming</quiet-combobox-item>
-</quiet-combobox>
+  <ichabod-combobox-item value="bath">Bath & Blow-dry</ichabod-combobox-item>
+  <ichabod-combobox-item value="trim" selected>Nail Trim</ichabod-combobox-item>
+  <ichabod-combobox-item value="full">Full Grooming</ichabod-combobox-item>
+</ichabod-combobox>
 ```
 
 ### Disabling items
@@ -342,46 +342,46 @@ Add the `disabled` attribute to disable the entire combobox.
 Add the `disabled` attribute to individual combobox items to make them non-selectable. Disabled items will still appear in search results but cannot be selected.
 
 ```html {.example}
-<quiet-combobox label="Veterinary services" placeholder="Select service">
-  <quiet-combobox-item value="checkup">Annual Checkup</quiet-combobox-item>
-  <quiet-combobox-item value="vaccination">Vaccination</quiet-combobox-item>
-  <quiet-combobox-item value="spay-neuter" disabled>Spay/Neuter (Fully booked)</quiet-combobox-item>
-  <quiet-combobox-item value="dental">Dental Cleaning</quiet-combobox-item>
-  <quiet-combobox-item value="emergency" disabled>Emergency Care (Call first)</quiet-combobox-item>
-</quiet-combobox>
+<ichabod-combobox label="Veterinary services" placeholder="Select service">
+  <ichabod-combobox-item value="checkup">Annual Checkup</ichabod-combobox-item>
+  <ichabod-combobox-item value="vaccination">Vaccination</ichabod-combobox-item>
+  <ichabod-combobox-item value="spay-neuter" disabled>Spay/Neuter (Fully booked)</ichabod-combobox-item>
+  <ichabod-combobox-item value="dental">Dental Cleaning</ichabod-combobox-item>
+  <ichabod-combobox-item value="emergency" disabled>Emergency Care (Call first)</ichabod-combobox-item>
+</ichabod-combobox>
 ```
 
 ### Showing labels on the side
 
-With the [`quiet-side-label`](/docs/css-utilities/#showing-labels-on-the-side) utility, you can show labels on the side instead of on top of the combobox. You can control the width of the label by setting the `--label-width` custom property.
+With the [`ichabod-side-label`](/docs/css-utilities/#showing-labels-on-the-side) utility, you can show labels on the side instead of on top of the combobox. You can control the width of the label by setting the `--label-width` custom property.
 
 ```html {.example}
-<quiet-combobox
-  class="quiet-side-label"
+<ichabod-combobox
+  class="ichabod-side-label"
   style="--label-width: 12ch;"
   name="age" 
   label="Cat's age" 
   description="How old is your cat?"
   placeholder="Select age range"
 >
-  <quiet-combobox-item value="kitten">Kitten (0-1 year)</quiet-combobox-item>
-  <quiet-combobox-item value="young">Young (1-3 years)</quiet-combobox-item>
-  <quiet-combobox-item value="adult">Adult (3-7 years)</quiet-combobox-item>
-  <quiet-combobox-item value="senior">Senior (7+ years)</quiet-combobox-item>
-</quiet-combobox>
+  <ichabod-combobox-item value="kitten">Kitten (0-1 year)</ichabod-combobox-item>
+  <ichabod-combobox-item value="young">Young (1-3 years)</ichabod-combobox-item>
+  <ichabod-combobox-item value="adult">Adult (3-7 years)</ichabod-combobox-item>
+  <ichabod-combobox-item value="senior">Senior (7+ years)</ichabod-combobox-item>
+</ichabod-combobox>
 <br>
-<quiet-combobox
-  class="quiet-side-label"
+<ichabod-combobox
+  class="ichabod-side-label"
   style="--label-width: 12ch;"
   name="activity" 
   label="Activity level" 
   description="How active is your cat?"
   placeholder="Select activity"
 >
-  <quiet-combobox-item value="low">Couch Potato</quiet-combobox-item>
-  <quiet-combobox-item value="moderate">Moderately Active</quiet-combobox-item>
-  <quiet-combobox-item value="high">Very Energetic</quiet-combobox-item>
-</quiet-combobox>
+  <ichabod-combobox-item value="low">Couch Potato</ichabod-combobox-item>
+  <ichabod-combobox-item value="moderate">Moderately Active</ichabod-combobox-item>
+  <ichabod-combobox-item value="high">Very Energetic</ichabod-combobox-item>
+</ichabod-combobox>
 ```
 
 ### Validation
@@ -390,19 +390,19 @@ The `required` attribute can be used to enable validation using the [Constraint 
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank">
-  <quiet-combobox 
+  <ichabod-combobox 
     name="emergency-contact" 
     label="Emergency vet contact" 
     placeholder="Select a veterinarian"
     required
   >
-    <quiet-combobox-item value="dr-smith">Dr. Smith - City Animal Hospital</quiet-combobox-item>
-    <quiet-combobox-item value="dr-jones">Dr. Jones - Pet Emergency Center</quiet-combobox-item>
-    <quiet-combobox-item value="dr-brown">Dr. Brown - 24/7 Pet Care</quiet-combobox-item>
-  </quiet-combobox>
+    <ichabod-combobox-item value="dr-smith">Dr. Smith - City Animal Hospital</ichabod-combobox-item>
+    <ichabod-combobox-item value="dr-jones">Dr. Jones - Pet Emergency Center</ichabod-combobox-item>
+    <ichabod-combobox-item value="dr-brown">Dr. Brown - 24/7 Pet Care</ichabod-combobox-item>
+  </ichabod-combobox>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 ```
 
@@ -412,32 +412,32 @@ Use the `setCustomValidity()` method to make the combobox invalid and show a cus
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" id="combobox__custom-validation">
-  <quiet-combobox 
+  <ichabod-combobox 
     name="special-diet"
     label="Special dietary needs"
     description="This field demonstrates custom validation"
     placeholder="Select diet"
   >
-    <quiet-combobox-item value="regular">Regular Diet</quiet-combobox-item>
-    <quiet-combobox-item value="grain-free">Grain-Free</quiet-combobox-item>
-    <quiet-combobox-item value="prescription">Prescription Diet</quiet-combobox-item>
-  </quiet-combobox>
+    <ichabod-combobox-item value="regular">Regular Diet</ichabod-combobox-item>
+    <ichabod-combobox-item value="grain-free">Grain-Free</ichabod-combobox-item>
+    <ichabod-combobox-item value="prescription">Prescription Diet</ichabod-combobox-item>
+  </ichabod-combobox>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
 </form>
 
 <script type="module">
-  import { allDefined } from '/dist/quiet.js';
+  import { allDefined } from '/dist/ichabod.js';
 
   await allDefined();
 
   const form = document.getElementById('combobox__custom-validation');
-  const combobox = form.querySelector('quiet-combobox');
+  const combobox = form.querySelector('ichabod-combobox');
 
   combobox.setCustomValidity('Please consult with your vet first!');
   
   // Clear validation after user selects an option
-  combobox.addEventListener('quiet-change', () => {
+  combobox.addEventListener('ichabod-change', () => {
     combobox.setCustomValidity('');
   });
 </script>
@@ -449,31 +449,31 @@ You can style valid and invalid comboboxes using the `:valid` and `:invalid` pse
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="combobox__validation-pseudo">
-  <quiet-combobox 
+  <ichabod-combobox 
     name="chip-id"
     label="Microchip ID"
     description="Required for registration"
     placeholder="Enter or select chip ID"
     required
   >
-    <quiet-combobox-item value="chip-12345">CHIP-12345</quiet-combobox-item>
-    <quiet-combobox-item value="chip-67890">CHIP-67890</quiet-combobox-item>
-    <quiet-combobox-item value="chip-24680">CHIP-24680</quiet-combobox-item>
-  </quiet-combobox>
+    <ichabod-combobox-item value="chip-12345">CHIP-12345</ichabod-combobox-item>
+    <ichabod-combobox-item value="chip-67890">CHIP-67890</ichabod-combobox-item>
+    <ichabod-combobox-item value="chip-24680">CHIP-24680</ichabod-combobox-item>
+  </ichabod-combobox>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .combobox__validation-pseudo {
-    quiet-combobox:valid {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-combobox:valid {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-combobox:invalid {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-combobox:invalid {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: .5rem;
     }
   }
@@ -484,32 +484,32 @@ However, these selectors will match even before the user has had a chance to int
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="combobox__validation-custom">
-  <quiet-combobox 
+  <ichabod-combobox 
     name="insurance"
     label="Pet insurance provider"
     description="Select your insurance company"
     placeholder="Search providers"
     required
   >
-    <quiet-combobox-item value="pawguard-plus">PawGuard Plus</quiet-combobox-item>
-    <quiet-combobox-item value="furry-shield">Furry Shield</quiet-combobox-item>
-    <quiet-combobox-item value="petcare-prime">PetCare Prime</quiet-combobox-item>
-    <quiet-combobox-item value="whiskers-wellness">Whiskers Wellness</quiet-combobox-item>
-  </quiet-combobox>
+    <ichabod-combobox-item value="pawguard-plus">PawGuard Plus</ichabod-combobox-item>
+    <ichabod-combobox-item value="furry-shield">Furry Shield</ichabod-combobox-item>
+    <ichabod-combobox-item value="petcare-prime">PetCare Prime</ichabod-combobox-item>
+    <ichabod-combobox-item value="whiskers-wellness">Whiskers Wellness</ichabod-combobox-item>
+  </ichabod-combobox>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .combobox__validation-custom {
-    quiet-combobox:state(user-valid) {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-combobox:state(user-valid) {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-combobox:state(user-invalid) {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-combobox:state(user-invalid) {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: .5rem;
     }
   }

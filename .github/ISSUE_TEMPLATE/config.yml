@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Feature Requests
-    url: https://github.com/quietui/quiet/discussions/categories/feature-requests
+    url: https://github.com/ichabodui/ichabod/discussions/categories/feature-requests
     about: All requests for new features and ideas should go here.
   - name: Help & Support
-    url: https://quietui.org/support
+    url: https://ichabodui.org/support
     about: Please don't create issues for personal help requests.

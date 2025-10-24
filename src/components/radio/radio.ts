@@ -2,12 +2,12 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
-import { QuietChangeEvent, QuietInputEvent } from '../../events/form.js';
+import { IchabodChangeEvent, IchabodInputEvent } from '../../events/form.js';
 import formControlStyles from '../../styles/form-control.styles.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietFormControlElement } from '../../utilities/quiet-element.js';
+import { IchabodFormControlElement } from '../../utilities/ichabod-element.js';
 import '../radio-item/radio-item.js';
-import type { QuietRadioItem } from '../radio-item/radio-item.js';
+import type { IchabodRadioItem } from '../radio-item/radio-item.js';
 import styles from './radio.styles.js';
 
 interface GetRadioItemOptions {
@@ -16,28 +16,28 @@ interface GetRadioItemOptions {
 
 // Borrow the native radio's validation message
 const nativeRadio = document.createElement('input');
-nativeRadio.name = 'quiet-faux-radio';
+nativeRadio.name = 'ichabod-faux-radio';
 nativeRadio.type = 'radio';
 nativeRadio.required = true;
 const VALIDATION_MESSAGE = nativeRadio.validationMessage;
 
 /**
- * <quiet-radio>
+ * <ichabod-radio>
  *
  * @summary Allows the user to select one option from a group of choices.
- * @documentation https://quietui.org/docs/components/radio
+ * @documentation https://ichabodui.org/docs/components/radio
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-radio-item
+ * @dependency ichabod-radio-item
  *
  * @slot - The radio items to place in the group.
  * @slot label - The radio's label. For plain-text labels, you can use the `label` attribute instead.
  * @slot description - The radios's description. For plain-text descriptions, you can use the `description`
  *  attribute instead.
  *
- * @event quiet-change - Emitted when the user commits changes to the radio's value.
- * @event quiet-input - Emitted when the radio receives input.
+ * @event ichabod-change - Emitted when the user commits changes to the radio's value.
+ * @event ichabod-input - Emitted when the radio receives input.
  *
  * @csspart label - The element that contains the radio's label.
  * @csspart description - The element that contains the radio's description.
@@ -46,8 +46,8 @@ const VALIDATION_MESSAGE = nativeRadio.validationMessage;
  * @cssstate user-valid - Applied when the radio is valid and the user has sufficiently interacted with it.
  * @cssstate user-invalid - Applied when the radio is invalid and the user has sufficiently interacted with it.
  */
-@customElement('quiet-radio')
-export class QuietRadio extends QuietFormControlElement {
+@customElement('ichabod-radio')
+export class IchabodRadio extends IchabodFormControlElement {
   static formAssociated = true;
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, formControlStyles, styles];
@@ -160,9 +160,9 @@ export class QuietRadio extends QuietFormControlElement {
   /** Gets an array of radio items slotted into the radio. */
   private getItems(options?: Partial<GetRadioItemOptions>) {
     if (options?.includeDisabled) {
-      return [...this.querySelectorAll<QuietRadioItem>('quiet-radio-item')];
+      return [...this.querySelectorAll<IchabodRadioItem>('ichabod-radio-item')];
     } else {
-      return [...this.querySelectorAll<QuietRadioItem>('quiet-radio-item:not(:state(disabled))')];
+      return [...this.querySelectorAll<IchabodRadioItem>('ichabod-radio-item:not(:state(disabled))')];
     }
   }
 
@@ -178,7 +178,7 @@ export class QuietRadio extends QuietFormControlElement {
 
   private async handleGroupClick(event: MouseEvent) {
     const selectedItem = this.getSelectedItem();
-    const radioItem = (event.target as HTMLElement).closest('quiet-radio-item');
+    const radioItem = (event.target as HTMLElement).closest('ichabod-radio-item');
 
     if (radioItem && !radioItem.disabled && !radioItem.disabledByController) {
       this.setSelectedItem(radioItem);
@@ -186,19 +186,19 @@ export class QuietRadio extends QuietFormControlElement {
 
       if (radioItem !== selectedItem) {
         await this.updateComplete;
-        this.dispatchEvent(new QuietInputEvent());
+        this.dispatchEvent(new IchabodInputEvent());
         this.dispatchEvent(new InputEvent('input'));
-        this.dispatchEvent(new QuietChangeEvent());
+        this.dispatchEvent(new IchabodChangeEvent());
         this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
       }
     }
   }
 
   private async handleGroupKeyDown(event: KeyboardEvent) {
-    const target = (event.target as HTMLElement).closest('quiet-radio-item');
+    const target = (event.target as HTMLElement).closest('ichabod-radio-item');
     const radioItems = this.getItems();
     const currentIndex = radioItems.findIndex(item => item.tabIndex === 0) || 0;
-    let itemToSelect: QuietRadioItem | undefined;
+    let itemToSelect: IchabodRadioItem | undefined;
 
     // Previous
     if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
@@ -234,9 +234,9 @@ export class QuietRadio extends QuietFormControlElement {
       this.hadUserInteraction = true;
 
       await this.updateComplete;
-      this.dispatchEvent(new QuietInputEvent());
+      this.dispatchEvent(new IchabodInputEvent());
       this.dispatchEvent(new InputEvent('input'));
-      this.dispatchEvent(new QuietChangeEvent());
+      this.dispatchEvent(new IchabodChangeEvent());
       this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
     }
   }
@@ -270,7 +270,7 @@ export class QuietRadio extends QuietFormControlElement {
    * Sets the selected item and updates the roving tab index. If `null` is provided, the selection will be cleared and
    * the tab index will go to the first radio item.
    */
-  private setSelectedItem(selectedItem: QuietRadioItem | null) {
+  private setSelectedItem(selectedItem: IchabodRadioItem | null) {
     const radioItems = this.getItems({ includeDisabled: true });
 
     if (selectedItem) {
@@ -359,6 +359,6 @@ export class QuietRadio extends QuietFormControlElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-radio': QuietRadio;
+    'ichabod-radio': IchabodRadio;
   }
 }

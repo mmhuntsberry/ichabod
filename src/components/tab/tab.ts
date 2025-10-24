@@ -2,14 +2,14 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './tab.styles.js';
 
 /**
- * <quiet-tab>
+ * <ichabod-tab>
  *
  * @summary Describes and selects a tab panel within a tab list.
- * @documentation https://quietui.org/docs/components/tab
+ * @documentation https://ichabodui.org/docs/components/tab
  * @status stable
  * @since 1.0
  *
@@ -18,8 +18,8 @@ import styles from './tab.styles.js';
  * @cssstate active - Applied when the tab is selected.
  * @cssstate disabled - Applied when the tab is selected.
  */
-@customElement('quiet-tab')
-export class QuietTab extends QuietElement {
+@customElement('ichabod-tab')
+export class IchabodTab extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   /** @internal The controller will set this property to true when the tab is active. */
@@ -27,7 +27,7 @@ export class QuietTab extends QuietElement {
 
   /**
    * The name of the tab panel this tab will link to. The tab panel must be an HTML element inside the
-   * `<quiet-tab-list>` element with a `name` attribute.
+   * `<ichabod-tab-list>` element with a `name` attribute.
    */
   @property({ reflect: true }) panel?: string;
 
@@ -60,7 +60,7 @@ export class QuietTab extends QuietElement {
 
       if (this.active && this.disabled) {
         this.active = false;
-        this.closest('quiet-tab-list')?.resetRovingTabIndex();
+        this.closest('ichabod-tab-list')?.resetRovingTabIndex();
       }
     }
   }
@@ -72,6 +72,6 @@ export class QuietTab extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-tab': QuietTab;
+    'ichabod-tab': IchabodTab;
   }
 }

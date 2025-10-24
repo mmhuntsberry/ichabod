@@ -8,7 +8,7 @@ Wrap a collection of elements in a transition group and use normal DOM APIs to a
 ```html {.example}
 <div id="transition-group__boxes">
   <!-- Add your elements here -->
-  <quiet-transition-group>
+  <ichabod-transition-group>
     <div class="box">1</div>
     <div class="box">2</div>
     <div class="box">3</div>
@@ -17,24 +17,24 @@ Wrap a collection of elements in a transition group and use normal DOM APIs to a
     <div class="box">6</div>
     <div class="box">7</div>
     <div class="box">8</div>
-  </quiet-transition-group>
+  </ichabod-transition-group>
 
   <div class="buttons">
-    <quiet-button data-action="add">Add random</quiet-button>
-    <quiet-button data-action="remove">Remove random</quiet-button>
-    <quiet-button data-action="shuffle">Shuffle</quiet-button>
-    <quiet-button data-action="disable" toggle="off">Disable transitions</quiet-button>
+    <ichabod-button data-action="add">Add random</ichabod-button>
+    <ichabod-button data-action="remove">Remove random</ichabod-button>
+    <ichabod-button data-action="shuffle">Shuffle</ichabod-button>
+    <ichabod-button data-action="disable" toggle="off">Disable transitions</ichabod-button>
   </div>
 </div>
 
 <!-- Everything below is for the demo -->
 <script>
   const container = document.getElementById('transition-group__boxes');
-  const transitionGroup = container.querySelector('quiet-transition-group');
-  const shuffleButton = container.querySelector('quiet-button[data-action="shuffle"]');
-  const addButton = container.querySelector('quiet-button[data-action="add"]');
-  const removeButton = container.querySelector('quiet-button[data-action="remove"]');
-  const disableButton = container.querySelector('quiet-button[data-action="disable"]');
+  const transitionGroup = container.querySelector('ichabod-transition-group');
+  const shuffleButton = container.querySelector('ichabod-button[data-action="shuffle"]');
+  const addButton = container.querySelector('ichabod-button[data-action="add"]');
+  const removeButton = container.querySelector('ichabod-button[data-action="remove"]');
+  const disableButton = container.querySelector('ichabod-button[data-action="disable"]');
   let count = transitionGroup.children.length;
 
   function addRandomBox() {
@@ -80,7 +80,7 @@ Wrap a collection of elements in a transition group and use normal DOM APIs to a
 
 <style>
   #transition-group__boxes {
-    quiet-transition-group {
+    ichabod-transition-group {
       display: flex;
       gap: 1rem;
       flex-wrap: wrap;
@@ -101,10 +101,10 @@ Wrap a collection of elements in a transition group and use normal DOM APIs to a
       width: 100px;
       height: 100px;
       font-size: 1.5rem;
-      font-weight: var(--quiet-font-weight-semibold);
-      background: var(--quiet-primary-fill-mid);
-      border-radius: var(--quiet-border-radius-md);
-      color: var(--quiet-primary-text-on-mid);
+      font-weight: var(--ichabod-font-weight-semibold);
+      background: var(--ichabod-primary-fill-mid);
+      border-radius: var(--ichabod-border-radius-md);
+      color: var(--ichabod-primary-text-on-mid);
 
       @media screen and (max-width: 959px) {
         font-size: 1.25rem;
@@ -119,11 +119,11 @@ Wrap a collection of elements in a transition group and use normal DOM APIs to a
 This example includes logic and styles for the demo, but the minimal markup you need for a transition group is shown below. Note that only _direct children_ of the transition group will be animated.
 
 ```html
-<quiet-transition-group>
+<ichabod-transition-group>
   <div class="item">...</div>
   <div class="item">...</div>
   <div class="item">...</div>
-</quiet-transition-group>
+</ichabod-transition-group>
 ```
 
 For best results, avoid applying transitions, animations, and inline styles to transition group items, as they may interfere with the component's animations. Also avoid modifying the DOM _during_ a transition to prevent interruptions.
@@ -144,29 +144,29 @@ Use standard DOM APIs to add, remove, and reorder elements and the transition gr
   <template>
     <div class="list-item">
       <span class="label"></span>
-      <quiet-button-group label="Sort">
-        <quiet-button size="sm" data-action="up" icon-label="Move up"><quiet-icon name="arrow-up"></quiet-icon></quiet-button>
-        <quiet-button size="sm" data-action="down" icon-label="Move down"><quiet-icon name="arrow-down"></quiet-icon></quiet-button>
-      </quiet-button-group>
-      <quiet-button size="sm" variant="text" data-action="delete" icon-label="Delete"><quiet-icon name="trash"></quiet-icon></quiet-button>
+      <ichabod-button-group label="Sort">
+        <ichabod-button size="sm" data-action="up" icon-label="Move up"><ichabod-icon name="arrow-up"></ichabod-icon></ichabod-button>
+        <ichabod-button size="sm" data-action="down" icon-label="Move down"><ichabod-icon name="arrow-down"></ichabod-icon></ichabod-button>
+      </ichabod-button-group>
+      <ichabod-button size="sm" variant="text" data-action="delete" icon-label="Delete"><ichabod-icon name="trash"></ichabod-icon></ichabod-button>
     </div>
   </template>
 
-  <quiet-transition-group>
+  <ichabod-transition-group>
     <!-- Items are generated using the <template> above -->
-  </quiet-transition-group>
+  </ichabod-transition-group>
 
   <form>
-    <quiet-text-field placeholder="New item" appearance="filled" pill></quiet-text-field>
-    <quiet-button type="submit" variant="primary" icon-label="Add to list" pill><quiet-icon name="plus"></quiet-icon></quiet-button>
-    <quiet-divider orientation="vertical"></quiet-divider>
-    <quiet-button pill data-action="shuffle">Shuffle</quiet-button>
+    <ichabod-text-field placeholder="New item" appearance="filled" pill></ichabod-text-field>
+    <ichabod-button type="submit" variant="primary" icon-label="Add to list" pill><ichabod-icon name="plus"></ichabod-icon></ichabod-button>
+    <ichabod-divider orientation="vertical"></ichabod-divider>
+    <ichabod-button pill data-action="shuffle">Shuffle</ichabod-button>
   </form>
 </div>
 
 <script>
   const container = document.getElementById('transition-group__list');
-  const transitionGroup = container.querySelector('quiet-transition-group');
+  const transitionGroup = container.querySelector('ichabod-transition-group');
   const template = container.querySelector('template');
   const addForm = container.querySelector('form');
   const shuffleButton = container.querySelector('[data-action="shuffle"]');
@@ -188,11 +188,11 @@ Use standard DOM APIs to add, remove, and reorder elements and the transition gr
   }
 
   // Update the list now that the content has changed
-  transitionGroup.addEventListener('quiet-content-changed', updateListItems);
+  transitionGroup.addEventListener('ichabod-content-changed', updateListItems);
 
   // Add an item
   addForm.addEventListener('submit', event => {
-    const textField = addForm.querySelector('quiet-text-field');
+    const textField = addForm.querySelector('ichabod-text-field');
     const label = textField.value;
     const listItem = createListItem(label || '(Untitled)');
     transitionGroup.append(listItem);
@@ -244,7 +244,7 @@ Use standard DOM APIs to add, remove, and reorder elements and the transition gr
 
 <style>
   #transition-group__list {
-    quiet-transition-group {
+    ichabod-transition-group {
       display: flex; 
       flex-direction: column; 
       gap: .5rem; 
@@ -256,20 +256,20 @@ Use standard DOM APIs to add, remove, and reorder elements and the transition gr
       gap: .5rem;
       align-items: center;
 
-      quiet-text-field {
+      ichabod-text-field {
         flex: 1 1 auto;
       }
 
-      quiet-button {
+      ichabod-button {
         flex: 0 0 auto;
       }
 
-      quiet-divider {
+      ichabod-divider {
         height: 2rem;
       }
 
-      quiet-text-field::part(label),
-      quiet-text-field::part(description) {
+      ichabod-text-field::part(label),
+      ichabod-text-field::part(description) {
         display: none;
       }
     }
@@ -280,23 +280,23 @@ Use standard DOM APIs to add, remove, and reorder elements and the transition gr
       align-items: center;
       justify-content: start;
       width: 100%;
-      background-color: var(--quiet-paper-color);
-      border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-softer);
-      border-radius: var(--quiet-border-radius-md);
-      box-shadow: var(--quiet-shadow-softer);
-      color: var(--quiet-neutral-text-on-soft);
+      background-color: var(--ichabod-paper-color);
+      border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-softer);
+      border-radius: var(--ichabod-border-radius-md);
+      box-shadow: var(--ichabod-shadow-softer);
+      color: var(--ichabod-neutral-text-on-soft);
       padding: .5rem 1rem;
 
       .label {
         flex: 1 1 auto;
       }
 
-      quiet-button {
+      ichabod-button {
         flex: 0 0 auto;
       }
 
-      quiet-button[data-action="delete"] quiet-icon {
-        color: var(--quiet-destructive-text-colorful);
+      ichabod-button[data-action="delete"] ichabod-icon {
+        color: var(--ichabod-destructive-text-colorful);
       }
     }      
   }
@@ -313,20 +313,20 @@ Avoid making DOM changes while a transition is running. The `transitionComplete`
 
 ```html {.example}
 <div id="transition-group__awaiting">
-  <quiet-transition-group style="--duration: 1000ms;">
+  <ichabod-transition-group style="--duration: 1000ms;">
     <div class="box" style="background-color: deeppink;"></div>
     <div class="box" style="background-color: dodgerblue;"></div>
-  </quiet-transition-group>
+  </ichabod-transition-group>
 
   <div class="controls">
-    <quiet-button>Swap</quiet-button>
+    <ichabod-button>Swap</ichabod-button>
   </div>
 </div>
 
 <script>
   const container = document.getElementById('transition-group__awaiting');
-  const transitionGroup = container.querySelector('quiet-transition-group');
-  const swapButton = container.querySelector('quiet-button');
+  const transitionGroup = container.querySelector('ichabod-transition-group');
+  const swapButton = container.querySelector('ichabod-button');
 
   swapButton.addEventListener('click', async () => {
     const box = transitionGroup.querySelector('.box');
@@ -343,7 +343,7 @@ Avoid making DOM changes while a transition is running. The `transitionComplete`
 
 <style>
   #transition-group__awaiting {
-    quiet-transition-group {
+    ichabod-transition-group {
       flex-direction: row;
       gap: 1rem;
     }
@@ -351,7 +351,7 @@ Avoid making DOM changes while a transition is running. The `transitionComplete`
     .box {
       width: 80px;
       height: 80px;
-      border-radius: var(--quiet-border-radius-md);
+      border-radius: var(--ichabod-border-radius-md);
     }
 
     .controls {
@@ -366,7 +366,7 @@ Avoid making DOM changes while a transition is running. The `transitionComplete`
 Transition groups use a columnar flex layout, by default. To change the layout, apply `flex-direction: row` to the transition group. You can add spacing between items by setting the `gap` property.
 
 ```css
-quiet-transition-group {
+ichabod-transition-group {
   flex-direction: row;
   gap: 2rem;
 }
@@ -379,12 +379,12 @@ For best results, avoid using complex layouts within transition groups.
 To change the animation speed, set the `--duration` custom property on the transition group. Each transition is made up of one or more steps (e.g. add, remove, reposition) and the duration applies to each individual step, not the total transition time.
 
 ```html {.example}
-<quiet-transition-group style="--duration: 1250ms;" id="transition-group__duration">
+<ichabod-transition-group style="--duration: 1250ms;" id="transition-group__duration">
   <div class="box" style="background-color: deeppink;"></div>
   <div class="box" style="background-color: dodgerblue;"></div>
   <div class="box" style="background-color: rebeccapurple;"></div>
   <div class="box" style="background-color: tomato;"></div>
-</quiet-transition-group>
+</ichabod-transition-group>
 
 <script>
   const transitionGroup = document.getElementById('transition-group__duration');
@@ -397,13 +397,13 @@ To change the animation speed, set the `--duration` custom property on the trans
   }
 
   // Move the box again after the transition ends
-  transitionGroup.addEventListener('quiet-transition-end', () => {
+  transitionGroup.addEventListener('ichabod-transition-end', () => {
     setTimeout(moveTheBox, 1000);
   });
 
   // Ensure the element is registered
   Promise.all([
-    customElements.whenDefined('quiet-transition-group'),
+    customElements.whenDefined('ichabod-transition-group'),
     transitionGroup.updateComplete
   ])
   .then(moveTheBox);
@@ -417,7 +417,7 @@ To change the animation speed, set the `--duration` custom property on the trans
     .box {
       width: 80px;
       height: 80px;
-      border-radius: var(--quiet-border-radius-md);
+      border-radius: var(--ichabod-border-radius-md);
     }
   }
 </style>
@@ -425,10 +425,10 @@ To change the animation speed, set the `--duration` custom property on the trans
 
 ### Changing the animation
 
-Transition groups use the [Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API) to move elements around. To customize the enter and exit animations, pass a `QuietTransitionAnimation` object to the transition group's `transitionAnimation` property. A `QuietTransitionAnimation` includes [keyframes](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API/Keyframe_Formats) and [easings](https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function) for entering and exiting animations. The interface looks like this:
+Transition groups use the [Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API) to move elements around. To customize the enter and exit animations, pass a `IchabodTransitionAnimation` object to the transition group's `transitionAnimation` property. A `IchabodTransitionAnimation` includes [keyframes](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API/Keyframe_Formats) and [easings](https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function) for entering and exiting animations. The interface looks like this:
 
 ```ts
-interface QuietTransitionAnimation {
+interface IchabodTransitionAnimation {
   enter: {
     keyframes: Keyframe[];
     easing: string;
@@ -444,7 +444,7 @@ interface QuietTransitionAnimation {
 Here's an example of a custom animation that scales and fades elements in and out as they enter and leave.
 
 ```js
-const transitionGroup = document.querySelector('quiet-transition-group');
+const transitionGroup = document.querySelector('ichabod-transition-group');
 
 transitionGroup.transitionAnimation = {
   enter: {
@@ -465,47 +465,47 @@ transitionGroup.transitionAnimation = {
 ```
 ### Using Scurry animations
 
-Quiet's [Scurry](https://github.com/quietui/scurry) module provides a number of ready-to-use, RTL-friendly animations that work great with transition groups. You can install Scurry locally using npm or import animations directly from the CDN.
+Ichabod's [Scurry](https://github.com/ichabodui/scurry) module provides a number of ready-to-use, RTL-friendly animations that work great with transition groups. You can install Scurry locally using npm or import animations directly from the CDN.
 
 If you're using npm, install Scurry using the following command.
 
 ```sh
-npm i @quietui/scurry
+npm i @ichabodui/scurry
 ```
 
 Here you can preview the animations that are available in Scurry.
 
-<quiet-card id="transition-group__animation">
-  <quiet-transition-group>
+<ichabod-card id="transition-group__animation">
+  <ichabod-transition-group>
     <div class="box" style="background-color: dodgerblue;"></div>
     <div class="box" style="background-color: rebeccapurple;"></div>
-  </quiet-transition-group>
+  </ichabod-transition-group>
 
   <div class="controls">
-    <quiet-select label="Animation"></quiet-select>
-    <quiet-button icon-label="Play"><quiet-icon family="filled" name="player-play"></quiet-icon></quiet-button>
-    <quiet-button-group>
-      <quiet-copy id="copy-animation-from-cdn-button" data="https://quietui.org/">
-        <quiet-button>Copy CDN import</quiet-button>
-      </quiet-copy>
-      <quiet-copy id="copy-animation-from-npm-button" data="https://quietui.org/">
-        <quiet-button>Copy npm import</quiet-button>
-      </quiet-copy>
-    </quiet-button-group>
+    <ichabod-select label="Animation"></ichabod-select>
+    <ichabod-button icon-label="Play"><ichabod-icon family="filled" name="player-play"></ichabod-icon></ichabod-button>
+    <ichabod-button-group>
+      <ichabod-copy id="copy-animation-from-cdn-button" data="https://ichabodui.org/">
+        <ichabod-button>Copy CDN import</ichabod-button>
+      </ichabod-copy>
+      <ichabod-copy id="copy-animation-from-npm-button" data="https://ichabodui.org/">
+        <ichabod-button>Copy npm import</ichabod-button>
+      </ichabod-copy>
+    </ichabod-button-group>
   </div>
 
   <div class="description"></div>
-</quiet-card>
+</ichabod-card>
 
 <script type="module">
-  import { animations as manifest } from 'https://cdn.jsdelivr.net/npm/@quietui/scurry@latest/dist/manifest.js';
-  import * as animations from 'https://cdn.jsdelivr.net/npm/@quietui/scurry@latest/dist/index.js';
+  import { animations as manifest } from 'https://cdn.jsdelivr.net/npm/@ichabodui/scurry@latest/dist/manifest.js';
+  import * as animations from 'https://cdn.jsdelivr.net/npm/@ichabodui/scurry@latest/dist/index.js';
 
   const container = document.getElementById('transition-group__animation');
-  const transitionGroup = container.querySelector('quiet-transition-group');
-  const select = container.querySelector('quiet-select');
+  const transitionGroup = container.querySelector('ichabod-transition-group');
+  const select = container.querySelector('ichabod-select');
   const description = container.querySelector('.description');
-  const swapButton = container.querySelector('quiet-button');
+  const swapButton = container.querySelector('ichabod-button');
   const copyAnimationFromCdnButton = document.getElementById('copy-animation-from-cdn-button');
   const copyAnimationFromNpmButton = document.getElementById('copy-animation-from-npm-button');
   let lastRemoved;
@@ -514,8 +514,8 @@ Here you can preview the animations that are available in Scurry.
     const animation = manifest.find(a => a.name === name);
     if (!animation) return;
     transitionGroup.transitionAnimation = animations[name]({ dir: 'ltr' });
-    copyAnimationFromCdnButton.data = `import { ${name} } from 'https://cdn.jsdelivr.net/npm/@quietui/scurry@5/${animation.path}';`;
-    copyAnimationFromNpmButton.data = `import { ${name} } from '@quietui/scurry';`;
+    copyAnimationFromCdnButton.data = `import { ${name} } from 'https://cdn.jsdelivr.net/npm/@ichabodui/scurry@5/${animation.path}';`;
+    copyAnimationFromNpmButton.data = `import { ${name} } from '@ichabodui/scurry';`;
     description.textContent = animation.description;
   }
 
@@ -553,7 +553,7 @@ Here you can preview the animations that are available in Scurry.
   }
 
   // Change the effect
-  select.addEventListener('quiet-input', () => {
+  select.addEventListener('ichabod-input', () => {
     updateSelectedAnimation(select.value);
     play();
   });
@@ -566,7 +566,7 @@ Here you can preview the animations that are available in Scurry.
   #transition-group__animation {
     margin-block-end: 2rem;
 
-    quiet-transition-group {
+    ichabod-transition-group {
       display: flex;
       gap: 1rem;
       flex-wrap: wrap;
@@ -578,8 +578,8 @@ Here you can preview the animations that are available in Scurry.
       display: flex;
       width: 80px;
       height: 80px;
-      border-radius: var(--quiet-border-radius-md);
-      color: var(--quiet-primary-text-on-mid);
+      border-radius: var(--ichabod-border-radius-md);
+      color: var(--ichabod-primary-text-on-mid);
     }
 
     .controls {
@@ -592,20 +592,20 @@ Here you can preview the animations that are available in Scurry.
 
     .description {
       font-size: .875rem;
-      color: var(--quiet-text-muted);
+      color: var(--ichabod-text-muted);
       margin-block-start: 1rem;
     }
   }
 </style>
 
-Import any of the transition animation functions as shown below. Animations are RTL-aware, so make sure to call each function with the `dir` parameter to get a `QuietTransitionAnimation` object with proper directionality. Then, apply it to the appropriate transition group's `transitionAnimation` property.
+Import any of the transition animation functions as shown below. Animations are RTL-aware, so make sure to call each function with the `dir` parameter to get a `IchabodTransitionAnimation` object with proper directionality. Then, apply it to the appropriate transition group's `transitionAnimation` property.
 
 ```js
 // Import an animation
-import { tornado } from '@quietui/scurry';
+import { tornado } from '@ichabodui/scurry';
 
 // Get a reference to the transition group
-const transitionGroup = document.querySelector('quiet-transition-group');
+const transitionGroup = document.querySelector('ichabod-transition-group');
 
 // Change the animation
 transitionGroup.transitionAnimation = tornado({ dir: 'ltr' });
@@ -617,22 +617,22 @@ Add the `disable-transitions` attribute to disable transition animations. Note t
 
 ```html {.example}
 <div id="transition-group__disabling">
-  <quiet-transition-group>
+  <ichabod-transition-group>
     <div class="circle" style="background-color: deeppink;"></div>
     <div class="circle" style="background-color: dodgerblue;"></div>
     <div class="circle" style="background-color: rebeccapurple;"></div>
-  </quiet-transition-group>
+  </ichabod-transition-group>
 
-  <quiet-switch label="Disable transitions"></quiet-switch>
+  <ichabod-switch label="Disable transitions"></ichabod-switch>
 </div>
 
 <script>
   const container = document.getElementById('transition-group__disabling');
-  const transitionGroup = container.querySelector('quiet-transition-group');
-  const disableSwitch = container.querySelector('quiet-switch');
+  const transitionGroup = container.querySelector('ichabod-transition-group');
+  const disableSwitch = container.querySelector('ichabod-switch');
 
   // Toggle transitions
-  disableSwitch.addEventListener('quiet-change', () => {
+  disableSwitch.addEventListener('ichabod-change', () => {
     transitionGroup.disableTransitions = !transitionGroup.disableTransitions;
   });
 
@@ -649,7 +649,7 @@ Add the `disable-transitions` attribute to disable transition animations. Note t
   #transition-group__disabling {
     text-align: center;
 
-    quiet-transition-group {
+    ichabod-transition-group {
       --duration: 500ms;
       --easing: ease-in-out;
       display: grid;
@@ -663,7 +663,7 @@ Add the `disable-transitions` attribute to disable transition animations. Note t
     .circle {
       width: 80px;
       height: 80px;
-      border-radius: var(--quiet-border-radius-circle);
+      border-radius: var(--ichabod-border-radius-circle);
 
       &:nth-child(1) {
         grid-column: 1 / -1;

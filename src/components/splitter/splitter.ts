@@ -2,18 +2,18 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
-import { QuietResizeEvent } from '../../events/resize.js';
+import { IchabodResizeEvent } from '../../events/resize.js';
 import hostStyles from '../../styles/host.styles.js';
 import { DraggableElement } from '../../utilities/drag.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './splitter.styles.js';
 
 /**
- * <quiet-splitter>
+ * <ichabod-splitter>
  *
  * @summary A draggable splitter that separates two panels, allowing users to resize them.
- * @documentation https://quietui.org/docs/components/splitter
+ * @documentation https://ichabodui.org/docs/components/splitter
  * @status stable
  * @since 1.0
  *
@@ -21,7 +21,7 @@ import styles from './splitter.styles.js';
  * @slot end - The content for the secondary (end) panel.
  * @slot handle - The draggable handle that separates the panels.
  *
- * @event quiet-resize - Dispatched when the splitter's handle is moved.
+ * @event ichabod-resize - Dispatched when the splitter's handle is moved.
  *
  * @csspart start - The content to show in the first (start) panel.
  * @csspart end - The content to show in the second (end) panel.
@@ -38,8 +38,8 @@ import styles from './splitter.styles.js';
  *  visible area).
  * @cssproperty [--divider-width=0.125rem] - The width of the visual divider.
  */
-@customElement('quiet-splitter')
-export class QuietSplitter extends QuietElement {
+@customElement('ichabod-splitter')
+export class IchabodSplitter extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private localize = new Localize(this);
@@ -195,7 +195,7 @@ export class QuietSplitter extends QuietElement {
           this.position = newPosition;
           this.updateGridTemplate();
           this.updateAriaValue();
-          this.dispatchEvent(new QuietResizeEvent());
+          this.dispatchEvent(new IchabodResizeEvent());
         }
       },
       stop: () => {
@@ -268,7 +268,7 @@ export class QuietSplitter extends QuietElement {
       this.position = newPosition;
       this.updateGridTemplate();
       this.updateAriaValue();
-      this.dispatchEvent(new QuietResizeEvent());
+      this.dispatchEvent(new IchabodResizeEvent());
     }
   }
 
@@ -306,6 +306,6 @@ export class QuietSplitter extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-splitter': QuietSplitter;
+    'ichabod-splitter': IchabodSplitter;
   }
 }

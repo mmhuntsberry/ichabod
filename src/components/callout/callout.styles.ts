@@ -8,49 +8,49 @@ export default css`
     padding-inline: 1em;
     padding-block: 1em;
     gap: 1em;
-    border-width: var(--quiet-border-width);
-    border-style: var(--quiet-border-style);
-    border-radius: var(--quiet-border-radius-md);
+    border-width: var(--ichabod-border-width);
+    border-style: var(--ichabod-border-style);
+    border-radius: var(--ichabod-border-radius-md);
   }
 
   /* Neutral */
   :host([variant='neutral']) {
-    border-color: var(--quiet-neutral-stroke-softer);
-    background-color: var(--quiet-neutral-fill-softer);
+    border-color: var(--ichabod-neutral-stroke-softer);
+    background-color: var(--ichabod-neutral-fill-softer);
   }
 
   :host([variant='neutral']) #icon {
-    color: var(--quiet-neutral-text-colorful);
+    color: var(--ichabod-neutral-text-colorful);
   }
 
   /* Primary */
   :host([variant='primary']) {
-    border-color: var(--quiet-primary-stroke-softer);
-    background-color: var(--quiet-primary-fill-softer);
+    border-color: var(--ichabod-primary-stroke-softer);
+    background-color: var(--ichabod-primary-fill-softer);
   }
 
   :host([variant='primary']) #icon {
-    color: var(--quiet-primary-text-colorful);
+    color: var(--ichabod-primary-text-colorful);
   }
 
   /* Constructive */
   :host([variant='constructive']) {
-    border-color: var(--quiet-constructive-stroke-softer);
-    background-color: var(--quiet-constructive-fill-softer);
+    border-color: var(--ichabod-constructive-stroke-softer);
+    background-color: var(--ichabod-constructive-fill-softer);
   }
 
   :host([variant='constructive']) #icon {
-    color: var(--quiet-constructive-text-colorful);
+    color: var(--ichabod-constructive-text-colorful);
   }
 
   /* Destructive */
   :host([variant='destructive']) {
-    border-color: var(--quiet-destructive-stroke-softer);
-    background-color: var(--quiet-destructive-fill-softer);
+    border-color: var(--ichabod-destructive-stroke-softer);
+    background-color: var(--ichabod-destructive-fill-softer);
   }
 
   :host([variant='destructive']) #icon {
-    color: var(--quiet-destructive-text-colorful);
+    color: var(--ichabod-destructive-text-colorful);
   }
 
   #icon {

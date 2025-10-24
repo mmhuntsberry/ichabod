@@ -12,9 +12,9 @@ export default css`
     aspect-ratio: 1;
     width: var(--size);
     height: var(--size);
-    border-radius: var(--quiet-border-radius-circle);
-    background: var(--quiet-neutral-fill-softer);
-    box-shadow: var(--quiet-inset-shadow-soft);
+    border-radius: var(--ichabod-border-radius-circle);
+    background: var(--ichabod-neutral-fill-softer);
+    box-shadow: var(--ichabod-inset-shadow-soft);
     cursor: grab;
     touch-action: none;
   }
@@ -33,8 +33,8 @@ export default css`
   }
 
   :host(:focus-visible) {
-    outline: var(--quiet-focus-ring);
-    outline-offset: var(--quiet-focus-offset);
+    outline: var(--ichabod-focus-ring);
+    outline-offset: var(--ichabod-focus-offset);
   }
 
   #thumb {
@@ -44,13 +44,13 @@ export default css`
     justify-content: center;
     width: var(--thumb-size);
     height: var(--thumb-size);
-    border-radius: var(--quiet-border-radius-circle);
-    background-color: var(--quiet-neutral-fill-mid);
-    color: var(--quiet-neutral-text-on-mid);
+    border-radius: var(--ichabod-border-radius-circle);
+    background-color: var(--ichabod-neutral-fill-mid);
+    color: var(--ichabod-neutral-text-on-mid);
     transition: transform 75ms ease-out;
     will-change: transform;
 
-    ::slotted(quiet-icon) {
+    ::slotted(ichabod-icon) {
       font-size: 1.5rem;
     }
   }

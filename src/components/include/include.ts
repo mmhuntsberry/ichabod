@@ -1,9 +1,9 @@
 import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { QuietIncludedEvent, QuietIncludeErrorEvent } from '../../events/include.js';
+import { IchabodIncludedEvent, IchabodIncludeErrorEvent } from '../../events/include.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './include.styles.js';
 
 /**
@@ -13,21 +13,21 @@ import styles from './include.styles.js';
 const requests = new Map<string, Promise<Response>>();
 
 /**
- * <quiet-include>
+ * <ichabod-include>
  *
  * @summary Pulls content from another file into your page.
- * @documentation https://quietui.org/docs/components/include
+ * @documentation https://ichabodui.org/docs/components/include
  * @status stable
  * @since 1.0
  *
- * @event quiet-included - Emitted when the include file has been fetched and rendered. The HTTP status code will be
+ * @event ichabod-included - Emitted when the include file has been fetched and rendered. The HTTP status code will be
  *  available in `event.detail.status`. This event does not bubble.
- * @event quiet-include-error - Emitted when the fetch results in a network error or receives an HTTP response outside
+ * @event ichabod-include-error - Emitted when the fetch results in a network error or receives an HTTP response outside
  *  of the 200 range. If a network error occurs, it will be available in `event.detail.error`. If an HTTP status code
  *  was returned, it will be available in `event.detail.status`. This event does not bubble.
  */
-@customElement('quiet-include')
-export class QuietInclude extends QuietElement {
+@customElement('ichabod-include')
+export class IchabodInclude extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   /** The URL of the file to include. Must be a CORS-enabled endpoint. */
@@ -84,12 +84,12 @@ export class QuietInclude extends QuietElement {
           this.querySelectorAll('script').forEach(script => this.runScript(script));
         }
 
-        this.dispatchEvent(new QuietIncludedEvent({ status: response.status }));
+        this.dispatchEvent(new IchabodIncludedEvent({ status: response.status }));
       } else {
         // Handle HTTP codes outside the 200 range
         this.innerHTML = '';
         this.dispatchEvent(
-          new QuietIncludeErrorEvent({
+          new IchabodIncludeErrorEvent({
             status: response.status,
             error: new Error('The server responded with an HTTP code outside of the 200 range.')
           })
@@ -98,7 +98,7 @@ export class QuietInclude extends QuietElement {
     } catch (error) {
       // Handle network errors, CORS permissions errors, etc.
       this.innerHTML = '';
-      this.dispatchEvent(new QuietIncludeErrorEvent({ error: error as Error }));
+      this.dispatchEvent(new IchabodIncludeErrorEvent({ error: error as Error }));
     }
 
     this.removeAttribute('aria-busy');
@@ -111,6 +111,6 @@ export class QuietInclude extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-include': QuietInclude;
+    'ichabod-include': IchabodInclude;
   }
 }

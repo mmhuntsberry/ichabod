@@ -4,7 +4,7 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-checkbox name="feed" value="yes">I will feed the cats</quiet-checkbox>
+<ichabod-checkbox name="feed" value="yes">I will feed the cats</ichabod-checkbox>
 ```
 
 ## Examples
@@ -14,7 +14,7 @@ layout: component
 Add the `checked` attribute to check the checkbox initially.
 
 ```html {.example}
-<quiet-checkbox name="feed" value="yes" checked>I will feed the cats</quiet-checkbox>
+<ichabod-checkbox name="feed" value="yes" checked>I will feed the cats</ichabod-checkbox>
 ```
 
 ### Filled checkboxes
@@ -22,7 +22,7 @@ Add the `checked` attribute to check the checkbox initially.
 Set the `appearance` attribute to `filled` to change the checkbox's appearance.
 
 ```html {.example}
-<quiet-checkbox appearance="filled">Filled checkbox</quiet-checkbox>
+<ichabod-checkbox appearance="filled">Filled checkbox</ichabod-checkbox>
 ```
 
 ### Changing the size
@@ -30,11 +30,11 @@ Set the `appearance` attribute to `filled` to change the checkbox's appearance.
 Use the `size` attribute to change the checkbox's size.
 
 ```html {.example}
-<quiet-checkbox size="xs">Extra small</quiet-checkbox><br>
-<quiet-checkbox size="sm">Small</quiet-checkbox><br>
-<quiet-checkbox size="md">Medium</quiet-checkbox><br>
-<quiet-checkbox size="lg">Large</quiet-checkbox><br>
-<quiet-checkbox size="xl">Extra large</quiet-checkbox>
+<ichabod-checkbox size="xs">Extra small</ichabod-checkbox><br>
+<ichabod-checkbox size="sm">Small</ichabod-checkbox><br>
+<ichabod-checkbox size="md">Medium</ichabod-checkbox><br>
+<ichabod-checkbox size="lg">Large</ichabod-checkbox><br>
+<ichabod-checkbox size="xl">Extra large</ichabod-checkbox>
 ```
 
 ### Indeterminate
@@ -42,7 +42,7 @@ Use the `size` attribute to change the checkbox's size.
 Use the `indeterminate` attribute to put the checkbox in an indeterminate state. This can be used to show a mixed selection in a group of "child" checkboxes.
 
 ```html {.example}
-<quiet-checkbox indeterminate>Indeterminate</quiet-checkbox>
+<ichabod-checkbox indeterminate>Indeterminate</ichabod-checkbox>
 ```
 
 ### Disabling
@@ -50,9 +50,9 @@ Use the `indeterminate` attribute to put the checkbox in an indeterminate state.
 Use the `disabled` attribute to disable the checkbox.
 
 ```html {.example}
-<quiet-checkbox disabled>Unchecked and disabled</quiet-checkbox><br>
-<quiet-checkbox checked disabled>Checked and disabled</quiet-checkbox><br>
-<quiet-checkbox indeterminate disabled>Indeterminate and disabled</quiet-checkbox>
+<ichabod-checkbox disabled>Unchecked and disabled</ichabod-checkbox><br>
+<ichabod-checkbox checked disabled>Checked and disabled</ichabod-checkbox><br>
+<ichabod-checkbox indeterminate disabled>Indeterminate and disabled</ichabod-checkbox>
 ```
 
 ### Validation
@@ -61,10 +61,10 @@ The `required` attribute can be applied to enable validation using the [Constrai
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank">
-  <quiet-checkbox name="feed" value="yes" required>I will feed the cats</quiet-checkbox>
+  <ichabod-checkbox name="feed" value="yes" required>I will feed the cats</ichabod-checkbox>
   <br><br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 ```
 
@@ -74,19 +74,19 @@ Use the `setCustomValidity()` method to make the checkbox invalid and show a cus
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" id="checkbox__custom-validation">
-  <quiet-checkbox name="feed" value="yes" required>I will feed the cats</quiet-checkbox>
+  <ichabod-checkbox name="feed" value="yes" required>I will feed the cats</ichabod-checkbox>
   <br><br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <script type="module">
-  import { allDefined } from '/dist/quiet.js';
+  import { allDefined } from '/dist/ichabod.js';
 
   await allDefined();
 
   const form = document.getElementById('checkbox__custom-validation');
-  const checkbox = form.querySelector('quiet-checkbox');
+  const checkbox = form.querySelector('ichabod-checkbox');
 
   checkbox.setCustomValidity('Not so fast, bubba!');
 </script>
@@ -98,21 +98,21 @@ You can style valid and invalid checkboxes using the `:valid` and `:invalid` pse
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="checkbox__validation-pseudo">
-  <quiet-checkbox name="feed" value="yes" required>I will feed the cats</quiet-checkbox>
+  <ichabod-checkbox name="feed" value="yes" required>I will feed the cats</ichabod-checkbox>
   <br><br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .checkbox__validation-pseudo {
-    quiet-checkbox:valid {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-checkbox:valid {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-checkbox:invalid {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-checkbox:invalid {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: .5rem;
     }
   }
@@ -123,21 +123,21 @@ However, these selectors will match even before the user has had a chance to fil
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="checkbox__validation-custom">
-  <quiet-checkbox name="feed" value="yes" required>I will feed the cats</quiet-checkbox>
+  <ichabod-checkbox name="feed" value="yes" required>I will feed the cats</ichabod-checkbox>
   <br><br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .checkbox__validation-custom {
-    quiet-checkbox:state(user-valid) {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-checkbox:state(user-valid) {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-checkbox:state(user-invalid) {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-checkbox:state(user-invalid) {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: .5rem;
     }
   }
@@ -149,27 +149,27 @@ However, these selectors will match even before the user has had a chance to fil
 Checkboxes come with a simple, minimal appearance. Feel free to customize them with your own styles. Here's a quick way to turn a checkbox into a selectable tile.
 
 ```html {.example .flex-row}
-<quiet-checkbox checked class="checkbox__tile">
-  <quiet-icon name="ball-basketball"></quiet-icon>
+<ichabod-checkbox checked class="checkbox__tile">
+  <ichabod-icon name="ball-basketball"></ichabod-icon>
   <span>Basketball</span>
-</quiet-checkbox>
+</ichabod-checkbox>
 
-<quiet-checkbox class="checkbox__tile">
-  <quiet-icon name="ball-american-football"></quiet-icon>
+<ichabod-checkbox class="checkbox__tile">
+  <ichabod-icon name="ball-american-football"></ichabod-icon>
   <span>Football</span>
-</quiet-checkbox>
+</ichabod-checkbox>
 
-<quiet-checkbox class="checkbox__tile">
-  <quiet-icon name="ping-pong"></quiet-icon>
+<ichabod-checkbox class="checkbox__tile">
+  <ichabod-icon name="ping-pong"></ichabod-icon>
   <span>Ping-pong</span>
-</quiet-checkbox>
+</ichabod-checkbox>
 
 <style>
   .checkbox__tile {
     position: relative;
-    border: solid 1px var(--quiet-neutral-stroke-soft);
-    border-radius: var(--quiet-border-radius-md);
-    box-shadow: var(--quiet-shadow-softer);
+    border: solid 1px var(--ichabod-neutral-stroke-soft);
+    border-radius: var(--ichabod-border-radius-md);
+    box-shadow: var(--ichabod-shadow-softer);
 
     &::part(label) {
       display: flex;
@@ -184,36 +184,36 @@ Checkboxes come with a simple, minimal appearance. Feel free to customize them w
       left: 0.5rem;
     }
 
-    quiet-icon {
+    ichabod-icon {
       font-size: 4rem;
       stroke-width: .75px;
     }
 
     span {
       font-size: .875rem;
-      color: var(--quiet-primary-text-on-soft);
+      color: var(--ichabod-primary-text-on-soft);
     }
 
     &:state(checked) {
-      background-color: var(--quiet-primary-fill-softer);
-      border-color: var(--quiet-primary-stroke-mid);
+      background-color: var(--ichabod-primary-fill-softer);
+      border-color: var(--ichabod-primary-stroke-mid);
     }
   }
 </style>
 ```
 
 ```html {.example .flex-row}
-<quiet-checkbox checked class="checkbox__image">
+<ichabod-checkbox checked class="checkbox__image">
   <img draggable="false" src="https://images.unsplash.com/photo-1620196244888-d31ff5bbf163?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A gray kitten plays with a blue toy mouse">
-</quiet-checkbox>
+</ichabod-checkbox>
 
-<quiet-checkbox class="checkbox__image">
+<ichabod-checkbox class="checkbox__image">
   <img draggable="false" src="https://images.unsplash.com/photo-1597239351814-a5f03b4663c0?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A gray kitten practices prowling on a brown floor">
-</quiet-checkbox>
+</ichabod-checkbox>
 
-<quiet-checkbox class="checkbox__image">
+<ichabod-checkbox class="checkbox__image">
   <img draggable="false" src="https://images.unsplash.com/photo-1503844281047-cf42eade5ca5?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A gray kitten looks at the camera from behind a tree">
-</quiet-checkbox>
+</ichabod-checkbox>
 
 <style>
   .checkbox__image {
@@ -239,7 +239,7 @@ Checkboxes come with a simple, minimal appearance. Feel free to customize them w
     }
 
     &:state(checked)::part(visual-box) {
-      background-color: var(--quiet-primary-fill-mid);
+      background-color: var(--ichabod-primary-fill-mid);
     }
 
     &::part(check-icon) {

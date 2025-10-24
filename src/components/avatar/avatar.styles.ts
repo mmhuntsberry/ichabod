@@ -13,10 +13,10 @@ export default css`
     width: var(--size);
     height: var(--size);
     overflow: hidden;
-    border-radius: var(--quiet-border-radius-circle);
-    background-color: var(--quiet-neutral-fill-softer);
-    color: var(--quiet-neutral-text-on-soft);
-    font-weight: var(--quiet-font-weight-semibold);
+    border-radius: var(--ichabod-border-radius-circle);
+    background-color: var(--ichabod-neutral-fill-softer);
+    color: var(--ichabod-neutral-text-on-soft);
+    font-weight: var(--ichabod-font-weight-semibold);
     font-size: calc(var(--size) / 3);
     vertical-align: middle;
   }
@@ -31,7 +31,7 @@ export default css`
     object-fit: cover;
   }
 
-  slot[name='icon'] quiet-icon,
+  slot[name='icon'] ichabod-icon,
   slot[name='icon']::slotted(*) {
     position: absolute !important;
     top: calc(50% - 0.75em) !important;

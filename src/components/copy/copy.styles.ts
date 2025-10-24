@@ -1,6 +1,6 @@
 import { css } from 'lit';
 
-/** NOTE: these styles are also used by <quiet-share> */
+/** NOTE: these styles are also used by <ichabod-share> */
 export default css`
   :host {
     display: inline-block;
@@ -8,7 +8,7 @@ export default css`
     white-space: normal;
   }
 
-  quiet-button,
+  ichabod-button,
   ::slotted(*) {
     cursor: copy !important;
   }
@@ -21,12 +21,12 @@ export default css`
     margin: 0;
     padding-inline: 0.5rem;
     padding-block: 0.25rem;
-    border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-fill-loud);
-    border-radius: var(--quiet-border-radius-md);
-    background-color: var(--quiet-neutral-fill-loud);
-    box-shadow: var(--quiet-shadow-soft);
-    color: var(--quiet-neutral-text-on-loud);
-    font-weight: var(--quiet-font-weight-semibold);
+    border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-fill-loud);
+    border-radius: var(--ichabod-border-radius-md);
+    background-color: var(--ichabod-neutral-fill-loud);
+    box-shadow: var(--ichabod-shadow-soft);
+    color: var(--ichabod-neutral-text-on-loud);
+    font-weight: var(--ichabod-font-weight-semibold);
     font-size: 0.75rem;
     text-align: center;
     text-transform: uppercase;

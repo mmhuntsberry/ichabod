@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietSparkline } from './sparkline.js';
+import type { IchabodSparkline } from './sparkline.js';
 
-describe('<quiet-sparkline>', () => {
+describe('<ichabod-sparkline>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietSparkline>(html` <quiet-sparkline></quiet-sparkline> `);
+    const el = await fixture<IchabodSparkline>(html` <ichabod-sparkline></ichabod-sparkline> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

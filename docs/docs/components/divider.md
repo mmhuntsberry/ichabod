@@ -4,7 +4,7 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-divider></quiet-divider>
+<ichabod-divider></ichabod-divider>
 ```
 
 ## Examples
@@ -14,17 +14,17 @@ layout: component
 Add a decorative symbol or icon in the middle of the divider with the `symbol` slot. Symbols are presentational content, meaning they won't be announced by screen readers.
 
 ```html {.example .flex-col}
-<quiet-divider>
-  <quiet-icon slot="symbol" name="circle"></quiet-icon>
-</quiet-divider>
+<ichabod-divider>
+  <ichabod-icon slot="symbol" name="circle"></ichabod-icon>
+</ichabod-divider>
 
-<quiet-divider>
+<ichabod-divider>
   <span slot="symbol">§</span>
-</quiet-divider>
+</ichabod-divider>
 
-<quiet-divider>
+<ichabod-divider>
   <span slot="symbol" style="font-size: .875rem;">break</span>
-</quiet-divider>
+</ichabod-divider>
 ```
 
 ### Changing the orientation
@@ -34,9 +34,9 @@ Set the `orientation` attribute to `vertical` for a vertical orientation. This i
 ```html {.example}
 <div style="display: flex; align-items: center;">
   <span>First</span>
-  <quiet-divider orientation="vertical"></quiet-divider>
+  <ichabod-divider orientation="vertical"></ichabod-divider>
   <span>Second</span>
-  <quiet-divider orientation="vertical"></quiet-divider>
+  <ichabod-divider orientation="vertical"></ichabod-divider>
   <span>Third</span>
 </div>
 ```
@@ -46,5 +46,5 @@ Set the `orientation` attribute to `vertical` for a vertical orientation. This i
 Use the `--color`, `--spacing`, and `--thickness` CSS properties to change the divider's appearance.
 
 ```html {.example}
-<quiet-divider style="--color: royalblue; --thickness: 4px;"></quiet-divider>
+<ichabod-divider style="--color: royalblue; --thickness: 4px;"></ichabod-divider>
 ```

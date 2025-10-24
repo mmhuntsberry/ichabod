@@ -4,7 +4,7 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-scroller id="scroller__overview">
+<ichabod-scroller id="scroller__overview">
   <table>
     <tr>
       <th>Name</th>
@@ -49,7 +49,7 @@ layout: component
       <td>Wild-looking cats with leopard spots and endless energy. They'll turn your house into their personal jungle gym.</td>
     </tr>
   </table>  
-</quiet-scroller>
+</ichabod-scroller>
 
 <style>
   #scroller__overview {
@@ -78,28 +78,28 @@ layout: component
 Scrollers can accommodate virtually any content type within their container. By default, they handle horizontal overflow with scrolling. It might be necessary to specify a width or height on your container element to prevent unwanted wrapping and ensure proper scrolling behavior.
 
 ```html {.example}
-<quiet-scroller id="scroller__content">
-  <quiet-card>
+<ichabod-scroller id="scroller__content">
+  <ichabod-card>
     <h2>Cat Agility</h2>
     <p>Cats love to chase laser dots and yarn balls around the house, pouncing with surprising agility. Their whiskers help them navigate tight spaces, while their retractable claws keep them ready for playtime.</p>
     <p>Sometimes they zoom around at 3 AM for no reason, doing what cat owners call the "midnight zoomies."</p>
-  </quiet-card>
-  <quiet-card>
+  </ichabod-card>
+  <ichabod-card>
     <h2>Purring Secrets</h2>
     <p>Purring isn't just for happiness — cats also purr when injured or stressed, as the vibrations may help with healing. A cat's sandpaper tongue has tiny hooks perfect for grooming their fur.</p>
     <p>When they slow-blink at you, it's actually a kitty kiss!</p>
-  </quiet-card>
-  <quiet-card>
+  </ichabod-card>
+  <ichabod-card>
     <h2>Sleep & Jumps</h2>
     <p>Most cats spend up to 16 hours sleeping daily, often in strange positions or inconvenient spots like your keyboard. They're excellent jumpers, able to leap up to 6 times their length.</p>
     <p>Despite their independent reputation, many cats form strong bonds with their humans and other pets.</p>
-  </quiet-card>
-  <quiet-card>
+  </ichabod-card>
+  <ichabod-card>
     <h2>Communication</h2>
     <p>A cat's meow is mainly for human communication — adult cats rarely meow at each other. They express themselves through body language, like tail positions and ear movements.</p>
     <p>Their superior night vision comes from special reflective cells, though they can't see in complete darkness.</p>
-  </quiet-card>
-</quiet-scroller>
+  </ichabod-card>
+</ichabod-scroller>
 
 <style>
   #scroller__content::part(content) {
@@ -108,7 +108,7 @@ Scrollers can accommodate virtually any content type within their container. By 
     gap: 1rem;
   }
   
-  #scroller__content quiet-card {
+  #scroller__content ichabod-card {
     width: 300px;
     flex: 0 0 auto;
 
@@ -143,7 +143,7 @@ Scrollers default to a horizontal orientation. To create a vertical scroller, se
 
 ```html {.example}
 <div style="height: 300px;">
-  <quiet-scroller id="scroller__vertical" orientation="vertical">
+  <ichabod-scroller id="scroller__vertical" orientation="vertical">
     <div class="card">
       <p style="margin-block-start: 0;">Cats have whiskers not only on their muzzles, but also above their eyes, on their chins, and on the backs of their front legs. These whiskers help them navigate tight spaces and monitor air currents.</p>
       <p>Cats have a third eyelid called a "haw" or nictitating membrane. This clear eyelid helps protect their eyes while maintaining visibility, especially during hunting or fights.</p>
@@ -156,7 +156,7 @@ Scrollers default to a horizontal orientation. To create a vertical scroller, se
       <p>A cat can change its meow to manipulate humans. They develop specific meows to communicate different needs, essentially training their owners to respond.</p>
       <p style="margin-block-end: 0;">Cats can drink seawater in survival situations. Their kidneys are so efficient they can filter out the salt and use the water content.</p>
     </div>
-  </quiet-scroller>
+  </ichabod-scroller>
 </div>
 
 <style>
@@ -181,14 +181,14 @@ Scrollers default to a horizontal orientation. To create a vertical scroller, se
 Add the `without-scrollbar` attribute to prevent the scrollbar from being visible.
 
 ```html {.example}
-<quiet-scroller id="scroller__hiding" without-scrollbar>
+<ichabod-scroller id="scroller__hiding" without-scrollbar>
   <div class="card">
     <p>Cats are expert hunters with sharp reflexes and incredible patience. They can spend hours watching prey before making their move. Their whiskers act as precision sensors, detecting even the slightest air movements around them.</p>
     <p>When sleeping, cats curl into tight balls to conserve body heat and protect vital organs. This instinctive position dates back to their wild ancestors who needed to stay warm and safe while resting.</p>
     <p>A cat's purr vibrates at a frequency that can promote healing and bone growth. This may explain why cats with broken bones heal faster than many other animals. Their therapeutic purr ranges from 25 to 150 Hertz.</p>
     <p>House cats share 95.6% of their genetic makeup with tigers, despite the enormous size difference. This close relationship is evident in their similar behaviors, from scent marking to stalking techniques.</p>
   </div>
-</quiet-scroller>
+</ichabod-scroller>
 
 <style>
   #scroller__hiding {
@@ -213,14 +213,14 @@ Using this option will affect users' ability to scroll on certain devices.
 Use the `without-shadow` attribute to remove the shadows from the scroller.
 
 ```html {.example}
-<quiet-scroller without-shadow id="scroller__without-shadow">
+<ichabod-scroller without-shadow id="scroller__without-shadow">
   <div class="card">
     <p>A cat's sense of smell is astonishingly powerful - they have over 200 million odor sensors compared to our mere 5 million. Their specialized paw pads contain scent glands that leave invisible territory markers wherever they walk. Most cats actually sleep between 12-16 hours daily, spending nearly two-thirds of their lives in various states of slumber.</p> 
     <p>Cats possess a unique collarbone that floats freely and isn't attached to other bones, allowing them to squeeze through any opening the size of their head. Their purring occurs at a frequency of 25-150 vibrations per second and has been shown to promote healing in both bone and soft tissue. The distinctive sandpaper texture of a cat's tongue comes from tiny backward-facing spines called papillae.</p> 
     <p>A domestic cat can jump approximately six times its body length in a single bound. Their night vision is six times better than humans, though they can't see in complete darkness. Interestingly, cats cannot taste sweetness as they lack the specific taste receptors required for detecting sugars.</p> 
     <p>The average cat has 18 toes - five on each front paw and four on each back paw, though polydactyl cats can have many more. A cat's heart beats nearly twice as fast as a human's, with 110-140 beats per minute. When cats rub against objects or people, they're depositing their scent through special glands on their face, claiming you as part of their territory.</p>
   </div>
-</quiet-scroller>
+</ichabod-scroller>
 
 <style>
   #scroller__without-shadow {
@@ -241,17 +241,17 @@ Use the `without-shadow` attribute to remove the shadows from the scroller.
 Use the `start-shadow` and `end-shadow` parts along with the `--shadow-color` and `--shadow-size` custom properties to style the shadows that appear when scrolling is available. This example adds edges and a more natural shadow for light mode, while leaving dark mode intact.
 
 ```html {.example}
-<quiet-scroller id="scroller__shadow">
+<ichabod-scroller id="scroller__shadow">
   <div class="card">
     <p>A cat's hearing is remarkable - they can detect frequencies up to 64,000 Hz, far beyond human capabilities. Their flexible spine allows them to make incredible leaps and always land on their feet using an internal "righting reflex." Despite being obligate carnivores, many cats oddly enjoy nibbling on houseplants.</p> 
     <p>Cats communicate through over 100 different vocalizations, from chirps to trills. Their whiskers are precisely as wide as their bodies, helping them determine if they can fit through tight spaces. Kneading behavior, often called "making biscuits," is a leftover instinct from kittenhood.</p> 
     <p>The average house cat can run at speeds up to 30 mph in short bursts. They have an extra organ called the Jacobson's organ in their mouths, which helps them "taste" scents in the air. Many cats are actually lactose intolerant, despite popular media depicting them drinking milk.</p> 
     <p>A cat's brain structure is 90% similar to a human's, with nearly twice as many neurons controlling their cerebral cortex. Their eyes contain a reflective layer which amplifies light and creates that distinctive nighttime glow. Cats spend roughly 30% of their waking hours grooming themselves.</p>
   </div>
-</quiet-scroller>
+</ichabod-scroller>
 
 <style>
-  html:not(.quiet-dark) {
+  html:not(.ichabod-dark) {
     #scroller__shadow {
       --shadow-color: #0001;
       --shadow-size: .75rem;
@@ -297,7 +297,7 @@ Use the `start-shadow` and `end-shadow` parts along with the `--shadow-color` an
 If you'd like to add [scroll snap](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap) properties, apply them to the `content` part, not the host element, as shown in this example.
 
 ```html {.example}
-<quiet-scroller id="scroller__snap">
+<ichabod-scroller id="scroller__snap">
   <div class="card" style="background: #3b82f6;">1</div>
   <div class="card" style="background: #ec4899;">2</div>
   <div class="card" style="background: #ef4444;">3</div>
@@ -306,7 +306,7 @@ If you'd like to add [scroll snap](https://developer.mozilla.org/en-US/docs/Web/
   <div class="card" style="background: #10b981;">6</div>
   <div class="card" style="background: #14b8a6;">7</div>
   <div class="card" style="background: #0ea5e9;">8</div>
-</quiet-scroller>
+</ichabod-scroller>
 
 <style>
   #scroller__snap {
@@ -328,7 +328,7 @@ If you'd like to add [scroll snap](https://developer.mozilla.org/en-US/docs/Web/
       width: calc(50% - 2rem);
       height: 200px;
       border: none;
-      border-radius: var(--quiet-border-radius-md);
+      border-radius: var(--ichabod-border-radius-md);
       font-size: 72px;
       color: white;
       scroll-snap-align: start;

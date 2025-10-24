@@ -1,4 +1,4 @@
-@layer quiet-utilities {
+@layer ichabod-utilities {
   /*////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   //
   //  Side label
@@ -6,7 +6,7 @@
   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////*/
 
   /* Side label utility */
-  .quiet-side-label {
+  .ichabod-side-label {
     --label-width: 10ch;
 
     display: grid;
@@ -33,36 +33,36 @@
   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////*/
 
   /* Valid */
-  .quiet-user-valid:state(user-valid),
-  .quiet-force-valid {
-    color: var(--quiet-constructive-text-colorful);
+  .ichabod-user-valid:state(user-valid),
+  .ichabod-force-valid {
+    color: var(--ichabod-constructive-text-colorful);
 
     &::part(label),
     &::part(description) {
-      color: var(--quiet-constructive-text-colorful);
+      color: var(--ichabod-constructive-text-colorful);
     }
 
     &::part(visual-box),
     &:focus::part(visual-box) {
-      border-color: var(--quiet-constructive-stroke-mid);
-      outline-color: var(--quiet-constructive-stroke-mid);
+      border-color: var(--ichabod-constructive-stroke-mid);
+      outline-color: var(--ichabod-constructive-stroke-mid);
     }
   }
 
   /* Invalid */
-  .quiet-user-invalid:state(user-invalid),
-  .quiet-force-invalid {
-    color: var(--quiet-destructive-text-colorful);
+  .ichabod-user-invalid:state(user-invalid),
+  .ichabod-force-invalid {
+    color: var(--ichabod-destructive-text-colorful);
 
     &::part(label),
     &::part(description) {
-      color: var(--quiet-destructive-text-colorful);
+      color: var(--ichabod-destructive-text-colorful);
     }
 
     &::part(visual-box),
     &:focus::part(visual-box) {
-      border-color: var(--quiet-destructive-stroke-mid);
-      outline-color: var(--quiet-destructive-stroke-mid);
+      border-color: var(--ichabod-destructive-stroke-mid);
+      outline-color: var(--ichabod-destructive-stroke-mid);
     }
   }
 
@@ -72,10 +72,10 @@
   //
   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////*/
 
-  .quiet-vh,
-  .quiet-vh-focusable:not(:focus-within),
-  .quiet-vh-label::part(label),
-  .quiet-vh-description::part(description) {
+  .ichabod-vh,
+  .ichabod-vh-focusable:not(:focus-within),
+  .ichabod-vh-label::part(label),
+  .ichabod-vh-description::part(description) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -91,10 +91,10 @@
   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////*/
 
   /* Toggle content based on light/dark */
-  html:not(.quiet-dark) .quiet-if-dark,
-  html.quiet-dark .quiet-if-light,
-  .quiet-dark .quiet-if-light,
-  .quiet-light .quiet-if-dark {
+  html:not(.ichabod-dark) .ichabod-if-dark,
+  html.ichabod-dark .ichabod-if-light,
+  .ichabod-dark .ichabod-if-light,
+  .ichabod-light .ichabod-if-dark {
     display: none !important;
   }
 }

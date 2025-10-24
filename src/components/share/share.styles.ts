@@ -1,7 +1,7 @@
 import { css } from 'lit';
 
 export default css`
-  quiet-button,
+  ichabod-button,
   ::slotted(*) {
     cursor: pointer !important;
   }

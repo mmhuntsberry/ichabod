@@ -2,34 +2,34 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 import {
-  QuietJoystickBeforeStartEvent,
-  QuietJoystickBeforeStopEvent,
-  QuietJoystickMoveEvent,
-  QuietJoystickStartEvent,
-  QuietJoystickStopEvent
+  IchabodJoystickBeforeStartEvent,
+  IchabodJoystickBeforeStopEvent,
+  IchabodJoystickMoveEvent,
+  IchabodJoystickStartEvent,
+  IchabodJoystickStopEvent
 } from '../../events/joystick.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './joystick.styles.js';
 
 /**
  * A custom web component that renders a joystick controllable via touch or mouse.
  *
  * @summary A directional joystick that can be controlled via touch or mouse.
- * @documentation https://quietui.org/docs/components/joystick
+ * @documentation https://ichabodui.org/docs/components/joystick
  * @status stable
  * @since 1.0
  *
  * @slot thumb - An optional icon to display inside the thumb.
  *
- * @event quiet-joystick-before-start - Emitted before interaction begins. Calling `event.preventDefault()` will cancel
+ * @event ichabod-joystick-before-start - Emitted before interaction begins. Calling `event.preventDefault()` will cancel
  *  activation.
- * @event quiet-joystick-start - Emitted when movement begins.
- * @event quiet-joystick-move - Emitted continuously during movement. Consider debouncing for performance-sensitive
+ * @event ichabod-joystick-start - Emitted when movement begins.
+ * @event ichabod-joystick-move - Emitted continuously during movement. Consider debouncing for performance-sensitive
  *  applications.
- * @event quiet-joystick-before-stop - Emitted before interaction ends. Calling `event.preventDefault()` will cancel
+ * @event ichabod-joystick-before-stop - Emitted before interaction ends. Calling `event.preventDefault()` will cancel
  *  deactivation.
- * @event quiet-joystick-stop - Emitted when movement ends.
+ * @event ichabod-joystick-stop - Emitted when movement ends.
  *
  * @csspart thumb - The movable thumb within the joystick.
  *
@@ -43,8 +43,8 @@ import styles from './joystick.styles.js';
  *  from the center, updated dynamically during movement. You can use this to change the joystick's appearance as the
  *  user moves the thumb.
  */
-@customElement('quiet-joystick')
-export class QuietJoystick extends QuietElement {
+@customElement('ichabod-joystick')
+export class IchabodJoystick extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   @query('#thumb') thumbEl: HTMLDivElement;
@@ -165,11 +165,11 @@ export class QuietJoystick extends QuietElement {
 
   private dispatchJoystickEvent(
     eventClass:
-      | typeof QuietJoystickBeforeStartEvent
-      | typeof QuietJoystickStartEvent
-      | typeof QuietJoystickMoveEvent
-      | typeof QuietJoystickBeforeStopEvent
-      | typeof QuietJoystickStopEvent,
+      | typeof IchabodJoystickBeforeStartEvent
+      | typeof IchabodJoystickStartEvent
+      | typeof IchabodJoystickMoveEvent
+      | typeof IchabodJoystickBeforeStopEvent
+      | typeof IchabodJoystickStopEvent,
     position: ReturnType<typeof this.calculatePosition>
   ) {
     this.dispatchEvent(
@@ -191,7 +191,7 @@ export class QuietJoystick extends QuietElement {
     const posData = this.calculatePosition(position.x, position.y);
 
     // Dispatch before-start event and allow cancellation
-    const beforeStartEvent = new QuietJoystickBeforeStartEvent(posData);
+    const beforeStartEvent = new IchabodJoystickBeforeStartEvent(posData);
     this.dispatchEvent(beforeStartEvent);
     if (beforeStartEvent.defaultPrevented) {
       return;
@@ -201,7 +201,7 @@ export class QuietJoystick extends QuietElement {
     this.updateThumbPosition(posData);
     this.customStates.set('dragging', true);
     this.style.setProperty('--distance', posData.distance.toString());
-    this.dispatchJoystickEvent(QuietJoystickStartEvent, posData);
+    this.dispatchJoystickEvent(IchabodJoystickStartEvent, posData);
     this.setupListeners();
   }
 
@@ -214,7 +214,7 @@ export class QuietJoystick extends QuietElement {
     this.style.setProperty('--distance', posData.distance.toString());
     this.updateThumbPosition(posData);
     this.lastPosData = posData; // Add this line to store the last position
-    this.dispatchJoystickEvent(QuietJoystickMoveEvent, posData);
+    this.dispatchJoystickEvent(IchabodJoystickMoveEvent, posData);
   }
 
   private handleEnd() {
@@ -222,7 +222,7 @@ export class QuietJoystick extends QuietElement {
 
     // Use last position in sticky mode, fallback to reset
     const posData = this.mode === 'normal' ? this.resetThumbPosition() : this.lastPosData || this.resetThumbPosition();
-    const beforeStopEvent = new QuietJoystickBeforeStopEvent(posData);
+    const beforeStopEvent = new IchabodJoystickBeforeStopEvent(posData);
 
     this.dispatchEvent(beforeStopEvent);
     if (beforeStopEvent.defaultPrevented) {
@@ -232,7 +232,7 @@ export class QuietJoystick extends QuietElement {
     this.isDragging = false;
     this.customStates.set('dragging', false);
     this.style.setProperty('--distance', posData.distance.toString());
-    this.dispatchJoystickEvent(QuietJoystickStopEvent, posData);
+    this.dispatchJoystickEvent(IchabodJoystickStopEvent, posData);
     this.cleanupListeners();
   }
 
@@ -294,6 +294,6 @@ export class QuietJoystick extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-joystick': QuietJoystick;
+    'ichabod-joystick': IchabodJoystick;
   }
 }

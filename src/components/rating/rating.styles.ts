@@ -3,7 +3,7 @@ import { css } from 'lit';
 export default css`
   :host {
     --active-color: #f59e0b;
-    --inactive-color: var(--quiet-neutral-fill-mid);
+    --inactive-color: var(--ichabod-neutral-fill-mid);
   }
 
   #rating {
@@ -12,7 +12,7 @@ export default css`
     align-items: center;
     width: fit-content;
     gap: 0.0625em;
-    border-radius: var(--quiet-border-radius-md);
+    border-radius: var(--ichabod-border-radius-md);
     cursor: pointer;
     touch-action: none;
 
@@ -21,8 +21,8 @@ export default css`
     }
 
     &:focus-visible {
-      outline: var(--quiet-focus-ring);
-      outline-offset: var(--quiet-focus-offset);
+      outline: var(--ichabod-focus-ring);
+      outline-offset: var(--ichabod-focus-offset);
     }
 
     &.disabled {
@@ -36,23 +36,23 @@ export default css`
 
     /* Sizes */
     &.xs {
-      font-size: calc(var(--quiet-form-control-font-size-xs) * 1.5);
+      font-size: calc(var(--ichabod-form-control-font-size-xs) * 1.5);
     }
 
     &.sm {
-      font-size: calc(var(--quiet-form-control-font-size-sm) * 1.5);
+      font-size: calc(var(--ichabod-form-control-font-size-sm) * 1.5);
     }
 
     &.md {
-      font-size: calc(var(--quiet-form-control-font-size-md) * 1.5);
+      font-size: calc(var(--ichabod-form-control-font-size-md) * 1.5);
     }
 
     &.lg {
-      font-size: calc(var(--quiet-form-control-font-size-lg) * 1.5);
+      font-size: calc(var(--ichabod-form-control-font-size-lg) * 1.5);
     }
 
     &.xl {
-      font-size: calc(var(--quiet-form-control-font-size-xl) * 1.5);
+      font-size: calc(var(--ichabod-form-control-font-size-xl) * 1.5);
     }
   }
 
@@ -103,7 +103,7 @@ export default css`
       }
 
       &:hover:active {
-        translate: 0 var(--quiet-button-active-offset);
+        translate: 0 var(--ichabod-button-active-offset);
       }
     }
   }

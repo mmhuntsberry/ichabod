@@ -3,23 +3,23 @@ import { html } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import { exactSearch, fuzzySearch } from '../../utilities/search.js';
-import type { QuietTextField } from '../text-field/text-field.js';
+import type { IchabodTextField } from '../text-field/text-field.js';
 import styles from './search-list.styles.js';
 
 /**
- * <quiet-search-list>
+ * <ichabod-search-list>
  *
  * @summary Queries a collection of items based on their content and keywords.
- * @documentation https://quietui.org/docs/components/search-list
+ * @documentation https://ichabodui.org/docs/components/search-list
  * @status stable
  * @since 1.0
  *
  * @slot - One or more elements to be searched. Each element must be a direct descendent of the host, i.e. do not wrap
  *  items in other containers. If desired, you can apply flex and grid styles to the `items` part to control how items
  *  appear in the list. By default, items will be displayed in a flex column.
- * @slot controller - A `<quiet-text-field>` or `<input>` element that will control the search list.
+ * @slot controller - A `<ichabod-text-field>` or `<input>` element that will control the search list.
  * @slot initial - Optional content to display when no search query has been entered.
  * @slot empty - Optional content to display when the search yields no results.
  *
@@ -28,8 +28,8 @@ import styles from './search-list.styles.js';
  * @cssstate empty - Applied when a query is entered and no matching results are found.
  * @cssstate initial - Applied when the query is empty and the `initial` slot is showing.
  */
-@customElement('quiet-search-list')
-export class QuietSearchList extends QuietElement {
+@customElement('ichabod-search-list')
+export class IchabodSearchList extends IchabodElement {
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, styles];
 
@@ -47,7 +47,7 @@ export class QuietSearchList extends QuietElement {
 
   /**
    * In most cases, you should slot the controller into the `controller` slot. However, when the controller must exist
-   * outside the search list, you can set this property to the ID of an external `<input>` or `<quiet-text-field>`
+   * outside the search list, you can set this property to the ID of an external `<input>` or `<ichabod-text-field>`
    * element instead.
    */
   @property({ reflect: true }) controller: string;
@@ -113,10 +113,10 @@ export class QuietSearchList extends QuietElement {
 
     if (this.controller) {
       // Return the linked controller
-      return root.getElementById(this.controller) as HTMLInputElement | QuietTextField;
+      return root.getElementById(this.controller) as HTMLInputElement | IchabodTextField;
     } else {
       // Return the slotted controller
-      return this.querySelector<HTMLInputElement | QuietTextField>('[slot="controller"]');
+      return this.querySelector<HTMLInputElement | IchabodTextField>('[slot="controller"]');
     }
   }
 
@@ -131,9 +131,9 @@ export class QuietSearchList extends QuietElement {
   private async handleControllerSlotChange() {
     const controller = this.getController();
 
-    // If it's a Quiet text field, make sure it's registered before getting the value
-    if (controller?.localName === 'quiet-text-field') {
-      await customElements.whenDefined('quiet-text-field');
+    // If it's a Ichabod text field, make sure it's registered before getting the value
+    if (controller?.localName === 'ichabod-text-field') {
+      await customElements.whenDefined('ichabod-text-field');
     }
 
     // Set the initial value when the controller is slotted in
@@ -158,7 +158,7 @@ export class QuietSearchList extends QuietElement {
 
   /** Listens to all `input` events on the document and responds only to controller events. */
   private handleDocumentInput = (event: InputEvent) => {
-    const target = event.target as HTMLInputElement | QuietTextField;
+    const target = event.target as HTMLInputElement | IchabodTextField;
 
     // Did this event come from the linked controller?
     if (target.id === this.controller) {
@@ -267,10 +267,10 @@ export class QuietSearchList extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-search-list': QuietSearchList;
+    'ichabod-search-list': IchabodSearchList;
   }
 }
 
 // Due to the relationship between the search list, the controller, and the results, the next update can only be
 // scheduled as a side effect of the previous update so we need to disable Lit's dev warning.
-QuietSearchList.disableWarning?.('change-in-update');
+IchabodSearchList.disableWarning?.('change-in-update');

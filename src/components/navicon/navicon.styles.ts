@@ -15,7 +15,7 @@ export default css`
     height: 1em;
     padding: 0;
     border: none;
-    border-radius: var(--quiet-border-radius-md);
+    border-radius: var(--ichabod-border-radius-md);
     background: none;
     color: inherit;
     vertical-align: middle;
@@ -37,8 +37,8 @@ export default css`
   }
 
   :host(:focus-visible) {
-    outline: var(--quiet-focus-ring);
-    outline-offset: var(--quiet-focus-offset);
+    outline: var(--ichabod-focus-ring);
+    outline-offset: var(--ichabod-focus-offset);
   }
 
   /* Disabled */
@@ -66,7 +66,7 @@ export default css`
     width: 62.5%;
     height: round(var(--line-width), 1px);
     transform-origin: center;
-    border-radius: var(--quiet-border-radius-pill);
+    border-radius: var(--ichabod-border-radius-pill);
     background-color: currentColor;
     transition: all var(--line-transition-duration) var(--line-transition-easing);
   }
@@ -168,7 +168,7 @@ export default css`
     width: 62.5%;
     height: round(var(--line-width), 1px);
     transform: translate(-50%, -50%) rotate(45deg); /* Maintain centering with rotation */
-    border-radius: var(--quiet-border-radius-pill);
+    border-radius: var(--ichabod-border-radius-pill);
   }
 
   :host(:state(expanded)) .dots.vertical-dots .middle {
@@ -181,7 +181,7 @@ export default css`
     width: 62.5%;
     height: round(var(--line-width), 1px);
     transform: translate(-50%, 50%) rotate(-45deg); /* Maintain centering with rotation */
-    border-radius: var(--quiet-border-radius-pill);
+    border-radius: var(--ichabod-border-radius-pill);
   }
 
   /* Horizontal dots symbol (3 dots arranged horizontally) */
@@ -230,7 +230,7 @@ export default css`
     width: 62.5%;
     height: round(var(--line-width), 1px);
     transform: translate(-50%, -50%) rotate(45deg); /* Maintain centering with rotation */
-    border-radius: var(--quiet-border-radius-pill);
+    border-radius: var(--ichabod-border-radius-pill);
   }
 
   :host(:state(expanded)) .dots.horizontal-dots .middle {
@@ -244,6 +244,6 @@ export default css`
     width: 62.5%;
     height: round(var(--line-width), 1px);
     transform: translate(50%, -50%) rotate(-45deg); /* Maintain centering with rotation */
-    border-radius: var(--quiet-border-radius-pill);
+    border-radius: var(--ichabod-border-radius-pill);
   }
 `;

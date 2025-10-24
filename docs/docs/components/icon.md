@@ -3,13 +3,13 @@ title: Icon
 layout: component
 ---
 
-Quiet includes thousands of beautifully designed SVG icons from the popular [Tabler Icons](https://tabler.io/icons) library. In addition, it's flexible enough that you can [replace](#changing-the-default-icon-library) or [supplement](#registering-icon-libraries) the default icon set.
+Ichabod includes thousands of beautifully designed SVG icons from the popular [Tabler Icons](https://tabler.io/icons) library. In addition, it's flexible enough that you can [replace](#changing-the-default-icon-library) or [supplement](#registering-icon-libraries) the default icon set.
 
 ```html {.example}
 <div style="font-size: 1.5rem;">
-  <quiet-icon name="pencil"></quiet-icon>
-  <quiet-icon name="settings"></quiet-icon>
-  <quiet-icon name="trash"></quiet-icon>  
+  <ichabod-icon name="pencil"></ichabod-icon>
+  <ichabod-icon name="settings"></ichabod-icon>
+  <ichabod-icon name="trash"></ichabod-icon>  
 </div>
 ```
 
@@ -21,23 +21,23 @@ A common pitfall of this component is not [setting the library's path](/docs/#se
 
 ### Built-in icons
 
-Quiet includes the popular [Tabler Icons](https://tabler.io/icons) library out of the box. Use the `name` attribute to specify which icon should be drawn.
+Ichabod includes the popular [Tabler Icons](https://tabler.io/icons) library out of the box. Use the `name` attribute to specify which icon should be drawn.
 
 ```html {.example}
 <div style="font-size: 1.5rem;">
-  <quiet-icon name="home"></quiet-icon>
-  <quiet-icon name="bug"></quiet-icon>
-  <quiet-icon name="bell"></quiet-icon>
-  <quiet-icon name="microphone"></quiet-icon>
-  <quiet-icon name="message"></quiet-icon>
+  <ichabod-icon name="home"></ichabod-icon>
+  <ichabod-icon name="bug"></ichabod-icon>
+  <ichabod-icon name="bell"></ichabod-icon>
+  <ichabod-icon name="microphone"></ichabod-icon>
+  <ichabod-icon name="message"></ichabod-icon>
 </div>
 ```
 
 <p>
-  <quiet-button href="/docs/icon-search">
+  <ichabod-button href="/docs/icon-search">
     Search for icons
-    <quiet-icon slot="end" name="chevron-right"></quiet-icon>
-  </quiet-button>
+    <ichabod-icon slot="end" name="chevron-right"></ichabod-icon>
+  </ichabod-button>
 </p>
 
 ### Setting the icon family
@@ -46,17 +46,17 @@ Some libraries have more than one family of icons to group them into different s
 
 ```html {.example}
 <div style="font-size: 1.5rem;">
-  <quiet-icon family="outline" name="ghost"></quiet-icon>
-  <quiet-icon family="outline" name="star"></quiet-icon>
-  <quiet-icon family="outline" name="balloon"></quiet-icon>
-  <quiet-icon family="outline" name="heart"></quiet-icon>
+  <ichabod-icon family="outline" name="ghost"></ichabod-icon>
+  <ichabod-icon family="outline" name="star"></ichabod-icon>
+  <ichabod-icon family="outline" name="balloon"></ichabod-icon>
+  <ichabod-icon family="outline" name="heart"></ichabod-icon>
 
   <br>
 
-  <quiet-icon family="filled" name="ghost"></quiet-icon>
-  <quiet-icon family="filled" name="star"></quiet-icon>
-  <quiet-icon family="filled" name="balloon"></quiet-icon>
-  <quiet-icon family="filled" name="heart"></quiet-icon>
+  <ichabod-icon family="filled" name="ghost"></ichabod-icon>
+  <ichabod-icon family="filled" name="star"></ichabod-icon>
+  <ichabod-icon family="filled" name="balloon"></ichabod-icon>
+  <ichabod-icon family="filled" name="heart"></ichabod-icon>
 </div>
 ```
 
@@ -66,9 +66,9 @@ By default, icons are considered presentational elements. However, you can add t
 
 ```html {.example}
 <div style="font-size: 1.5rem;">
-  <quiet-icon label="Edit" name="pencil"></quiet-icon>
-  <quiet-icon label="Settings" name="settings"></quiet-icon>
-  <quiet-icon label="Delete" name="trash"></quiet-icon>  
+  <ichabod-icon label="Edit" name="pencil"></ichabod-icon>
+  <ichabod-icon label="Settings" name="settings"></ichabod-icon>
+  <ichabod-icon label="Delete" name="trash"></ichabod-icon>  
 </div>
 ```
 
@@ -77,9 +77,9 @@ By default, icons are considered presentational elements. However, you can add t
 Icons are sized relative to the current font size. This allows you to place them into many contexts without having to explicitly size them. To change the size, set the `font-size` property on the icon or an ancestor element.
 
 ```html {.example}
-<quiet-icon name="thumb-up" style="font-size: 1.5em;"></quiet-icon>
-<quiet-icon name="thumb-up" style="font-size: 2em;"></quiet-icon>
-<quiet-icon name="thumb-up" style="font-size: 2.5em;"></quiet-icon>
+<ichabod-icon name="thumb-up" style="font-size: 1.5em;"></ichabod-icon>
+<ichabod-icon name="thumb-up" style="font-size: 2em;"></ichabod-icon>
+<ichabod-icon name="thumb-up" style="font-size: 2.5em;"></ichabod-icon>
 ```
 
 ### Flipping icons
@@ -88,10 +88,10 @@ Icons can be flipped horizontally or vertically using the `flip-x` and `flip-y` 
 
 ```html {.example}
 <div style="font-size: 2rem;">
-  <quiet-icon name="horse-toy"></quiet-icon>
-  <quiet-icon name="horse-toy" flip-x></quiet-icon>
-  <quiet-icon name="horse-toy" flip-y></quiet-icon>
-  <quiet-icon name="horse-toy" flip-x flip-y></quiet-icon>
+  <ichabod-icon name="horse-toy"></ichabod-icon>
+  <ichabod-icon name="horse-toy" flip-x></ichabod-icon>
+  <ichabod-icon name="horse-toy" flip-y></ichabod-icon>
+  <ichabod-icon name="horse-toy" flip-x flip-y></ichabod-icon>
 </div>
 ```
 
@@ -101,13 +101,13 @@ Icons can be rotated to any angle using the `rotate` attribute. The value repres
 
 ```html {.example}
 <div style="font-size: 2rem;">
-  <quiet-icon name="horse-toy"></quiet-icon>
-  <quiet-icon name="horse-toy" rotate="45"></quiet-icon>
-  <quiet-icon name="horse-toy" rotate="90"></quiet-icon>
-  <quiet-icon name="horse-toy" rotate="135"></quiet-icon>
-  <quiet-icon name="horse-toy" rotate="225"></quiet-icon>
-  <quiet-icon name="horse-toy" rotate="270"></quiet-icon>
-  <quiet-icon name="horse-toy" rotate="315"></quiet-icon>
+  <ichabod-icon name="horse-toy"></ichabod-icon>
+  <ichabod-icon name="horse-toy" rotate="45"></ichabod-icon>
+  <ichabod-icon name="horse-toy" rotate="90"></ichabod-icon>
+  <ichabod-icon name="horse-toy" rotate="135"></ichabod-icon>
+  <ichabod-icon name="horse-toy" rotate="225"></ichabod-icon>
+  <ichabod-icon name="horse-toy" rotate="270"></ichabod-icon>
+  <ichabod-icon name="horse-toy" rotate="315"></ichabod-icon>
 </div>
 ```
 
@@ -117,9 +117,9 @@ You can change the thickness of the default icon library's icons by setting the 
 
 ```html {.example}
 <div style="font-size: 1.5rem;">
-  <quiet-icon name="cat" style="stroke-width: 1px;"></quiet-icon>
-  <quiet-icon name="cat" style="stroke-width: 1.5px;"></quiet-icon>
-  <quiet-icon name="cat" style="stroke-width: 2px;"></quiet-icon>
+  <ichabod-icon name="cat" style="stroke-width: 1px;"></ichabod-icon>
+  <ichabod-icon name="cat" style="stroke-width: 1.5px;"></ichabod-icon>
+  <ichabod-icon name="cat" style="stroke-width: 2px;"></ichabod-icon>
 </div>
 ```
 
@@ -133,9 +133,9 @@ Icons inherit the current text color. To change it, set the `color` property on 
 
 ```html {.example}
 <div style="font-size: 1.5rem;">
-  <quiet-icon name="gift" style="color: royalblue;"></quiet-icon>
-  <quiet-icon name="gift" style="color: deeppink;"></quiet-icon>
-  <quiet-icon name="gift" style="color: forestgreen;"></quiet-icon>
+  <ichabod-icon name="gift" style="color: royalblue;"></ichabod-icon>
+  <ichabod-icon name="gift" style="color: deeppink;"></ichabod-icon>
+  <ichabod-icon name="gift" style="color: forestgreen;"></ichabod-icon>
 </div>
 ```
 
@@ -145,7 +145,7 @@ You can register additional icon libraries using the `registerIconLibrary()` fun
 
 ```html
 <script type="module">
-  import { registerIconLibrary } from '/dist/quiet.js';
+  import { registerIconLibrary } from '/dist/ichabod.js';
 
   // This registers a new icon library called "my-icons"
   registerIconLibrary('my-icons', {
@@ -153,7 +153,7 @@ You can register additional icon libraries using the `registerIconLibrary()` fun
     // The resolve function is required. It must be a callback that 
     // accepts two string arguments: the name of the icon and an 
     // optional icon family (e.g. solid, outline). These values are 
-    // passed through from: <quiet-icon name="..." family="...">
+    // passed through from: <ichabod-icon name="..." family="...">
     //
     // The resolver must return a URL of an SVG located at a 
     // CORS-enabled endpoint. You can also return SVG data URIs.
@@ -182,17 +182,17 @@ It's fine to add icons to the page before registering an icon library. They just
 You can unregister icon libraries using the `unregisterIconLibrary()` function. However, this will cause existing icons that reference the library to disappear. Unregistering can be useful when you no longer need to display icons from a specific library.
 
 ```js
-import { unregisterIconLibrary } from '/dist/quiet.js';
+import { unregisterIconLibrary } from '/dist/ichabod.js';
 
 unregisterIconLibrary('my-icons');
 ```
 
 ### Changing the default icon library
 
-To change the default icon library, override it by registering a new one called `default`. This will let you skip setting `<quiet-icon library="...">` on every single icon. This is only recommended if you want to completely replace the default icon library.
+To change the default icon library, override it by registering a new one called `default`. This will let you skip setting `<ichabod-icon library="...">` on every single icon. This is only recommended if you want to completely replace the default icon library.
 
 ```js
-import { registerIconLibrary } from '/dist/quiet.js';
+import { registerIconLibrary } from '/dist/ichabod.js';
 
 registerIconLibrary('default', {
   // ...
@@ -201,12 +201,12 @@ registerIconLibrary('default', {
 
 ### Changing the system icon library
 
-Quiet also has a system icon library that provides a small number of icons for internal use. These icons are served as base64-encoded data URIs, which allows them to load instantly and not require the [library path](/docs/#setting-the-library-path) to be set.
+Ichabod also has a system icon library that provides a small number of icons for internal use. These icons are served as base64-encoded data URIs, which allows them to load instantly and not require the [library path](/docs/#setting-the-library-path) to be set.
 
 Changing the system library isn't recommended, but it is possible. To change the system icon library, override it by registering a new one called `system`.
 
 ```js
-import { registerIconLibrary } from '/dist/quiet.js';
+import { registerIconLibrary } from '/dist/ichabod.js';
 
 registerIconLibrary('system', {
   // ...
@@ -223,7 +223,7 @@ This example demonstrates how to load the [Bootstrap Icons](https://icons.getboo
 
 ```html {.example}
 <script type="module">
-  import { registerIconLibrary } from '/dist/quiet.js';
+  import { registerIconLibrary } from '/dist/ichabod.js';
 
   registerIconLibrary('bootstrap', {
     resolve: (name, family) => {
@@ -234,19 +234,19 @@ This example demonstrates how to load the [Bootstrap Icons](https://icons.getboo
 </script>
 
 <div style="font-size: 1.5em;">
-  <quiet-icon library="bootstrap" name="house"></quiet-icon>
-  <quiet-icon library="bootstrap" name="bug"></quiet-icon>
-  <quiet-icon library="bootstrap" name="bell"></quiet-icon>
-  <quiet-icon library="bootstrap" name="mic"></quiet-icon>
-  <quiet-icon library="bootstrap" name="chat"></quiet-icon>
+  <ichabod-icon library="bootstrap" name="house"></ichabod-icon>
+  <ichabod-icon library="bootstrap" name="bug"></ichabod-icon>
+  <ichabod-icon library="bootstrap" name="bell"></ichabod-icon>
+  <ichabod-icon library="bootstrap" name="mic"></ichabod-icon>
+  <ichabod-icon library="bootstrap" name="chat"></ichabod-icon>
 
   <br>
 
-  <quiet-icon library="bootstrap" family="filled" name="house"></quiet-icon>
-  <quiet-icon library="bootstrap" family="filled" name="bug"></quiet-icon>
-  <quiet-icon library="bootstrap" family="filled" name="bell"></quiet-icon>
-  <quiet-icon library="bootstrap" family="filled" name="mic"></quiet-icon>
-  <quiet-icon library="bootstrap" family="filled" name="chat"></quiet-icon>
+  <ichabod-icon library="bootstrap" family="filled" name="house"></ichabod-icon>
+  <ichabod-icon library="bootstrap" family="filled" name="bug"></ichabod-icon>
+  <ichabod-icon library="bootstrap" family="filled" name="bell"></ichabod-icon>
+  <ichabod-icon library="bootstrap" family="filled" name="mic"></ichabod-icon>
+  <ichabod-icon library="bootstrap" family="filled" name="chat"></ichabod-icon>
 </div>
 ```
 
@@ -256,7 +256,7 @@ This example demonstrates how to load the [Boxicons](https://boxicons.com/) libr
 
 ```html {.example}
 <script type="module">
-  import { registerIconLibrary } from '/dist/quiet.js';
+  import { registerIconLibrary } from '/dist/ichabod.js';
 
   registerIconLibrary('boxicons', {
     resolve: (name, family = 'regular') => {
@@ -276,19 +276,19 @@ This example demonstrates how to load the [Boxicons](https://boxicons.com/) libr
 </script>
 
 <div style="font-size: 1.5em;">
-  <quiet-icon library="boxicons" name="home"></quiet-icon>
-  <quiet-icon library="boxicons" name="bug"></quiet-icon>
-  <quiet-icon library="boxicons" name="bell"></quiet-icon>
-  <quiet-icon library="boxicons" name="microphone"></quiet-icon>
-  <quiet-icon library="boxicons" name="chat"></quiet-icon>
+  <ichabod-icon library="boxicons" name="home"></ichabod-icon>
+  <ichabod-icon library="boxicons" name="bug"></ichabod-icon>
+  <ichabod-icon library="boxicons" name="bell"></ichabod-icon>
+  <ichabod-icon library="boxicons" name="microphone"></ichabod-icon>
+  <ichabod-icon library="boxicons" name="chat"></ichabod-icon>
 
   <br>
 
-  <quiet-icon library="boxicons" family="solid" name="home"></quiet-icon>
-  <quiet-icon library="boxicons" family="solid" name="bug"></quiet-icon>
-  <quiet-icon library="boxicons" family="solid" name="bell"></quiet-icon>
-  <quiet-icon library="boxicons" family="solid" name="microphone"></quiet-icon>
-  <quiet-icon library="boxicons" family="solid" name="chat"></quiet-icon>
+  <ichabod-icon library="boxicons" family="solid" name="home"></ichabod-icon>
+  <ichabod-icon library="boxicons" family="solid" name="bug"></ichabod-icon>
+  <ichabod-icon library="boxicons" family="solid" name="bell"></ichabod-icon>
+  <ichabod-icon library="boxicons" family="solid" name="microphone"></ichabod-icon>
+  <ichabod-icon library="boxicons" family="solid" name="chat"></ichabod-icon>
 </div>
 ```
 
@@ -298,7 +298,7 @@ This example demonstrates how to load the [Jam icons](https://jam-icons.com/) li
 
 ```html {.example}
 <script type="module">
-  import { registerIconLibrary } from '/dist/quiet.js';
+  import { registerIconLibrary } from '/dist/ichabod.js';
 
   registerIconLibrary('jam', {
     resolve: (name, family) => {
@@ -310,19 +310,19 @@ This example demonstrates how to load the [Jam icons](https://jam-icons.com/) li
 </script>
 
 <div style="font-size: 1.5em;">
-  <quiet-icon library="jam" name="home"></quiet-icon>
-  <quiet-icon library="jam" name="bug"></quiet-icon>
-  <quiet-icon library="jam" name="bell"></quiet-icon>
-  <quiet-icon library="jam" name="mic"></quiet-icon>
-  <quiet-icon library="jam" name="message-alt"></quiet-icon>
+  <ichabod-icon library="jam" name="home"></ichabod-icon>
+  <ichabod-icon library="jam" name="bug"></ichabod-icon>
+  <ichabod-icon library="jam" name="bell"></ichabod-icon>
+  <ichabod-icon library="jam" name="mic"></ichabod-icon>
+  <ichabod-icon library="jam" name="message-alt"></ichabod-icon>
 
   <br>
 
-  <quiet-icon library="jam" family="filled" name="home"></quiet-icon>
-  <quiet-icon library="jam" family="filled" name="bug"></quiet-icon>
-  <quiet-icon library="jam" family="filled" name="bell"></quiet-icon>
-  <quiet-icon library="jam" family="filled" name="mic"></quiet-icon>
-  <quiet-icon library="jam" family="filled" name="message-alt"></quiet-icon>
+  <ichabod-icon library="jam" family="filled" name="home"></ichabod-icon>
+  <ichabod-icon library="jam" family="filled" name="bug"></ichabod-icon>
+  <ichabod-icon library="jam" family="filled" name="bell"></ichabod-icon>
+  <ichabod-icon library="jam" family="filled" name="mic"></ichabod-icon>
+  <ichabod-icon library="jam" family="filled" name="message-alt"></ichabod-icon>
 </div>
 ```
 
@@ -332,7 +332,7 @@ This example demonstrates how to load the [Lucide](https://lucide.dev/icons/) li
 
 ```html {.example}
 <script type="module">
-  import { registerIconLibrary } from '/dist/quiet.js';
+  import { registerIconLibrary } from '/dist/ichabod.js';
 
   registerIconLibrary('lucide', {
     resolve: name => `https://cdn.jsdelivr.net/npm/lucide-static@0.344.0/icons/${name}.svg`
@@ -340,11 +340,11 @@ This example demonstrates how to load the [Lucide](https://lucide.dev/icons/) li
 </script>
 
 <div style="font-size: 1.5em;">
-  <quiet-icon library="lucide" name="home"></quiet-icon>
-  <quiet-icon library="lucide" name="bug"></quiet-icon>
-  <quiet-icon library="lucide" name="bell"></quiet-icon>
-  <quiet-icon library="lucide" name="mic"></quiet-icon>
-  <quiet-icon library="lucide" name="message-circle"></quiet-icon>
+  <ichabod-icon library="lucide" name="home"></ichabod-icon>
+  <ichabod-icon library="lucide" name="bug"></ichabod-icon>
+  <ichabod-icon library="lucide" name="bell"></ichabod-icon>
+  <ichabod-icon library="lucide" name="mic"></ichabod-icon>
+  <ichabod-icon library="lucide" name="message-circle"></ichabod-icon>
 </div>
 ```
 
@@ -354,7 +354,7 @@ This example demonstrates how to load the [Myna UI icons](https://mynaui.com/ico
 
 ```html {.example}
 <script type="module">
-  import { registerIconLibrary } from '/dist/quiet.js';
+  import { registerIconLibrary } from '/dist/ichabod.js';
 
   registerIconLibrary('myna', {
     resolve: (name, family) => {
@@ -365,18 +365,18 @@ This example demonstrates how to load the [Myna UI icons](https://mynaui.com/ico
 </script>
 
 <div style="font-size: 1.5em;">
-  <quiet-icon library="myna" name="home"></quiet-icon>
-  <quiet-icon library="myna" name="daze-ghost"></quiet-icon>
-  <quiet-icon library="myna" name="bell"></quiet-icon>
-  <quiet-icon library="myna" name="microphone"></quiet-icon>
-  <quiet-icon library="myna" name="message"></quiet-icon>
+  <ichabod-icon library="myna" name="home"></ichabod-icon>
+  <ichabod-icon library="myna" name="daze-ghost"></ichabod-icon>
+  <ichabod-icon library="myna" name="bell"></ichabod-icon>
+  <ichabod-icon library="myna" name="microphone"></ichabod-icon>
+  <ichabod-icon library="myna" name="message"></ichabod-icon>
 
   <br>
 
-  <quiet-icon library="myna" name="home" family="solid"></quiet-icon>
-  <quiet-icon library="myna" name="daze-ghost" family="solid"></quiet-icon>
-  <quiet-icon library="myna" name="bell" family="solid"></quiet-icon>
-  <quiet-icon library="myna" name="microphone" family="solid"></quiet-icon>
-  <quiet-icon library="myna" name="message" family="solid"></quiet-icon>  
+  <ichabod-icon library="myna" name="home" family="solid"></ichabod-icon>
+  <ichabod-icon library="myna" name="daze-ghost" family="solid"></ichabod-icon>
+  <ichabod-icon library="myna" name="bell" family="solid"></ichabod-icon>
+  <ichabod-icon library="myna" name="microphone" family="solid"></ichabod-icon>
+  <ichabod-icon library="myna" name="message" family="solid"></ichabod-icon>  
 </div>
 ```

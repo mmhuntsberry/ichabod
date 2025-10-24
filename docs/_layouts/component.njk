@@ -1,7 +1,7 @@
 {% set hasSidebar = true %}
 {% set hasOutline = true %}
 {% set section = 'docs' %}
-{% set component = getComponent('quiet-' + page.fileSlug) %}
+{% set component = getComponent('ichabod-' + page.fileSlug) %}
 {% set description = component.summary %}
 
 {% extends '../_includes/base.njk' %}
@@ -13,8 +13,8 @@
     <code class="component-tag">&lt;{{ component.tagName }}&gt;</code>
     {% if component.status == 'experimental' %}[experimental]{% endif %}
     {% if component.status == 'stable' %}[stable]{% endif %}
-    <quiet-badge>since {{ component.since }}</quiet-badge>
-    {% if component.superclass.name == 'QuietFormControlElement' %}[form]{% endif %}
+    <ichabod-badge>since {{ component.since }}</ichabod-badge>
+    {% if component.superclass.name == 'IchabodFormControlElement' %}[form]{% endif %}
   </div>
   <p class="component-summary">
     {{ component.summary }}
@@ -28,12 +28,12 @@
 
 {% block afterContent %}
   {# Licensing & info #}
-  <quiet-mesh-gradient class="mesh-container">
+  <ichabod-mesh-gradient class="mesh-container">
     <ul class="features-grid" aria-label="Features" style="margin-block-end: 0;">
       <li>
         <a class="stretch" href="https://buy.polar.sh/polar_cl_mpasqxfW1U2foivCOYuS9Lux4uUk459jIywEA27Z3gm" data-no-external>
-          <img class="quiet-if-light" src="/assets/images/symbol-light.svg" alt="Quiet logo">
-          <img class="quiet-if-dark" src="/assets/images/symbol-dark.svg" alt="Quiet logo">
+          <img class="ichabod-if-light" src="/assets/images/symbol-light.svg" alt="Ichabod logo">
+          <img class="ichabod-if-dark" src="/assets/images/symbol-dark.svg" alt="Ichabod logo">
           <br>
           <strong>Become an Insider</strong><br>
           <small>Support, priority bug fixes, and more</small>
@@ -54,16 +54,16 @@
         </a>
       </li>
       <li>
-        <a class="stretch" href="https://github.com/quietui/quiet/stargazers" target="_blank" data-no-external>
-          <img class="quiet-if-light" src="/assets/images/github-logo-light.svg" alt="GitHub logo">
-          <img class="quiet-if-dark" src="/assets/images/github-logo-dark.svg" alt="GitHub logo">
+        <a class="stretch" href="https://github.com/ichabodui/ichabod/stargazers" target="_blank" data-no-external>
+          <img class="ichabod-if-light" src="/assets/images/github-logo-light.svg" alt="GitHub logo">
+          <img class="ichabod-if-dark" src="/assets/images/github-logo-dark.svg" alt="GitHub logo">
           <br>
           <strong>Star on GitHub</strong><br>
           <small>Free and makes the cats happy</small>
         </a>
       </li>
     </ul>
-  </quiet-mesh-gradient>
+  </ichabod-mesh-gradient>
 
   {# Component API #}
   <h2>API</h2>
@@ -74,22 +74,22 @@
     The <a href="/docs/#autoloading">autoloader</a> is the recommended way to import components but, if you prefer to do
     it manually, the following code snippets will be helpful.
   </p>
-  <quiet-tab-list class="import-tabs" label="How would you like to import this component?">
-    <quiet-tab panel="cdn">CDN</quiet-tab>
-    <quiet-tab panel="npm">npm</quiet-tab>
-    <quiet-tab-panel name="cdn">
+  <ichabod-tab-list class="import-tabs" label="How would you like to import this component?">
+    <ichabod-tab panel="cdn">CDN</ichabod-tab>
+    <ichabod-tab panel="npm">npm</ichabod-tab>
+    <ichabod-tab-panel name="cdn">
       <p>
         To manually import <code>&lt;{{ component.tagName }}&gt;</code> from the CDN, use the following code.
       </p>
       <pre><code class="language-js">import '{% cdnUrl component.path %}';</code></pre>
-    </quiet-tab-panel>
-    <quiet-tab-panel name="npm">
+    </ichabod-tab-panel>
+    <ichabod-tab-panel name="npm">
       <p>
         To manually import <code>&lt;{{ component.tagName }}&gt;</code> from npm, use the following code.
       </p>
-      <pre><code class="language-js">import '@quietui/quiet/{{ component.path | stripDistPrefix }}';</code></pre>
-    </quiet-tab-panel>
-  </quiet-tab-list>
+      <pre><code class="language-js">import '@ichabodui/ichabod/{{ component.path | stripDistPrefix }}';</code></pre>
+    </ichabod-tab-panel>
+  </ichabod-tab-list>
 
   {# Slots #}
   {% if component.slots.length %}
@@ -98,7 +98,7 @@
       {{ title }} supports the following slots.
       <a href="/docs/using-components/#slots">Learn more about using slots</a>
     </p>
-    <quiet-scroller>
+    <ichabod-scroller>
       <table class="component-table">
         <thead>
           <tr>
@@ -121,7 +121,7 @@
           {% endfor %}
         </tbody>
       </table>
-    </quiet-scroller>
+    </ichabod-scroller>
   {% endif %}
 
   {# Properties #}
@@ -133,7 +133,7 @@
       property.
       <a href="/docs/using-components/#attributes-and-properties">Learn more about attributes and properties</a>
     </p>
-    <quiet-scroller>
+    <ichabod-scroller>
       <table class="component-table">
         <thead>
           <tr>
@@ -160,9 +160,9 @@
               </td>
               <td class="table-reflects">
                 {% if prop.reflects %}
-                  <quiet-icon name="check"></quiet-icon>
+                  <ichabod-icon name="check"></ichabod-icon>
                 {% else %}
-                  <quiet-icon name="x"></quiet-icon>
+                  <ichabod-icon name="x"></ichabod-icon>
                 {% endif %}
               </td>
               <td class="table-type">
@@ -179,7 +179,7 @@
           {% endfor %}
         </tbody>
       </table>
-    </quiet-scroller>
+    </ichabod-scroller>
   {% endif %}
 
   {# Methods #}
@@ -189,7 +189,7 @@
       {{ title }} supports the following methods. You can obtain a reference to the element and call them like
       functions in JavaScript. <a href="/docs/using-components/#methods">Learn more about methods</a>
     </p>
-    <quiet-scroller>
+    <ichabod-scroller>
       <table class="component-table">
         <thead>
           <tr>
@@ -215,8 +215,8 @@
             </tr>
           {% endfor %}
 
-          {# Show shared form control methods that come from QuietFormControlElement #}
-          {% if component.superclass.name == 'QuietFormControlElement' %}
+          {# Show shared form control methods that come from IchabodFormControlElement #}
+          {% if component.superclass.name == 'IchabodFormControlElement' %}
             <tr>
               <td class="table-name"><code>checkValidity()</code></td>
               <td class="table-description">
@@ -252,7 +252,7 @@
           {% endif %}
         </tbody>
       </table>
-    </quiet-scroller>
+    </ichabod-scroller>
   {% endif %}
 
   {# Events #}
@@ -262,7 +262,7 @@
       {{ title }} dispatches the following custom events. You can listen to them the same way was native events.
       <a href="/docs/using-components/#events">Learn more about custom events</a>
     </p>
-    <quiet-scroller>
+    <ichabod-scroller>
       <table class="component-table">
         <thead>
           <tr>
@@ -279,7 +279,7 @@
           {% endfor %}
         </tbody>
       </table>
-    </quiet-scroller>
+    </ichabod-scroller>
   {% endif %}
 
   {# Custom Properties #}
@@ -289,7 +289,7 @@
       {{ title }} supports the following CSS custom properties. You can style them like any other CSS property.
       <a href="/docs/using-components/#css-custom-properties">Learn more about CSS custom properties</a>
     </p>
-    <quiet-scroller>
+    <ichabod-scroller>
       <table class="component-table">
         <thead>
           <tr>
@@ -312,7 +312,7 @@
           {% endfor %}
         </tbody>
       </table>
-    </quiet-scroller>
+    </ichabod-scroller>
   {% endif %}
 
   {# CSS Parts #}
@@ -322,7 +322,7 @@
       {{ title }} exposes internal elements that can be styled with CSS using the selectors shown below.
       <a href="/docs/using-components/#css-parts">Learn more about CSS parts</a>
     </p>
-    <quiet-scroller>
+    <ichabod-scroller>
       <table class="component-table">
         <thead>
           <tr>
@@ -337,18 +337,18 @@
               <td class="table-name"><code>{{ cssPart.name }}</code></td>
               <td class="table-description">{{ cssPart.description | inlineMarkdown | safe }}</td>
               <td class="table-selector">
-                <quiet-copy data="{{component.tagName}}::part({{ cssPart.name }})">
-                  <quiet-button size="sm" class="unstyled">
+                <ichabod-copy data="{{component.tagName}}::part({{ cssPart.name }})">
+                  <ichabod-button size="sm" class="unstyled">
                     <code>::part({{ cssPart.name }})</code>
-                    <quiet-icon name="copy"></quiet-icon>
-                  </quiet-button>
-                </quiet-copy>
+                    <ichabod-icon name="copy"></ichabod-icon>
+                  </ichabod-button>
+                </ichabod-copy>
               </td>
             </tr>
           {% endfor %}
         </tbody>
       </table>
-    </quiet-scroller>
+    </ichabod-scroller>
   {% endif %}
 
   {# Custom States #}
@@ -358,7 +358,7 @@
       {{ title }} has the following custom states. You can target them with CSS using the selectors shown below.
       <a href="/docs/using-components/#custom-states">Learn more about custom states</a>
     </p>
-    <quiet-scroller>
+    <ichabod-scroller>
       <table class="component-table">
         <thead>
           <tr>
@@ -373,18 +373,18 @@
               <td class="table-name"><code>{{ state.name }}</code></td>
               <td class="table-description">{{ state.description | inlineMarkdown | safe }}</td>
               <td class="table-selector">
-                <quiet-copy data="{{component.tagName}}:state({{ state.name }})">
-                  <quiet-button size="sm" class="unstyled">
+                <ichabod-copy data="{{component.tagName}}:state({{ state.name }})">
+                  <ichabod-button size="sm" class="unstyled">
                     <code>:state({{ state.name }})</code>
-                    <quiet-icon name="copy"></quiet-icon>
-                  </quiet-button>
-                </quiet-copy>
+                    <ichabod-icon name="copy"></ichabod-icon>
+                  </ichabod-button>
+                </ichabod-copy>
               </td>
             </tr>
           {% endfor %}
         </tbody>
       </table>
-    </quiet-scroller>
+    </ichabod-scroller>
   {% endif %}
 
   {# Dependencies #}
@@ -395,7 +395,7 @@
     </p>
     <ul class="dependency-list">
       {% for dependency in component.dependencies %}
-        <li><a href="/docs/components/{{ dependency | stripQuietPrefix }}"><code>&lt;{{ dependency }}&gt;</code></a></li>
+        <li><a href="/docs/components/{{ dependency | stripIchabodPrefix }}"><code>&lt;{{ dependency }}&gt;</code></a></li>
       {% endfor %}
     </ul>
   {% endif %}

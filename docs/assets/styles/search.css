@@ -5,8 +5,8 @@
     margin: 10rem auto;
     padding: 0;
     overflow: hidden;
-    border-radius: var(--quiet-border-radius-xl);
-    background-color: var(--quiet-paper-color);
+    border-radius: var(--ichabod-border-radius-xl);
+    background-color: var(--ichabod-paper-color);
   }
 
   &::part(body) {
@@ -41,12 +41,12 @@
   flex: 0 0 auto;
   align-items: middle;
   /* Fixes an iOS Safari 16.4 bug that draws the parent element's border radius incorrectly when showing/hiding results */
-  border-radius: var(--quiet-border-radius-xl);
+  border-radius: var(--ichabod-border-radius-xl);
 }
 
 #site-search.has-results header {
-  border-start-start-radius: var(--quiet-border-radius-xl);
-  border-start-end-radius: var(--quiet-border-radius-xl);
+  border-start-start-radius: var(--ichabod-border-radius-xl);
+  border-start-end-radius: var(--ichabod-border-radius-xl);
   border-end-start-radius: 0;
   border-end-end-radius: 0;
 }
@@ -81,32 +81,32 @@
   }
 
   a:focus-visible {
-    outline: var(--quiet-focus-ring);
+    outline: var(--ichabod-focus-ring);
     outline-offset: -2px;
   }
 
   @media (hover: hover) {
     li a:hover,
     li a:hover small {
-      background-color: var(--quiet-neutral-fill-softer);
+      background-color: var(--ichabod-neutral-fill-softer);
     }
   }
 
   li[data-selected='true'] a,
   li[data-selected='true'] a * {
     outline: none;
-    background-color: var(--quiet-primary-fill-mid);
-    color: var(--quiet-primary-text-on-mid);
+    background-color: var(--ichabod-primary-fill-mid);
+    color: var(--ichabod-primary-text-on-mid);
   }
 
   h3 {
     margin: 0;
-    font-weight: var(--quiet-font-weight-semibold);
+    font-weight: var(--ichabod-font-weight-semibold);
   }
 
   small {
     display: block;
-    color: var(--quiet-text-muted);
+    color: var(--ichabod-text-muted);
   }
 }
 
@@ -124,8 +124,8 @@
     display: flex;
     flex: 0 0 auto;
 
-    quiet-icon {
-      color: var(--quiet-neutral-fill-mid);
+    ichabod-icon {
+      color: var(--ichabod-neutral-fill-mid);
       font-size: 2rem;
     }
   }
@@ -145,18 +145,18 @@
   }
 
   .site-search-result-title {
-    color: var(--quiet-primary-text-colorful);
-    font-weight: var(--quiet-font-weight-semibold);
+    color: var(--ichabod-primary-text-colorful);
+    font-weight: var(--ichabod-font-weight-semibold);
     font-size: 1.25rem;
   }
 
   .site-search-result-description {
-    color: var(--quiet-text-body);
+    color: var(--ichabod-text-body);
     font-size: 0.875rem;
   }
 
   .site-search-result-url {
-    color: var(--quiet-text-muted);
+    color: var(--ichabod-text-muted);
     font-size: 0.875rem;
   }
 }
@@ -182,7 +182,7 @@
   gap: 2rem;
   border-bottom-right-radius: inherit;
   border-bottom-left-radius: inherit;
-  color: var(--quiet-text-muted);
+  color: var(--ichabod-text-muted);
 
   kbd {
     display: inline-flex;
@@ -194,7 +194,7 @@
       margin-inline-end: 0.25rem;
     }
 
-    > quiet-icon {
+    > ichabod-icon {
       font-size: 1.25em;
     }
   }

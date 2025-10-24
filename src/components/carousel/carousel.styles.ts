@@ -6,8 +6,8 @@ export default css`
     --item-gap: 2em;
     --dot-size: 0.875em;
     --dot-gap: 0.5em;
-    --dot-color: var(--quiet-neutral-fill-soft);
-    --dot-active-color: var(--quiet-neutral-fill-loud);
+    --dot-color: var(--ichabod-neutral-fill-soft);
+    --dot-active-color: var(--ichabod-neutral-fill-loud);
 
     display: flex;
     position: relative;
@@ -29,14 +29,14 @@ export default css`
     -webkit-overflow-scrolling: touch;
     overflow-y: hidden;
     transform: translateZ(0);
-    border-radius: var(--quiet-border-radius-md);
+    border-radius: var(--ichabod-border-radius-md);
     background-color: transparent;
     scrollbar-width: none;
     will-change: scroll-position;
 
     &:focus-visible {
-      outline: var(--quiet-focus-ring);
-      outline-offset: var(--quiet-focus-offset);
+      outline: var(--ichabod-focus-ring);
+      outline-offset: var(--ichabod-focus-offset);
     }
   }
 
@@ -70,15 +70,15 @@ export default css`
     margin: 0;
     padding: 0;
     border: none;
-    border-radius: var(--quiet-border-radius-circle);
-    background: var(--quiet-neutral-fill-softer);
-    color: var(--quiet-neutral-text-on-soft);
+    border-radius: var(--ichabod-border-radius-circle);
+    background: var(--ichabod-neutral-fill-softer);
+    color: var(--ichabod-neutral-text-on-soft);
     font: inherit;
     cursor: pointer;
     transition: 100ms translate ease;
 
     &:active:not(:disabled) {
-      translate: 0 var(--quiet-button-active-offset);
+      translate: 0 var(--ichabod-button-active-offset);
     }
 
     &:disabled {
@@ -86,7 +86,7 @@ export default css`
       opacity: 0.5;
     }
 
-    quiet-icon {
+    ichabod-icon {
       font-size: 1.25em;
     }
   }
@@ -116,7 +116,7 @@ export default css`
     margin: 0;
     padding: 0;
     border: none;
-    border-radius: var(--quiet-border-radius-circle);
+    border-radius: var(--ichabod-border-radius-circle);
     background-color: var(--dot-color);
     font: inherit;
     cursor: pointer;
@@ -136,8 +136,8 @@ export default css`
 
   /* Focus states for dots */
   .pagination-dot:focus-visible {
-    outline: var(--quiet-focus-ring);
-    outline-offset: var(--quiet-focus-offset);
+    outline: var(--ichabod-focus-ring);
+    outline-offset: var(--ichabod-focus-offset);
     background-color: var(--dot-active-color);
   }
 

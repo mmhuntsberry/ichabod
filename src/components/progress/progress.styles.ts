@@ -2,9 +2,9 @@ import { css } from 'lit';
 
 export default css`
   :host {
-    --track-color: var(--quiet-neutral-fill-softer);
+    --track-color: var(--ichabod-neutral-fill-softer);
     --track-size: 1.5em;
-    --indicator-color: var(--quiet-primary-fill-mid);
+    --indicator-color: var(--ichabod-primary-fill-mid);
     --diameter: 10em;
 
     /* Private */
@@ -20,9 +20,9 @@ export default css`
     width: 100%;
     height: var(--track-size);
     overflow: hidden;
-    border-radius: var(--quiet-border-radius-pill);
+    border-radius: var(--ichabod-border-radius-pill);
     background-color: var(--track-color);
-    box-shadow: var(--quiet-inset-shadow-soft);
+    box-shadow: var(--ichabod-inset-shadow-soft);
     font-size: 0.875em;
   }
 
@@ -35,8 +35,8 @@ export default css`
     border-start-end-radius: 0;
     border-end-end-radius: 0;
     background-color: var(--indicator-color);
-    color: var(--quiet-primary-text-on-mid);
-    font-weight: var(--quiet-font-weight-semibold);
+    color: var(--ichabod-primary-text-on-mid);
+    font-weight: var(--ichabod-font-weight-semibold);
     transition: 0.3s width ease;
   }
 
@@ -240,7 +240,7 @@ export default css`
     width: var(--diameter);
     height: var(--diameter);
     padding: var(--track-size);
-    color: var(--quiet-primary-text-on-mid);
+    color: var(--ichabod-primary-text-on-mid);
   }
 
   @keyframes pie-indeterminate {

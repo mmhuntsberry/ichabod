@@ -5,8 +5,8 @@ import { hasValidationBug } from './webkit.js';
 
 let hasWarnedAboutValidationBug = false;
 
-/** The base class for all Quiet components */
-export class QuietElement extends LitElement {
+/** The base class for all Ichabod components */
+export class IchabodElement extends LitElement {
   static formAssociated = false;
   static shadowRootOptions: ShadowRootInit = {
     ...LitElement.shadowRootOptions,
@@ -45,13 +45,13 @@ export class QuietElement extends LitElement {
     // allows the form to submit at the expense of bypassing constraint validation. A bug fix landed in Safari TP and
     // was confirmed resolved in September 2025, but it may exist in other WebKit browsers as well.
     //
-    const constructor = this.constructor as typeof QuietElement;
+    const constructor = this.constructor as typeof IchabodElement;
     if (constructor.formAssociated && hasValidationBug()) {
       this.internals.setValidity = () => {};
       if (!hasWarnedAboutValidationBug) {
         hasWarnedAboutValidationBug = true;
         console.warn(
-          `This browser is affected by the following WebKit bug, so constraint validation is disabled for Quiet UI elements: ` +
+          `This browser is affected by the following WebKit bug, so constraint validation is disabled for Ichabod UI elements: ` +
             `https://bugs.webkit.org/show_bug.cgi?id=261432\n` +
             `Please upgrade your browser for a better form experience and to prevent this warning.`
         );
@@ -61,7 +61,7 @@ export class QuietElement extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
-    const constructor = this.constructor as typeof QuietElement;
+    const constructor = this.constructor as typeof IchabodElement;
 
     // If enabled, observe slots up front to prevent extra renders
     if (constructor.observeSlots) {
@@ -75,7 +75,7 @@ export class QuietElement extends LitElement {
 
     // Represent with a link to the docs for curious devs
     this.shadowRoot.prepend(
-      document.createComment(` Quiet UI · https://quietui.org/docs/components/${this.localName.replace('quiet-', '')} `)
+      document.createComment(` Ichabod UI · https://ichabodui.org/docs/components/${this.localName.replace('ichabod-', '')} `)
     );
   }
 
@@ -130,8 +130,8 @@ interface WhenSlottedOptions {
   force: boolean;
 }
 
-/** The base class for all Quiet form controls. */
-export abstract class QuietFormControlElement extends QuietElement {
+/** The base class for all Ichabod form controls. */
+export abstract class IchabodFormControlElement extends IchabodElement {
   static formAssociated = true;
 
   /**
@@ -142,7 +142,7 @@ export abstract class QuietFormControlElement extends QuietElement {
 
   /** For form-associated elements, this returns the current validity state of the control. */
   public get validity() {
-    const constructor = this.constructor as typeof QuietElement;
+    const constructor = this.constructor as typeof IchabodElement;
     return constructor.formAssociated ? this.internals.validity : undefined;
   }
 

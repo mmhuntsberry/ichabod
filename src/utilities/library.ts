@@ -8,36 +8,36 @@ export function setLibraryPath(path: string) {
 /**
  * Gets the library's assets path.
  *
- * The asset path is used to load assets such as icons and images. By default, Quiet will look for a script ending in
- * "quiet.js" and guess the asset path relative to the script's location. This "just works" for most users but, if
+ * The asset path is used to load assets such as icons and images. By default, Ichabod will look for a script ending in
+ * "ichabod.js" and guess the asset path relative to the script's location. This "just works" for most users but, if
  * you're bundling the library, you'll need to copy the `assets` folder into your app and point this to that location.
  *
- * The easiest way is to provide a `data-quiet` attribute on any element in the DOM.
+ * The easiest way is to provide a `data-ichabod` attribute on any element in the DOM.
  *
  * @example
  *
- *  <html data-quiet="/path/to/assets">
+ *  <html data-ichabod="/path/to/assets">
  *
  * @param subpath - An optional path to append to the base path.
  */
 export function getLibraryPath(subpath = '') {
   if (!libraryPath) {
-    const quietEl = document.querySelector('[data-quiet]');
+    const ichabodEl = document.querySelector('[data-ichabod]');
 
-    if (quietEl?.hasAttribute('data-quiet')) {
-      // Use data-quiet to get the root-relative URL
-      const rootRelativeUrl = new URL(quietEl.getAttribute('data-quiet') ?? '', window.location.href).pathname;
+    if (ichabodEl?.hasAttribute('data-ichabod')) {
+      // Use data-ichabod to get the root-relative URL
+      const rootRelativeUrl = new URL(ichabodEl.getAttribute('data-ichabod') ?? '', window.location.href).pathname;
       setLibraryPath(rootRelativeUrl);
     } else {
-      // Use the path to quiet.js or quiet.loader.js
+      // Use the path to ichabod.js or ichabod.loader.js
       const scripts = [...document.getElementsByTagName('script')] as HTMLScriptElement[];
-      const quietScript = scripts.find(script => {
+      const ichabodScript = scripts.find(script => {
         const src = script.src.split('?')[0];
-        return src.endsWith('quiet.js') || src.endsWith('quiet.loader.js');
+        return src.endsWith('ichabod.js') || src.endsWith('ichabod.loader.js');
       });
 
-      if (quietScript) {
-        const path = String(quietScript.getAttribute('src'));
+      if (ichabodScript) {
+        const path = String(ichabodScript.getAttribute('src'));
         setLibraryPath(path.split('/').slice(0, -1).join('/'));
       }
     }

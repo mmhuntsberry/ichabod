@@ -2,19 +2,19 @@ import type { CSSResultGroup } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './number.styles.js';
 
 /**
- * <quiet-number>
+ * <ichabod-number>
  *
  * @summary Outputs a formatted number with support for currency, percentages, and units.
- * @documentation https://quietui.org/docs/components/number
+ * @documentation https://ichabodui.org/docs/components/number
  * @status stable
  * @since 1.0
  */
-@customElement('quiet-number')
-export class QuietNumber extends QuietElement {
+@customElement('ichabod-number')
+export class IchabodNumber extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private localize = new Localize(this);
@@ -150,6 +150,6 @@ export class QuietNumber extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-number': QuietNumber;
+    'ichabod-number': IchabodNumber;
   }
 }

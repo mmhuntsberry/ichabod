@@ -37,7 +37,7 @@ export default css`
       justify-content: center;
       min-width: 0.5em;
       translate: 0 -0.0625em;
-      color: var(--quiet-text-muted);
+      color: var(--ichabod-text-muted);
     }
 
     /* Characters */
@@ -47,8 +47,8 @@ export default css`
       align-items: center;
       justify-content: center;
       aspect-ratio: 13 / 15;
-      border-radius: var(--quiet-border-radius-md);
-      color: var(--quiet-text-body);
+      border-radius: var(--ichabod-border-radius-md);
+      color: var(--ichabod-text-body);
     }
 
     /* Masked */
@@ -59,68 +59,68 @@ export default css`
         left: calc(50% - 0.125em);
         width: 0.25em;
         height: 0.25em;
-        border-radius: var(--quiet-border-radius-circle);
-        background-color: var(--quiet-text-body);
+        border-radius: var(--ichabod-border-radius-circle);
+        background-color: var(--ichabod-text-body);
         content: '';
       }
     }
 
     /* Sizes */
     &.xs {
-      font-size: calc(var(--quiet-form-control-font-size-xs) * 1.5);
+      font-size: calc(var(--ichabod-form-control-font-size-xs) * 1.5);
 
       .character {
-        height: calc(var(--quiet-form-control-height-xs) + var(--quiet-border-width) * 2);
+        height: calc(var(--ichabod-form-control-height-xs) + var(--ichabod-border-width) * 2);
       }
     }
 
     &.sm {
-      font-size: calc(var(--quiet-form-control-font-size-sm) * 1.5);
+      font-size: calc(var(--ichabod-form-control-font-size-sm) * 1.5);
 
       .character {
-        height: calc(var(--quiet-form-control-height-sm) + var(--quiet-border-width) * 2);
+        height: calc(var(--ichabod-form-control-height-sm) + var(--ichabod-border-width) * 2);
       }
     }
 
     &.md {
-      font-size: calc(var(--quiet-form-control-font-size-md) * 1.5);
+      font-size: calc(var(--ichabod-form-control-font-size-md) * 1.5);
 
       .character {
-        height: calc(var(--quiet-form-control-height-md) + var(--quiet-border-width) * 2);
+        height: calc(var(--ichabod-form-control-height-md) + var(--ichabod-border-width) * 2);
       }
     }
 
     &.lg {
-      font-size: calc(var(--quiet-form-control-font-size-lg) * 1.5);
+      font-size: calc(var(--ichabod-form-control-font-size-lg) * 1.5);
 
       .character {
-        height: calc(var(--quiet-form-control-height-lg) + var(--quiet-border-width) * 2);
+        height: calc(var(--ichabod-form-control-height-lg) + var(--ichabod-border-width) * 2);
       }
     }
 
     &.xl {
-      font-size: calc(var(--quiet-form-control-font-size-xl) * 1.5);
+      font-size: calc(var(--ichabod-form-control-font-size-xl) * 1.5);
 
       .character {
-        height: calc(var(--quiet-form-control-height-xl) + var(--quiet-border-width) * 2);
+        height: calc(var(--ichabod-form-control-height-xl) + var(--ichabod-border-width) * 2);
       }
     }
 
     /* Normal */
     &.normal .character {
-      border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-soft);
-      background-color: var(--quiet-paper-color);
+      border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-soft);
+      background-color: var(--ichabod-paper-color);
     }
 
     /* Filled */
     &.filled .character {
-      background-color: var(--quiet-neutral-fill-softer);
+      background-color: var(--ichabod-neutral-fill-softer);
     }
   }
 
   :host(:state(focused)) .character.current {
-    outline: var(--quiet-focus-ring);
-    outline-offset: calc(-1 * var(--quiet-border-width));
+    outline: var(--ichabod-focus-ring);
+    outline-offset: calc(-1 * var(--ichabod-border-width));
 
     &::after {
       position: absolute;

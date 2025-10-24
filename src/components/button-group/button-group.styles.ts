@@ -5,7 +5,7 @@ export default css`
     display: flex;
     position: relative;
     flex-wrap: wrap;
-    gap: min(var(--quiet-border-width), 0.125rem);
+    gap: min(var(--ichabod-border-width), 0.125rem);
     isolation: isolate;
   }
 

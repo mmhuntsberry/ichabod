@@ -1,20 +1,20 @@
 /** Emitted when an action has progressed. */
-export class QuietProgressEvent extends Event {
-  readonly detail: QuietProgressDetail;
+export class IchabodProgressEvent extends Event {
+  readonly detail: IchabodProgressDetail;
 
-  constructor(detail: QuietProgressDetail) {
-    super('quiet-progress', { bubbles: false, cancelable: false, composed: true });
+  constructor(detail: IchabodProgressDetail) {
+    super('ichabod-progress', { bubbles: false, cancelable: false, composed: true });
     this.detail = detail;
   }
 }
 
-interface QuietProgressDetail {
+interface IchabodProgressDetail {
   /* The percentage of completion from 0 to 1. */
   percent: number;
 }
 
 declare global {
   interface GlobalEventHandlersEventMap {
-    'quiet-progress': QuietProgressEvent;
+    'ichabod-progress': IchabodProgressEvent;
   }
 }

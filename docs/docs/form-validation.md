@@ -1,12 +1,12 @@
 ---
 title: Form validation
-description: Learn how to validate forms using Quiet's form controls.
+description: Learn how to validate forms using Ichabod's form controls.
 layout: docs
 ---
 
-Quiet form controls are [form-associated custom elements](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/attachInternals), meaning their values will submit just like native form controls when you give them a name.
+Ichabod form controls are [form-associated custom elements](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/attachInternals), meaning their values will submit just like native form controls when you give them a name.
 
-To align with the platform, validation is built on top of the [Constraint Validation API](https://developer.mozilla.org/en-US/docs/Web/HTML/Constraint_validation). This allows Quiet's form controls to work seamlessly with native form validation techniques. You can use most standard HTML validation attributes and access validation states and methods in the same way as native form controls.
+To align with the platform, validation is built on top of the [Constraint Validation API](https://developer.mozilla.org/en-US/docs/Web/HTML/Constraint_validation). This allows Ichabod's form controls to work seamlessly with native form validation techniques. You can use most standard HTML validation attributes and access validation states and methods in the same way as native form controls.
 
 ## Basic validation
 
@@ -14,13 +14,13 @@ The simplest way to validate a form control is with HTML validation attributes. 
 
 ```html {.example .no-buttons}
 <form action="about:blank" target="_blank">
-  <quiet-text-field
+  <ichabod-text-field
     name="username"
     label="Username"
     required
     style="margin-block-end: 1rem;"
-  ></quiet-text-field>
-  <quiet-button type="submit">Submit</quiet-button>
+  ></ichabod-text-field>
+  <ichabod-button type="submit">Submit</ichabod-button>
 </form>
 ```
 
@@ -42,22 +42,22 @@ While browsers provide default validation messages, you can customize them using
 ```html {.example .no-buttons}
 <form action="about:blank" target="_blank">
 
-  <quiet-text-field
+  <ichabod-text-field
     id="password"
     name="password"
     label="Password"
     required
     minlength="8"
     style="margin-block-end: 1rem;"
-  ></quiet-text-field>
+  ></ichabod-text-field>
 
-  <quiet-button type="submit">Submit</quiet-button>
+  <ichabod-button type="submit">Submit</ichabod-button>
 </form>
 
 <script type="module">
   const password = document.querySelector('#password');
 
-  await customElements.whenDefined('quiet-text-field');
+  await customElements.whenDefined('ichabod-text-field');
 
   password.setCustomValidity('The cats will not be happy until your password is at least 8 characters');
 </script>
@@ -72,13 +72,13 @@ Remember to clear the custom validity message by calling `setCustomValidity('')`
 Form controls have [various states](https://developer.mozilla.org/en-US/docs/Web/API/ValidityState) that reflect their validation status. You can use these states for styling or to provide feedback to users.
 
 ```html
-<quiet-text-field
+<ichabod-text-field
   id="email"
   name="email"
   label="Email"
   type="email"
   required
-></quiet-text-field>
+></ichabod-text-field>
 
 <script>
   const email = document.querySelector('#email');
@@ -98,35 +98,35 @@ Validation states are updated automatically as the user interacts with the form 
 
 ## Styling validation
 
-Quiet form controls expose custom states you can target with CSS. These states make it easy to style controls based on their current state.
+Ichabod form controls expose custom states you can target with CSS. These states make it easy to style controls based on their current state.
 
 ```html {.example .no-buttons}
 <form action="about:blank" target="_blank" id="example__styling">
-  <quiet-text-field
+  <ichabod-text-field
     name="email"
     label="Email"
     type="email"
     placeholder="Enter a value and blur the field"
     required
     id="example__styling"
-  ></quiet-text-field>
-  <quiet-button type="submit">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  ></ichabod-text-field>
+  <ichabod-button type="submit">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   #example__styling {
-    quiet-text-field:state(user-valid) {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-text-field:state(user-valid) {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-text-field:state(user-invalid) {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-text-field:state(user-invalid) {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-text-field {
+    ichabod-text-field {
       margin-block-end: 1rem;
     }
   }
@@ -156,28 +156,28 @@ The `user-valid` and `user-invalid` states are only applied after user interacti
 
 ## Validating entire forms
 
-To validate an entire form, you can use the form's `checkValidity()` method. This will trigger validation on all form controls within the form, including Quiet and native elements.
+To validate an entire form, you can use the form's `checkValidity()` method. This will trigger validation on all form controls within the form, including Ichabod and native elements.
 
 ```html {.example .no-buttons}
 <form action="about:blank" target="_blank" id="signup-form">
-  <quiet-text-field
+  <ichabod-text-field
     name="username"
     label="Username"
     required
     style="margin-block-end: 1rem;"
-  ></quiet-text-field>
+  ></ichabod-text-field>
 
-  <quiet-text-field
+  <ichabod-text-field
     name="email"
     label="Email"
     type="email"
     required
     style="margin-block-end: 1rem;"
-  ></quiet-text-field>
+  ></ichabod-text-field>
 
-  <quiet-button type="submit">
+  <ichabod-button type="submit">
     Sign up
-  </quiet-button>
+  </ichabod-button>
 </form>
 
 <script>

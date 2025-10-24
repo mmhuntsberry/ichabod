@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietCallout } from './callout.js';
+import type { IchabodCallout } from './callout.js';
 
-describe('<quiet-callout>', () => {
+describe('<ichabod-callout>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietCallout>(html` <quiet-callout>Click me</quiet-callout> `);
+    const el = await fixture<IchabodCallout>(html` <ichabod-callout>Click me</ichabod-callout> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

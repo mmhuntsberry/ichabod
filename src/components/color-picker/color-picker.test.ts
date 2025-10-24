@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietColorPicker } from './color-picker.js';
+import type { IchabodColorPicker } from './color-picker.js';
 
-describe('<quiet-color-picker>', () => {
+describe('<ichabod-color-picker>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietColorPicker>(html` <quiet-color-picker>Click me</quiet-color-picker> `);
+    const el = await fixture<IchabodColorPicker>(html` <ichabod-color-picker>Click me</ichabod-color-picker> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

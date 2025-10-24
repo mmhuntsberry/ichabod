@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietBreadcrumbItem } from './breadcrumb-item.js';
+import type { IchabodBreadcrumbItem } from './breadcrumb-item.js';
 
-describe('<quiet-breadcrumb-item>', () => {
+describe('<ichabod-breadcrumb-item>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietBreadcrumbItem>(html` <quiet-breadcrumb-item>Click me</quiet-breadcrumb-item> `);
+    const el = await fixture<IchabodBreadcrumbItem>(html` <ichabod-breadcrumb-item>Click me</ichabod-breadcrumb-item> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

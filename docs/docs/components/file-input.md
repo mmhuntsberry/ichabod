@@ -4,12 +4,12 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-file-input 
+<ichabod-file-input 
   name="files"
   label="Select a file" 
   description="Files must be 20MB or less"
   multiple
-></quiet-file-input>
+></ichabod-file-input>
 ```
 
 :::info
@@ -23,11 +23,11 @@ This component works like a [native file input](https://developer.mozilla.org/en
 You can use the `label` and `description` attributes to provide plain text labels and descriptions for the file input. If you want to provide HTML, use the `label` and `description` slots instead.
 
 ```html {.example}
-<quiet-file-input name="file" label="Select a file">
+<ichabod-file-input name="file" label="Select a file">
   <span slot="description">
     For more information, <a href="https://example.com/" target="_blank">visit our website</a>.
   </span>
-</quiet-file-input>
+</ichabod-file-input>
 ```
 
 ### Uploading with forms
@@ -42,9 +42,9 @@ When uploading a file from a form, you'll probably want to add [`method="post"`]
   action="about:blank" 
   target="_blank"
 >
-  <quiet-file-input name="files" label="Select a file"></quiet-file-input>
+  <ichabod-file-input name="files" label="Select a file"></ichabod-file-input>
   <br>
-  <quiet-button type="submit" variant="primary">Upload</quiet-button>
+  <ichabod-button type="submit" variant="primary">Upload</ichabod-button>
 </form>
 
 <script>
@@ -66,16 +66,16 @@ Use the `files` property to get an array of selected files. Note the use of an a
 Try selecting a few files and then clicking each button.
 
 ```html {.example}
-<quiet-file-input 
+<ichabod-file-input 
   id="file-input__accessing"
   name="files"
   label="Select some files" 
   description="Files must be 20MB or less"
   multiple
-></quiet-file-input>
+></ichabod-file-input>
 <br>
-<quiet-button type="submit">Reverse</quiet-button>
-<quiet-button type="submit">Clear</quiet-button>
+<ichabod-button type="submit">Reverse</ichabod-button>
+<ichabod-button type="submit">Clear</ichabod-button>
 
 <script>
   const fileInput = document.getElementById('file-input__accessing');
@@ -103,12 +103,12 @@ The `files` property must be reassigned, not mutated! Avoid using functions that
 Add the `multiple` attribute to allow the file input to accept more than one file. If the user drops a folder, all files within it will be added to the file input.
 
 ```html {.example}
-<quiet-file-input 
+<ichabod-file-input 
   name="files" 
   label="Select the files you want to upload" 
   multiple
 >
-</quiet-file-input>
+</ichabod-file-input>
 ```
 
 ### Accepting file types
@@ -116,22 +116,22 @@ Add the `multiple` attribute to allow the file input to accept more than one fil
 To limit the file input to certain file types, set the `accept` attribute to a comma-separated string of [unique file type specifiers](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file#unique_file_type_specifiers).
 
 ```html {.example}
-<quiet-file-input 
+<ichabod-file-input 
   name="file" 
   label="Upload a picture of your cat" 
   accept="image/jpeg, image/png, image/gif, image/webp"
 >
-</quiet-file-input>
+</ichabod-file-input>
 ```
 
 ### Changing the size
 
 ```html {.example}
-<quiet-file-input size="xs" name="xs" label="Extra small"></quiet-file-input><br>
-<quiet-file-input size="sm" name="sm" label="Small"></quiet-file-input><br>
-<quiet-file-input size="md" name="md" label="Medium"></quiet-file-input><br>
-<quiet-file-input size="lg" name="lg" label="Large"></quiet-file-input><br>
-<quiet-file-input size="xl" name="xl" label="Extra large"></quiet-file-input>
+<ichabod-file-input size="xs" name="xs" label="Extra small"></ichabod-file-input><br>
+<ichabod-file-input size="sm" name="sm" label="Small"></ichabod-file-input><br>
+<ichabod-file-input size="md" name="md" label="Medium"></ichabod-file-input><br>
+<ichabod-file-input size="lg" name="lg" label="Large"></ichabod-file-input><br>
+<ichabod-file-input size="xl" name="xl" label="Extra large"></ichabod-file-input>
 ```
 
 ### Custom dropzone content
@@ -139,22 +139,22 @@ To limit the file input to certain file types, set the `accept` attribute to a c
 Use the `dropzone` slot to customize what appears inside the dropzone.
 
 ```html {.example}
-<quiet-file-input name="files" label="Upload a file" multiple>
+<ichabod-file-input name="files" label="Upload a file" multiple>
   <div slot="dropzone">
-    <quiet-icon name="cloud-upload" style="font-size: 2rem;"></quiet-icon>
+    <ichabod-icon name="cloud-upload" style="font-size: 2rem;"></ichabod-icon>
     <br>
     Choose some files to send to the cloud
   </div>
-</quiet-file-input>
+</ichabod-file-input>
 ```
 
 ### Button-only file inputs
 
-Button-only file inputs aren't supported, but you can achieve this pattern with a button, a native `<input type="file">`, and a bit of JavaScript. If you're using [Quiet Restyle](/docs/restyle), you can use the `quiet-vh` utility class to hide the input.
+Button-only file inputs aren't supported, but you can achieve this pattern with a button, a native `<input type="file">`, and a bit of JavaScript. If you're using [Ichabod Restyle](/docs/restyle), you can use the `ichabod-vh` utility class to hide the input.
 
 ```html {.example}
-<quiet-button id="file-input__button-only">Select files</quiet-button>
-<input class="quiet-vh" type="file" name="file">
+<ichabod-button id="file-input__button-only">Select files</ichabod-button>
+<input class="ichabod-vh" type="file" name="file">
 
 <script>
   const button = document.getElementById('file-input__button-only');
@@ -182,10 +182,10 @@ The `required` attribute can be applied to enable validation using the [Constrai
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank">
-  <quiet-file-input name="file" label="Select a file" required></quiet-file-input>
+  <ichabod-file-input name="file" label="Select a file" required></ichabod-file-input>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 ```
 
@@ -195,23 +195,23 @@ Use the `setCustomValidity()` method to make the file input invalid and show a c
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" id="file-input__custom-validation">
-  <quiet-file-input 
+  <ichabod-file-input 
     name="file" 
     label="Select a file" 
     required
-  ></quiet-file-input>
+  ></ichabod-file-input>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <script type="module">
-  import { allDefined } from '/dist/quiet.js';
+  import { allDefined } from '/dist/ichabod.js';
 
   await allDefined();
 
   const form = document.getElementById('file-input__custom-validation');
-  const fileInput = form.querySelector('quiet-file-input');
+  const fileInput = form.querySelector('ichabod-file-input');
 
   fileInput.setCustomValidity('Not so fast, bubba!');
 </script>
@@ -223,21 +223,21 @@ You can style valid and invalid file inputs using the `:valid` and `:invalid` ps
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="file-input__validation-pseudo">
-  <quiet-file-input name="file" label="Select a file" required></quiet-file-input>
+  <ichabod-file-input name="file" label="Select a file" required></ichabod-file-input>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .file-input__validation-pseudo {
-    quiet-file-input:valid {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-file-input:valid {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-file-input:invalid {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-file-input:invalid {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: .5rem;
     }
   }
@@ -248,21 +248,21 @@ However, these selectors will match even before the user has had a chance to fil
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="file-input__validation-custom">
-  <quiet-file-input name="file" label="Select a file" required></quiet-file-input>
+  <ichabod-file-input name="file" label="Select a file" required></ichabod-file-input>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .file-input__validation-custom {
-    quiet-file-input:state(user-valid) {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-file-input:state(user-valid) {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-file-input:state(user-invalid) {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-file-input:state(user-invalid) {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: .5rem;
     }
   }

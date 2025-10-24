@@ -2,27 +2,27 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
-import { QuietBlurEvent, QuietChangeEvent, QuietFocusEvent, QuietInputEvent } from '../../events/form.js';
+import { IchabodBlurEvent, IchabodChangeEvent, IchabodFocusEvent, IchabodInputEvent } from '../../events/form.js';
 import formControlStyles from '../../styles/form-control.styles.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietFormControlElement } from '../../utilities/quiet-element.js';
+import { IchabodFormControlElement } from '../../utilities/ichabod-element.js';
 import '../listbox-item/listbox-item.js';
-import type { QuietListboxItem } from '../listbox-item/listbox-item.js';
+import type { IchabodListboxItem } from '../listbox-item/listbox-item.js';
 import styles from './listbox.styles.js';
 
 // Borrow the native input's validation message
 const nativeFileInput = document.createElement('input');
-nativeFileInput.name = 'quiet-faux-input';
+nativeFileInput.name = 'ichabod-faux-input';
 nativeFileInput.type = 'text';
 nativeFileInput.required = true;
 const VALIDATION_MESSAGE = nativeFileInput.validationMessage;
 
 /**
- * <quiet-listbox>
+ * <ichabod-listbox>
  *
  * @summary Displays a list of options, allowing users to select one or more items from the available choices.
- * @documentation https://quietui.org/docs/components/listbox
+ * @documentation https://ichabodui.org/docs/components/listbox
  * @status stable
  * @since 1.0
  *
@@ -33,12 +33,12 @@ const VALIDATION_MESSAGE = nativeFileInput.validationMessage;
  * @slot description - The listbox's description. For plain-text descriptions, you can use the `description` attribute
  *  instead.
  *
- * @event quiet-blur - Emitted when the list box loses focus. This event does not bubble.
- * @event quiet-change - Emitted when the user commits changes to the list box's selection. In single select mode, it
+ * @event ichabod-blur - Emitted when the list box loses focus. This event does not bubble.
+ * @event ichabod-change - Emitted when the user commits changes to the list box's selection. In single select mode, it
  *  occurs when a change is made and the listbox loses focus. In multiselect mode, it occurs whenever an option is
  *  toggled even while the listbox has focus.
- * @event quiet-focus - Emitted when the list box receives focus. This event does not bubble.
- * @event quiet-input - Emitted when the list box's selection changes from user input.
+ * @event ichabod-focus - Emitted when the list box receives focus. This event does not bubble.
+ * @event ichabod-input - Emitted when the list box's selection changes from user input.
  *
  * @csspart label - The element that contains the text field's label.
  * @csspart description - The element that contains the text field's description.
@@ -50,8 +50,8 @@ const VALIDATION_MESSAGE = nativeFileInput.validationMessage;
  * @cssstate user-valid - Applied when the text field is valid and the user has sufficiently interacted with it.
  * @cssstate user-invalid - Applied when the text field is invalid and the user has sufficiently interacted with it.
  */
-@customElement('quiet-listbox')
-export class QuietListbox extends QuietFormControlElement {
+@customElement('ichabod-listbox')
+export class IchabodListbox extends IchabodFormControlElement {
   static formAssociated = true;
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, formControlStyles, styles];
@@ -134,10 +134,10 @@ export class QuietListbox extends QuietFormControlElement {
   }
 
   /** Gets or sets an array of selected listbox items. */
-  get selectedItems(): QuietListboxItem[] {
+  get selectedItems(): IchabodListboxItem[] {
     return this.getItems(true).filter(item => item.selected);
   }
-  set selectedItems(items: QuietListboxItem[]) {
+  set selectedItems(items: IchabodListboxItem[]) {
     if (!Array.isArray(items)) {
       this.deselectAll();
       return;
@@ -225,12 +225,12 @@ export class QuietListbox extends QuietFormControlElement {
     }
   }
 
-  private getItems(includeDisabled = false): QuietListboxItem[] {
-    const selector = includeDisabled ? 'quiet-listbox-item' : 'quiet-listbox-item:not(:state(disabled))';
-    return [...this.querySelectorAll<QuietListboxItem>(selector)];
+  private getItems(includeDisabled = false): IchabodListboxItem[] {
+    const selector = includeDisabled ? 'ichabod-listbox-item' : 'ichabod-listbox-item:not(:state(disabled))';
+    return [...this.querySelectorAll<IchabodListboxItem>(selector)];
   }
 
-  private getSelectedItems(): QuietListboxItem[] {
+  private getSelectedItems(): IchabodListboxItem[] {
     return this.getItems().filter(item => item.selected);
   }
 
@@ -319,13 +319,13 @@ export class QuietListbox extends QuietFormControlElement {
       if (this.multiple) {
         // For multiple selection, always dispatch input and change events when the user interacts to match the native
         // listbox behavior
-        this.dispatchEvent(new QuietInputEvent());
+        this.dispatchEvent(new IchabodInputEvent());
         this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-        this.dispatchEvent(new QuietChangeEvent());
+        this.dispatchEvent(new IchabodChangeEvent());
         this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
       } else if (this.previousValue !== this.firstSelectedValue) {
         // For single selection, only dispatch input right now and set wasChanged so change dispatches on blur
-        this.dispatchEvent(new QuietInputEvent());
+        this.dispatchEvent(new IchabodInputEvent());
         this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
         this.wasChanged = true;
       }
@@ -336,7 +336,7 @@ export class QuietListbox extends QuietFormControlElement {
 
   private handleFocus() {
     this.customStates.set('focused', true);
-    this.dispatchEvent(new QuietFocusEvent());
+    this.dispatchEvent(new IchabodFocusEvent());
 
     // Check if no items are selected when receiving focus
     const selectedItems = this.getSelectedItems();
@@ -355,11 +355,11 @@ export class QuietListbox extends QuietFormControlElement {
 
   private handleBlur() {
     this.customStates.set('focused', false);
-    this.dispatchEvent(new QuietBlurEvent());
+    this.dispatchEvent(new IchabodBlurEvent());
 
     // For single select, dispatch change on blur if the value changed
     if (!this.multiple && this.wasChanged && this.previousValue !== this.firstSelectedValue) {
-      this.dispatchEvent(new QuietChangeEvent());
+      this.dispatchEvent(new IchabodChangeEvent());
       this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
     }
     this.wasChanged = false;
@@ -390,7 +390,7 @@ export class QuietListbox extends QuietFormControlElement {
   private handleItemClick(event: Event) {
     if (this.disabled) return;
 
-    const item = (event.target as HTMLElement).closest('quiet-listbox-item') as QuietListboxItem;
+    const item = (event.target as HTMLElement).closest('ichabod-listbox-item') as IchabodListboxItem;
     if (item?.disabled) return;
 
     // Clicking in the listbox but not on an item clears the selection
@@ -418,7 +418,7 @@ export class QuietListbox extends QuietFormControlElement {
     event.preventDefault();
   }
 
-  private handleItemSelection(item: QuietListboxItem, itemIndex: number, event: Event) {
+  private handleItemSelection(item: IchabodListboxItem, itemIndex: number, event: Event) {
     // Get modifier keys state
     const modifiers = {
       ctrl: (event as MouseEvent).ctrlKey || (event as PointerEvent).ctrlKey,
@@ -519,7 +519,7 @@ export class QuietListbox extends QuietFormControlElement {
     }
 
     // Get or initialize active item
-    let activeItem = this.querySelector('quiet-listbox-item[active]') as QuietListboxItem;
+    let activeItem = this.querySelector('ichabod-listbox-item[active]') as IchabodListboxItem;
     let activeIndex = activeItem ? items.indexOf(activeItem) : -1;
 
     if (activeIndex === -1) {
@@ -606,7 +606,7 @@ export class QuietListbox extends QuietFormControlElement {
     this.listbox.focus();
   }
 
-  private navigateToItem(index: number, items: QuietListboxItem[], event: KeyboardEvent) {
+  private navigateToItem(index: number, items: IchabodListboxItem[], event: KeyboardEvent) {
     // Bound the index to valid values
     index = Math.max(0, Math.min(index, items.length - 1));
 
@@ -647,7 +647,7 @@ export class QuietListbox extends QuietFormControlElement {
     });
   }
 
-  private selectWithKeyboard(activeItem: QuietListboxItem, activeIndex: number, event: KeyboardEvent) {
+  private selectWithKeyboard(activeItem: IchabodListboxItem, activeIndex: number, event: KeyboardEvent) {
     if (!activeItem) return;
 
     const modifiers = {
@@ -682,7 +682,7 @@ export class QuietListbox extends QuietFormControlElement {
     this.resetRovingTabIndex();
   }
 
-  private selectSingleItem(item: QuietListboxItem) {
+  private selectSingleItem(item: IchabodListboxItem) {
     this.getItems().forEach(listItem => {
       listItem.selected = listItem === item;
     });
@@ -711,7 +711,7 @@ export class QuietListbox extends QuietFormControlElement {
     }
   }
 
-  private findTypeaheadMatch(): QuietListboxItem | null {
+  private findTypeaheadMatch(): IchabodListboxItem | null {
     const items = this.getItems();
     const matchText = (idx: number) =>
       (items[idx].textContent || '').trim().toLowerCase().startsWith(this.typeaheadBuffer);
@@ -724,7 +724,7 @@ export class QuietListbox extends QuietFormControlElement {
     return null;
   }
 
-  private setActiveItem(item: QuietListboxItem) {
+  private setActiveItem(item: IchabodListboxItem) {
     // Update active states
     this.getItems(true).forEach(i => {
       const isActive = i === item;
@@ -738,7 +738,7 @@ export class QuietListbox extends QuietFormControlElement {
     }
   }
 
-  private scrollItemIntoView(item: QuietListboxItem) {
+  private scrollItemIntoView(item: IchabodListboxItem) {
     const listbox = this.listbox;
     const r1 = listbox.getBoundingClientRect();
     const r2 = item.getBoundingClientRect();
@@ -900,10 +900,10 @@ export class QuietListbox extends QuietFormControlElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-listbox': QuietListbox;
+    'ichabod-listbox': IchabodListbox;
   }
 }
 
 // Due to the parent/child relationship between listbox and listbox items, some updates can only be scheduled as a side
 // effect of the previous update. This disables Lit's dev warning about it.
-QuietListbox.disableWarning?.('change-in-update');
+IchabodListbox.disableWarning?.('change-in-update');

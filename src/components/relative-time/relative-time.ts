@@ -3,10 +3,10 @@ import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './relative-time.styles.js';
 
-const connectedElements = new Set<QuietRelativeTime>();
+const connectedElements = new Set<IchabodRelativeTime>();
 const UNITS: { max: number; value: number; unit: Intl.RelativeTimeFormatUnit }[] = [
   { max: 56000, value: 1000, unit: 'second' }, // 56 seconds max
   { max: 2760000, value: 60000, unit: 'minute' }, // 46 minutes max
@@ -19,15 +19,15 @@ const UNITS: { max: number; value: number; unit: Intl.RelativeTimeFormatUnit }[]
 let liveInterval: ReturnType<typeof setTimeout> | undefined;
 
 /**
- * <quiet-relative-time>
+ * <ichabod-relative-time>
  *
  * @summary Outputs a relative time in a human-readable format.
- * @documentation https://quietui.org/docs/components/relative-time
+ * @documentation https://ichabodui.org/docs/components/relative-time
  * @status stable
  * @since 1.0
  */
-@customElement('quiet-relative-time')
-export class QuietRelativeTime extends QuietElement {
+@customElement('ichabod-relative-time')
+export class IchabodRelativeTime extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private localize = new Localize(this);
@@ -96,6 +96,6 @@ export class QuietRelativeTime extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-relative-time': QuietRelativeTime;
+    'ichabod-relative-time': IchabodRelativeTime;
   }
 }

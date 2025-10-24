@@ -3,46 +3,46 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 import {
-  QuietActivateEvent,
-  QuietBeforeActivateEvent,
-  QuietBeforeDeactivateEvent,
-  QuietDeactivateEvent
+  IchabodActivateEvent,
+  IchabodBeforeActivateEvent,
+  IchabodBeforeDeactivateEvent,
+  IchabodDeactivateEvent
 } from '../../events/activate.js';
 import hostStyles from '../../styles/host.styles.js';
 import { animateWithClass } from '../../utilities/animate.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import { lockScrolling, unlockScrolling } from '../../utilities/scroll.js';
 import '../spinner/spinner.js';
 import styles from './veil.styles.js';
 
 /**
- * <quiet-veil>
+ * <ichabod-veil>
  *
  * @summary Covers elements visually and disables interaction during important states such as submitting or loading.
- * @documentation https://quietui.org/docs/components/veil
+ * @documentation https://ichabodui.org/docs/components/veil
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-spinner
+ * @dependency ichabod-spinner
  *
  * @slot - The content to be covered when the veil state is active.
  * @slot front - Content to show in front of the veil, such as a custom loading indicator or message.
  *
- * @event quiet-before-activate - Emitted when the veil will activate. Calling `event.preventDefault()` will prevent
+ * @event ichabod-before-activate - Emitted when the veil will activate. Calling `event.preventDefault()` will prevent
  *  the activation from occurring.
- * @event quiet-activate - Emitted immediately after the veil is activated.
- * @event quiet-before-deactivate - Emitted when the veil will deactivate. Calling `event.preventDefault()` will
+ * @event ichabod-activate - Emitted immediately after the veil is activated.
+ * @event ichabod-before-deactivate - Emitted when the veil will deactivate. Calling `event.preventDefault()` will
  *  prevent the deactivation from occurring.
- * @event quiet-deactivate - Emitted immediately after the veil is deactivated.
+ * @event ichabod-deactivate - Emitted immediately after the veil is deactivated.
  *
  * @cssproperty [--blur=3px] - The amount of blur to apply to the veil when active.
  * @cssproperty [--show-duration=300] - The duration of the show/hide animation.
  *
  * @cssstate active - Applied when the veil is active.
  */
-@customElement('quiet-veil')
-export class QuietVeil extends QuietElement {
+@customElement('ichabod-veil')
+export class IchabodVeil extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private isFirstUpdate = true;
@@ -91,7 +91,7 @@ export class QuietVeil extends QuietElement {
 
   /** Activates the veil. */
   private async activate() {
-    const beforeActivateEvent = new QuietBeforeActivateEvent();
+    const beforeActivateEvent = new IchabodBeforeActivateEvent();
 
     this.dispatchEvent(beforeActivateEvent);
     if (beforeActivateEvent.defaultPrevented) {
@@ -111,12 +111,12 @@ export class QuietVeil extends QuietElement {
       await animateWithClass(this.front, 'show');
     }
 
-    this.dispatchEvent(new QuietActivateEvent());
+    this.dispatchEvent(new IchabodActivateEvent());
   }
 
   /** Deactivates the veil. */
   private async deactivate() {
-    const beforeDeactivateEvent = new QuietBeforeDeactivateEvent();
+    const beforeDeactivateEvent = new IchabodBeforeDeactivateEvent();
 
     this.dispatchEvent(beforeDeactivateEvent);
     if (beforeDeactivateEvent.defaultPrevented) {
@@ -132,7 +132,7 @@ export class QuietVeil extends QuietElement {
     unlockScrolling(this);
     this.dialog?.close();
 
-    this.dispatchEvent(new QuietDeactivateEvent());
+    this.dispatchEvent(new IchabodDeactivateEvent());
   }
 
   private handleDialogCancel(event: Event) {
@@ -155,7 +155,7 @@ export class QuietVeil extends QuietElement {
           html`
             <dialog id="front" @cancel=${this.handleDialogCancel}>
               <slot name="front">
-                <quiet-spinner label=${label}></quiet-spinner>
+                <ichabod-spinner label=${label}></ichabod-spinner>
               </slot>
             </dialog>
           `
@@ -163,7 +163,7 @@ export class QuietVeil extends QuietElement {
           html`
             <div id="front" role="status" aria-live="polite" aria-label=${label}>
               <slot name="front">
-                <quiet-spinner></quiet-spinner>
+                <ichabod-spinner></ichabod-spinner>
               </slot>
             </div>
 
@@ -175,6 +175,6 @@ export class QuietVeil extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-veil': QuietVeil;
+    'ichabod-veil': IchabodVeil;
   }
 }

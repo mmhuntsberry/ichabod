@@ -1,5 +1,5 @@
 {
-  "name": "@quietui/quiet",
+  "name": "@ichabodui/ichabod",
   "description": "A UI library for the Web with a focus on accessibility, longevity, performance, and simplicity.",
   "version": "1.3.0",
   "license": "MIT",
@@ -7,17 +7,17 @@
     "name": "Cory LaViska",
     "url": "https://abeautifulsite.net/"
   },
-  "homepage": "https://github.com/quietui/quiet#readme",
+  "homepage": "https://github.com/ichabodui/ichabod#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/quietui/quiet.git"
+    "url": "git+https://github.com/ichabodui/ichabod.git"
   },
   "bugs": {
-    "url": "https://github.com/quietui/quiet/issues"
+    "url": "https://github.com/ichabodui/ichabod/issues"
   },
   "funding": {
     "type": "individual",
-    "url": "https://github.com/sponsors/quietui"
+    "url": "https://github.com/sponsors/ichabodui"
   },
   "keywords": [
     "components",
@@ -27,11 +27,11 @@
     "web components"
   ],
   "type": "module",
-  "types": "dist/quiet.d.ts",
+  "types": "dist/ichabod.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/quiet.d.ts",
-      "import": "./dist/quiet.js"
+      "types": "./dist/ichabod.d.ts",
+      "import": "./dist/ichabod.js"
     },
     "./jsx": {
       "types": "./dist/custom-elements-jsx.d.ts"
@@ -39,8 +39,8 @@
     "./solid": {
       "types": "./dist/solid-integration.d.ts"
     },
-    "./quiet.js": "./dist/quiet.js",
-    "./quiet.loader.js": "./dist/quiet.loader.js",
+    "./ichabod.js": "./dist/ichabod.js",
+    "./ichabod.loader.js": "./dist/ichabod.loader.js",
     "./components/*": "./dist/components/*",
     "./events/*": "./dist/events/*",
     "./themes/*": "./dist/themes/*",
@@ -69,8 +69,8 @@
   "dependencies": {
     "@ctrl/tinycolor": "4.1.0",
     "@floating-ui/dom": "^1.7.2",
-    "@quietui/scurry": "^5.0.1",
-    "@quietui/squeak": "^1.1.0",
+    "@ichabodui/scurry": "file:../scurry",
+    "@ichabodui/squeak": "npm:@quietui/squeak@1.1.0",
     "lit": "^3.3.1",
     "nanoid": "^5.1.5",
     "qr-creator": "^1.0.0"

@@ -1,14 +1,14 @@
 import { fixture, html } from '@open-wc/testing';
 import { sendKeys } from '@web/test-runner-commands';
 import { expectEvent } from '../../utilities/testing.js';
-import type { QuietTextArea } from './text-area.js';
+import type { IchabodTextArea } from './text-area.js';
 
-describe('<quiet-text-area>', () => {
-  it('should dispatch the `quiet-input` and `input` events when the user enters a value', async () => {
-    const el = await fixture<QuietTextArea>(html`<quiet-text-area label="Test"></quiet-text-area>`);
+describe('<ichabod-text-area>', () => {
+  it('should dispatch the `ichabod-input` and `input` events when the user enters a value', async () => {
+    const el = await fixture<IchabodTextArea>(html`<ichabod-text-area label="Test"></ichabod-text-area>`);
     await expectEvent(
       el,
-      ['quiet-input', 'input'],
+      ['ichabod-input', 'input'],
       async () => {
         el.focus();
         await sendKeys({ type: 'qui' });
@@ -18,11 +18,11 @@ describe('<quiet-text-area>', () => {
     );
   });
 
-  it('should dispatch the `quiet-change` and `change` events when the user commits a value', async () => {
-    const el = await fixture<QuietTextArea>(html`<quiet-text-area label="Test"></quiet-text-area>`);
+  it('should dispatch the `ichabod-change` and `change` events when the user commits a value', async () => {
+    const el = await fixture<IchabodTextArea>(html`<ichabod-text-area label="Test"></ichabod-text-area>`);
     await expectEvent(
       el,
-      ['quiet-change', 'change'],
+      ['ichabod-change', 'change'],
       async () => {
         el.focus();
         await sendKeys({ type: 'qui' });
@@ -33,11 +33,11 @@ describe('<quiet-text-area>', () => {
     );
   });
 
-  it('should dispatch the `quiet-blur` and `quiet-focus` events when entering and leaving the control', async () => {
-    const el = await fixture<QuietTextArea>(html`<quiet-text-area label="Test"></quiet-text-area>`);
+  it('should dispatch the `ichabod-blur` and `ichabod-focus` events when entering and leaving the control', async () => {
+    const el = await fixture<IchabodTextArea>(html`<ichabod-text-area label="Test"></ichabod-text-area>`);
     await expectEvent(
       el,
-      ['quiet-focus', 'quiet-blur'],
+      ['ichabod-focus', 'ichabod-blur'],
       async () => {
         el.focus();
         el.blur();

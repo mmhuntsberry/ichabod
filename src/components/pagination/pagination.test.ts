@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietPagination } from './pagination.js';
+import type { IchabodPagination } from './pagination.js';
 
-describe('<quiet-pagination>', () => {
+describe('<ichabod-pagination>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietPagination>(html` <quiet-pagination></quiet-pagination> `);
+    const el = await fixture<IchabodPagination>(html` <ichabod-pagination></ichabod-pagination> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

@@ -2,23 +2,23 @@
   position: absolute;
   top: 0.3875rem;
   right: 0.3875rem;
-  font-family: var(--quiet-font-family);
+  font-family: var(--ichabod-font-family);
 
   &::part(copy-button__button) {
     min-height: 2.2rem;
     padding-inline: 0.525rem;
-    background: var(--quiet-neutral-900);
+    background: var(--ichabod-neutral-900);
     color: white;
     font-size: 0.875rem;
   }
 
   &::part(copy-button__button):hover {
-    background: var(--quiet-neutral-800);
+    background: var(--ichabod-neutral-800);
     color: white;
   }
 
   &:focus-visible {
-    outline: var(--quiet-focus-ring);
+    outline: var(--ichabod-focus-ring);
   }
 }
 

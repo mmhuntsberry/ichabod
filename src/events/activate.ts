@@ -1,36 +1,36 @@
 /** Emitted when an activation occurs. Canceling the event will prevent activation. */
-export class QuietBeforeActivateEvent extends Event {
+export class IchabodBeforeActivateEvent extends Event {
   constructor() {
-    super('quiet-before-activate', { bubbles: false, cancelable: true, composed: true });
+    super('ichabod-before-activate', { bubbles: false, cancelable: true, composed: true });
   }
 }
 
 /** Emitted immediately after an activation occurs. */
-export class QuietActivateEvent extends Event {
+export class IchabodActivateEvent extends Event {
   constructor() {
-    super('quiet-activate', { bubbles: false, cancelable: false, composed: true });
+    super('ichabod-activate', { bubbles: false, cancelable: false, composed: true });
   }
 }
 
 /** Emitted when a deactivation occurs. Canceling the event will prevent deactivation. */
-export class QuietBeforeDeactivateEvent extends Event {
+export class IchabodBeforeDeactivateEvent extends Event {
   constructor() {
-    super('quiet-before-deactivate', { bubbles: false, cancelable: true, composed: true });
+    super('ichabod-before-deactivate', { bubbles: false, cancelable: true, composed: true });
   }
 }
 
 /** Emitted immediately after an activation occurs. */
-export class QuietDeactivateEvent extends Event {
+export class IchabodDeactivateEvent extends Event {
   constructor() {
-    super('quiet-deactivate', { bubbles: false, cancelable: false, composed: true });
+    super('ichabod-deactivate', { bubbles: false, cancelable: false, composed: true });
   }
 }
 
 declare global {
   interface GlobalEventHandlersEventMap {
-    'quiet-before-activate': QuietBeforeActivateEvent;
-    'quiet-activate': QuietActivateEvent;
-    'quiet-before-deactivate': QuietBeforeActivateEvent;
-    'quiet-deactivate': QuietDeactivateEvent;
+    'ichabod-before-activate': IchabodBeforeActivateEvent;
+    'ichabod-activate': IchabodActivateEvent;
+    'ichabod-before-deactivate': IchabodBeforeActivateEvent;
+    'ichabod-deactivate': IchabodDeactivateEvent;
   }
 }

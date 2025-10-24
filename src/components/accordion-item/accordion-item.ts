@@ -4,19 +4,19 @@ import { customElement, property, query } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import hostStyles from '../../styles/host.styles.js';
 import { parseCssDuration } from '../../utilities/animate.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import '../icon/icon.js';
 import styles from './accordion-item.styles.js';
 
 /**
- * <quiet-accordion-item>
+ * <ichabod-accordion-item>
  *
  * @summary An individual section within an accordion, consisting of a header and content that shows when expanded.
- * @documentation https://quietui.org/docs/components/accordion-item
+ * @documentation https://ichabodui.org/docs/components/accordion-item
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-icon
+ * @dependency ichabod-icon
  *
  * @slot - The content to show when expanded.
  * @slot icon - The expand/collapse icon.
@@ -31,8 +31,8 @@ import styles from './accordion-item.styles.js';
  * @cssstate disabled - Applies when the accordion item is disabled.
  * @cssstate expanded - Applies when the accordion item is expanded.
  */
-@customElement('quiet-accordion-item')
-export class QuietAccordionItem extends QuietElement {
+@customElement('ichabod-accordion-item')
+export class IchabodAccordionItem extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   @query('#body') body: HTMLElement;
@@ -136,7 +136,7 @@ export class QuietAccordionItem extends QuietElement {
         </div>
         <div id="icon" part="icon">
           <slot name="icon">
-            <quiet-icon id="default-icon" library="system" name="chevron-down"></quiet-icon>
+            <ichabod-icon id="default-icon" library="system" name="chevron-down"></ichabod-icon>
           </slot>
         </div>
       </header>
@@ -152,6 +152,6 @@ export class QuietAccordionItem extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-accordion-item': QuietAccordionItem;
+    'ichabod-accordion-item': IchabodAccordionItem;
   }
 }

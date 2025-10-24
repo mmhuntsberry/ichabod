@@ -1,28 +1,28 @@
 import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { QuietResizeEvent } from '../../events/resize.js';
+import { IchabodResizeEvent } from '../../events/resize.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './resize-observer.styles.js';
 
 /**
- * <quiet-resize-observer>
+ * <ichabod-resize-observer>
  *
  * @summary Watches child elements and dispatches an event when they resize.
- * @documentation https://quietui.org/docs/components/resize
+ * @documentation https://ichabodui.org/docs/components/resize
  * @status stable
  * @since 1.0
  *
  * @slot - The elements to observe. All direct children of the host element are observed, but not nested elements.
  *
- * @event quiet-resize - Emitted when a slotted element is resized. Like `ResizeObserver`, this event is also dispatched
+ * @event ichabod-resize - Emitted when a slotted element is resized. Like `ResizeObserver`, this event is also dispatched
  *  when each element is first observed. The `event.detail.entry` property contains a
  *  [`ResizeObserverEntry`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry) with information about
  *  the element's dimensions.
  */
-@customElement('quiet-resize-observer')
-export class QuietResizeObserver extends QuietElement {
+@customElement('ichabod-resize-observer')
+export class IchabodResizeObserver extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private hasInitialized = false;
@@ -85,7 +85,7 @@ export class QuietResizeObserver extends QuietElement {
     // Create a single observer for all children
     this.resizeObserver = new ResizeObserver(entries => {
       entries.forEach(entry => {
-        const resizeEvent = new QuietResizeEvent({ entry });
+        const resizeEvent = new IchabodResizeEvent({ entry });
         this.dispatchEvent(resizeEvent);
       });
     });
@@ -109,6 +109,6 @@ export class QuietResizeObserver extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-resize-observer': QuietResizeObserver;
+    'ichabod-resize-observer': IchabodResizeObserver;
   }
 }

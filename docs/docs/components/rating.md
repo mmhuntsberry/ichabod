@@ -4,13 +4,13 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-rating 
+<ichabod-rating 
   label="Rate my cat"
   description="Leave her some stars."
   name="cat"
   value="4"
 >
-</quiet-rating>
+</ichabod-rating>
 ```
 
 ## Examples
@@ -20,11 +20,11 @@ layout: component
 You can use the `label` and `description` attributes to provide plain text labels and descriptions for the rating. If you want to provide HTML, use the `label` and `description` slots instead.
 
 ```html {.example}
-<quiet-rating name="name" label="How would you rate our catnip?">
+<ichabod-rating name="name" label="How would you rate our catnip?">
   <span slot="description">
     For details, please <a href="https://example.com/" target="_blank">visit our website</a>.
   </span>
-</quiet-rating>
+</ichabod-rating>
 ```
 
 ### Providing an initial value
@@ -32,11 +32,11 @@ You can use the `label` and `description` attributes to provide plain text label
 Use the `value` attribute to provide an initial value for the rating.
 
 ```html {.example}
-<quiet-rating 
+<ichabod-rating 
   name="food" 
   label="Food quality" 
   value="3"
-></quiet-rating>
+></ichabod-rating>
 ```
 
 ### Changing the scale
@@ -44,12 +44,12 @@ Use the `value` attribute to provide an initial value for the rating.
 Ratings use a scale of 1–5 by default. You can change this by setting the `max` attribute.
 
 ```html {.example}
-<quiet-rating 
+<ichabod-rating 
   name="litter" 
   label="Cleanliness of litter box area" 
   max="3" 
   value="3"
-></quiet-rating>
+></ichabod-rating>
 ```
 
 ### Fractional values
@@ -57,12 +57,12 @@ Ratings use a scale of 1–5 by default. You can change this by setting the `max
 You can enable fractional values by setting the `step` attribute. For example, `0.5` will allow half-star ratings.
 
 ```html {.example}
-<quiet-rating 
+<ichabod-rating 
   name="stars"
   label="Half-stars are fine" 
   step=".5" 
   value="2.5"
-></quiet-rating>
+></ichabod-rating>
 ```
 
 ### Changing the size
@@ -70,11 +70,11 @@ You can enable fractional values by setting the `step` attribute. For example, `
 Use the `size` attribute to change the rating's size.
 
 ```html {.example}
-<quiet-rating size="xs" label="Extra small"></quiet-rating><br>
-<quiet-rating size="sm" label="Small"></quiet-rating><br>
-<quiet-rating size="md" label="Medium"></quiet-rating><br>
-<quiet-rating size="lg" label="Large"></quiet-rating><br>
-<quiet-rating size="xl" label="Extra large"></quiet-rating>
+<ichabod-rating size="xs" label="Extra small"></ichabod-rating><br>
+<ichabod-rating size="sm" label="Small"></ichabod-rating><br>
+<ichabod-rating size="md" label="Medium"></ichabod-rating><br>
+<ichabod-rating size="lg" label="Large"></ichabod-rating><br>
+<ichabod-rating size="xl" label="Extra large"></ichabod-rating>
 ```
 
 ### Using custom symbols
@@ -82,7 +82,7 @@ Use the `size` attribute to change the rating's size.
 To customize the symbols shown, use JavaScript to set the `symbolFormatter` property to a function that returns the HTML for each symbol. The function will receive the `value` and `isSelected` arguments that you can use to customize the symbol based on specific values or whether the symbol is in the selected state.
 
 ```html {.example}
-<quiet-rating 
+<ichabod-rating 
   label="Show some love" 
   id="rating__custom-symbols" 
   value="3"
@@ -90,44 +90,44 @@ To customize the symbols shown, use JavaScript to set the `symbolFormatter` prop
     --active-color: deeppink;
     --inactive-color: gray;
   "
-></quiet-rating>
+></ichabod-rating>
 
 <script>
   const rating = document.getElementById('rating__custom-symbols');
 
   rating.symbolFormatter = (value, isSelected) => {
     return isSelected ? 
-      `<quiet-icon family="filled" name="heart"></quiet-icon>` : 
-      `<quiet-icon family="outline" name="heart"></quiet-icon>`;
+      `<ichabod-icon family="filled" name="heart"></ichabod-icon>` : 
+      `<ichabod-icon family="outline" name="heart"></ichabod-icon>`;
   }
 </script>
 ```
 
 ```html {.example}
-<quiet-rating 
+<ichabod-rating 
   label="How satisfied are you?" 
   id="rating__numbers" 
   value="3"
   style="--active-color: dodgerblue;"
-></quiet-rating>
+></ichabod-rating>
 
 <script>
   const rating = document.getElementById('rating__numbers');
 
   rating.symbolFormatter = (value, isSelected) => {
     const family = isSelected ? 'filled' : 'outline';
-    return `<quiet-icon family="${family}" name="square-number-${value}"></quiet-icon>`
+    return `<ichabod-icon family="${family}" name="square-number-${value}"></ichabod-icon>`
   }
 </script>
 ```
 
 ```html {.example}
-<quiet-rating 
+<ichabod-rating 
   label="How satisfied are you?" 
   id="rating__diamonds" 
   value="3"
   style="--active-color: #2bb7d1;"
-></quiet-rating>
+></ichabod-rating>
 
 <script>
   const rating = document.getElementById('rating__diamonds');
@@ -135,7 +135,7 @@ To customize the symbols shown, use JavaScript to set the `symbolFormatter` prop
   rating.symbolFormatter = (value, isSelected) => {
     const family = isSelected ? 'filled' : 'outline';
     const name = isSelected ? 'diamond' : 'point'
-    return `<quiet-icon family="${family}" name="${name}"></quiet-icon>`
+    return `<ichabod-icon family="${family}" name="${name}"></ichabod-icon>`
   }
 </script>
 ```
@@ -149,7 +149,7 @@ You should only return trusted HTML from the `symbolFormatter()` function, other
 Use the `readonly` attribute to make the rating read-only.
 
 ```html {.example}
-<quiet-rating label="Read-only" value="4" readonly></quiet-rating>
+<ichabod-rating label="Read-only" value="4" readonly></ichabod-rating>
 ```
 
 ### Disabling
@@ -157,7 +157,7 @@ Use the `readonly` attribute to make the rating read-only.
 Use the `disabled` attribute to disable the rating.
 
 ```html {.example}
-<quiet-rating label="Disabled" value="4" disabled></quiet-rating>
+<ichabod-rating label="Disabled" value="4" disabled></ichabod-rating>
 ```
 
 ### Validation
@@ -167,9 +167,9 @@ The `required` attribute can be applied to enable validation using the [Constrai
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank">
-  <quiet-rating name="required" label="Required" required></quiet-rating><br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-rating name="required" label="Required" required></ichabod-rating><br>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 ```
 
@@ -179,22 +179,22 @@ Use the `setCustomValidity()` method to make the rating invalid and show a custo
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" id="rating__custom-validation">
-  <quiet-rating 
+  <ichabod-rating 
     name="food" 
     label="Food quality" 
     value="3"
-  ></quiet-rating>
+  ></ichabod-rating>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
 </form>
 
 <script type="module">
-  import { allDefined } from '/dist/quiet.js';
+  import { allDefined } from '/dist/ichabod.js';
 
   await allDefined();
 
   const form = document.getElementById('rating__custom-validation');
-  const rating = form.querySelector('quiet-rating');
+  const rating = form.querySelector('ichabod-rating');
 
   rating.setCustomValidity('Not so fast, bubba!');
 </script>
@@ -206,26 +206,26 @@ You can style valid and invalid ratings using the `:valid` and `:invalid` pseudo
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="rating__validation-pseudo">
-  <quiet-rating 
+  <ichabod-rating 
     name="food" 
     label="Food quality" 
     description="This field is required."
     required
-  ></quiet-rating>
+  ></ichabod-rating>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .rating__validation-pseudo {
-    quiet-rating:valid {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-rating:valid {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-rating:invalid {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-rating:invalid {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: .5rem;
     }
   }
@@ -236,26 +236,26 @@ However, these selectors will match even before the user has had a chance to fil
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="rating__validation-custom">
-  <quiet-rating 
+  <ichabod-rating 
     name="food" 
     label="Food quality" 
     description="This field is required."
     required
-  ></quiet-rating>
+  ></ichabod-rating>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .rating__validation-custom {
-    quiet-rating:state(user-valid) {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-rating:state(user-valid) {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: .5rem;
     }
 
-    quiet-rating:state(user-invalid) {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-rating:state(user-invalid) {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: .5rem;
     }
   }

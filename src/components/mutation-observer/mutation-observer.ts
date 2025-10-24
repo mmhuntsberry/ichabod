@@ -1,27 +1,27 @@
 import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { QuietMutationEvent } from '../../events/mutation.js';
+import { IchabodMutationEvent } from '../../events/mutation.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './mutation-observer.styles.js';
 
 /**
- * <quiet-mutation-observer>
+ * <ichabod-mutation-observer>
  *
  * @summary Watches child elements and dispatches an event when they mutate.
- * @documentation https://quietui.org/docs/components/mutation
+ * @documentation https://ichabodui.org/docs/components/mutation
  * @status stable
  * @since 1.0
  *
  * @slot - The elements to observe. All direct children of the host element are observed, but not nested elements.
  *
- * @event quiet-mutation - Emitted when a slotted element is mutated. The `event.detail.record` property contains a
+ * @event ichabod-mutation - Emitted when a slotted element is mutated. The `event.detail.record` property contains a
  *  [`MutationRecord`](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord) with information about
  *  the mutation.
  */
-@customElement('quiet-mutation-observer')
-export class QuietMutationObserver extends QuietElement {
+@customElement('ichabod-mutation-observer')
+export class IchabodMutationObserver extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private mutationObserver: MutationObserver | null = null;
@@ -99,7 +99,7 @@ export class QuietMutationObserver extends QuietElement {
     // Create an observer for the host element
     this.mutationObserver = new MutationObserver(records => {
       records.forEach(record => {
-        const mutationEvent = new QuietMutationEvent({ record });
+        const mutationEvent = new IchabodMutationEvent({ record });
         this.dispatchEvent(mutationEvent);
       });
     });
@@ -129,6 +129,6 @@ export class QuietMutationObserver extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-mutation-observer': QuietMutationObserver;
+    'ichabod-mutation-observer': IchabodMutationObserver;
   }
 }

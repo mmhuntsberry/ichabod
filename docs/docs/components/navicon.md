@@ -4,7 +4,7 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-navicon label="Toggle menu" style="font-size: 1.75rem;"></quiet-navicon>
+<ichabod-navicon label="Toggle menu" style="font-size: 1.75rem;"></ichabod-navicon>
 ```
 
 ## Examples
@@ -14,7 +14,7 @@ layout: component
 To associate the navicon with a navigation menu, add `for="id"`, where `id` is the ID of the nav menu that will show/hide when toggled. This tells assistive devices which element the navicon controls. The nav menu must exist in the same document as the navicon to work correctly.
 
 ```html
-<quiet-navicon for="nav-menu"></quiet-navicon>
+<ichabod-navicon for="nav-menu"></ichabod-navicon>
 
 <!-- The navicon will toggle this element -->
 <nav id="nav-menu">
@@ -25,7 +25,7 @@ To associate the navicon with a navigation menu, add `for="id"`, where `id` is t
 **The navicon does not show or hide the menu for you.** You must add your own JavaScript and/or CSS to toggle it. You can listen for the `click` event and manage things with JavaScript.
 
 ```js
-const navicon = document.querySelector('quiet-navicon');
+const navicon = document.querySelector('ichabod-navicon');
 
 navicon.addEventListener('click', () => {
   if (navicon.expanded) {
@@ -43,7 +43,7 @@ For a CSS-only solution, try using the `:has()` selector combined with `:state(e
   /* Hidden menu styles */
 }
 
-body:has(quiet-navicon:state(expanded)) #nav-menu {
+body:has(ichabod-navicon:state(expanded)) #nav-menu {
   /* Visible menu styles */
 }
 ```
@@ -53,7 +53,7 @@ body:has(quiet-navicon:state(expanded)) #nav-menu {
 By default, the navicon's accessible label is a localized version of the phrase "toggle navigation." Use the `label` attribute to provide your own label. Labels aren't displayed on the screen, but they're announced by assistive devices.
 
 ```html {.example}
-<quiet-navicon label="View mobile menu" style="font-size: 1.75rem;"></quiet-navicon>
+<ichabod-navicon label="View mobile menu" style="font-size: 1.75rem;"></ichabod-navicon>
 ```
 
 ### Changing the symbol
@@ -62,10 +62,10 @@ Use the `symbol` attribute to choose between the `hamburger`, `equals`, `horizon
 
 ```html {.example}
 <div style="font-size: 1.75rem;">
-  <quiet-navicon symbol="hamburger"></quiet-navicon>
-  <quiet-navicon symbol="equals"></quiet-navicon>
-  <quiet-navicon symbol="horizontal-dots"></quiet-navicon>
-  <quiet-navicon symbol="vertical-dots"></quiet-navicon>
+  <ichabod-navicon symbol="hamburger"></ichabod-navicon>
+  <ichabod-navicon symbol="equals"></ichabod-navicon>
+  <ichabod-navicon symbol="horizontal-dots"></ichabod-navicon>
+  <ichabod-navicon symbol="vertical-dots"></ichabod-navicon>
 </div>
 ```
 
@@ -74,15 +74,15 @@ Use the `symbol` attribute to choose between the `hamburger`, `equals`, `horizon
 Navicons are sized based on the current font size. You can make them bigger or smaller by changing the `font-size` property on the component or an ancestor. A good default size is 1.75rem, which equals 28&times;28px with a 16px root size.
 
 ```html {.example}
-<quiet-navicon style="font-size: 1rem;"></quiet-navicon>
-<quiet-navicon style="font-size: 1rem;" symbol="equals"></quiet-navicon>
-<quiet-navicon style="font-size: 1rem;" symbol="horizontal-dots"></quiet-navicon>
-<quiet-navicon style="font-size: 1rem;" symbol="vertical-dots"></quiet-navicon>
+<ichabod-navicon style="font-size: 1rem;"></ichabod-navicon>
+<ichabod-navicon style="font-size: 1rem;" symbol="equals"></ichabod-navicon>
+<ichabod-navicon style="font-size: 1rem;" symbol="horizontal-dots"></ichabod-navicon>
+<ichabod-navicon style="font-size: 1rem;" symbol="vertical-dots"></ichabod-navicon>
 <br><br>
-<quiet-navicon style="font-size: 3rem;"></quiet-navicon>
-<quiet-navicon style="font-size: 3rem;" symbol="equals" ></quiet-navicon>
-<quiet-navicon style="font-size: 3rem;" symbol="horizontal-dots" ></quiet-navicon>
-<quiet-navicon style="font-size: 3rem;" symbol="vertical-dots" ></quiet-navicon>
+<ichabod-navicon style="font-size: 3rem;"></ichabod-navicon>
+<ichabod-navicon style="font-size: 3rem;" symbol="equals" ></ichabod-navicon>
+<ichabod-navicon style="font-size: 3rem;" symbol="horizontal-dots" ></ichabod-navicon>
+<ichabod-navicon style="font-size: 3rem;" symbol="vertical-dots" ></ichabod-navicon>
 ```
 
 ### Changing the color
@@ -91,10 +91,10 @@ Set the `color` CSS property to control the color of the navicon.
 
 ```html {.example}
 <div style="font-size: 1.75rem;">
-  <quiet-navicon style="color: deeppink;"></quiet-navicon>
-  <quiet-navicon symbol="equals" style="color: dodgerblue;"></quiet-navicon>
-  <quiet-navicon symbol="horizontal-dots" style="color: seagreen;"></quiet-navicon>
-  <quiet-navicon symbol="vertical-dots" style="color: tomato;"></quiet-navicon>
+  <ichabod-navicon style="color: deeppink;"></ichabod-navicon>
+  <ichabod-navicon symbol="equals" style="color: dodgerblue;"></ichabod-navicon>
+  <ichabod-navicon symbol="horizontal-dots" style="color: seagreen;"></ichabod-navicon>
+  <ichabod-navicon symbol="vertical-dots" style="color: tomato;"></ichabod-navicon>
 </div>
 ```
 
@@ -103,5 +103,5 @@ Set the `color` CSS property to control the color of the navicon.
 Use the `disabled` attribute to disable the navicon.
 
 ```html {.example}
-<quiet-navicon disabled style="font-size: 1.75rem;"></quiet-navicon>
+<ichabod-navicon disabled style="font-size: 1.75rem;"></ichabod-navicon>
 ```

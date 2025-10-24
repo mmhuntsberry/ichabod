@@ -19,7 +19,7 @@ export function copyCodeTransformer(options = {}) {
       const pre = code.closest('pre');
 
       // Add a copy button (we set the copy data at runtime to reduce page bloat)
-      pre.innerHTML += `<quiet-copy class="copy-button"></quiet-copy>`;
+      pre.innerHTML += `<ichabod-copy class="copy-button"></ichabod-copy>`;
     });
 
     return doc;

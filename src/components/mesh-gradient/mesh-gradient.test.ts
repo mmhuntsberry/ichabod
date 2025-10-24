@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietMeshGradient } from './mesh-gradient.js';
+import type { IchabodMeshGradient } from './mesh-gradient.js';
 
-describe('<quiet-mesh-gradient>', () => {
+describe('<ichabod-mesh-gradient>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietMeshGradient>(html` <quiet-mesh-gradient></quiet-mesh-gradient> `);
+    const el = await fixture<IchabodMeshGradient>(html` <ichabod-mesh-gradient></ichabod-mesh-gradient> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

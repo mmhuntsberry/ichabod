@@ -3,13 +3,13 @@ title: Intersection Observer
 layout: component
 ---
 
-The component uses an [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver) to monitor when its direct children intersect with a root element. The `quiet-intersect` event is dispatched when elements enter and leave the viewport.
+The component uses an [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver) to monitor when its direct children intersect with a root element. The `ichabod-intersect` event is dispatched when elements enter and leave the viewport.
 
 ```html {.example}
 <div id="intersection__overview">
-  <quiet-intersection-observer threshold="1" intersect-class="visible">
-    <div class="box"><quiet-icon name="bulb"></quiet-icon></div>
-  </quiet-intersection-observer>
+  <ichabod-intersection-observer threshold="1" intersect-class="visible">
+    <div class="box"><ichabod-icon name="bulb"></ichabod-icon></div>
+  </ichabod-intersection-observer>
 </div>
 
 <small>Scroll to see the element intersect at 100% visibility</small>
@@ -21,8 +21,8 @@ The component uses an [IntersectionObserver](https://developer.mozilla.org/en-US
     flex-direction: column;
     gap: 2rem;
     height: 300px;
-    border: 2px solid var(--quiet-neutral-stroke-softer);
-    border-radius: var(--quiet-border-radius-md);
+    border: 2px solid var(--ichabod-neutral-stroke-softer);
+    border-radius: var(--ichabod-border-radius-md);
     padding: 1rem;
     overflow-y: auto;
 
@@ -44,23 +44,23 @@ The component uses an [IntersectionObserver](https://developer.mozilla.org/en-US
       flex-shrink: 0;
       width: 120px;
       height: 120px;
-      border-radius: var(--quiet-border-radius-md);
-      background-color: var(--quiet-neutral-fill-softer);
-      color: var(--quiet-neutral-text-on-soft);
+      border-radius: var(--ichabod-border-radius-md);
+      background-color: var(--ichabod-neutral-fill-softer);
+      color: var(--ichabod-neutral-text-on-soft);
       display: flex;
       align-items: center;
       justify-content: center;
       margin-inline: auto;
       transition: all 50ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
-      quiet-icon {
+      ichabod-icon {
         font-size: 3rem;
         stroke-width: 1px;
       }
 
       &.visible {
-        background-color: var(--quiet-primary-fill-mid);
-        color: var(--quiet-primary-text-on-mid);
+        background-color: var(--ichabod-primary-fill-mid);
+        color: var(--ichabod-primary-text-on-mid);
       }
     }
 
@@ -85,20 +85,20 @@ Only direct children of the intersection observer are observed. The component is
 
 ```html
 <div style="display: flex; flex-direction: column;">
-  <quiet-intersection-observer>
+  <ichabod-intersection-observer>
     <div class="box">Box 1</div>
     <div class="box">Box 2</div>
     <div class="box">Box 3</div>
-  </quiet-intersection-observer>
+  </ichabod-intersection-observer>
 </div>
 ```
 
-The component monitors when elements enter and leave the root element (the viewport by default) and dispatches the `quiet-intersect` event whenever an intersection state changes. The event includes `event.detail.entry`, which is an [`IntersectionObserverEntry`](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry) object containing information about the intersection.
+The component monitors when elements enter and leave the root element (the viewport by default) and dispatches the `ichabod-intersect` event whenever an intersection state changes. The event includes `event.detail.entry`, which is an [`IntersectionObserverEntry`](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry) object containing information about the intersection.
 
 You can determine which element triggered the event with `entry.target`. You can determine whether an element is entering or leaving the viewport by checking `entry.isIntersecting`.
 
 ```javascript
-observer.addEventListener('quiet-intersect', event => {
+observer.addEventListener('ichabod-intersect', event => {
   const entry = event.detail.entry;
   
   if (entry.isIntersecting) {
@@ -115,12 +115,12 @@ Intersections can be observed within a specific container by setting the `root` 
 
 ```html
 <div id="scroll-container">
-  <quiet-intersection-observer 
+  <ichabod-intersection-observer 
     root="scroll-container"
     root-margin="50px 0px"
   >
     ...
-  </quiet-intersection-observer>
+  </ichabod-intersection-observer>
 </div>
 ```
 
@@ -129,9 +129,9 @@ Intersections can be observed within a specific container by setting the `root` 
 You can monitor different visibility percentages by specifying multiple [`threshold`](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API#threshold) values separated by a space.
 
 ```html
-<quiet-intersection-observer threshold="0 0.25 0.5 0.75 1">
+<ichabod-intersection-observer threshold="0 0.25 0.5 0.75 1">
   ...
-</quiet-intersection-observer>
+</ichabod-intersection-observer>
 ```
 
 ### Applying classes on intersect
@@ -140,7 +140,7 @@ Use the `intersect-class` attribute to automatically apply the specified class t
 
 ```html {.example}
 <div id="intersection__classes">
-  <quiet-intersection-observer 
+  <ichabod-intersection-observer 
     threshold="0.5" 
     intersect-class="visible" 
     root="intersection__classes"
@@ -149,7 +149,7 @@ Use the `intersect-class` attribute to automatically apply the specified class t
     <div class="box slide">Slide In</div>
     <div class="box scale">Scale & Rotate</div>
     <div class="box bounce">Bounce</div>
-  </quiet-intersection-observer>
+  </ichabod-intersection-observer>
 </div>
 
 <small>Scroll to see elements transition at 50% visibility</small>
@@ -161,8 +161,8 @@ Use the `intersect-class` attribute to automatically apply the specified class t
     flex-direction: column;
     gap: 2rem;
     height: 300px;
-    border: 2px solid var(--quiet-neutral-stroke-softer);
-    border-radius: var(--quiet-border-radius-md);
+    border: 2px solid var(--ichabod-neutral-stroke-softer);
+    border-radius: var(--ichabod-border-radius-md);
     padding: 1rem;
     overflow-y: auto;
 
@@ -312,7 +312,7 @@ Use CSS transitions and animations to create advanced, modern effects without a 
 
 ```html {.example}
 <div id="intersection__images">
-  <quiet-intersection-observer 
+  <ichabod-intersection-observer 
     threshold="0.8" 
     intersect-class="visible"
     root="intersection__images" 
@@ -323,7 +323,7 @@ Use CSS transitions and animations to create advanced, modern effects without a 
     <img src="https://images.unsplash.com/photo-1719310694054-6fc99b7c14ec?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="An orange kitten explores a tall grassy yard">
     <img src="https://images.unsplash.com/photo-1601217156006-3358e1514676?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A kitten peeks out from inside a cardboard box">    
     <img src="https://images.unsplash.com/photo-1737912031624-e17ba0d7f673?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A gray and white cat sleeps on a blanket with evening lights in the background">
-  </quiet-intersection-observer>
+  </ichabod-intersection-observer>
 </div>
 
 <style>
@@ -332,8 +332,8 @@ Use CSS transitions and animations to create advanced, modern effects without a 
     display: flex;
     flex-direction: row;
     gap: 0;
-    border: 2px solid var(--quiet-neutral-stroke-softer);
-    border-radius: var(--quiet-border-radius-md);
+    border: 2px solid var(--ichabod-neutral-stroke-softer);
+    border-radius: var(--ichabod-border-radius-md);
     padding: 1rem;
     overflow-y: auto;
     scroll-snap-type: x mandatory;
@@ -344,10 +344,10 @@ Use CSS transitions and animations to create advanced, modern effects without a 
       display: block;
       width: 75%;
       object-fit: cover;
-      border-radius: var(--quiet-border-radius-md);
-      background-color: var(--quiet-neutral-fill-softer);
-      color: var(--quiet-neutral-text-on-soft);
-      box-shadow: var(--quiet-shadow-softer);
+      border-radius: var(--ichabod-border-radius-md);
+      background-color: var(--ichabod-neutral-fill-softer);
+      color: var(--ichabod-neutral-text-on-soft);
+      box-shadow: var(--ichabod-shadow-softer);
       filter: grayscale(100%);
       margin-inline: auto;
       transform: scale(0.85) rotateY(-15deg);
@@ -356,11 +356,11 @@ Use CSS transitions and animations to create advanced, modern effects without a 
       scroll-snap-align: center;
 
       &.visible {
-        background-color: var(--quiet-primary-fill-softer);
+        background-color: var(--ichabod-primary-fill-softer);
         transform: scale(1) rotateY(0deg);
         filter: grayscale(0);
         opacity: 1;
-        box-shadow: var(--quiet-shadow-soft);
+        box-shadow: var(--ichabod-shadow-soft);
       }
     }
   }

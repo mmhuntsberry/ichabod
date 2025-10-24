@@ -4,7 +4,7 @@ import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
 import type { Platform } from '../../utilities/platform.js';
 import { detectPlatform } from '../../utilities/platform.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './hotkey.styles.js';
 
 const keywordMap = {
@@ -25,10 +25,10 @@ const keywordMap = {
 };
 
 /**
- * <quiet-hotkey>
+ * <ichabod-hotkey>
  *
  * @summary Shows keyboard shortcut combinations based on the user's operating system.
- * @documentation https://quietui.org/docs/components/hotkey
+ * @documentation https://ichabodui.org/docs/components/hotkey
  * @status stable
  * @since 1.0
  *
@@ -36,8 +36,8 @@ const keywordMap = {
  * @csspart keyword - The `<kbd>` elements that wrap keywords.
  * @csspart delimiter - The `<span>` elements that wrap delimiters.
  */
-@customElement('quiet-hotkey')
-export class QuietHotkey extends QuietElement {
+@customElement('ichabod-hotkey')
+export class IchabodHotkey extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   /** The primary keys to display in the hotkey, separated by a space. */
@@ -117,6 +117,6 @@ export class QuietHotkey extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-hotkey': QuietHotkey;
+    'ichabod-hotkey': IchabodHotkey;
   }
 }

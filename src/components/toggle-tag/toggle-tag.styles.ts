@@ -12,10 +12,10 @@ export default css`
     padding: 0.4em 0.6em;
     gap: 0.25em;
     border: none;
-    border-radius: var(--quiet-border-radius-md);
-    background-color: var(--quiet-neutral-fill-softer);
-    color: var(--quiet-neutral-text-on-softer);
-    font-weight: var(--quiet-font-weight-semibold);
+    border-radius: var(--ichabod-border-radius-md);
+    background-color: var(--ichabod-neutral-fill-softer);
+    color: var(--ichabod-neutral-text-on-softer);
+    font-weight: var(--ichabod-font-weight-semibold);
     cursor: pointer;
     transition:
       100ms background-color ease,
@@ -24,42 +24,42 @@ export default css`
     user-select: none;
 
     &.xs {
-      font-size: calc(var(--quiet-form-control-font-size-xs) * 0.875);
+      font-size: calc(var(--ichabod-form-control-font-size-xs) * 0.875);
     }
 
     &.sm {
-      font-size: calc(var(--quiet-form-control-font-size-sm) * 0.875);
+      font-size: calc(var(--ichabod-form-control-font-size-sm) * 0.875);
     }
 
     &.md {
-      font-size: calc(var(--quiet-form-control-font-size-md) * 0.875);
+      font-size: calc(var(--ichabod-form-control-font-size-md) * 0.875);
     }
 
     &.lg {
-      font-size: calc(var(--quiet-form-control-font-size-lg) * 0.875);
+      font-size: calc(var(--ichabod-form-control-font-size-lg) * 0.875);
     }
 
     &.xl {
-      font-size: calc(var(--quiet-form-control-font-size-xl) * 0.875);
+      font-size: calc(var(--ichabod-form-control-font-size-xl) * 0.875);
     }
   }
 
-  ::slotted(quiet-icon) {
+  ::slotted(ichabod-icon) {
     font-size: 1.25em;
   }
 
   :host(:not(:state(disabled)):active) #label {
-    translate: 0 var(--quiet-button-active-offset);
+    translate: 0 var(--ichabod-button-active-offset);
   }
 
   :host(:not(:state(disabled))):has(:focus-visible) #label {
-    outline: var(--quiet-focus-ring);
-    outline-offset: var(--quiet-focus-offset);
+    outline: var(--ichabod-focus-ring);
+    outline-offset: var(--ichabod-focus-offset);
   }
 
   :host(:state(checked)) #label {
-    background-color: var(--quiet-primary-fill-mid);
-    color: var(--quiet-primary-text-on-mid);
+    background-color: var(--ichabod-primary-fill-mid);
+    color: var(--ichabod-primary-text-on-mid);
   }
 
   :host(:state(disabled)) #label {

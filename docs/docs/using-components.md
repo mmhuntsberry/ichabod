@@ -1,23 +1,23 @@
 ---
 title: Using Components
-description: Quiet was built with platform APIs that allow its components to work everywhere.
+description: Ichabod was built with platform APIs that allow its components to work everywhere.
 layout: docs
 ---
 
-Quiet includes a collection of [Web Components](https://developer.mozilla.org/en-US/docs/Web/API/Web_components), or custom HTML elements. They have attributes, properties, events, and methods, all of which are described in the documentation for each component.
+Ichabod includes a collection of [Web Components](https://developer.mozilla.org/en-US/docs/Web/API/Web_components), or custom HTML elements. They have attributes, properties, events, and methods, all of which are described in the documentation for each component.
 
 To use the components, install them using the instructions found on the [installation page](/docs/). Once installed, simply add the components you want to your HTML.
 
 ```html
-<quiet-button>
+<ichabod-button>
   I'm a button
-</quiet-button>
+</ichabod-button>
 ```
 
 You can obtain references using `document.querySelector()` and `document.getElementById()` just like a native HTML element.
 
 ```js
-const button = document.querySelector('quiet-button');
+const button = document.querySelector('ichabod-button');
 ```
 
 :::info
@@ -29,41 +29,41 @@ Some HTML elements, such as `<img>`, are [void elements](https://developer.mozil
 Since custom elements are indifferent to frameworks, there's no initialization phase to ensure components have been registered before using them. Thus, before accessing properties or methods on custom elements, you need to ensure they're defined first. You can use [`customElements.whenDefined()`](https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/whenDefined) for this.
 
 ```js
-await customElements.whenDefined('quiet-button');
+await customElements.whenDefined('ichabod-button');
 
-// <quiet-button> is defined and ready to use!
+// <ichabod-button> is defined and ready to use!
 ```
 
-However, this can be cumbersome when you have a lot of components on the page. For convenience, Quiet provides an `allDefined()` function that waits for all Quiet components that are currently on the page to finish registering.
+However, this can be cumbersome when you have a lot of components on the page. For convenience, Ichabod provides an `allDefined()` function that waits for all Ichabod components that are currently on the page to finish registering.
 
-<quiet-tab-list class="import-tabs" label="How would you like to import this function?">
-<quiet-tab panel="cdn">CDN</quiet-tab>
-<quiet-tab panel="npm">npm</quiet-tab>
+<ichabod-tab-list class="import-tabs" label="How would you like to import this function?">
+<ichabod-tab panel="cdn">CDN</ichabod-tab>
+<ichabod-tab panel="npm">npm</ichabod-tab>
 
-<quiet-tab-panel name="cdn">
+<ichabod-tab-panel name="cdn">
 
 ```ts
-import { allDefined } from '{% cdnUrl '/dist/quiet.js' %}';
+import { allDefined } from '{% cdnUrl '/dist/ichabod.js' %}';
 
 await allDefined();
 
-// All `<quiet-*>` elements defined and are ready to use!
+// All `<ichabod-*>` elements defined and are ready to use!
 ```
 
-</quiet-tab-panel>
+</ichabod-tab-panel>
 
-<quiet-tab-panel name="npm">
+<ichabod-tab-panel name="npm">
 
 ```ts
-import { allDefined } from '@quietui/quiet';
+import { allDefined } from '@ichabodui/ichabod';
 
 await allDefined();
 
-// All `<quiet-*>` elements defined and are ready to use!
+// All `<ichabod-*>` elements defined and are ready to use!
 ```
 
-</quiet-tab-panel>
-</quiet-tab-list>
+</ichabod-tab-panel>
+</ichabod-tab-list>
 
 You can use this function in the beginning of your app to wait for components to load up front, or you can use it on demand whenever you need to access a component's properties or methods with JavaScript.
 
@@ -73,8 +73,8 @@ You can provide options to change how this function works.
 
 ```ts
 await allDefined({
-  // Wait for all `<quiet-*>` elements on the page
-  match: tagName => tagName.startsWith('quiet-'),
+  // Wait for all `<ichabod-*>` elements on the page
+  match: tagName => tagName.startsWith('ichabod-'),
 
   // Also wait for `<foo-element>` and `<bar-element>`
   additionalElements: ['foo-element', 'bar-element'],
@@ -94,16 +94,16 @@ This function will throw if a registration fails for any reason, so you'll proba
 Most components have properties that can be set with attributes. For example, buttons have a `variant` attribute that let's you change the type of button that gets rendered.
 
 ```html {.example .no-buttons}
-<quiet-button variant="primary">Primary</quiet-button>
-<quiet-button variant="destructive">Destructive</quiet-button>
+<ichabod-button variant="primary">Primary</ichabod-button>
+<ichabod-button variant="destructive">Destructive</ichabod-button>
 ```
 
 Some properties are Boolean, meaning they only accept true or false values. Boolean properties are false when the attribute is absent and true when the attribute is present. For example, you can disable a button by adding the `disabled` attribute. To enable the button later on, remove the `disabled` attribute.
 
 ```html {.example .no-buttons}
-<quiet-button disabled>
+<ichabod-button disabled>
   Disabled
-</quiet-button>
+</ichabod-button>
 ```
 
 :::info
@@ -117,10 +117,10 @@ Components batch DOM updates for performance, so you might run into scenarios wh
 Here's an example where we update a progress bar's value and inspect the corresponding attribute. Note how the attribute isn't updated until awaiting `updateComplete`.
 
 ```html
-<quiet-progress value="0"></quiet-progress>
+<ichabod-progress value="0"></ichabod-progress>
 
 <script>
-  const progress = document.querySelector('quiet-progress');
+  const progress = document.querySelector('ichabod-progress');
   progress.value = 100;
 
   // outputs "0"
@@ -144,47 +144,47 @@ Many components accept content through [slots](https://developer.mozilla.org/en-
 The default slot is almost any content inside the component. In this example, we're slotting a text node into the button to serve as its label, but it could be an HTML element as well.
 
 ```html {.example .no-buttons}
-<quiet-button>
+<ichabod-button>
   Like
-</quiet-button>
+</ichabod-button>
 ```
 
 However, some components also have _named slots_. To insert content into a named slot, add the `slot` attribute to any ==top-level child element== of the component. The position of the slotted content doesn't matter, as long as it's not nested within another element. The component will automatically render the slotted content in the correct location.
 
 ```html {.example .no-buttons}
-<quiet-button>
-  <quiet-icon slot="start" name="thumb-up"></quiet-icon>
+<ichabod-button>
+  <ichabod-icon slot="start" name="thumb-up"></ichabod-icon>
   Like
-</quiet-button>
+</ichabod-button>
 
-<quiet-button>
+<ichabod-button>
   Like
-  <quiet-icon slot="start" name="thumb-up"></quiet-icon>
-</quiet-button>
+  <ichabod-icon slot="start" name="thumb-up"></ichabod-icon>
+</ichabod-button>
 ```
 
 You can insert more than one item into a named slot. For example, this card has a `footer` slot that houses two buttons. The text node remains in the default slot.
 
 ```html {.example .no-buttons}
-<quiet-card style="max-width: 340px;">
+<ichabod-card style="max-width: 340px;">
   The sleepy tabby cat stretched languidly in the sunbeam, her whiskers twitching as she dreamed of chasing mice and climbing curtains with boundless energy.
 
-  <quiet-button slot="footer" variant="primary">Primary</quiet-button>
-  <quiet-button slot="footer">Default</quiet-button>
-</quiet-card>
+  <ichabod-button slot="footer" variant="primary">Primary</ichabod-button>
+  <ichabod-button slot="footer">Default</ichabod-button>
+</ichabod-card>
 ```
 
 ## Events
 
-Many components emit custom events when certain things happen. For example, a [`<quiet-tab-list>`](/docs/components/tab-list) emits an event called `quiet-tab-shown` when a tab is shown. You can listen for custom events the same way you listen for native events.
+Many components emit custom events when certain things happen. For example, a [`<ichabod-tab-list>`](/docs/components/tab-list) emits an event called `ichabod-tab-shown` when a tab is shown. You can listen for custom events the same way you listen for native events.
 
 ```html {.example .no-buttons}
-<quiet-text-field></quiet-text-field>
+<ichabod-text-field></ichabod-text-field>
 
 <script>
-  const textField = document.querySelector('quiet-text-field');
+  const textField = document.querySelector('ichabod-text-field');
 
-  textField.addEventListener('quiet-input', event => {
+  textField.addEventListener('ichabod-input', event => {
     // The text field has received input
     console.log(event);
   });
@@ -194,13 +194,13 @@ Many components emit custom events when certain things happen. For example, a [`
 You can also listen to native events on custom elements. However, it's important to understand that native events occur _inside_ the component's shadow DOM and are [retargeted to the host](https://javascript.info/shadow-dom-events), so they may not always work the way you expect — particularly in complex components. ==If a custom event is available, it's always better to use it over a native one.==
 
 :::warn
-Event bubbling is a common pitfall. In the same way native HTML elements all dispatch a `click` event, Quiet components may dispatch custom events that aren't unique to the component. [Learn more about custom event bubbling.](https://www.abeautifulsite.net/posts/custom-event-names-and-the-bubbling-problem/)
+Event bubbling is a common pitfall. In the same way native HTML elements all dispatch a `click` event, Ichabod components may dispatch custom events that aren't unique to the component. [Learn more about custom event bubbling.](https://www.abeautifulsite.net/posts/custom-event-names-and-the-bubbling-problem/)
 :::
 
 Some custom events contain a `detail` property with additional information. You can access this information through the `detail` property of the event.
 
 ```js
-document.addEventListener('quiet-discovery-complete', event => {
+document.addEventListener('ichabod-discovery-complete', event => {
   console.log(event.detail);
   // result { registered: [], unknown: [] }
 });
@@ -213,7 +213,7 @@ The information contained in an event's `detail` property is described in the re
 Some components have methods you can call. To call a method, you'll first need to obtain a reference to the element. For example, you can programmatically set focus to a button by calling its `focus()` method. 
 
 ```js
-const button = document.querySelector('quiet-button');
+const button = document.querySelector('ichabod-button');
 
 button.focus();
 ```
@@ -236,18 +236,18 @@ Please read this section thoroughly if you've never styled custom elements befor
 
 [CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties), often referred to as CSS variables, are unique in that their values _will inherit_ through the shadow root. Custom properties are typically used when a value needs to be reused more than once within the custom element, or when they map to a property that isn't necessarily intuitive.
 
-For example, [`<quiet-spinner>`](/docs/components/spinner) renders an animated SVG in its shadow root. The color of the indicator is applied to a `<circle>` element within the SVG, but the implementation detail shouldn't matter to a user who just wants to make the spinner pink.
+For example, [`<ichabod-spinner>`](/docs/components/spinner) renders an animated SVG in its shadow root. The color of the indicator is applied to a `<circle>` element within the SVG, but the implementation detail shouldn't matter to a user who just wants to make the spinner pink.
 
 For this reason, this spinner exposes a custom property called `--indicator-color` that you can set to change the color. You can set a custom property just like any other CSS property.
 
 ```html {.example .no-buttons}
-<quiet-spinner style="--indicator-color: deeppink;"></quiet-spinner>
+<ichabod-spinner style="--indicator-color: deeppink;"></ichabod-spinner>
 ```
 
 You can also set custom properties inside a stylesheet or a `<style>` element.
 
 ```css
-quiet-spinner {
+ichabod-spinner {
   --indicator-color: deeppink;
 }
 ```
@@ -265,7 +265,7 @@ Many components expose parts inside the shadow DOM that you can target with CSS.
 Use the [`::part()`](https://developer.mozilla.org/en-US/docs/Web/CSS/::part) selector to target a specific part in your CSS. This example applies a striped background image to the progress bar's indicator.
 
 ```html {.example .no-buttons}
-<quiet-progress id="custom-progress-bg" label="Progress" value="50"></quiet-progress>
+<ichabod-progress id="custom-progress-bg" label="Progress" value="50"></ichabod-progress>
 
 <style>
   #custom-progress-bg::part(indicator) {
@@ -279,7 +279,7 @@ One caveat of parts is you can't select children, siblings, or structural pseudo
 You can, however, select non-structural pseudo elements such as `::before` and `::after`, as well as pseudo classes like `:hover`, `:active`, `:focus`. If you're on a device that support hovering, hover over the indicator and observe the background color change.
 
 ```html {.example .no-buttons}
-<quiet-progress id="custom-progress-hv" label="Progress" value="50"></quiet-progress>
+<ichabod-progress id="custom-progress-hv" label="Progress" value="50"></ichabod-progress>
 
 <style>
   #custom-progress-hv::part(indicator):hover {
@@ -299,7 +299,7 @@ Some components have custom states, a newer API that let's you target a custom e
 [Toggle buttons](/docs/components/button/#toggle-buttons), for example, have a `toggled` state you can use to target buttons when they're activated. Try clicking the button below and observe its styles.
 
 ```html {.example .no-buttons}
-<quiet-button id="toggle-button" toggle="off">Toggle me</quiet-button>
+<ichabod-button id="toggle-button" toggle="off">Toggle me</ichabod-button>
 
 <style>
   #toggle-button:state(toggled) {
@@ -317,17 +317,17 @@ If you want to add a custom variant to a component, you may be tempted to extend
 
 ```html
 <!-- Avoid adding your own variants and appearances -->
-<quiet-button variant="custom">Incorrect</quiet-button>
+<ichabod-button variant="custom">Incorrect</ichabod-button>
 ```
 
 However, this is not recommended because it won't work well with TypeScript-based frameworks and tooling. While it's possible to extend types in various environments, it's generally much easier to use a class and apply styles like so:
 
 ```html
 <!-- Instead, use a class and scope your styles to it -->
-<quiet-button class="custom">Correct</quiet-button>
+<ichabod-button class="custom">Correct</ichabod-button>
 
 <style>
-  quiet-button.custom {
+  ichabod-button.custom {
     /* Styles for the host element go here */
 
     /* Tip: you can target CSS parts by nesting them like this */

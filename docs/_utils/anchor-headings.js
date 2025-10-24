@@ -10,7 +10,7 @@ function createId(text) {
 
   // IDs must start with a letter
   if (!/^[a-z]/i.test(slug)) {
-    slug = `quiet_${slug}`;
+    slug = `ichabod_${slug}`;
   }
 
   return slug;
@@ -64,11 +64,11 @@ export function anchorHeadingsTransformer(options = {}) {
       // Create the anchor
       const anchor = parse(`
         <a href="#${encodeURIComponent(id)}">
-          <span class="quiet-vh"></span>
+          <span class="ichabod-vh"></span>
           <span aria-hidden="true">#</span>
         </a>
       `);
-      anchor.querySelector('.quiet-vh').textContent = options.anchorLabel;
+      anchor.querySelector('.ichabod-vh').textContent = options.anchorLabel;
 
       // Update the heading
       heading.setAttribute('id', id);

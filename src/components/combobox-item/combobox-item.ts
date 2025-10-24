@@ -3,19 +3,19 @@ import { html } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
-import type { QuietCombobox } from '../combobox/combobox.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
+import type { IchabodCombobox } from '../combobox/combobox.js';
 import styles from './combobox-item.styles.js';
 
 /**
- * <quiet-combobox-item>
+ * <ichabod-combobox-item>
  *
  * @summary An item that can be selected from a combobox control.
- * @documentation https://quietui.org/docs/components/combobox-item
+ * @documentation https://ichabodui.org/docs/components/combobox-item
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-icon
+ * @dependency ichabod-icon
  *
  * @slot - The item's label.
  * @slot icon - An optional icon to display at the start of the item.
@@ -30,8 +30,8 @@ import styles from './combobox-item.styles.js';
  * @cssstate disabled - Applied when the item is disabled.
  * @cssstate active - Applied when the item is active (keyboard navigation).
  */
-@customElement('quiet-combobox-item')
-export class QuietComboboxItem extends QuietElement {
+@customElement('ichabod-combobox-item')
+export class IchabodComboboxItem extends IchabodElement {
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, styles];
 
@@ -50,7 +50,7 @@ export class QuietComboboxItem extends QuietElement {
   @property({ type: Boolean, reflect: true }) active = false;
 
   /** @internal Reference to the parent combobox */
-  @property({ attribute: false }) public combobox: QuietCombobox | null = null;
+  @property({ attribute: false }) public combobox: IchabodCombobox | null = null;
 
   connectedCallback() {
     super.connectedCallback();
@@ -93,7 +93,7 @@ export class QuietComboboxItem extends QuietElement {
     const isMultiple = this.combobox?.multiple ?? false;
 
     return html`
-      <quiet-icon
+      <ichabod-icon
         part="checkmark"
         class=${classMap({
           checkmark: true,
@@ -102,7 +102,7 @@ export class QuietComboboxItem extends QuietElement {
         })}
         library="system"
         name="check"
-      ></quiet-icon>
+      ></ichabod-icon>
 
       <span part="icon" class="icon">
         <slot name="icon"></slot>
@@ -121,6 +121,6 @@ export class QuietComboboxItem extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-combobox-item': QuietComboboxItem;
+    'ichabod-combobox-item': IchabodComboboxItem;
   }
 }

@@ -4,7 +4,7 @@ import { join } from 'path';
 import { docsDir, siteDir } from './utils.js';
 
 const elev = new Eleventy(docsDir, siteDir, {
-  quietMode: true,
+  ichabodMode: true,
   configPath: join(docsDir, '.eleventy.js')
 });
 

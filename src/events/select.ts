@@ -1,20 +1,20 @@
 /** Emitted when one or more elements are selected. */
-export class QuietSelectEvent extends Event {
-  readonly detail: QuietSelectEventDetail;
+export class IchabodSelectEvent extends Event {
+  readonly detail: IchabodSelectEventDetail;
 
-  constructor(detail: QuietSelectEventDetail) {
-    super('quiet-select', { bubbles: true, cancelable: true, composed: true });
+  constructor(detail: IchabodSelectEventDetail) {
+    super('ichabod-select', { bubbles: true, cancelable: true, composed: true });
     this.detail = detail;
   }
 }
 
-interface QuietSelectEventDetail {
+interface IchabodSelectEventDetail {
   /** An item or array of items that were selected. */
   item: Element | Element[];
 }
 
 declare global {
   interface GlobalEventHandlersEventMap {
-    'quiet-select': QuietSelectEvent;
+    'ichabod-select': IchabodSelectEvent;
   }
 }

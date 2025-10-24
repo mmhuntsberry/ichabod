@@ -4,11 +4,11 @@ export default css`
   #dropzone {
     position: relative;
     padding: 3em 2em;
-    border: dashed var(--quiet-border-width) var(--quiet-neutral-stroke-soft);
-    border-radius: var(--quiet-border-radius-md);
-    background-color: var(--quiet-paper-color);
-    color: var(--quiet-neutral-text-colorful);
-    font-weight: var(--quiet-font-weight-semibold);
+    border: dashed var(--ichabod-border-width) var(--ichabod-neutral-stroke-soft);
+    border-radius: var(--ichabod-border-radius-md);
+    background-color: var(--ichabod-paper-color);
+    color: var(--ichabod-neutral-text-colorful);
+    font-weight: var(--ichabod-font-weight-semibold);
     text-align: center;
     cursor: pointer;
     transition:
@@ -22,18 +22,18 @@ export default css`
 
     &:has(input:focus-visible) {
       border-color: transparent;
-      outline: var(--quiet-focus-ring);
+      outline: var(--ichabod-focus-ring);
     }
 
     &.dragging {
       border-style: solid;
-      border-color: var(--quiet-primary-stroke-mid);
-      background-color: var(--quiet-primary-fill-softer);
-      color: var(--quiet-primary-text-colorful);
+      border-color: var(--ichabod-primary-stroke-mid);
+      background-color: var(--ichabod-primary-fill-softer);
+      color: var(--ichabod-primary-text-colorful);
     }
 
-    quiet-icon {
-      color: var(--quiet-neutral-text-colorful);
+    ichabod-icon {
+      color: var(--ichabod-neutral-text-colorful);
       font-size: 2em;
     }
 
@@ -74,10 +74,10 @@ export default css`
     align-items: center;
     padding: 0.5em;
     gap: 1em;
-    border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-softer);
-    border-radius: var(--quiet-border-radius-md);
-    background-color: var(--quiet-paper-color);
-    box-shadow: var(--quiet-shadow-softer);
+    border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-softer);
+    border-radius: var(--ichabod-border-radius-md);
+    background-color: var(--ichabod-paper-color);
+    box-shadow: var(--ichabod-shadow-softer);
 
     .file-thumbnail {
       display: flex;
@@ -87,8 +87,8 @@ export default css`
       justify-content: center;
       aspect-ratio: 1;
       width: 100%;
-      border-radius: var(--quiet-border-radius-sm);
-      background: var(--quiet-neutral-fill-softer);
+      border-radius: var(--ichabod-border-radius-sm);
+      background: var(--ichabod-neutral-fill-softer);
 
       img {
         display: block;
@@ -98,8 +98,8 @@ export default css`
         border-radius: inherit;
       }
 
-      quiet-icon {
-        color: var(--quiet-text-muted);
+      ichabod-icon {
+        color: var(--ichabod-text-muted);
         font-size: 1.5em;
       }
     }
@@ -114,7 +114,7 @@ export default css`
       }
 
       .file-size {
-        color: var(--quiet-text-muted);
+        color: var(--ichabod-text-muted);
       }
     }
 
@@ -132,26 +132,26 @@ export default css`
   /* Sizes */
   #dropzone.xs,
   #file-list.xs {
-    font-size: calc(var(--quiet-form-control-font-size-xs) * 0.8375);
+    font-size: calc(var(--ichabod-form-control-font-size-xs) * 0.8375);
   }
 
   #dropzone.sm,
   #file-list.sm {
-    font-size: calc(var(--quiet-form-control-font-size-sm) * 0.8375);
+    font-size: calc(var(--ichabod-form-control-font-size-sm) * 0.8375);
   }
 
   #dropzone.md,
   #file-list.md {
-    font-size: calc(var(--quiet-form-control-font-size-md) * 0.8375);
+    font-size: calc(var(--ichabod-form-control-font-size-md) * 0.8375);
   }
 
   #dropzone.lg,
   #file-list.lg {
-    font-size: calc(var(--quiet-form-control-font-size-lg) * 0.8375);
+    font-size: calc(var(--ichabod-form-control-font-size-lg) * 0.8375);
   }
 
   #dropzone.xl,
   #file-list.xl {
-    font-size: calc(var(--quiet-form-control-font-size-xl) * 0.8375);
+    font-size: calc(var(--ichabod-form-control-font-size-xl) * 0.8375);
   }
 `;

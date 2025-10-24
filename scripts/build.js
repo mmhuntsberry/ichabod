@@ -17,7 +17,7 @@ const changeQueue = new SkipQueue(500);
 const isBrowserBuild = process.argv.includes('--browser');
 const isDeveloping = process.argv.includes('--develop');
 const iconDir = join(distDir, 'assets/icons');
-const spinner = ora({ text: 'Quiet UI', color: 'magenta' }).start();
+const spinner = ora({ text: 'Ichabod UI', color: 'magenta' }).start();
 const packageData = JSON.parse(await readFile(join(rootDir, 'package.json'), 'utf-8'));
 const version = packageData.version;
 const currentYear = new Date().getFullYear();
@@ -30,7 +30,7 @@ async function buildAll() {
   const start = Date.now();
 
   try {
-    spinner.info(`Quiet UI v${version}`);
+    spinner.info(`Ichabod UI v${version}`);
 
     await cleanup();
     await generateManifest();
@@ -167,7 +167,7 @@ async function generateBuild() {
     },
     bundle: isBrowserBuild,
     banner: {
-      js: `/*! Required Notice: Copyright ${currentYear} A Beautiful Site, LLC - https://quietui.org */`
+      js: `/*! Required Notice: Copyright ${currentYear} A Beautiful Site, LLC - https://ichabodui.org */`
     },
     legalComments: 'none',
     splitting: isBrowserBuild
@@ -258,7 +258,7 @@ if (isDeveloping) {
       startPath: '/',
       port,
       logLevel: 'silent',
-      logPrefix: '[quietui]',
+      logPrefix: '[ichabodui]',
       logFileChanges: true,
       notify: false,
       single: false,

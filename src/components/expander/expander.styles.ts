@@ -5,7 +5,7 @@ export default css`
     --preview-height: 3lh;
     --duration: 200ms;
     --easing: ease;
-    --shadow-color: var(--quiet-background-color);
+    --shadow-color: var(--ichabod-background-color);
     --shadow-size: 1lh;
 
     display: block;
@@ -50,10 +50,10 @@ export default css`
     width: max-content;
     padding: 0.5em 0;
     border: none;
-    border-radius: var(--quiet-border-radius-md);
+    border-radius: var(--ichabod-border-radius-md);
     background: none;
-    color: var(--quiet-primary-text-colorful);
-    font-weight: var(--quiet-font-weight-semibold);
+    color: var(--ichabod-primary-text-colorful);
+    font-weight: var(--ichabod-font-weight-semibold);
     font-size: 0.9375em;
     line-height: inherit;
     font-family: inherit;
@@ -64,8 +64,8 @@ export default css`
     }
 
     &:focus-visible {
-      outline: var(--quiet-focus-ring);
-      outline-offset: var(--quiet-focus-offset);
+      outline: var(--ichabod-focus-ring);
+      outline-offset: var(--ichabod-focus-offset);
     }
 
     &:disabled {

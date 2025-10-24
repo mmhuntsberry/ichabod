@@ -3,11 +3,11 @@ import { html } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { QuietBlurEvent, QuietChangeEvent, QuietFocusEvent, QuietInputEvent } from '../../events/form.js';
+import { IchabodBlurEvent, IchabodChangeEvent, IchabodFocusEvent, IchabodInputEvent } from '../../events/form.js';
 import formControlStyles from '../../styles/form-control.styles.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietFormControlElement } from '../../utilities/quiet-element.js';
+import { IchabodFormControlElement } from '../../utilities/ichabod-element.js';
 import '../button/button.js';
 import '../bytes/bytes.js';
 import '../icon/icon.js';
@@ -15,32 +15,32 @@ import styles from './file-input.styles.js';
 
 // Borrow the native file input's validation message
 const nativeFileInput = document.createElement('input');
-nativeFileInput.name = 'quiet-faux-input';
+nativeFileInput.name = 'ichabod-faux-input';
 nativeFileInput.type = 'file';
 nativeFileInput.required = true;
 const VALIDATION_MESSAGE = nativeFileInput.validationMessage;
 
 /**
- * <quiet-file-input>
+ * <ichabod-file-input>
  *
  * @summary Allows the user to select files to upload to the server.
- * @documentation https://quietui.org/docs/components/file
+ * @documentation https://ichabodui.org/docs/components/file
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-button
- * @dependency quiet-bytes
- * @dependency quiet-icon
+ * @dependency ichabod-button
+ * @dependency ichabod-bytes
+ * @dependency ichabod-icon
  *
  * @slot label - The file input's label. For plain-text labels, you can use the `label` attribute instead.
  * @slot description - The file input's description. For plain-text descriptions, you can use the `description`
  *  attribute instead.
  * @slot dropzone - Custom content to show in the dropzone.
  *
- * @event quiet-blur - Emitted when the file input loses focus. This event does not bubble.
- * @event quiet-change - Emitted when the user selects or removes a file.
- * @event quiet-focus - Emitted when the file input receives focus. This event does not bubble.
- * @event quiet-input - Emitted when the file input receives input.
+ * @event ichabod-blur - Emitted when the file input loses focus. This event does not bubble.
+ * @event ichabod-change - Emitted when the user selects or removes a file.
+ * @event ichabod-focus - Emitted when the file input receives focus. This event does not bubble.
+ * @event ichabod-input - Emitted when the file input receives input.
  *
  * @csspart label - The element that contains the text field's label, a `<label>` element.
  * @csspart description - The element that contains the text field's description.
@@ -64,8 +64,8 @@ const VALIDATION_MESSAGE = nativeFileInput.validationMessage;
  * @cssstate user-valid - Applied when the file input is valid and the user has sufficiently interacted with it.
  * @cssstate user-invalid - Applied when the file input is invalid and the user has sufficiently interacted with it.
  */
-@customElement('quiet-file-input')
-export class QuietFileInput extends QuietFormControlElement {
+@customElement('ichabod-file-input')
+export class IchabodFileInput extends IchabodFormControlElement {
   static formAssociated = true;
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, formControlStyles, styles];
@@ -191,7 +191,7 @@ export class QuietFileInput extends QuietFormControlElement {
 
   private handleBlur() {
     this.customStates.set('focused', false);
-    this.dispatchEvent(new QuietBlurEvent());
+    this.dispatchEvent(new IchabodBlurEvent());
   }
 
   private handleDragEnter(event: DragEvent) {
@@ -277,8 +277,8 @@ export class QuietFileInput extends QuietFormControlElement {
         this.files = [filesToAdd[0]];
       }
 
-      this.dispatchEvent(new QuietInputEvent());
-      this.dispatchEvent(new QuietChangeEvent());
+      this.dispatchEvent(new IchabodInputEvent());
+      this.dispatchEvent(new IchabodChangeEvent());
     };
 
     processQueue();
@@ -296,13 +296,13 @@ export class QuietFileInput extends QuietFormControlElement {
       }
     }
 
-    this.dispatchEvent(new QuietInputEvent());
-    this.dispatchEvent(new QuietChangeEvent());
+    this.dispatchEvent(new IchabodInputEvent());
+    this.dispatchEvent(new IchabodChangeEvent());
   }
 
   private handleFocus() {
     this.customStates.set('focused', true);
-    this.dispatchEvent(new QuietFocusEvent());
+    this.dispatchEvent(new IchabodFocusEvent());
   }
 
   private handleHostInvalid() {
@@ -317,8 +317,8 @@ export class QuietFileInput extends QuietFormControlElement {
 
   private handleRemoveClick(_: MouseEvent, indexToRemove: number) {
     this.files = this.files.filter((__, index) => index !== indexToRemove);
-    this.dispatchEvent(new QuietInputEvent());
-    this.dispatchEvent(new QuietChangeEvent());
+    this.dispatchEvent(new IchabodInputEvent());
+    this.dispatchEvent(new IchabodChangeEvent());
   }
 
   /** Determines if a File object is an image type the browser can render. */
@@ -423,7 +423,7 @@ export class QuietFileInput extends QuietFormControlElement {
         @drop=${this.handleDrop}
       >
         <slot name="dropzone">
-          <quiet-icon library="system" name="upload"></quiet-icon>
+          <ichabod-icon library="system" name="upload"></ichabod-icon>
           <br />
           ${this.multiple
             ? this.localize.term('dragFilesHereOrChooseFromFolder')
@@ -466,22 +466,22 @@ export class QuietFileInput extends QuietFormControlElement {
                 ${isImage
                   ? html`<img part="file-image" src=${URL.createObjectURL(file)} alt="" aria-hidden="true" />`
                   : html`
-                      <quiet-icon
+                      <ichabod-icon
                         part="file-icon"
                         exportparts="svg:file-icon__svg"
                         library="system"
                         name="${iconName}"
-                      ></quiet-icon>
+                      ></ichabod-icon>
                     `}
               </span>
               <div class="file-details">
                 <span class="file-name">${file.name}</span>
                 <small class="file-size">
-                  <quiet-bytes value=${file.size} lang=${this.localize.lang()}></quiet-bytes>
+                  <ichabod-bytes value=${file.size} lang=${this.localize.lang()}></ichabod-bytes>
                 </small>
               </div>
               <div class="file-actions">
-                <quiet-button
+                <ichabod-button
                   part="file-remove-button"
                   exportparts="button:file-remove-button__button"
                   class="file-remove"
@@ -491,8 +491,8 @@ export class QuietFileInput extends QuietFormControlElement {
                   size=${this.size}
                   @click=${(event: MouseEvent) => this.handleRemoveClick(event, index)}
                 >
-                  <quiet-icon library="system" name="x"></quiet-icon>
-                </quiet-button>
+                  <ichabod-icon library="system" name="x"></ichabod-icon>
+                </ichabod-button>
               </div>
             </div>
           `;
@@ -509,6 +509,6 @@ document.addEventListener('drop', event => event.preventDefault());
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-file-input': QuietFileInput;
+    'ichabod-file-input': IchabodFileInput;
   }
 }

@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietVeil } from './veil.js';
+import type { IchabodVeil } from './veil.js';
 
-describe('<quiet-veil>', () => {
+describe('<ichabod-veil>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietVeil>(html` <quiet-veil></quiet-veil> `);
+    const el = await fixture<IchabodVeil>(html` <ichabod-veil></ichabod-veil> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

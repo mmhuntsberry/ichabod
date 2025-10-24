@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietSpoiler } from './spoiler.js';
+import type { IchabodSpoiler } from './spoiler.js';
 
-describe('<quiet-spoiler>', () => {
+describe('<ichabod-spoiler>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietSpoiler>(html` <quiet-spoiler>Click me</quiet-spoiler> `);
+    const el = await fixture<IchabodSpoiler>(html` <ichabod-spoiler>Click me</ichabod-spoiler> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietPopover } from './popover.js';
+import type { IchabodPopover } from './popover.js';
 
-describe('<quiet-popover>', () => {
+describe('<ichabod-popover>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietPopover>(html` <quiet-popover>Click me</quiet-popover> `);
+    const el = await fixture<IchabodPopover>(html` <ichabod-popover>Click me</ichabod-popover> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

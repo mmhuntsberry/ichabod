@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietExpander } from './expander.js';
+import type { IchabodExpander } from './expander.js';
 
-describe('<quiet-expander>', () => {
+describe('<ichabod-expander>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietExpander>(html` <quiet-expander></quiet-expander> `);
+    const el = await fixture<IchabodExpander>(html` <ichabod-expander></ichabod-expander> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

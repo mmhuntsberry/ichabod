@@ -1,35 +1,35 @@
 import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
-import { QuietBeforeFlipEvent, QuietFlipEvent } from '../../events/flip.js';
+import { IchabodBeforeFlipEvent, IchabodFlipEvent } from '../../events/flip.js';
 import hostStyles from '../../styles/host.styles.js';
 import { parseDelimitedTokens } from '../../utilities/parse.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './flip-card.styles.js';
 
 /**
- * <quiet-flip-card>
+ * <ichabod-flip-card>
  *
  * @summary Displays information on two sides, allowing users to flip between the front and back with the click of a
  *  button.
- * @documentation https://quietui.com/docs/components/flip-card
+ * @documentation https://ichabodui.com/docs/components/flip-card
  * @status stable
  * @since 1.0
  *
  * @slot front - The content to show on the front of the card.
  * @slot back - The content to show on the back of the card.
  *
- * @event quiet-before-flip - Emitted when the flip card is instructed to flip but before it actually flips. Calling
+ * @event ichabod-before-flip - Emitted when the flip card is instructed to flip but before it actually flips. Calling
  *  `event.preventDefault()` will prevent the flip card from flipping.
- * @event quiet-flip - Emitted after the flip card has been flipped and the animation has completed.
+ * @event ichabod-flip - Emitted after the flip card has been flipped and the animation has completed.
  *
  * @cssproperty [--flip-duration=0.6s] - The duration of the card flip animation.
  * @cssproperty [--flip-easing=cubic-bezier(0.2, 0.85, 0.3, 1.15)] - The easing to use for the flip animation.
  *
  * @cssstate flipped - Applied when the card is flipped over.
  */
-@customElement('quiet-flip-card')
-export class QuietFlipCard extends QuietElement {
+@customElement('ichabod-flip-card')
+export class IchabodFlipCard extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private isFirstUpdate = true;
@@ -65,7 +65,7 @@ export class QuietFlipCard extends QuietElement {
 
     // Handle flips
     if (!this.isFirstUpdate && changedProperties.has('flipped')) {
-      const flipEvent = new QuietBeforeFlipEvent();
+      const flipEvent = new IchabodBeforeFlipEvent();
       this.dispatchEvent(flipEvent);
 
       // The event was canceled, revert and skip the next update
@@ -88,8 +88,8 @@ export class QuietFlipCard extends QuietElement {
         elementToFocus.focus();
       }
 
-      // Dispatch `quiet-flipped` when the transition is done
-      this.addEventListener('transitionend', () => this.dispatchEvent(new QuietFlipEvent()), { once: true });
+      // Dispatch `ichabod-flipped` when the transition is done
+      this.addEventListener('transitionend', () => this.dispatchEvent(new IchabodFlipEvent()), { once: true });
     }
 
     this.isFirstUpdate = false;
@@ -115,17 +115,17 @@ document.addEventListener('click', (event: MouseEvent) => {
 
   if (flipAttrEl instanceof Element) {
     const [command, id] = parseDelimitedTokens(flipAttrEl.getAttribute('data-flip-card') || '');
-    let flipCard: QuietFlipCard | null;
+    let flipCard: IchabodFlipCard | null;
 
     if (id) {
       const doc = flipAttrEl.getRootNode() as Document | ShadowRoot;
-      flipCard = doc.getElementById(id) as QuietFlipCard;
+      flipCard = doc.getElementById(id) as IchabodFlipCard;
     } else {
-      flipCard = flipAttrEl.closest<QuietFlipCard>('quiet-flip-card');
+      flipCard = flipAttrEl.closest<IchabodFlipCard>('ichabod-flip-card');
     }
 
     // Execute the command on the target card
-    if (flipCard?.localName === 'quiet-flip-card') {
+    if (flipCard?.localName === 'ichabod-flip-card') {
       switch (command) {
         case 'front':
           flipCard.flipped = false;
@@ -145,6 +145,6 @@ document.addEventListener('click', (event: MouseEvent) => {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-flip-card': QuietFlipCard;
+    'ichabod-flip-card': IchabodFlipCard;
   }
 }

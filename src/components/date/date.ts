@@ -3,19 +3,19 @@ import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './date.styles.js';
 
 /**
- * <quiet-date>
+ * <ichabod-date>
  *
  * @summary Outputs a date or time in the specified format.
- * @documentation https://quietui.org/docs/components/date
+ * @documentation https://ichabodui.org/docs/components/date
  * @status stable
  * @since 1.0
  */
-@customElement('quiet-date')
-export class QuietDate extends QuietElement {
+@customElement('ichabod-date')
+export class IchabodDate extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private localize = new Localize(this);
@@ -131,6 +131,6 @@ export class QuietDate extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-date': QuietDate;
+    'ichabod-date': IchabodDate;
   }
 }

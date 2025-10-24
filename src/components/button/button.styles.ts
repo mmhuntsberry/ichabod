@@ -17,10 +17,10 @@ export default css`
     width: 100%;
     gap: 0.4em;
     border: none;
-    border-radius: var(--quiet-border-radius-md);
+    border-radius: var(--ichabod-border-radius-md);
     background: none;
     font: inherit;
-    font-weight: var(--quiet-font-weight-semibold);
+    font-weight: var(--ichabod-font-weight-semibold);
     text-decoration: none;
     vertical-align: middle;
     white-space: nowrap;
@@ -35,7 +35,7 @@ export default css`
     -webkit-user-select: none;
 
     &:active:not(.disabled) {
-      translate: 0 var(--quiet-button-active-offset);
+      translate: 0 var(--ichabod-button-active-offset);
     }
 
     &:focus {
@@ -43,125 +43,125 @@ export default css`
     }
 
     &:focus-visible {
-      outline: var(--quiet-focus-ring);
-      outline-offset: var(--quiet-focus-offset);
+      outline: var(--ichabod-focus-ring);
+      outline-offset: var(--ichabod-focus-offset);
     }
 
     /* Sizes */
     &.xs {
-      min-height: var(--quiet-form-control-height-xs);
+      min-height: var(--ichabod-form-control-height-xs);
       padding-inline: 0.85em;
-      font-size: var(--quiet-form-control-font-size-xs);
+      font-size: var(--ichabod-form-control-font-size-xs);
     }
 
     &.sm {
-      min-height: var(--quiet-form-control-height-sm);
+      min-height: var(--ichabod-form-control-height-sm);
       padding-inline: 1em;
-      font-size: var(--quiet-form-control-font-size-sm);
+      font-size: var(--ichabod-form-control-font-size-sm);
     }
 
     &.md {
-      min-height: var(--quiet-form-control-height-md);
+      min-height: var(--ichabod-form-control-height-md);
       padding-inline: 1.25em;
-      font-size: var(--quiet-form-control-font-size-md);
+      font-size: var(--ichabod-form-control-font-size-md);
     }
 
     &.lg {
-      min-height: var(--quiet-form-control-height-lg);
+      min-height: var(--ichabod-form-control-height-lg);
       padding-inline: 1.33em;
-      font-size: var(--quiet-form-control-font-size-lg);
+      font-size: var(--ichabod-form-control-font-size-lg);
     }
 
     &.xl {
-      min-height: var(--quiet-form-control-height-xl);
+      min-height: var(--ichabod-form-control-height-xl);
       padding-inline: 1.5em;
-      font-size: var(--quiet-form-control-font-size-xl);
+      font-size: var(--ichabod-form-control-font-size-xl);
     }
 
     /* Normal buttons */
     &.normal {
       /* Neutral */
       &.neutral {
-        background-color: var(--quiet-neutral-fill-softer);
-        color: var(--quiet-neutral-text-on-soft);
+        background-color: var(--ichabod-neutral-fill-softer);
+        color: var(--ichabod-neutral-text-on-soft);
 
         @media (hover: hover) {
           &:hover:not(.disabled, [aria-pressed='true']) {
-            background-color: color-mix(in oklab, var(--quiet-neutral-fill-softer), black 5%);
+            background-color: color-mix(in oklab, var(--ichabod-neutral-fill-softer), black 5%);
           }
         }
 
         &[aria-pressed='true'] {
-          background-color: color-mix(in oklab, var(--quiet-neutral-fill-softer), var(--quiet-strident) 7.5%);
+          background-color: color-mix(in oklab, var(--ichabod-neutral-fill-softer), var(--ichabod-strident) 7.5%);
         }
       }
 
       /* Primary */
       &.primary {
-        background-color: var(--quiet-primary-fill-mid);
-        color: var(--quiet-primary-text-on-mid);
+        background-color: var(--ichabod-primary-fill-mid);
+        color: var(--ichabod-primary-text-on-mid);
 
         @media (hover: hover) {
           &:hover:not(.disabled, [aria-pressed='true']) {
-            background-color: color-mix(in oklab, var(--quiet-primary-fill-mid), black 5%);
+            background-color: color-mix(in oklab, var(--ichabod-primary-fill-mid), black 5%);
           }
         }
 
         &[aria-pressed='true'] {
-          background-color: color-mix(in oklab, var(--quiet-primary-fill-mid), var(--quiet-strident) 7.5%);
+          background-color: color-mix(in oklab, var(--ichabod-primary-fill-mid), var(--ichabod-strident) 7.5%);
         }
       }
 
       /* Destructive */
       &.destructive {
-        background-color: var(--quiet-destructive-fill-mid);
-        color: var(--quiet-destructive-text-on-mid);
+        background-color: var(--ichabod-destructive-fill-mid);
+        color: var(--ichabod-destructive-text-on-mid);
 
         @media (hover: hover) {
           &:hover:not(.disabled, [aria-pressed='true']) {
-            background-color: color-mix(in oklab, var(--quiet-destructive-fill-mid), black 5%);
+            background-color: color-mix(in oklab, var(--ichabod-destructive-fill-mid), black 5%);
           }
         }
 
         &[aria-pressed='true'] {
-          background-color: color-mix(in oklab, var(--quiet-destructive-fill-mid), var(--quiet-strident) 7.5%);
+          background-color: color-mix(in oklab, var(--ichabod-destructive-fill-mid), var(--ichabod-strident) 7.5%);
         }
       }
     }
 
     /* Outline buttons */
     &.outline.neutral {
-      border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-fill-mid);
+      border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-fill-mid);
       background: transparent;
-      color: var(--quiet-neutral-text-colorful);
+      color: var(--ichabod-neutral-text-colorful);
 
       @media (hover: hover) {
         &:hover:not(.disabled, [aria-pressed='true']) {
-          background: color-mix(in oklab, transparent, var(--quiet-neutral-fill-mid) 7.5%);
+          background: color-mix(in oklab, transparent, var(--ichabod-neutral-fill-mid) 7.5%);
         }
       }
     }
 
     &.outline.primary {
-      border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-primary-fill-mid);
+      border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-primary-fill-mid);
       background: transparent;
-      color: var(--quiet-primary-text-colorful);
+      color: var(--ichabod-primary-text-colorful);
 
       @media (hover: hover) {
         &:hover:not(.disabled, [aria-pressed='true']) {
-          background: color-mix(in oklab, transparent, var(--quiet-primary-fill-mid) 7.5%);
+          background: color-mix(in oklab, transparent, var(--ichabod-primary-fill-mid) 7.5%);
         }
       }
     }
 
     &.outline.destructive {
-      border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-destructive-fill-mid);
+      border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-destructive-fill-mid);
       background: transparent;
-      color: var(--quiet-destructive-text-colorful);
+      color: var(--ichabod-destructive-text-colorful);
 
       @media (hover: hover) {
         &:hover:not(.disabled, [aria-pressed='true']) {
-          background: color-mix(in oklab, transparent, var(--quiet-destructive-fill-mid) 7.5%);
+          background: color-mix(in oklab, transparent, var(--ichabod-destructive-fill-mid) 7.5%);
         }
       }
     }
@@ -169,16 +169,16 @@ export default css`
     /* Text buttons */
     &.text {
       background: none;
-      color: var(--quiet-neutral-text-on-soft);
+      color: var(--ichabod-neutral-text-on-soft);
 
       @media (hover: hover) {
         &:hover:not(.disabled, [aria-pressed='true']) {
-          background-color: color-mix(in oklab, transparent, var(--quiet-text-body) 5%);
+          background-color: color-mix(in oklab, transparent, var(--ichabod-text-body) 5%);
         }
       }
 
       &[aria-pressed='true'] {
-        background-color: color-mix(in oklab, transparent, var(--quiet-text-body) 5%);
+        background-color: color-mix(in oklab, transparent, var(--ichabod-text-body) 5%);
       }
     }
 
@@ -187,10 +187,10 @@ export default css`
       height: auto;
       min-height: 0;
       padding: 0;
-      border-radius: var(--quiet-border-radius-xl);
+      border-radius: var(--ichabod-border-radius-xl);
 
       ::slotted(*) {
-        border-radius: var(--quiet-border-radius-xl) !important;
+        border-radius: var(--ichabod-border-radius-xl) !important;
       }
     }
 
@@ -217,7 +217,7 @@ export default css`
 
     /* Pills */
     &.pill {
-      border-radius: var(--quiet-border-radius-pill);
+      border-radius: var(--ichabod-border-radius-pill);
     }
 
     /* Toggle button indicators */
@@ -227,7 +227,7 @@ export default css`
       left: calc(50% - 0.5em);
       width: 1em;
       height: 0.25em;
-      border-radius: var(--quiet-border-radius-pill);
+      border-radius: var(--ichabod-border-radius-pill);
       background-color: currentColor;
       opacity: 0.15;
     }
@@ -300,11 +300,11 @@ export default css`
 
   :host([appearance='outline'][data-button-group-middle]),
   :host([appearance='outline'][data-button-group-last]) {
-    margin-inline-start: calc(var(--quiet-border-width) * -2);
+    margin-inline-start: calc(var(--ichabod-border-width) * -2);
   }
 
   /* Icons */
-  ::slotted(quiet-icon) {
+  ::slotted(ichabod-icon) {
     font-size: 1.25em;
     stroke-width: 1.75px;
   }

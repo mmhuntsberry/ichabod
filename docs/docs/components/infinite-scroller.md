@@ -6,7 +6,7 @@ layout: component
 Infinite scrollers load new content automatically as users scroll down a feed. Instead of clicking "Next" buttons, content continuously appears as they approach the bottom. Infinite scroller follows the [ARIA APG Infinite Scrolling Feed](https://www.w3.org/WAI/ARIA/apg/patterns/feed/examples/feed/) pattern for accessibility.
 
 ```html {.example}
-<quiet-infinite-scroller id="infinite__overview">
+<ichabod-infinite-scroller id="infinite__overview">
   <div class="item">Item 1</div>
   <div class="item">Item 2</div>
   <div class="item">Item 3</div>
@@ -27,13 +27,13 @@ Infinite scrollers load new content automatically as users scroll down a feed. I
   <div class="item">Item 18</div>
   <div class="item">Item 19</div>
   <div class="item">Item 20</div>
-</quiet-infinite-scroller>
+</ichabod-infinite-scroller>
 
 <script>
   const infiniteScroll = document.getElementById('infinite__overview');
   let count = infiniteScroll.querySelectorAll('.item').length;
 
-  infiniteScroll.addEventListener('quiet-load-more', async event => {
+  infiniteScroll.addEventListener('ichabod-load-more', async event => {
     // Simulate fetching content from a server
     setTimeout(() => {
       for (let i = 0; i < 20; i++) {
@@ -58,7 +58,7 @@ Infinite scrollers load new content automatically as users scroll down a feed. I
       padding: 1rem 1.5rem;
 
       &:not(:last-child) {
-        border-bottom: solid 1px var(--quiet-neutral-stroke-softer);
+        border-bottom: solid 1px var(--ichabod-neutral-stroke-softer);
       }
     }
   }
@@ -69,27 +69,27 @@ Infinite scrollers load new content automatically as users scroll down a feed. I
 
 ### Providing initial content
 
-You can slot just about any content you want into an infinite scroller container. The component watches the scroll position and dispatches the `quiet-load-more` event when users get close to the bottom.
+You can slot just about any content you want into an infinite scroller container. The component watches the scroll position and dispatches the `ichabod-load-more` event when users get close to the bottom.
 
 ```html
-<quiet-infinite-scroller label="News Feed">
+<ichabod-infinite-scroller label="News Feed">
   <!-- Initial content -->
   <article class="feed-item">First item</article>
   <article class="feed-item">Second item</article>
   <article class="feed-item">Third item</article>
   ...
-</quiet-infinite-scroller>
+</ichabod-infinite-scroller>
 ```
 
 ### Loading more content
 
-In your code, listen for the `quiet-load-more` event. This is your cue to asynchronously load more content, e.g. from the server, and append it to the container. If no more content is available, call the component's `complete()` method to disable further loading.
+In your code, listen for the `ichabod-load-more` event. This is your cue to asynchronously load more content, e.g. from the server, and append it to the container. If no more content is available, call the component's `complete()` method to disable further loading.
 
 ```js
-const infiniteScroll = document.querySelector('quiet-infinite-scroll');
+const infiniteScroll = document.querySelector('ichabod-infinite-scroll');
 let currentPage = 1;
 
-infiniteScroll.addEventListener('quiet-load-more', async () => {
+infiniteScroll.addEventListener('ichabod-load-more', async () => {
   try {
     // Fetch new data from your API
     const response = await fetch(`/api/posts?page=${currentPage}`);
@@ -118,5 +118,5 @@ infiniteScroll.addEventListener('quiet-load-more', async () => {
 To reenable loading, append additional items to the container or perform any DOM action that results in a `slotchange`.
 
 :::info
-When the container is empty initially or if the items don't cause the container to scroll, the `quiet-load-more` event will be dispatched immediately to request more items. This behavior allows the entire feed to load, regardless of content or screen size.
+When the container is empty initially or if the items don't cause the container to scroll, the `ichabod-load-more` event will be dispatched immediately to request more items. This behavior allows the entire feed to load, regardless of content or screen size.
 :::

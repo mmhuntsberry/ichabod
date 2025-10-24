@@ -3,21 +3,21 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './random-content.styles.js';
 
 /**
- * <quiet-random-content>
+ * <ichabod-random-content>
  *
  * @summary Randomly displays one or more elements from a list.
- * @documentation https://quietui.org/docs/components/random-content
+ * @documentation https://ichabodui.org/docs/components/random-content
  * @status stable
  * @since 1.0
  *
  * @slot - A pool of items that will be randomly displayed. Each item _must_ be a direct descendant of the host element.
  */
-@customElement('quiet-random-content')
-export class QuietRandomContent extends QuietElement {
+@customElement('ichabod-random-content')
+export class IchabodRandomContent extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private currentIndices = new Set<number>();
@@ -164,6 +164,6 @@ export class QuietRandomContent extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-random-content': QuietRandomContent;
+    'ichabod-random-content': IchabodRandomContent;
   }
 }

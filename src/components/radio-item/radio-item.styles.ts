@@ -13,23 +13,23 @@ export default css`
     cursor: pointer;
 
     &:has(.xs) {
-      font-size: var(--quiet-form-control-font-size-xs);
+      font-size: var(--ichabod-form-control-font-size-xs);
     }
 
     &:has(.sm) {
-      font-size: var(--quiet-form-control-font-size-sm);
+      font-size: var(--ichabod-form-control-font-size-sm);
     }
 
     &:has(.md) {
-      font-size: var(--quiet-form-control-font-size-md);
+      font-size: var(--ichabod-form-control-font-size-md);
     }
 
     &:has(.lg) {
-      font-size: var(--quiet-form-control-font-size-lg);
+      font-size: var(--ichabod-form-control-font-size-lg);
     }
 
     &:has(.xl) {
-      font-size: var(--quiet-form-control-font-size-xl);
+      font-size: var(--ichabod-form-control-font-size-xl);
     }
   }
 
@@ -42,32 +42,32 @@ export default css`
     position: relative;
     width: 1.125em;
     height: 1.125em;
-    border-radius: var(--quiet-border-radius-circle);
+    border-radius: var(--ichabod-border-radius-circle);
     transition:
       100ms background-color ease,
       100ms border-color ease;
 
     /* Normal */
     &.normal {
-      border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-soft);
-      background-color: var(--quiet-paper-color);
-      color: var(--quiet-primary-text-on-mid);
+      border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-soft);
+      background-color: var(--ichabod-paper-color);
+      color: var(--ichabod-primary-text-on-mid);
 
       &.checked {
-        border-color: var(--quiet-primary-fill-mid);
-        background-color: var(--quiet-primary-fill-mid);
+        border-color: var(--ichabod-primary-fill-mid);
+        background-color: var(--ichabod-primary-fill-mid);
       }
     }
 
     /* Filled */
     &.filled {
-      border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-fill-soft);
-      background-color: var(--quiet-neutral-fill-soft);
-      color: var(--quiet-primary-text-on-mid);
+      border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-fill-soft);
+      background-color: var(--ichabod-neutral-fill-soft);
+      color: var(--ichabod-primary-text-on-mid);
 
       &.checked {
-        border-color: var(--quiet-primary-fill-mid);
-        background-color: var(--quiet-primary-fill-mid);
+        border-color: var(--ichabod-primary-fill-mid);
+        background-color: var(--ichabod-primary-fill-mid);
       }
     }
 
@@ -119,8 +119,8 @@ export default css`
   }
 
   :host(:focus-visible:not(:state(disabled))) #visual-box {
-    outline: var(--quiet-border-style) calc(var(--quiet-border-width) + 1px) var(--quiet-focus-color);
-    outline-offset: var(--quiet-border-width);
+    outline: var(--ichabod-border-style) calc(var(--ichabod-border-width) + 1px) var(--ichabod-focus-color);
+    outline-offset: var(--ichabod-border-width);
   }
 
   :host(:state(disabled)) {

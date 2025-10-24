@@ -6,10 +6,10 @@ export default css`
     position: relative;
     align-items: center;
     padding: 0.33em 1em;
-    border-radius: var(--quiet-border-radius-sm);
-    color: var(--quiet-neutral-text-on-soft);
+    border-radius: var(--ichabod-border-radius-sm);
+    color: var(--ichabod-neutral-text-on-soft);
     font-size: 0.9375em;
-    line-height: var(--quiet-line-height);
+    line-height: var(--ichabod-line-height);
     cursor: pointer;
     user-select: none;
   }
@@ -24,22 +24,22 @@ export default css`
   /* Hover state for non-selected items */
   @media (hover: hover) {
     :host(:hover:not(:state(disabled))) {
-      background-color: var(--quiet-neutral-fill-softer);
-      color: var(--quiet-neutral-text-on-soft);
+      background-color: var(--ichabod-neutral-fill-softer);
+      color: var(--ichabod-neutral-text-on-soft);
     }
   }
 
   /* Active state (keyboard navigation) for non-selected items */
   :host(:state(active)) {
-    background-color: var(--quiet-neutral-fill-softer);
-    color: var(--quiet-neutral-text-on-soft);
+    background-color: var(--ichabod-neutral-fill-softer);
+    color: var(--ichabod-neutral-text-on-soft);
   }
 
   /* Keyboard focus visible on active items */
   :host(:state(active)[data-keyboard-nav]) {
     z-index: 1;
-    outline: var(--quiet-focus-ring);
-    outline-offset: var(--quiet-focus-ring-offset);
+    outline: var(--ichabod-focus-ring);
+    outline-offset: var(--ichabod-focus-ring-offset);
   }
 
   /* Checkmark (hidden by default) */
@@ -49,7 +49,7 @@ export default css`
     width: fit-content;
     margin-inline-start: -0.5em;
     margin-inline-end: 0.25em;
-    color: var(--quiet-primary-text);
+    color: var(--ichabod-primary-text);
     font-size: 1.25em;
     opacity: 0;
     transition:
@@ -91,23 +91,23 @@ export default css`
     align-items: center;
     justify-content: end;
     margin-inline-start: 2em;
-    color: var(--quiet-text-muted);
+    color: var(--ichabod-text-muted);
     font-size: 0.875em;
   }
 
   :host(:state(selected)) .details {
-    color: var(--quiet-text-muted);
+    color: var(--ichabod-text-muted);
     opacity: 0.8;
   }
 
   /* Multiple mode */
   :host(:has(.multiple)):hover:not(:state(disabled)):not(:state(selected)) {
-    background-color: var(--quiet-neutral-fill-soft);
-    color: var(--quiet-neutral-text-on-soft);
+    background-color: var(--ichabod-neutral-fill-soft);
+    color: var(--ichabod-neutral-text-on-soft);
   }
 
   :host(:has(.multiple)):state(active):not(:state(selected)) {
-    background-color: var(--quiet-neutral-fill-soft);
-    color: var(--quiet-neutral-text-on-soft);
+    background-color: var(--ichabod-neutral-fill-soft);
+    color: var(--ichabod-neutral-text-on-soft);
   }
 `;

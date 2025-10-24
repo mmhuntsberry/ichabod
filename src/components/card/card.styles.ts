@@ -4,29 +4,29 @@ export default css`
   /* Base styles + normal appearance */
   :host {
     --spacing: 1.5em;
-    --border-width: var(--quiet-border-width);
-    --border-style: var(--quiet-border-style);
+    --border-width: var(--ichabod-border-width);
+    --border-style: var(--ichabod-border-style);
 
     display: flex;
     flex-direction: column;
-    border-radius: var(--quiet-border-radius-md);
+    border-radius: var(--ichabod-border-radius-md);
   }
 
   /* Normal */
   :host {
-    --border-color: var(--quiet-neutral-stroke-softer);
+    --border-color: var(--ichabod-neutral-stroke-softer);
 
     border: var(--border-style) var(--border-width) var(--border-color);
-    background-color: var(--quiet-paper-color);
-    box-shadow: var(--quiet-shadow-softer);
+    background-color: var(--ichabod-paper-color);
+    box-shadow: var(--ichabod-shadow-softer);
   }
 
   /* Filled */
   :host([appearance='filled']) {
-    --border-color: var(--quiet-background-color);
+    --border-color: var(--ichabod-background-color);
 
     border-color: var(--border-color);
-    background-color: var(--quiet-neutral-fill-softer);
+    background-color: var(--ichabod-neutral-fill-softer);
   }
 
   /* Vertical cards */
@@ -45,8 +45,8 @@ export default css`
     width: 100% !important;
     margin: 0 !important;
     object-fit: cover !important;
-    border-top-right-radius: var(--quiet-border-radius-md) !important;
-    border-top-left-radius: var(--quiet-border-radius-md) !important;
+    border-top-right-radius: var(--ichabod-border-radius-md) !important;
+    border-top-left-radius: var(--ichabod-border-radius-md) !important;
     border-bottom-right-radius: 0 !important;
     border-bottom-left-radius: 0 !important;
   }
@@ -57,9 +57,9 @@ export default css`
     margin: 0 !important;
     object-fit: cover !important;
     border-top-right-radius: 0 !important;
-    border-top-left-radius: var(--quiet-border-radius-md) !important;
+    border-top-left-radius: var(--ichabod-border-radius-md) !important;
     border-bottom-right-radius: 0 !important;
-    border-bottom-left-radius: var(--quiet-border-radius-md) !important;
+    border-bottom-left-radius: var(--ichabod-border-radius-md) !important;
   }
 
   /* Header */
@@ -76,7 +76,7 @@ export default css`
       Set negative margins on slotted buttons to prevent the header from growing too tall due to padding. We only do
       this for the header because it's a common use case to add icon buttons adjacent to the title.
     */
-    ::slotted(quiet-button) {
+    ::slotted(ichabod-button) {
       margin-block-start: calc(var(--spacing) * (0.875 / -2)) !important;
       margin-block-end: calc(var(--spacing) * (0.875 / -2)) !important;
     }

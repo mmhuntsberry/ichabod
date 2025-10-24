@@ -79,20 +79,20 @@ document.addEventListener('click', event => {
 function show() {
   const { dialog, searchBox, results } = getElements();
 
-  searchBox.addEventListener('quiet-input', handleInput);
+  searchBox.addEventListener('ichabod-input', handleInput);
   results.addEventListener('click', handleSelection);
   dialog.addEventListener('keydown', handleKeyDown);
-  dialog.addEventListener('quiet-close', handleClose);
+  dialog.addEventListener('ichabod-close', handleClose);
   dialog.open = true;
 }
 
 function hide() {
   const { dialog, searchBox, results } = getElements();
 
-  searchBox.removeEventListener('quiet-input', handleInput);
+  searchBox.removeEventListener('ichabod-input', handleInput);
   results.removeEventListener('click', handleSelection);
   dialog.removeEventListener('keydown', handleKeyDown);
-  dialog.removeEventListener('quiet-close', handleClose);
+  dialog.removeEventListener('ichabod-close', handleClose);
   dialog.open = false;
 }
 
@@ -255,7 +255,7 @@ async function updateSearchResults(query = '') {
       a.href = page.url;
       a.innerHTML = `
         <div class="site-search-result-icon" aria-hidden="true">
-          <quiet-icon name="${icon}"></quiet-icon>
+          <ichabod-icon name="${icon}"></ichabod-icon>
         </div>
         <div class="site-search-result-details">
           <div class="site-search-result-title"></div>

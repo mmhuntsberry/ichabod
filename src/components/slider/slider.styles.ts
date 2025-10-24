@@ -44,15 +44,15 @@ export default css`
     &:focus-visible:not(.disabled) #thumb,
     &:focus-visible:not(.disabled) #thumb-min,
     &:focus-visible:not(.disabled) #thumb-max {
-      outline: var(--quiet-focus-ring);
+      outline: var(--ichabod-focus-ring);
       /* intentionally no offset due to border */
     }
   }
 
   #track {
     position: relative;
-    border-radius: var(--quiet-border-radius-pill);
-    background: var(--quiet-neutral-fill-soft);
+    border-radius: var(--ichabod-border-radius-pill);
+    background: var(--ichabod-neutral-fill-soft);
     isolation: isolate;
   }
 
@@ -77,7 +77,7 @@ export default css`
   #indicator {
     position: absolute;
     border-radius: inherit;
-    background-color: var(--quiet-primary-fill-mid);
+    background-color: var(--ichabod-primary-fill-mid);
 
     &:dir(ltr) {
       right: calc(100% - max(var(--start), var(--end)));
@@ -110,9 +110,9 @@ export default css`
     position: absolute;
     width: var(--thumb-width);
     height: var(--thumb-height);
-    border: solid 0.125em var(--quiet-background-color);
-    border-radius: var(--quiet-border-radius-circle);
-    background-color: var(--quiet-primary-fill-mid);
+    border: solid 0.125em var(--ichabod-background-color);
+    border-radius: var(--ichabod-border-radius-circle);
+    background-color: var(--ichabod-primary-fill-mid);
     cursor: pointer;
   }
 
@@ -150,7 +150,7 @@ export default css`
     #thumb-min:focus-visible,
     #thumb-max:focus-visible {
       z-index: 4; /* Ensure focused thumb appears on top */
-      outline: var(--quiet-focus-ring);
+      outline: var(--ichabod-focus-ring);
       /* intentionally no offset due to border */
     }
   }
@@ -165,8 +165,8 @@ export default css`
     position: absolute;
     width: var(--marker-width);
     height: var(--marker-height);
-    border-radius: var(--quiet-border-radius-circle);
-    background-color: var(--quiet-silent);
+    border-radius: var(--ichabod-border-radius-circle);
+    background-color: var(--ichabod-silent);
   }
 
   .marker:first-of-type,
@@ -195,7 +195,7 @@ export default css`
     }
 
     ::slotted(*) {
-      color: var(--quiet-text-muted);
+      color: var(--ichabod-text-muted);
       font-size: 0.875em;
       line-height: 1;
     }

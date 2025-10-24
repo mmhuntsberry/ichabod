@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietSlideActivator } from './slide-activator.js';
+import type { IchabodSlideActivator } from './slide-activator.js';
 
-describe('<quiet-slide-activator>', () => {
+describe('<ichabod-slide-activator>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietSlideActivator>(html` <quiet-slide-activator>Click me</quiet-slide-activator> `);
+    const el = await fixture<IchabodSlideActivator>(html` <ichabod-slide-activator>Click me</ichabod-slide-activator> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

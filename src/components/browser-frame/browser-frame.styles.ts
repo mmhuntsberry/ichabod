@@ -2,13 +2,13 @@ import { css } from 'lit';
 
 export default css`
   :host {
-    --address-background-color: var(--quiet-neutral-fill-soft);
-    --address-color: var(--quiet-neutral-text-on-soft);
-    --border-color: var(--quiet-neutral-stroke-softer);
+    --address-background-color: var(--ichabod-neutral-fill-soft);
+    --address-color: var(--ichabod-neutral-text-on-soft);
+    --border-color: var(--ichabod-neutral-stroke-softer);
     --body-padding: 1em;
-    --header-background-color: var(--quiet-neutral-fill-softer);
+    --header-background-color: var(--ichabod-neutral-fill-softer);
     --header-height: 2.5em;
-    --windows-control-color: var(--quiet-neutral-fill-mid);
+    --windows-control-color: var(--ichabod-neutral-fill-mid);
 
     /* Move container styles to host */
     display: flex;
@@ -16,10 +16,10 @@ export default css`
     width: 100%;
     height: 100%;
     overflow: hidden;
-    border: var(--quiet-border-style) var(--quiet-border-width) var(--border-color);
-    border-radius: calc(1.5 * var(--quiet-border-radius-md));
-    background-color: var(--quiet-background-color);
-    box-shadow: var(--quiet-shadow-softer);
+    border: var(--ichabod-border-style) var(--ichabod-border-width) var(--border-color);
+    border-radius: calc(1.5 * var(--ichabod-border-radius-md));
+    background-color: var(--ichabod-background-color);
+    box-shadow: var(--ichabod-shadow-softer);
   }
 
   #header {
@@ -27,7 +27,7 @@ export default css`
     flex: 0 0 var(--header-height);
     align-items: center;
     padding: 0 1em;
-    border-bottom: var(--quiet-border-style) var(--quiet-border-width) var(--border-color);
+    border-bottom: var(--ichabod-border-style) var(--ichabod-border-width) var(--border-color);
     background-color: var(--header-background-color);
   }
 
@@ -64,7 +64,7 @@ export default css`
   .mac-controls .control {
     width: 0.75em;
     height: 0.75em;
-    border-radius: var(--quiet-border-radius-circle);
+    border-radius: var(--ichabod-border-radius-circle);
   }
 
   .mac-controls .control.close {
@@ -102,7 +102,7 @@ export default css`
     height: 1.6em;
     padding: 0 0.5em;
     overflow: hidden;
-    border-radius: var(--quiet-border-radius-pill);
+    border-radius: var(--ichabod-border-radius-pill);
     background-color: var(--address-background-color);
     color: var(--address-color);
     font-size: 0.8125em;
@@ -111,7 +111,7 @@ export default css`
 
   @media (hover: hover) {
     a#address-bar:hover {
-      color: var(--quiet-primary-text-colorful);
+      color: var(--ichabod-primary-text-colorful);
     }
   }
 
@@ -131,7 +131,7 @@ export default css`
 
   /* Favicon */
   slot[name='icon']::slotted(img),
-  slot[name='icon']::slotted(quiet-icon),
+  slot[name='icon']::slotted(ichabod-icon),
   slot[name='icon']::slotted(svg) {
     flex: 0;
     max-width: 1em;
@@ -145,15 +145,15 @@ export default css`
   }
 
   #address-bar:focus-visible {
-    outline: var(--quiet-focus-ring);
-    outline-offset: var(--quiet-focus-offset);
+    outline: var(--ichabod-focus-ring);
+    outline-offset: var(--ichabod-focus-offset);
   }
 
   #body {
     flex: 1;
     padding: var(--body-padding);
     overflow: auto;
-    scrollbar-color: var(--quiet-neutral-fill-mid) transparent;
+    scrollbar-color: var(--ichabod-neutral-fill-mid) transparent;
     scrollbar-width: thin;
 
     ::slotted(img),

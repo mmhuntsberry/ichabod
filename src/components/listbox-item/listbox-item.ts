@@ -2,19 +2,19 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import '../icon/icon.js';
 import styles from './listbox-item.styles.js';
 
 /**
- * <quiet-listbox-item>
+ * <ichabod-listbox-item>
  *
  * @summary Represents individual choices within a listbox.
- * @documentation https://quietui.org/docs/components/listbox-item
+ * @documentation https://ichabodui.org/docs/components/listbox-item
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-icon
+ * @dependency ichabod-icon
  *
  * @slot - The listbox item's label. For plain-text labels, you can use the `label` attribute instead.
  *
@@ -24,8 +24,8 @@ import styles from './listbox-item.styles.js';
  * @cssstate controller-focused - Applied when the listbox controller focused.
  * @cssstate controller-readonly - Applied when the listbox controller is readonly.
  */
-@customElement('quiet-listbox-item')
-export class QuietListboxItem extends QuietElement {
+@customElement('ichabod-listbox-item')
+export class IchabodListboxItem extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   /**
@@ -65,7 +65,7 @@ export class QuietListboxItem extends QuietElement {
 
       // Tell the controller to reset the roving tab index if a selected listbox becomes disabled
       if (this.selected && this.disabled) {
-        this.closest('quiet-listbox')?.resetRovingTabIndex();
+        this.closest('ichabod-listbox')?.resetRovingTabIndex();
       }
     }
   }
@@ -77,6 +77,6 @@ export class QuietListboxItem extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-listbox-item': QuietListboxItem;
+    'ichabod-listbox-item': IchabodListboxItem;
   }
 }

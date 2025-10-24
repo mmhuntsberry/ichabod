@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietNavicon } from './navicon.js';
+import type { IchabodNavicon } from './navicon.js';
 
-describe('<quiet-navicon>', () => {
+describe('<ichabod-navicon>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietNavicon>(html` <quiet-navicon></quiet-navicon> `);
+    const el = await fixture<IchabodNavicon>(html` <ichabod-navicon></ichabod-navicon> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

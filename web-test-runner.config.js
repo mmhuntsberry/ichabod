@@ -13,7 +13,7 @@ const concurrency = Math.max(Math.floor(cores / 3), 1);
 // Import all components up front so we don't have to wait for the autoloader in every test
 const componentImports = getComponents()
   .map(component => {
-    const baseName = component.tagName.replace(/^quiet-/, '');
+    const baseName = component.tagName.replace(/^ichabod-/, '');
     return `import '/dist/components/${baseName}/${baseName}.js';`;
   })
   .join('\n');
@@ -46,7 +46,7 @@ export default {
 <html lang="en-US">
   <head></head>
   <body>
-    <link rel="stylesheet" href="/dist/themes/quiet.css">
+    <link rel="stylesheet" href="/dist/themes/ichabod.css">
     <link rel="stylesheet" href="/dist/themes/restyle.css">
     <script type="module">${componentImports}</script>
     <script>

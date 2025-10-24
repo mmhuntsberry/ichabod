@@ -1,21 +1,21 @@
 import { fixture, html } from '@open-wc/testing';
 import { clickOnElement, expectEvent } from '../../utilities/testing.js';
-import type { QuietCheckbox } from './checkbox.js';
+import type { IchabodCheckbox } from './checkbox.js';
 
-describe('<quiet-checkbox>', () => {
-  it('should dispatch the `quiet-input` and `input` events when the checkbox is toggled', async () => {
-    const el = await fixture<QuietCheckbox>(html`<quiet-checkbox label="Test"></quiet-checkbox>`);
-    await expectEvent(el, ['input', 'quiet-input'], () => clickOnElement(el));
+describe('<ichabod-checkbox>', () => {
+  it('should dispatch the `ichabod-input` and `input` events when the checkbox is toggled', async () => {
+    const el = await fixture<IchabodCheckbox>(html`<ichabod-checkbox label="Test"></ichabod-checkbox>`);
+    await expectEvent(el, ['input', 'ichabod-input'], () => clickOnElement(el));
   });
 
-  it('should dispatch the `quiet-change` and `change` events when the checkbox is toggled', async () => {
-    const el = await fixture<QuietCheckbox>(html`<quiet-checkbox label="Test"></quiet-checkbox>`);
-    await expectEvent(el, ['change', 'quiet-change'], () => clickOnElement(el));
+  it('should dispatch the `ichabod-change` and `change` events when the checkbox is toggled', async () => {
+    const el = await fixture<IchabodCheckbox>(html`<ichabod-checkbox label="Test"></ichabod-checkbox>`);
+    await expectEvent(el, ['change', 'ichabod-change'], () => clickOnElement(el));
   });
 
-  it('should dispatch the `quiet-blur` and `quiet-focus` events when entering and leaving the control', async () => {
-    const el = await fixture<QuietCheckbox>(html`<quiet-checkbox label="Test"></quiet-checkbox>`);
-    await expectEvent(el, ['quiet-focus', 'quiet-blur'], () => {
+  it('should dispatch the `ichabod-blur` and `ichabod-focus` events when entering and leaving the control', async () => {
+    const el = await fixture<IchabodCheckbox>(html`<ichabod-checkbox label="Test"></ichabod-checkbox>`);
+    await expectEvent(el, ['ichabod-focus', 'ichabod-blur'], () => {
       el.focus();
       el.blur();
     });

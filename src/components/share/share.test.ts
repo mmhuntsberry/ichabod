@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietShare } from './share.js';
+import type { IchabodShare } from './share.js';
 
-describe('<quiet-share>', () => {
+describe('<ichabod-share>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietShare>(html` <quiet-share></quiet-share> `);
+    const el = await fixture<IchabodShare>(html` <ichabod-share></ichabod-share> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

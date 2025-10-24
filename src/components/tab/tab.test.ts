@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietTab } from './tab.js';
+import type { IchabodTab } from './tab.js';
 
-describe('<quiet-tab>', () => {
+describe('<ichabod-tab>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietTab>(html` <quiet-tab>Click me</quiet-tab> `);
+    const el = await fixture<IchabodTab>(html` <ichabod-tab>Click me</ichabod-tab> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

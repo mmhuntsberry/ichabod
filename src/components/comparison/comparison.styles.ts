@@ -78,7 +78,7 @@ export default css`
     top: 0;
     width: var(--divider-width);
     height: 100%;
-    background-color: var(--quiet-silent);
+    background-color: var(--ichabod-silent);
     cursor: ew-resize;
     touch-action: none;
 
@@ -140,18 +140,18 @@ export default css`
     width: 2.5rem;
     height: 2.5rem;
     transform: translate(-50%, -50%);
-    border-radius: var(--quiet-border-radius-circle);
-    background-color: var(--quiet-silent);
-    color: var(--quiet-primary-text-on-soft);
+    border-radius: var(--ichabod-border-radius-circle);
+    background-color: var(--ichabod-silent);
+    color: var(--ichabod-primary-text-on-soft);
 
-    quiet-icon,
-    ::slotted(quiet-icon) {
+    ichabod-icon,
+    ::slotted(ichabod-icon) {
       font-size: 1.25em;
     }
   }
 
   :host(:not([disabled])) #divider:focus-visible #handle {
-    outline: var(--quiet-focus-ring);
+    outline: var(--ichabod-focus-ring);
   }
 
   :host([disabled]) #handle {

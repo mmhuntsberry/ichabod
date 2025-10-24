@@ -10,7 +10,7 @@ export default css`
     align-items: center;
     justify-content: center;
     padding: 2em;
-    color: var(--quiet-text-muted);
+    color: var(--ichabod-text-muted);
     text-align: center;
   }
 
@@ -23,10 +23,10 @@ export default css`
       margin-block-end: 1.5em;
     }
 
-    ::slotted(quiet-icon) {
+    ::slotted(ichabod-icon) {
       font-size: 6em;
       stroke-width: 1px;
-      color: var(--quiet-primary-text-colorful);
+      color: var(--ichabod-primary-text-colorful);
     }
   }
 
@@ -41,7 +41,7 @@ export default css`
     ::slotted(h5),
     ::slotted(h6) {
       margin-block-start: 0 !important;
-      color: var(--quiet-text-body);
+      color: var(--ichabod-text-body);
       text-wrap: balance !important;
     }
 

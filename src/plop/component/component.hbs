@@ -2,14 +2,14 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './{{ removePrefix tag }}.styles.js';
 
 /**
  * <{{ tag }}>
  *
  * @summary TODO
- * @documentation https://quietui.org/docs/components/{{ removePrefix tag }}
+ * @documentation https://ichabodui.org/docs/components/{{ removePrefix tag }}
  * @status experimental
  * @since TODO
  *
@@ -17,7 +17,7 @@ import styles from './{{ removePrefix tag }}.styles.js';
  * @slot named - A named slot.
  */
 @customElement('{{ tag }}')
-export class {{ tagToClassName tag }} extends QuietElement {
+export class {{ tagToClassName tag }} extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   /** Description of the property. */

@@ -3,39 +3,39 @@ import { customElement, property } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { html, literal } from 'lit/static-html.js';
-import { QuietBlurEvent, QuietFocusEvent } from '../../events/form.js';
+import { IchabodBlurEvent, IchabodFocusEvent } from '../../events/form.js';
 import hostStyles from '../../styles/host.styles.js';
 import { LongPress } from '../../utilities/long-press.js';
-import { QuietFormControlElement } from '../../utilities/quiet-element.js';
+import { IchabodFormControlElement } from '../../utilities/ichabod-element.js';
 import '../icon/icon.js';
 import '../spinner/spinner.js';
 import styles from './button.styles.js';
 
 /**
- * <quiet-button>
+ * <ichabod-button>
  *
  * @summary Allows users to navigate, submit forms, and perform other actions.
- * @documentation https://quietui.org/docs/components/button
+ * @documentation https://ichabodui.org/docs/components/button
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-icon
- * @dependency quiet-spinner
+ * @dependency ichabod-icon
+ * @dependency ichabod-spinner
  *
  * @slot - The button's label.
- * @slot start - An icon or similar element to place before the label. Works great with `<quiet-icon>`.
- * @slot end - An icon or similar element to place after the label. Works great with `<quiet-icon>`.
+ * @slot start - An icon or similar element to place before the label. Works great with `<ichabod-icon>`.
+ * @slot end - An icon or similar element to place after the label. Works great with `<ichabod-icon>`.
  *
- * @event quiet-blur - Emitted when the button loses focus. This event does not bubble.
- * @event quiet-long-press - Emitted when the button is pressed and held by tapping or with the mouse. You can look at
+ * @event ichabod-blur - Emitted when the button loses focus. This event does not bubble.
+ * @event ichabod-long-press - Emitted when the button is pressed and held by tapping or with the mouse. You can look at
  *  `event.detail.originalEvent.type` to see the type of event that initiated the long press.
- * @event quiet-focus - Emitted when the button receives focus. This event does not bubble.
+ * @event ichabod-focus - Emitted when the button receives focus. This event does not bubble.
  *
  * @csspart button - The internal `<button>` element. Other than `width`, this is where most custom styles should be
  *  applied.
- * @csspart caret - The caret icon, a `<quiet-icon>` element. Only present with the `with-caret` attribute.
+ * @csspart caret - The caret icon, a `<ichabod-icon>` element. Only present with the `with-caret` attribute.
  * @csspart caret__svg - The caret icon's `<svg>` part.
- * @csspart spinner - The loading indicator, a `<quiet-spinner>` element. Only present with the `loading` attribute.
+ * @csspart spinner - The loading indicator, a `<ichabod-spinner>` element. Only present with the `loading` attribute.
  * @csspart toggle-indicator - When the button is a toggle button, this is the indicator that shows the current state.
 
  * @cssstate disabled - Applied when the button is disabled.
@@ -43,10 +43,10 @@ import styles from './button.styles.js';
  * @cssstate loading - Applied when a toggle button is loading.
  * @cssstate toggled - Applied when a toggle button is activated.
  */
-@customElement('quiet-button')
-export class QuietButton extends QuietFormControlElement {
+@customElement('ichabod-button')
+export class IchabodButton extends IchabodFormControlElement {
   static formAssociated = true;
-  static shadowRootOptions = { ...QuietFormControlElement.shadowRootOptions, delegatesFocus: true };
+  static shadowRootOptions = { ...IchabodFormControlElement.shadowRootOptions, delegatesFocus: true };
   static styles: CSSResultGroup = [hostStyles, styles];
 
   protected internals: ElementInternals;
@@ -142,7 +142,7 @@ export class QuietButton extends QuietFormControlElement {
 
   firstUpdated() {
     const button = this.shadowRoot.getElementById('button')!;
-    this.longPress = new LongPress(button, { eventName: 'quiet-long-press' });
+    this.longPress = new LongPress(button, { eventName: 'ichabod-long-press' });
     this.longPress.start();
   }
 
@@ -158,12 +158,12 @@ export class QuietButton extends QuietFormControlElement {
 
   private handleBlur() {
     this.customStates.set('focused', false);
-    this.dispatchEvent(new QuietBlurEvent());
+    this.dispatchEvent(new IchabodBlurEvent());
   }
 
   private handleFocus() {
     this.customStates.set('focused', true);
-    this.dispatchEvent(new QuietFocusEvent());
+    this.dispatchEvent(new IchabodFocusEvent());
   }
 
   private handleClick(event: MouseEvent) {
@@ -270,9 +270,9 @@ export class QuietButton extends QuietFormControlElement {
         <slot name="start"></slot>
         <slot></slot>
         <slot name="end"></slot>
-        ${this.withCaret ? html`<quiet-icon id="caret" part="caret" exportparts="svg:caret__svg" slot="end" name="chevron-down" library="system"></quiet-icon>` : ''}
+        ${this.withCaret ? html`<ichabod-icon id="caret" part="caret" exportparts="svg:caret__svg" slot="end" name="chevron-down" library="system"></ichabod-icon>` : ''}
         ${isToggle ? html`<span part="toggle-indicator" id="toggle-indicator"></span>` : ''}
-        ${isLoading ? html`<quiet-spinner id="spinner" part="spinner"></quiet-spinner>` : ''}
+        ${isLoading ? html`<ichabod-spinner id="spinner" part="spinner"></ichabod-spinner>` : ''}
       </${tag}>
     `;
   }
@@ -280,6 +280,6 @@ export class QuietButton extends QuietFormControlElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-button': QuietButton;
+    'ichabod-button': IchabodButton;
   }
 }

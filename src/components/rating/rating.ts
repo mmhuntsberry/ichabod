@@ -3,27 +3,27 @@ import { html } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
-import { QuietBlurEvent, QuietChangeEvent, QuietFocusEvent, QuietInputEvent } from '../../events/form.js';
+import { IchabodBlurEvent, IchabodChangeEvent, IchabodFocusEvent, IchabodInputEvent } from '../../events/form.js';
 import formControlStyles from '../../styles/form-control.styles.js';
 import hostStyles from '../../styles/host.styles.js';
 import { DraggableElement } from '../../utilities/drag.js';
 import { Localize } from '../../utilities/localize.js';
 import { clamp } from '../../utilities/math.js';
-import { QuietFormControlElement } from '../../utilities/quiet-element.js';
+import { IchabodFormControlElement } from '../../utilities/ichabod-element.js';
 import styles from './rating.styles.js';
 
 // Borrow the native input's validation message
 const nativeFileInput = document.createElement('input');
-nativeFileInput.name = 'quiet-faux-input';
+nativeFileInput.name = 'ichabod-faux-input';
 nativeFileInput.type = 'text';
 nativeFileInput.required = true;
 const VALIDATION_MESSAGE = nativeFileInput.validationMessage;
 
 /**
- * <quiet-rating>
+ * <ichabod-rating>
  *
  * @summary Allows users to provide feedback based on their satisfaction with a product or service.
- * @documentation https://quietui.org/docs/components/rating
+ * @documentation https://ichabodui.org/docs/components/rating
  * @status stable
  * @since 1.0
  *
@@ -31,10 +31,10 @@ const VALIDATION_MESSAGE = nativeFileInput.validationMessage;
  * @slot description - The rating's description. For plain-text descriptions, you can use the `description` attribute
  *  instead.
  *
- * @event quiet-blur - Emitted when the rating loses focus. This event does not bubble.
- * @event quiet-change - Emitted when the user commits changes to the rating's value.
- * @event quiet-focus - Emitted when the rating receives focus. This event does not bubble.
- * @event quiet-input - Emitted when the rating receives input.
+ * @event ichabod-blur - Emitted when the rating loses focus. This event does not bubble.
+ * @event ichabod-change - Emitted when the user commits changes to the rating's value.
+ * @event ichabod-focus - Emitted when the rating receives focus. This event does not bubble.
+ * @event ichabod-input - Emitted when the rating receives input.
  *
  * @csspart label - The element that contains the ratings's label.
  * @csspart description - The element that contains the rating's description.
@@ -46,8 +46,8 @@ const VALIDATION_MESSAGE = nativeFileInput.validationMessage;
  * @cssstate user-valid - Applied when the rating is valid and the user has sufficiently interacted with it.
  * @cssstate user-invalid - Applied when the rating is invalid and the user has sufficiently interacted with it.
  */
-@customElement('quiet-rating')
-export class QuietRating extends QuietFormControlElement {
+@customElement('ichabod-rating')
+export class IchabodRating extends IchabodFormControlElement {
   static formAssociated = true;
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, formControlStyles, styles];
@@ -117,8 +117,8 @@ export class QuietRating extends QuietFormControlElement {
    */
   @property({ attribute: false }) symbolFormatter: (step: number, isSelected: boolean) => string = (_, isSelected) => {
     return isSelected
-      ? `<quiet-icon library="system" name="star" family="filled"></quiet-icon>`
-      : `<quiet-icon library="system" name="star" family="outline"></quiet-icon>`;
+      ? `<ichabod-icon library="system" name="star" family="filled"></ichabod-icon>`
+      : `<ichabod-icon library="system" name="star" family="outline"></ichabod-icon>`;
   };
 
   connectedCallback() {
@@ -151,7 +151,7 @@ export class QuietRating extends QuietFormControlElement {
       stop: () => {
         // Dispatch change events when dragging stops
         if (this.value !== this.valueWhenDraggingStarted) {
-          this.dispatchEvent(new QuietChangeEvent());
+          this.dispatchEvent(new IchabodChangeEvent());
           this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
           this.hadUserInteraction = true;
         }
@@ -227,12 +227,12 @@ export class QuietRating extends QuietFormControlElement {
 
   private handleBlur() {
     this.customStates.set('focused', false);
-    this.dispatchEvent(new QuietBlurEvent());
+    this.dispatchEvent(new IchabodBlurEvent());
   }
 
   private handleFocus() {
     this.customStates.set('focused', true);
-    this.dispatchEvent(new QuietFocusEvent());
+    this.dispatchEvent(new IchabodFocusEvent());
   }
 
   private handleHostInvalid() {
@@ -306,8 +306,8 @@ export class QuietRating extends QuietFormControlElement {
 
       this.value = newValue;
 
-      this.dispatchEvent(new QuietInputEvent());
-      this.dispatchEvent(new QuietChangeEvent());
+      this.dispatchEvent(new IchabodInputEvent());
+      this.dispatchEvent(new IchabodChangeEvent());
 
       // Dispatch native change/input events for better framework binding support
       this.dispatchEvent(new InputEvent('input'));
@@ -347,7 +347,7 @@ export class QuietRating extends QuietFormControlElement {
 
     // Dispatch input events when the value changes by dragging
     if (this.value !== oldValue) {
-      this.dispatchEvent(new QuietInputEvent());
+      this.dispatchEvent(new IchabodInputEvent());
       this.dispatchEvent(new InputEvent('input'));
     }
   }
@@ -468,6 +468,6 @@ export class QuietRating extends QuietFormControlElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-rating': QuietRating;
+    'ichabod-rating': IchabodRating;
   }
 }

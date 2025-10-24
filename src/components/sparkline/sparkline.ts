@@ -2,22 +2,22 @@ import type { CSSResultGroup } from 'lit';
 import { html } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './sparkline.styles.js';
 
 /**
- * <quiet-sparkline>
+ * <ichabod-sparkline>
  *
  * @summary Shows at-a-glance trends in a small, inline chart that fits within text or tables.
- * @documentation https://quietui.org/docs/components/sparkline
+ * @documentation https://ichabodui.org/docs/components/sparkline
  * @status stable
  * @since 1.0
  *
  * @cssproperty [--fill-color] - The start color of the gradient fill
  * @cssproperty [--gradient-stop-color] - The end color of the gradient fill
  */
-@customElement('quiet-sparkline')
-export class QuietSparkline extends QuietElement {
+@customElement('ichabod-sparkline')
+export class IchabodSparkline extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   @state() points: number[] = [];
@@ -189,6 +189,6 @@ export class QuietSparkline extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-sparkline': QuietSparkline;
+    'ichabod-sparkline': IchabodSparkline;
   }
 }

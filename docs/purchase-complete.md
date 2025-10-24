@@ -1,13 +1,13 @@
 ---
 title: Thank you!
-description: Thank you for supporting Quiet UI!
+description: Thank you for supporting Ichabod UI!
 layout: page
 isWide: true
 noindex: true
 bodyClass: with-grid
 ---
 <p class="purchased-insider">
-  Congratulations! You're a Quiet Insider now! Thanks for supporting the project. Access to Discord is granted through the <a href="https://polar.sh/quietui/portal">customer portal</a>. <em>I hope you build something incredible!</em>
+  Congratulations! You're a Ichabod Insider now! Thanks for supporting the project. Access to Discord is granted through the <a href="https://polar.sh/ichabodui/portal">customer portal</a>. <em>I hope you build something incredible!</em>
 </p>
 
 <p class="purchased-figma">
@@ -20,29 +20,29 @@ These links will help you get squared away!
 
 <ul class="features-grid" aria-label="Features">
   <li>
-    <a class="stretch" href="https://polar.sh/quietui/portal" target="_blank" data-no-external>
-      <quiet-icon name="receipt" style="color: #4a97f4;"></quiet-icon><br>
+    <a class="stretch" href="https://polar.sh/ichabodui/portal" target="_blank" data-no-external>
+      <ichabod-icon name="receipt" style="color: #4a97f4;"></ichabod-icon><br>
       Customer portal<br>
       <small>View past orders and print receipts</small>
     </a>
   </li>
   <li>
-    <a class="stretch" href="https://polar.sh/quietui/portal" target="_blank" data-no-external>
-      <quiet-icon name="brand-discord" style="color: #5965f2;"></quiet-icon><br>
+    <a class="stretch" href="https://polar.sh/ichabodui/portal" target="_blank" data-no-external>
+      <ichabod-icon name="brand-discord" style="color: #5965f2;"></ichabod-icon><br>
       Get help on the private Discord<br>
       <small>Access is granted through the customer portal</small>
     </a>
   </li>
   <li>
-    <a class="stretch" href="https://github.com/quietui/quiet" target="_blank" data-no-external>
-      <quiet-icon name="brand-github" style="color: #848da1;"></quiet-icon><br>
+    <a class="stretch" href="https://github.com/ichabodui/ichabod" target="_blank" data-no-external>
+      <ichabod-icon name="brand-github" style="color: #848da1;"></ichabod-icon><br>
       Get the source code<br>
       <small>The full source is available on GitHub</small>
     </a>
   </li>
   <li>
-    <a class="stretch" href="https://www.npmjs.com/package/@quietui/quiet" target="_blank" data-no-external>
-      <quiet-icon name="brand-npm" style="color: #ef5755;"></quiet-icon><br>
+    <a class="stretch" href="https://www.npmjs.com/package/@ichabodui/ichabod" target="_blank" data-no-external>
+      <ichabod-icon name="brand-npm" style="color: #ef5755;"></ichabod-icon><br>
       Get the code on npm<br>
       <small>Install instantly via npm</small>
     </a>
@@ -51,7 +51,7 @@ These links will help you get squared away!
 
 <p style="text-align: center; text-wrap: balance; margin-block: 2.5rem 2rem;">
   <small>
-    Visit the <a href="https://polar.sh/quietui/portal" target="_blank">customer portal</a> for order history, downloads, receipts, and Discord access.
+    Visit the <a href="https://polar.sh/ichabodui/portal" target="_blank">customer portal</a> for order history, downloads, receipts, and Discord access.
   </small>
 </p>
 

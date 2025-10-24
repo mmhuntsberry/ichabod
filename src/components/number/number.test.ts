@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietNumber } from './number.js';
+import type { IchabodNumber } from './number.js';
 
-describe('<quiet-number>', () => {
+describe('<ichabod-number>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietNumber>(html` <quiet-number>Click me</quiet-number> `);
+    const el = await fixture<IchabodNumber>(html` <ichabod-number>Click me</ichabod-number> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

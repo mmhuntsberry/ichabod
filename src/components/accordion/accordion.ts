@@ -2,48 +2,48 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 import {
-  QuietBeforeCollapseEvent,
-  QuietBeforeExpandEvent,
-  QuietCollapseEvent,
-  QuietExpandEvent
+  IchabodBeforeCollapseEvent,
+  IchabodBeforeExpandEvent,
+  IchabodCollapseEvent,
+  IchabodExpandEvent
 } from '../../events/expand-collapse.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import '../accordion-item/accordion-item.js';
-import type { QuietAccordionItem } from '../accordion-item/accordion-item.js';
+import type { IchabodAccordionItem } from '../accordion-item/accordion-item.js';
 import styles from './accordion.styles.js';
 
 /**
- * <quiet-accordion>
+ * <ichabod-accordion>
  *
  * @summary A container for content that expands and collapses when selected.
- * @documentation https://quietui.org/docs/components/accordion
+ * @documentation https://ichabodui.org/docs/components/accordion
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-accordion-item
+ * @dependency ichabod-accordion-item
  *
- * @slot - One or more `<quiet-accordion-item>` elements to place in the accordion.
+ * @slot - One or more `<ichabod-accordion-item>` elements to place in the accordion.
  *
- * @event quiet-before-expand - Emitted when an accordion item is instructed to expand but before it is shown. Calling
+ * @event ichabod-before-expand - Emitted when an accordion item is instructed to expand but before it is shown. Calling
  *  `event.preventDefault()` will prevent the item from expanding. `event.detail.item` will contain the expanding item.
- * @event quiet-expand - Emitted after an accordion item has been expanded. `event.detail.item` will contain the
+ * @event ichabod-expand - Emitted after an accordion item has been expanded. `event.detail.item` will contain the
  *  expanded item.
- * @event quiet-before-collapse - Emitted when an accordion item is instructed to collapse but before it is hidden.
+ * @event ichabod-before-collapse - Emitted when an accordion item is instructed to collapse but before it is hidden.
  *  Calling `event.preventDefault()` will prevent the item from collapsing. `event.detail.item` will contain the
  *  collapsing item.
- * @event quiet-collapse - Emitted after an accordion item has been collapsed. `event.detail.item` will contain the
+ * @event ichabod-collapse - Emitted after an accordion item has been collapsed. `event.detail.item` will contain the
  *  collapsed item.
  *
  * @cssproperty [--duration=200ms] - The expand and collapse duration.
  * @cssproperty [--easing=ease] - The expand and collapse easing.
- * @cssproperty [--border-color=var(--quiet-neutral-stroke-softer)] - The accordion's border color.
- * @cssproperty [--border-width=var(--quiet-border-width)] - The accordion's border width.
- * @cssproperty [--border-style=var(--quiet-border-style)] - The accordion's border style.
- * @cssproperty [--border-radius=var(--quiet-border-radius-md)] - The border radius to apply to rounded edges.
+ * @cssproperty [--border-color=var(--ichabod-neutral-stroke-softer)] - The accordion's border color.
+ * @cssproperty [--border-width=var(--ichabod-border-width)] - The accordion's border width.
+ * @cssproperty [--border-style=var(--ichabod-border-style)] - The accordion's border style.
+ * @cssproperty [--border-radius=var(--ichabod-border-radius-md)] - The border radius to apply to rounded edges.
  */
-@customElement('quiet-accordion')
-export class QuietAccordion extends QuietElement {
+@customElement('ichabod-accordion')
+export class IchabodAccordion extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   @query('slot:not([name])') private defaultSlot: HTMLSlotElement;
@@ -76,19 +76,19 @@ export class QuietAccordion extends QuietElement {
   }
 
   /** Get accordion items from the default slot */
-  private getItems(): QuietAccordionItem[] {
+  private getItems(): IchabodAccordionItem[] {
     return this.defaultSlot
       .assignedElements()
-      .filter(el => el.tagName.toLowerCase() === 'quiet-accordion-item') as QuietAccordionItem[];
+      .filter(el => el.tagName.toLowerCase() === 'ichabod-accordion-item') as IchabodAccordionItem[];
   }
 
   /** Get enabled (non-disabled) accordion items */
-  private getEnabledItems(): QuietAccordionItem[] {
+  private getEnabledItems(): IchabodAccordionItem[] {
     return this.getItems().filter(item => !item.disabled);
   }
 
   /** Focus the next enabled accordion item */
-  private focusNextItem(currentItem: QuietAccordionItem) {
+  private focusNextItem(currentItem: IchabodAccordionItem) {
     const enabledItems = this.getEnabledItems();
     const currentIndex = enabledItems.indexOf(currentItem);
     if (currentIndex < enabledItems.length - 1) {
@@ -97,7 +97,7 @@ export class QuietAccordion extends QuietElement {
   }
 
   /** Focus the previous enabled accordion item */
-  private focusPreviousItem(currentItem: QuietAccordionItem) {
+  private focusPreviousItem(currentItem: IchabodAccordionItem) {
     const enabledItems = this.getEnabledItems();
     const currentIndex = enabledItems.indexOf(currentItem);
     if (currentIndex > 0) {
@@ -126,8 +126,8 @@ export class QuietAccordion extends QuietElement {
 
     // Find the accordion item in the event path
     const item = path.find(
-      el => el instanceof HTMLElement && el.localName === 'quiet-accordion-item'
-    ) as QuietAccordionItem;
+      el => el instanceof HTMLElement && el.localName === 'ichabod-accordion-item'
+    ) as IchabodAccordionItem;
 
     if (item && !item.disabled) {
       const header = item.header;
@@ -138,12 +138,12 @@ export class QuietAccordion extends QuietElement {
   };
 
   /** @internal Handles accordion item toggle requests */
-  public async handleItemToggle(item: QuietAccordionItem): Promise<boolean> {
+  public async handleItemToggle(item: IchabodAccordionItem): Promise<boolean> {
     const targetExpanded = !item.expanded;
 
     if (targetExpanded) {
       // Expanding
-      const beforeExpandEvent = new QuietBeforeExpandEvent(item);
+      const beforeExpandEvent = new IchabodBeforeExpandEvent(item);
       this.dispatchEvent(beforeExpandEvent);
 
       if (beforeExpandEvent.defaultPrevented) {
@@ -151,12 +151,12 @@ export class QuietAccordion extends QuietElement {
       }
 
       // If auto-collapse is enabled, collapse other items
-      const itemsToCollapse: QuietAccordionItem[] = [];
+      const itemsToCollapse: IchabodAccordionItem[] = [];
       if (this.autoCollapse) {
         const items = this.getItems();
         for (const otherItem of items) {
           if (otherItem !== item && otherItem.expanded) {
-            const beforeCollapseEvent = new QuietBeforeCollapseEvent(otherItem);
+            const beforeCollapseEvent = new IchabodBeforeCollapseEvent(otherItem);
             this.dispatchEvent(beforeCollapseEvent);
 
             if (!beforeCollapseEvent.defaultPrevented) {
@@ -180,15 +180,15 @@ export class QuietAccordion extends QuietElement {
       await Promise.allSettled(animations);
 
       // Dispatch events after all animations complete
-      this.dispatchEvent(new QuietExpandEvent(item));
+      this.dispatchEvent(new IchabodExpandEvent(item));
       for (const collapsedItem of itemsToCollapse) {
-        this.dispatchEvent(new QuietCollapseEvent(collapsedItem));
+        this.dispatchEvent(new IchabodCollapseEvent(collapsedItem));
       }
 
       return true;
     } else {
       // Collapsing
-      const beforeCollapseEvent = new QuietBeforeCollapseEvent(item);
+      const beforeCollapseEvent = new IchabodBeforeCollapseEvent(item);
       this.dispatchEvent(beforeCollapseEvent);
 
       if (beforeCollapseEvent.defaultPrevented) {
@@ -197,7 +197,7 @@ export class QuietAccordion extends QuietElement {
 
       item.expanded = false;
       await item.animateCollapse();
-      this.dispatchEvent(new QuietCollapseEvent(item));
+      this.dispatchEvent(new IchabodCollapseEvent(item));
       return true;
     }
   }
@@ -208,7 +208,7 @@ export class QuietAccordion extends QuietElement {
 
     if (target.getAttribute('part') === 'header') {
       const shadowRoot = target.getRootNode() as ShadowRoot;
-      const item = shadowRoot.host as QuietAccordionItem;
+      const item = shadowRoot.host as IchabodAccordionItem;
       if (item && !item.disabled) {
         switch (event.key) {
           case 'Enter':
@@ -267,6 +267,6 @@ export class QuietAccordion extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-accordion': QuietAccordion;
+    'ichabod-accordion': IchabodAccordion;
   }
 }

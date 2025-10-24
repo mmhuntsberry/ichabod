@@ -3,15 +3,15 @@ import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './breadcrumb.styles.js';
 
 /**
- * <quiet-breadcrumb>
+ * <ichabod-breadcrumb>
  *
  * @summary Offers a trail of links that correspond to an app or website's hierarchy, making navigation more predictable
  *  for users.
- * @documentation https://quietui.org/docs/components/breadcrumb
+ * @documentation https://ichabodui.org/docs/components/breadcrumb
  * @status stable
  * @since 1.0
  *
@@ -19,8 +19,8 @@ import styles from './breadcrumb.styles.js';
  *
  * @cssproperty [--item-spacing=0.5em] - The amount of spacing to use between breadcrumb items.
  */
-@customElement('quiet-breadcrumb')
-export class QuietBreadcrumb extends QuietElement {
+@customElement('ichabod-breadcrumb')
+export class IchabodBreadcrumb extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private localize = new Localize(this);
@@ -37,6 +37,6 @@ export class QuietBreadcrumb extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-breadcrumb': QuietBreadcrumb;
+    'ichabod-breadcrumb': IchabodBreadcrumb;
   }
 }

@@ -2,27 +2,27 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './divider.styles.js';
 
 /**
- * <quiet-divider>
+ * <ichabod-divider>
  *
  * @summary Separates and groups content visually.
- * @documentation https://quietui.org/docs/components/divider
+ * @documentation https://ichabodui.org/docs/components/divider
  * @status stable
  * @since 1.0
  *
  * @slot symbol - Optional text or a symbol to show in the center of the divider.
  *
- * @cssproperty [--color=var(--quiet-neutral-stroke-soft)] - The color of the divider.
+ * @cssproperty [--color=var(--ichabod-neutral-stroke-soft)] - The color of the divider.
  * @cssproperty [--spacing=1rem] - The spacing around the divider.
- * @cssproperty [--thickness=var(--quiet-border-width)] - The thickness of the divider.
+ * @cssproperty [--thickness=var(--ichabod-border-width)] - The thickness of the divider.
  *
  * @csspart symbol - The container that wraps the slotted symbol or icon.
  */
-@customElement('quiet-divider')
-export class QuietDivider extends QuietElement {
+@customElement('ichabod-divider')
+export class IchabodDivider extends IchabodElement {
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, styles];
 
@@ -57,6 +57,6 @@ export class QuietDivider extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-divider': QuietDivider;
+    'ichabod-divider': IchabodDivider;
   }
 }

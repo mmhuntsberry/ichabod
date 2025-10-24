@@ -9,16 +9,16 @@ export default css`
     max-height: 25rem;
     overflow-y: auto;
     gap: 0;
-    border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-softer);
-    border-radius: var(--quiet-border-radius-md);
-    background-color: var(--quiet-paper-color);
-    box-shadow: var(--quiet-shadow-softer);
-    scrollbar-color: var(--quiet-neutral-fill-mid) transparent;
+    border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-softer);
+    border-radius: var(--ichabod-border-radius-md);
+    background-color: var(--ichabod-paper-color);
+    box-shadow: var(--ichabod-shadow-softer);
+    scrollbar-color: var(--ichabod-neutral-fill-mid) transparent;
     scrollbar-width: thin;
     -webkit-overflow-scrolling: touch;
   }
 
-  quiet-spinner {
+  ichabod-spinner {
     margin-inline: auto;
     margin-block: 1rem;
   }
@@ -28,7 +28,7 @@ export default css`
   }
 
   ::slotted(*:focus-visible) {
-    outline: var(--quiet-focus-ring);
-    outline-offset: calc(-1 * var(--quiet-focus-width));
+    outline: var(--ichabod-focus-ring);
+    outline-offset: calc(-1 * var(--ichabod-focus-width));
   }
 `;

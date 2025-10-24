@@ -4,46 +4,46 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 import {
-  QuietBeforeCloseEvent,
-  QuietBeforeOpenEvent,
-  QuietCloseEvent,
-  QuietOpenEvent
+  IchabodBeforeCloseEvent,
+  IchabodBeforeOpenEvent,
+  IchabodCloseEvent,
+  IchabodOpenEvent
 } from '../../events/open-close.js';
-import { QuietSelectEvent } from '../../events/select.js';
+import { IchabodSelectEvent } from '../../events/select.js';
 import hostStyles from '../../styles/host.styles.js';
 import { activeElements } from '../../utilities/active-element.js';
 import { animateWithClass } from '../../utilities/animate.js';
 import { Localize } from '../../utilities/localize.js';
 import { LongPress, LongPressEvent } from '../../utilities/long-press.js';
 import { createId } from '../../utilities/math.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import { lockScrolling, unlockScrolling } from '../../utilities/scroll.js';
-import type { QuietButton } from '../button/button.js';
+import type { IchabodButton } from '../button/button.js';
 import '../dropdown-item/dropdown-item.js';
-import type { QuietDropdownItem } from '../dropdown-item/dropdown-item.js';
+import type { IchabodDropdownItem } from '../dropdown-item/dropdown-item.js';
 import styles from './dropdown.styles.js';
 
-const openDropdowns = new Set<QuietDropdown>();
+const openDropdowns = new Set<IchabodDropdown>();
 
 /**
- * <quiet-dropdown>
+ * <ichabod-dropdown>
  *
  * @summary Provides a menu of options that appear when the corresponding trigger is activated.
- * @documentation https://quietui.org/docs/components/dropdown
+ * @documentation https://ichabodui.org/docs/components/dropdown
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-dropdown-item
+ * @dependency ichabod-dropdown-item
  *
- * @slot - One or more `<dropdown-item>` elements to show in the dropdown. You can also use `<quiet-divider>` here.
- * @slot trigger - The dropdown's trigger. Must be a `<quiet-button>` or `<button>` element.
+ * @slot - One or more `<dropdown-item>` elements to show in the dropdown. You can also use `<ichabod-divider>` here.
+ * @slot trigger - The dropdown's trigger. Must be a `<ichabod-button>` or `<button>` element.
  *
- * @event quiet-before-open - Emitted when the dropdown is instructed to open but before it is shown.
- * @event quiet-open - Emitted when the dropdown menu has opened and the animation has completed.
- * @event quiet-before-close - Emitted when the dropdown is dismissed but before it is hidden.
- * @event quiet-close - Emitted when the dropdown menu has closed and the animation has completed.
- * @event quiet-select - Emitted when a dropdown item has been selected. You can inspect `event.detail.item` to see the
- *  `<quiet-dropdown-item>` that was selected. Calling `event.preventDefault()` will keep the dropdown open.
+ * @event ichabod-before-open - Emitted when the dropdown is instructed to open but before it is shown.
+ * @event ichabod-open - Emitted when the dropdown menu has opened and the animation has completed.
+ * @event ichabod-before-close - Emitted when the dropdown is dismissed but before it is hidden.
+ * @event ichabod-close - Emitted when the dropdown menu has closed and the animation has completed.
+ * @event ichabod-select - Emitted when a dropdown item has been selected. You can inspect `event.detail.item` to see the
+ *  `<ichabod-dropdown-item>` that was selected. Calling `event.preventDefault()` will keep the dropdown open.
  *
  * @cssproperty [--show-duration=50ms] - The duration of the show/hide animation.
  *
@@ -51,19 +51,19 @@ const openDropdowns = new Set<QuietDropdown>();
  *
  * @cssstate open - Applied when the dropdown is open.
  */
-@customElement('quiet-dropdown')
-export class QuietDropdown extends QuietElement {
+@customElement('ichabod-dropdown')
+export class IchabodDropdown extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private cleanup: ReturnType<typeof autoUpdate> | undefined;
-  private submenuCleanups: Map<QuietDropdownItem, ReturnType<typeof autoUpdate>> = new Map();
+  private submenuCleanups: Map<IchabodDropdownItem, ReturnType<typeof autoUpdate>> = new Map();
   private contextMenuElement: HTMLElement | null;
   private contextMenuLongPress: LongPress;
   private contextMenuVirtualElement: VirtualElement | undefined;
   private localize = new Localize(this);
   private userTypedQuery = '';
   private userTypedTimeout: ReturnType<typeof setTimeout>;
-  private openSubmenuStack: QuietDropdownItem[] = [];
+  private openSubmenuStack: IchabodDropdownItem[] = [];
 
   @query('slot:not([name])') defaultSlot: HTMLSlotElement;
   @query('#menu') private menu: HTMLDivElement;
@@ -134,7 +134,7 @@ export class QuietDropdown extends QuietElement {
       if (this.contextMenuElement) {
         this.contextMenuLongPress?.stop();
         this.contextMenuElement.removeEventListener('contextmenu', this.handleContextMenu);
-        this.contextMenuElement.removeEventListener('quiet-long-press', this.handleContextMenu);
+        this.contextMenuElement.removeEventListener('ichabod-long-press', this.handleContextMenu);
       }
 
       // Setup the new context element
@@ -142,12 +142,12 @@ export class QuietDropdown extends QuietElement {
 
       if (this.contextMenuElement) {
         this.contextMenuLongPress = new LongPress(this.contextMenuElement, {
-          eventName: 'quiet-long-press',
+          eventName: 'ichabod-long-press',
           ignorePointerEvents: true
         });
         this.contextMenuLongPress.start();
         this.contextMenuElement.addEventListener('contextmenu', this.handleContextMenu);
-        this.contextMenuElement.addEventListener('quiet-long-press', this.handleContextMenu);
+        this.contextMenuElement.addEventListener('ichabod-long-press', this.handleContextMenu);
       } else if (this.contextMenu) {
         // If `context` is provided and the element isn't found, show a warning
         console.warn(
@@ -158,17 +158,17 @@ export class QuietDropdown extends QuietElement {
     }
   }
 
-  /** Gets all <quiet-dropdown-item> elements slotted in the menu that aren't disabled. */
-  private getItems(includeDisabled = false): QuietDropdownItem[] {
+  /** Gets all <ichabod-dropdown-item> elements slotted in the menu that aren't disabled. */
+  private getItems(includeDisabled = false): IchabodDropdownItem[] {
     const items = this.defaultSlot
       .assignedElements({ flatten: true })
-      .filter(el => el.localName === 'quiet-dropdown-item') as QuietDropdownItem[];
+      .filter(el => el.localName === 'ichabod-dropdown-item') as IchabodDropdownItem[];
 
     return includeDisabled ? items : items.filter(item => !item.disabled);
   }
 
   /** Gets all dropdown items in a specific submenu. */
-  private getSubmenuItems(parentItem: QuietDropdownItem, includeDisabled = false): QuietDropdownItem[] {
+  private getSubmenuItems(parentItem: IchabodDropdownItem, includeDisabled = false): IchabodDropdownItem[] {
     // Find the submenu slot within the parent item
     const submenuSlot =
       parentItem.shadowRoot?.querySelector<HTMLSlotElement>('slot[name="submenu"]') ||
@@ -180,13 +180,13 @@ export class QuietDropdown extends QuietElement {
     // Get the items from the submenu slot
     const items = submenuSlot
       .assignedElements({ flatten: true })
-      .filter(el => el.localName === 'quiet-dropdown-item') as QuietDropdownItem[];
+      .filter(el => el.localName === 'ichabod-dropdown-item') as IchabodDropdownItem[];
 
     return includeDisabled ? items : items.filter(item => !item.disabled);
   }
 
   /** Handles the submenu navigation stack */
-  private addToSubmenuStack(item: QuietDropdownItem) {
+  private addToSubmenuStack(item: IchabodDropdownItem) {
     // Remove any items that might be after this one in the stack
     // This happens if the user navigates back and then to a different submenu
     const index = this.openSubmenuStack.indexOf(item);
@@ -203,7 +203,7 @@ export class QuietDropdown extends QuietElement {
   }
 
   /** Gets the current active submenu item */
-  private getCurrentSubmenuItem(): QuietDropdownItem | undefined {
+  private getCurrentSubmenuItem(): IchabodDropdownItem | undefined {
     return this.openSubmenuStack.length > 0 ? this.openSubmenuStack[this.openSubmenuStack.length - 1] : undefined;
   }
 
@@ -217,11 +217,11 @@ export class QuietDropdown extends QuietElement {
   }
 
   /** Closes sibling submenus at the same level as the specified item. */
-  private closeSiblingSubmenus(item: QuietDropdownItem) {
+  private closeSiblingSubmenus(item: IchabodDropdownItem) {
     // Find direct parent (either another dropdown item or the main dropdown)
-    const parentDropdownItem = item.closest<QuietDropdownItem>('quiet-dropdown-item:not([slot="submenu"])');
+    const parentDropdownItem = item.closest<IchabodDropdownItem>('ichabod-dropdown-item:not([slot="submenu"])');
 
-    let siblingItems: QuietDropdownItem[];
+    let siblingItems: IchabodDropdownItem[];
 
     if (parentDropdownItem) {
       // Item is in a submenu, so get sibling items from the parent
@@ -244,9 +244,9 @@ export class QuietDropdown extends QuietElement {
     }
   }
 
-  /** Get the slotted trigger button, a <quiet-button> or <button> element */
-  private getTrigger(): HTMLButtonElement | QuietButton | null {
-    return this.querySelector<QuietButton | HTMLButtonElement>('[slot="trigger"]');
+  /** Get the slotted trigger button, a <ichabod-button> or <button> element */
+  private getTrigger(): HTMLButtonElement | IchabodButton | null {
+    return this.querySelector<IchabodButton | HTMLButtonElement>('[slot="trigger"]');
   }
 
   /** Shows the dropdown menu. This should only be called from within updated(). */
@@ -254,7 +254,7 @@ export class QuietDropdown extends QuietElement {
     const anchor = this.contextMenu ? this.contextMenuVirtualElement : this.getTrigger();
     if (!anchor) return;
 
-    const openEvent = new QuietBeforeOpenEvent();
+    const openEvent = new IchabodBeforeOpenEvent();
     this.dispatchEvent(openEvent);
     if (openEvent.defaultPrevented) {
       this.open = false;
@@ -285,12 +285,12 @@ export class QuietDropdown extends QuietElement {
       items[0].focus();
     }
 
-    this.dispatchEvent(new QuietOpenEvent());
+    this.dispatchEvent(new IchabodOpenEvent());
   }
 
   /** Hides the dropdown menu. This should only be called from within updated(). */
   private async hideMenu() {
-    const closeEvent = new QuietBeforeCloseEvent({ source: this });
+    const closeEvent = new IchabodBeforeCloseEvent({ source: this });
     this.dispatchEvent(closeEvent);
     if (closeEvent.defaultPrevented) {
       this.open = true;
@@ -310,7 +310,7 @@ export class QuietDropdown extends QuietElement {
       await animateWithClass(this.menu, 'hide');
       this.menu.hidden = true;
       this.menu.hidePopover();
-      this.dispatchEvent(new QuietCloseEvent());
+      this.dispatchEvent(new IchabodCloseEvent());
     }
 
     if (this.cleanup) {
@@ -379,16 +379,16 @@ export class QuietDropdown extends QuietElement {
     }
 
     // Get the current active or focused item
-    const activeElement = [...activeElements()].find(el => el.localName === 'quiet-dropdown-item');
-    const isFocusedOnItem = activeElement?.localName === 'quiet-dropdown-item';
+    const activeElement = [...activeElements()].find(el => el.localName === 'ichabod-dropdown-item');
+    const isFocusedOnItem = activeElement?.localName === 'ichabod-dropdown-item';
 
     // Determine if we're in a submenu
     const currentSubmenuItem = this.getCurrentSubmenuItem();
     const isInSubmenu = !!currentSubmenuItem;
 
     // Get the appropriate items list based on where we are in the hierarchy
-    let items: QuietDropdownItem[];
-    let activeItem: QuietDropdownItem | undefined;
+    let items: IchabodDropdownItem[];
+    let activeItem: IchabodDropdownItem | undefined;
     let activeItemIndex: number;
 
     if (isInSubmenu) {
@@ -403,7 +403,7 @@ export class QuietDropdown extends QuietElement {
       activeItemIndex = activeItem ? items.indexOf(activeItem) : -1;
     }
 
-    let itemToSelect: QuietDropdownItem | undefined;
+    let itemToSelect: IchabodDropdownItem | undefined;
 
     // Handle Arrow Up navigation
     if (event.key === 'ArrowUp') {
@@ -474,7 +474,7 @@ export class QuietDropdown extends QuietElement {
           // Get parent level items to ensure proper keyboard navigation after closing
           const parentItems =
             removedItem.slot === 'submenu'
-              ? this.getSubmenuItems(removedItem.parentElement as QuietDropdownItem)
+              ? this.getSubmenuItems(removedItem.parentElement as IchabodDropdownItem)
               : this.getItems();
 
           // Reset active state on all items at this level except the current one
@@ -573,7 +573,7 @@ export class QuietDropdown extends QuietElement {
     const isInDropdownHierarchy = path.some(el => {
       if (el instanceof HTMLElement) {
         // Check if it's part of the dropdown or any of its submenus
-        return el === this || el.closest('quiet-dropdown, [part="submenu"]');
+        return el === this || el.closest('ichabod-dropdown, [part="submenu"]');
       }
       return false;
     });
@@ -585,7 +585,7 @@ export class QuietDropdown extends QuietElement {
 
   /** Handles clicks on the menu. */
   private handleMenuClick(event: MouseEvent) {
-    const item = (event.target as Element).closest('quiet-dropdown-item');
+    const item = (event.target as Element).closest('ichabod-dropdown-item');
 
     if (!item || item.disabled) return;
 
@@ -673,7 +673,7 @@ export class QuietDropdown extends QuietElement {
 
   /** Handles submenu opening events */
   private handleSubmenuOpening(event: CustomEvent) {
-    const openingItem = event.detail.item as QuietDropdownItem;
+    const openingItem = event.detail.item as IchabodDropdownItem;
     this.closeSiblingSubmenus(openingItem);
     this.addToSubmenuStack(openingItem);
 
@@ -685,7 +685,7 @@ export class QuietDropdown extends QuietElement {
   }
 
   /** Sets up submenu positioning with autoUpdate */
-  private setupSubmenuPosition(item: QuietDropdownItem) {
+  private setupSubmenuPosition(item: IchabodDropdownItem) {
     if (!item.submenuElement) return;
 
     // Cleanup previous positioning if exists
@@ -703,12 +703,12 @@ export class QuietDropdown extends QuietElement {
     const submenuSlot = item.submenuElement.querySelector('slot[name="submenu"]');
     if (submenuSlot) {
       // Remove any existing listener to prevent duplicates
-      submenuSlot.removeEventListener('slotchange', QuietDropdown.handleSubmenuSlotChange);
+      submenuSlot.removeEventListener('slotchange', IchabodDropdown.handleSubmenuSlotChange);
       // Add the listener
-      submenuSlot.addEventListener('slotchange', QuietDropdown.handleSubmenuSlotChange);
+      submenuSlot.addEventListener('slotchange', IchabodDropdown.handleSubmenuSlotChange);
 
       // Process initially assigned items
-      QuietDropdown.handleSubmenuSlotChange({ target: submenuSlot } as unknown as Event);
+      IchabodDropdown.handleSubmenuSlotChange({ target: submenuSlot } as unknown as Event);
     }
   }
 
@@ -717,7 +717,7 @@ export class QuietDropdown extends QuietElement {
     if (!slot) return;
 
     // Get all assigned elements to this slot
-    const items = slot.assignedElements().filter(el => el.localName === 'quiet-dropdown-item') as QuietDropdownItem[];
+    const items = slot.assignedElements().filter(el => el.localName === 'ichabod-dropdown-item') as IchabodDropdownItem[];
 
     if (items.length === 0) return;
 
@@ -734,7 +734,7 @@ export class QuietDropdown extends QuietElement {
     });
   }
 
-  private processSubmenuItems(item: QuietDropdownItem) {
+  private processSubmenuItems(item: IchabodDropdownItem) {
     if (!item.submenuElement) return;
 
     // Get all dropdown items in the submenu
@@ -752,7 +752,7 @@ export class QuietDropdown extends QuietElement {
   }
 
   /** Cleans up submenu positioning */
-  private cleanupSubmenuPosition(item: QuietDropdownItem) {
+  private cleanupSubmenuPosition(item: IchabodDropdownItem) {
     const cleanup = this.submenuCleanups.get(item);
     if (cleanup) {
       cleanup();
@@ -761,7 +761,7 @@ export class QuietDropdown extends QuietElement {
   }
 
   /** Positions a submenu relative to its parent item */
-  private positionSubmenu(item: QuietDropdownItem) {
+  private positionSubmenu(item: IchabodDropdownItem) {
     if (!item.submenuElement) return;
 
     // Determine placement based on text direction
@@ -795,7 +795,7 @@ export class QuietDropdown extends QuietElement {
   }
 
   /** Updates the safe triangle coordinates for a submenu */
-  private updateSafeTriangleCoordinates(item: QuietDropdownItem) {
+  private updateSafeTriangleCoordinates(item: IchabodDropdownItem) {
     if (!item.submenuElement || !item.submenuOpen) return;
 
     // Detect if we're in keyboard navigation mode by checking focus-visible
@@ -882,8 +882,8 @@ export class QuietDropdown extends QuietElement {
     }
   };
 
-  /** Makes a selection, emits the quiet-select event, and closes the dropdown. */
-  private makeSelection(item: QuietDropdownItem, originalEvent: MouseEvent | KeyboardEvent) {
+  /** Makes a selection, emits the ichabod-select event, and closes the dropdown. */
+  private makeSelection(item: IchabodDropdownItem, originalEvent: MouseEvent | KeyboardEvent) {
     const trigger = this.getTrigger();
 
     // Disabled items can't be selected
@@ -896,7 +896,7 @@ export class QuietDropdown extends QuietElement {
       item.checked = !item.checked;
     }
 
-    const selectEvent = new QuietSelectEvent({ item });
+    const selectEvent = new IchabodSelectEvent({ item });
     this.dispatchEvent(selectEvent);
 
     // If the event was canceled, keep the dropdown open
@@ -934,9 +934,9 @@ export class QuietDropdown extends QuietElement {
       return;
     }
 
-    if (trigger.localName === 'quiet-button') {
-      await customElements.whenDefined('quiet-button');
-      await (trigger as QuietButton).updateComplete;
+    if (trigger.localName === 'ichabod-button') {
+      await customElements.whenDefined('ichabod-button');
+      await (trigger as IchabodButton).updateComplete;
       nativeButton = trigger.shadowRoot!.querySelector<HTMLButtonElement>('[part="button"]')!;
     } else {
       nativeButton = trigger as HTMLButtonElement;
@@ -944,7 +944,7 @@ export class QuietDropdown extends QuietElement {
 
     // Set an ID on the trigger if one doesn't already exist
     if (!nativeButton.hasAttribute('id')) {
-      nativeButton.setAttribute('id', createId('quiet-dropdown-trigger-'));
+      nativeButton.setAttribute('id', createId('ichabod-dropdown-trigger-'));
     }
 
     nativeButton.setAttribute('aria-haspopup', 'menu');
@@ -976,6 +976,6 @@ export class QuietDropdown extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-dropdown': QuietDropdown;
+    'ichabod-dropdown': IchabodDropdown;
   }
 }

@@ -5,22 +5,22 @@ layout: component
 
 ```html {.example}
 <div id="veil__overview">
-  <quiet-veil active>
-    <quiet-card>
+  <ichabod-veil active>
+    <ichabod-card>
       <form>
-        <quiet-text-field label="Name" name="name" placeholder="Meowy McGee"></quiet-text-field>
-        <quiet-text-area label="Feedback" name="feedback" placeholder="Tell us about your experience!"></quiet-text-area>
-        <quiet-button type="submit" variant="primary">Submit</quiet-button>
+        <ichabod-text-field label="Name" name="name" placeholder="Meowy McGee"></ichabod-text-field>
+        <ichabod-text-area label="Feedback" name="feedback" placeholder="Tell us about your experience!"></ichabod-text-area>
+        <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
       </form>
-    </quiet-card>
-  </quiet-veil>
+    </ichabod-card>
+  </ichabod-veil>
 
-  <quiet-button toggle="on">Activated</quiet-button>
+  <ichabod-button toggle="on">Activated</ichabod-button>
 </div>
 
 <style>
   #veil__overview {
-    quiet-veil {
+    ichabod-veil {
       max-width: 360px;
       margin-block-end: 2rem;
     }
@@ -35,9 +35,9 @@ layout: component
 
 <script>
   const container = document.getElementById('veil__overview');
-  const veil = container.querySelector('quiet-veil');
+  const veil = container.querySelector('ichabod-veil');
   const form = container.querySelector('form');
-  const activateButton = container.querySelector('quiet-button[toggle]');
+  const activateButton = container.querySelector('ichabod-button[toggle]');
 
   form.addEventListener('submit', event => event.preventDefault());
 
@@ -56,13 +56,13 @@ Veils are designed to wrap block-level content or [cover the entire screen](#ful
 To activate a veil, set the `active` property to `true`. To deactivate a veil, set the `active` property to `false`.
 
 ```html
-<quiet-veil>
+<ichabod-veil>
   <!-- Content to cover -->
-</quiet-veil>
+</ichabod-veil>
 
 <script>
   // Obtain a reference
-  const veil = document.querySelector('quiet-veil');
+  const veil = document.querySelector('ichabod-veil');
 
   // ...
 
@@ -85,14 +85,14 @@ To cover the entire viewport, add the `fullscreen` attribute. Under the hood, a 
 
 ```html {.example}
 <div id="veil__fullscreen">
-  <quiet-veil fullscreen></quiet-veil>
-  <quiet-button variant="primary">Try it for two seconds</quiet-button>
+  <ichabod-veil fullscreen></ichabod-veil>
+  <ichabod-button variant="primary">Try it for two seconds</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('veil__fullscreen');
-  const veil = container.querySelector('quiet-veil');
-  const button = container.querySelector('quiet-button');
+  const veil = container.querySelector('ichabod-veil');
+  const button = container.querySelector('ichabod-button');
   
   button.addEventListener('click', () => {
     // Show the veil
@@ -110,32 +110,32 @@ You can customize the content that appears in front of the veil using the `front
 
 ```html {.example}
 <div id="veil__progress">
-  <quiet-veil>
+  <ichabod-veil>
     <!-- Content to cover -->
-    <quiet-card>
+    <ichabod-card>
       <form>
-        <quiet-rating name="name" label="How would you rate our catnip?">
+        <ichabod-rating name="name" label="How would you rate our catnip?">
           <span slot="description">
             For details, please <a href="https://example.com/" target="_blank">visit our website</a>.
           </span>
-        </quiet-rating>
-        <quiet-button type="submit" variant="primary">Rate</quiet-button>
+        </ichabod-rating>
+        <ichabod-button type="submit" variant="primary">Rate</ichabod-button>
       </form>
-    </quiet-card>
+    </ichabod-card>
 
     <!-- Content in the front -->
-    <quiet-progress slot="front" appearance="ring" label="Progress">
+    <ichabod-progress slot="front" appearance="ring" label="Progress">
       <span class="message">Updating…</span>
-      <quiet-icon name="check"></quiet-icon>
-    </quiet-progress>
-  </quiet-veil>
+      <ichabod-icon name="check"></ichabod-icon>
+    </ichabod-progress>
+  </ichabod-veil>
 </div>
 
 <script>
   const container = document.getElementById('veil__progress');
-  const veil = container.querySelector('quiet-veil');
-  const progress = container.querySelector('quiet-progress');
-  const saveButton = container.querySelector('quiet-button');
+  const veil = container.querySelector('ichabod-veil');
+  const progress = container.querySelector('ichabod-progress');
+  const saveButton = container.querySelector('ichabod-button');
   const form = container.querySelector('form');
 
   form.addEventListener('submit', event => {
@@ -165,16 +165,16 @@ You can customize the content that appears in front of the veil using the `front
 
 <style>
   #veil__progress {
-    quiet-veil {
+    ichabod-veil {
       max-width: 360px;
 
       &.saved {    
-        quiet-progress {    
-          --indicator-color: var(--quiet-constructive-fill-mid);
+        ichabod-progress {    
+          --indicator-color: var(--ichabod-constructive-fill-mid);
         }
 
-        quiet-icon[name="check"] {
-          color: var(--quiet-constructive-fill-mid);
+        ichabod-icon[name="check"] {
+          color: var(--ichabod-constructive-fill-mid);
         }
 
         .message {
@@ -183,7 +183,7 @@ You can customize the content that appears in front of the veil using the `front
       }
 
       &:not(.saved) {
-        quiet-icon[name="check"] {
+        ichabod-icon[name="check"] {
           display: none;
         }
       }
@@ -195,21 +195,21 @@ You can customize the content that appears in front of the veil using the `front
       gap: 1.5rem;
     }
 
-    quiet-progress {
+    ichabod-progress {
       --track-size: .5rem;
       --track-color: #0002;
       max-width: 300px;
 
-      quiet-icon {
+      ichabod-icon {
         font-size: 5rem;
         stroke-width: .15rem;
-        color: var(--quiet-primary-fill-mid);
+        color: var(--ichabod-primary-fill-mid);
       }
     }
 
     .message {
       font-size: 1rem;
-      color: var(--quiet-text-muted);
+      color: var(--ichabod-text-muted);
     }
   }
 </style>

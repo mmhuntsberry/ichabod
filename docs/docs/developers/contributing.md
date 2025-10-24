@@ -4,7 +4,7 @@ description: Please read the project's contribution guidelines.
 layout: docs
 ---
 
-Quiet UI is an [open source](/support) project, meaning everyone can use it and contribute to its development. There are many ways to contribute, and some of the most important contributions come from those who never write a single line of code. Here's a list of ways you can make a meaningful contribution to the project:
+Ichabod UI is an [open source](/support) project, meaning everyone can use it and contribute to its development. There are many ways to contribute, and some of the most important contributions come from those who never write a single line of code. Here's a list of ways you can make a meaningful contribution to the project:
 
 - Submitting well-written bug reports
 - Submitting feature requests that are within the scope of the project
@@ -30,7 +30,7 @@ It's important to remember that this project is [very opinionated](/about). Many
 - Please **do** share substantial use cases and perspective that support new features if they haven't already been mentioned.
 - Please **do not** bump, spam, or ping contributors to prioritize your own feature.
 
-You can [request a feature here](https://github.com/quietui/quiet/discussions/categories/feature-requests).
+You can [request a feature here](https://github.com/ichabodui/ichabod/discussions/categories/feature-requests).
 
 ## Bug Reports
 
@@ -39,7 +39,7 @@ A bug is a demonstrable problem caused by code in the library. Bug reports are a
 - Please **do** search for an existing issue before creating a new one
 - Please **do** explain the bug clearly and concisely
 - Please **do** provide a minimal reproduction that shows the bug (e.g. [CodePen](https://codepen.io/pen/) or [JSFiddle](https://jsfiddle.net/))
-- Please **do not** use the issue tracker for personal support requests ([go here instead](https://quietui.org/support))
+- Please **do not** use the issue tracker for personal support requests ([go here instead](https://ichabodui.org/support))
 - Please **do not** paste in large blocks of irrelevant code
 - Please **do not** paste in screenshots of code
 
@@ -73,7 +73,7 @@ Instructions, code examples, and interactive demos are hand-curated to give user
 
 The docs are powered by [Eleventy](https://www.11ty.dev/). Check out `docs/components/*.md` to get an idea of how pages are structured and formatted. If you're creating a new component, it may help to use an existing component's markdown file as a template.
 
-If you need help with documentation, feel free to reach out on the [discussion forum](https://github.com/quietui/quiet/discussions).
+If you need help with documentation, feel free to reach out on the [discussion forum](https://github.com/ichabodui/ichabod/discussions).
 
 ## Code contributions & licensing
 
@@ -81,7 +81,7 @@ By submitting a contribution to this project, you agree to license your entire c
 
 If you do not agree to license your contribution under these terms, do not make contributions to the project. Unless otherwise noted:
 
-- The project's source code is licensed under the [MIT License](https://github.com/quietui/quiet/blob/main/LICENSE)
+- The project's source code is licensed under the [MIT License](https://github.com/ichabodui/ichabod/blob/main/LICENSE)
 - Code examples in the documentation are public domain
 - The website, documentation, and Whiskers images are copyrighted and may not be reproduced without prior written consent from the maintainer
 
@@ -109,7 +109,7 @@ When creating examples, use the `tag-name__id` or `tag-name__class` convention t
 
 Add parts only to internals that should be exposed as part of the component's public API. Only one part should be applied to an element. Avoid using parts to represent state. It's usually better to apply a custom state to the host element instead.
 
-When nested components export parts, they should be delimited by two underscores, e.g. `copy-button__button`, where `button` is a `<quiet-button>` and `button__button` is the `<button>` inside of its shadow root.
+When nested components export parts, they should be delimited by two underscores, e.g. `copy-button__button`, where `button` is a `<ichabod-button>` and `button__button` is the `<button>` inside of its shadow root.
 
 ### Using icons
 
@@ -119,14 +119,14 @@ By default, icons used in components should be sized at 1.25em.
 
 ### Creating form controls
 
-Form controls must extend the `QuietFormControlElement` abstract class. By doing so, they will automatically become form-associated. Form controls must follow patterns of existing form controls, for familiarity. Use `value` for value, `disable` to disable, `require` to require, etc.
+Form controls must extend the `IchabodFormControlElement` abstract class. By doing so, they will automatically become form-associated. Form controls must follow patterns of existing form controls, for familiarity. Use `value` for value, `disable` to disable, `require` to require, etc.
 
-Form controls must dispatch native `change` and `input` events along with `quiet-change` and `quiet-input`. This improves DX and allows frameworks to bind to Quiet form controls just like native ones. (Note that the native `change` event isn't composed, so it won't be retargeted like `input` and other events.)
+Form controls must dispatch native `change` and `input` events along with `ichabod-change` and `ichabod-input`. This improves DX and allows frameworks to bind to Ichabod form controls just like native ones. (Note that the native `change` event isn't composed, so it won't be retargeted like `input` and other events.)
 
 Form controls must also implement the `focusableAnchor` getter as shown below. The function must return a reference to the internal element that will receive focus when a validation error occurs.
 
 ```ts
-export class QuietTextField extends QuietFormControlElement {
+export class IchabodTextField extends IchabodFormControlElement {
   // ...
   protected get focusableAnchor() { 
     return this.someAnchorElement;
@@ -157,7 +157,7 @@ When an attribute accepts values such as `start`, `end`, `top`, `bottom`, etc., 
 
 ### Dependencies
 
-A component should import and mark another component as a dependency when a) the dependency is rendered as part of the host element's shadow root or b) the dependency must be slotted in for the host element to function. For example, `<quiet-dropdown-item>` is a dependency of `<quiet-dropdown>`, even though the user slots it in.
+A component should import and mark another component as a dependency when a) the dependency is rendered as part of the host element's shadow root or b) the dependency must be slotted in for the host element to function. For example, `<ichabod-dropdown-item>` is a dependency of `<ichabod-dropdown>`, even though the user slots it in.
 
 ### Assigning attributes on the host element
 
@@ -210,8 +210,8 @@ On-page elements that hold grouped content inside a border, such as cards, shoul
 
 ```css
 .card {
-  background-color: var(--quiet-paper-color);
-  border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-softer);
+  background-color: var(--ichabod-paper-color);
+  border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-softer);
 }
 ```
 
@@ -219,8 +219,8 @@ Above-page elements, such as popovers, should have a more prominent border so th
 
 ```css
 .popover {
-  background-color: var(--quiet-paper-color);
-  border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-soft);
+  background-color: var(--ichabod-paper-color);
+  border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-soft);
 }
 ```
 
@@ -228,10 +228,10 @@ Tooltips should be inverted and use the following styles for borders, background
 
 ```css
 .tooltip {
-  border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-fill-loud);
-  background-color: var(--quiet-neutral-fill-loud);
-  box-shadow: var(--quiet-shadow-soft);
-  color: var(--quiet-neutral-text-on-loud);
+  border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-fill-loud);
+  background-color: var(--ichabod-neutral-fill-loud);
+  box-shadow: var(--ichabod-shadow-soft);
+  color: var(--ichabod-neutral-text-on-loud);
 }
 ```
 
@@ -239,13 +239,13 @@ Modal elements that feature a visible backdrop, such as dialogs, should not have
 
 ```css
 .dialog {
-  background: var(--quiet-paper-color);
+  background: var(--ichabod-paper-color);
 }
 ```
 
 ### Naming events
 
-Open, close, and similar events should be named present tense, e.g. `quiet-open` and `quiet-close`. When animating, a `quiet-before-*` event should be dispatched that, when canceled, will prevent the action from completing.
+Open, close, and similar events should be named present tense, e.g. `ichabod-open` and `ichabod-close`. When animating, a `ichabod-before-*` event should be dispatched that, when canceled, will prevent the action from completing.
 
 ### Data attribute invokers
 
@@ -257,19 +257,19 @@ Some components make use of [data attributes](https://developer.mozilla.org/en-U
 </button>
 ```
 
-In this case, `component` is replaced with the component's tag name minus its `quiet-` prefix. Thus, `data-dialog` is unambiguously an invoker that controls a dialog. The `action` argument is not optional and must be a short, one-word or kebab-case name that describes what the invoker does. Lastly, an optional target ID can be provided, separated by a space.
+In this case, `component` is replaced with the component's tag name minus its `ichabod-` prefix. Thus, `data-dialog` is unambiguously an invoker that controls a dialog. The `action` argument is not optional and must be a short, one-word or kebab-case name that describes what the invoker does. Lastly, an optional target ID can be provided, separated by a space.
 
 ```html
-<quiet-dialog id="my-dialog">
+<ichabod-dialog id="my-dialog">
   ...
-</quiet-dialog>
+</ichabod-dialog>
 
 <button data-dialog="open my-dialog">
   Open dialog
 </button>
 ```
 
-If the invoker is positioned within the controlling component, such as a `<button data-dialog="close">` inside of a `<quiet-dialog>`, the ID should be optional.
+If the invoker is positioned within the controlling component, such as a `<button data-dialog="close">` inside of a `<ichabod-dialog>`, the ID should be optional.
 
 ### Draggable elements
 
@@ -277,19 +277,19 @@ Draggable elements should generally use the `DraggableElement` class in `src/uti
 
 ### Dispatching events
 
-Events must extend the `Event` object and start with `quiet-`. You can dispatch events using `this.dispatchEvent()`. Although the `CustomEvent` type is unused, event details must be made available to the user in `event.detail`. Take a look at existing events to see how to extend and provide details. Event declarations do include some boilerplate, but they enable strong typing and help keep usage consistent.
+Events must extend the `Event` object and start with `ichabod-`. You can dispatch events using `this.dispatchEvent()`. Although the `CustomEvent` type is unused, event details must be made available to the user in `event.detail`. Take a look at existing events to see how to extend and provide details. Event declarations do include some boilerplate, but they enable strong typing and help keep usage consistent.
 
-Events should always be composed. Events should only be cancelable if they're actually cancelable by the end user. Events should bubble to support delegation unless there's a specific reason not to or if it makes sense to align with the platform, e.g. `quiet-focus` and `quiet-blur`.
+Events should always be composed. Events should only be cancelable if they're actually cancelable by the end user. Events should bubble to support delegation unless there's a specific reason not to or if it makes sense to align with the platform, e.g. `ichabod-focus` and `ichabod-blur`.
 
 ### Observing slots
 
-The platform doesn't currently provide an easy way to detect if slots have content, so the `QuietElement` base class offers a utility to facilitate this. With it, you can show/hide sections of the template and/or toggle classes based on a named slot's status.
+The platform doesn't currently provide an easy way to detect if slots have content, so the `IchabodElement` base class offers a utility to facilitate this. With it, you can show/hide sections of the template and/or toggle classes based on a named slot's status.
 
 Because it requires additional processing, this feature requires an opt-in via the `observeSlots` static property.
 
 ```ts
-@customElement('quiet-card')
-export class QuietCard extends QuietElement {
+@customElement('ichabod-card')
+export class IchabodCard extends IchabodElement {
   static observeSlots = true;
   // ...
 }
@@ -334,9 +334,9 @@ For consistency, the `id` attribute should be displayed in lowercase when referr
 
 ## Branding
 
-The Quiet UI mouse logo must always face to the left. It may appear standalone or next to the wordmark, but never rotated, flipped, or stretched. The tail acts like a descender, so the bottom of the mouse should align with the baseline of the wordmark while the tail descends below. Avoid making the logo smaller than 16x12, which is suitable for favicons. Avoid adding shadows, outlines, and other decorations.
+The Ichabod UI mouse logo must always face to the left. It may appear standalone or next to the wordmark, but never rotated, flipped, or stretched. The tail acts like a descender, so the bottom of the mouse should align with the baseline of the wordmark while the tail descends below. Avoid making the logo smaller than 16x12, which is suitable for favicons. Avoid adding shadows, outlines, and other decorations.
 
-You may use the logo to share, promote, or reference Quiet UI. You may not use it to market competing products, claim you made Quiet UI, or pretend to be officially affiliated with the project.
+You may use the logo to share, promote, or reference Ichabod UI. You may not use it to market competing products, claim you made Ichabod UI, or pretend to be officially affiliated with the project.
 
 ### Whiskers
 

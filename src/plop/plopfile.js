@@ -1,5 +1,5 @@
 export default function (plop) {
-  plop.setHelper('removePrefix', tag => tag.replace(/^quiet-/, ''));
+  plop.setHelper('removePrefix', tag => tag.replace(/^ichabod-/, ''));
 
   plop.setHelper('tagToClassName', tag => {
     const properCase = plop.getHelper('properCase');
@@ -18,10 +18,10 @@ export default function (plop) {
       {
         type: 'input',
         name: 'tag',
-        message: `What's the tag name? (e.g. quiet-button)`,
+        message: `What's the tag name? (e.g. ichabod-button)`,
         validate: value => {
-          // Start with quiet- and include only a-z + dashes
-          if (!/^quiet-[a-z-+]+/.test(value)) {
+          // Start with ichabod- and include only a-z + dashes
+          if (!/^ichabod-[a-z-+]+/.test(value)) {
             return false;
           }
 

@@ -11,14 +11,14 @@ export default css`
     width: 100%;
     height: 100%;
     overflow: hidden;
-    border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-softer);
-    border-radius: var(--quiet-border-radius-md);
+    border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-softer);
+    border-radius: var(--ichabod-border-radius-md);
   }
 
   #start,
   #end {
     overflow: auto;
-    scrollbar-color: var(--quiet-neutral-fill-mid) transparent;
+    scrollbar-color: var(--ichabod-neutral-fill-mid) transparent;
     scrollbar-width: thin;
   }
 
@@ -31,7 +31,7 @@ export default css`
     width: var(--divider-width);
     height: var(--divider-width);
     outline: none; /* Remove default focus outline */
-    background-color: var(--divider-color, var(--quiet-neutral-stroke-softer));
+    background-color: var(--divider-color, var(--ichabod-neutral-stroke-softer));
     cursor: ew-resize;
     touch-action: none;
     transition:
@@ -60,12 +60,12 @@ export default css`
     width: var(--divider-width);
     height: 1.5rem;
     transform: translate(-50%, -50%);
-    border-radius: var(--quiet-border-radius-xs);
-    background-color: var(--quiet-neutral-fill-mid);
-    color: var(--quiet-neutral-text-on-mid);
+    border-radius: var(--ichabod-border-radius-xs);
+    background-color: var(--ichabod-neutral-fill-mid);
+    color: var(--ichabod-neutral-text-on-mid);
   }
 
-  ::slotted(quiet-icon) {
+  ::slotted(ichabod-icon) {
     font-size: 1.25rem;
   }
 
@@ -78,8 +78,8 @@ export default css`
   #divider.dragging #handle,
   #divider:focus-visible #handle {
     outline: none;
-    background-color: var(--quiet-primary-fill-mid);
-    color: var(--quiet-primary-text-on-mid);
+    background-color: var(--ichabod-primary-fill-mid);
+    color: var(--ichabod-primary-text-on-mid);
   }
 
   /* Disabled */

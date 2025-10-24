@@ -4,7 +4,7 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-slider
+<ichabod-slider
   label="Number of cats"
   description="Limit six per household"
   name="value" 
@@ -16,7 +16,7 @@ layout: component
 >
   <span slot="reference">Less</span>
   <span slot="reference">More</span>
-</quiet-slider>
+</ichabod-slider>
 ```
 
 ## Examples
@@ -26,14 +26,14 @@ layout: component
 Add the `with-tooltip` attribute to show a tooltip when the slider has focus or is dragged.
 
 ```html {.example}
-<quiet-slider 
+<ichabod-slider 
   label="Quality"
   name="quality" 
   min="0"
   max="100"
   value="50"
   with-tooltip
-></quiet-slider>
+></ichabod-slider>
 ```
 
 ### Setting min, max, and step
@@ -41,14 +41,14 @@ Add the `with-tooltip` attribute to show a tooltip when the slider has focus or 
 Use the `min` and `max` attributes to set a minimum and maximum value for the slider. Use the `step` attribute to change the granularity the value must adhere to.
 
 ```html {.example}
-<quiet-slider 
+<ichabod-slider 
   label="Between zero and one"
   min="0"
   max="1"
   step="0.1"
   value="0.5"
   with-tooltip
-></quiet-slider>
+></ichabod-slider>
 ```
 
 ### Showing markers
@@ -56,14 +56,14 @@ Use the `min` and `max` attributes to set a minimum and maximum value for the sl
 Add the `with-markers` attribute to show visual markers at each step. Markers work best with sliders that have shorter ranges.
 
 ```html {.example}
-<quiet-slider 
+<ichabod-slider 
   label="Size"
   name="size" 
   min="0"
   max="8"
   value="4"
   with-markers
-></quiet-slider>
+></ichabod-slider>
 ```
 
 ### Adding references
@@ -71,7 +71,7 @@ Add the `with-markers` attribute to show visual markers at each step. Markers wo
 Use the `reference` slot to add visual references below the slider. By default, references are positioned with `space-between`, making it easy to align them with starting, ending, and center markers.
 
 ```html {.example}
-<quiet-slider 
+<ichabod-slider 
   label="Speed"
   name="speed" 
   min="1"
@@ -82,7 +82,7 @@ Use the `reference` slot to add visual references below the slider. By default, 
   <span slot="reference">Slow</span>
   <span slot="reference">Medium</span>
   <span slot="reference">Fast</span>
-</quiet-slider>
+</ichabod-slider>
 ```
 
 :::info
@@ -95,7 +95,7 @@ You can format the value that gets shown in tooltips and/or announced by screen 
 
 ```html {.example}
 <!-- Percent -->
-<quiet-slider 
+<ichabod-slider 
   id="slider__percent"
   label="Percentage"
   name="percentage"
@@ -104,19 +104,19 @@ You can format the value that gets shown in tooltips and/or announced by screen 
   max="1"
   step=".01"
   with-tooltip
-></quiet-slider><br>
+></ichabod-slider><br>
 
 <script>
   const slider = document.getElementById('slider__percent');
   const formatter = new Intl.NumberFormat('en-US', { style: 'percent' });
 
-  customElements.whenDefined('quiet-slider').then(() => {
+  customElements.whenDefined('ichabod-slider').then(() => {
     slider.valueFormatter = value => formatter.format(value);
   });
 </script>
 
 <!-- Duration -->
-<quiet-slider 
+<ichabod-slider 
   id="slider__duration"
   label="Duration"
   name="duration"
@@ -124,19 +124,19 @@ You can format the value that gets shown in tooltips and/or announced by screen 
   min="0"
   max="24"
   with-tooltip
-></quiet-slider><br>
+></ichabod-slider><br>
 
 <script>
   const slider = document.getElementById('slider__duration');
   const formatter = new Intl.NumberFormat('en-US', { style: 'unit', unit: 'hour', unitDisplay: 'long' });
 
-  customElements.whenDefined('quiet-slider').then(() => {
+  customElements.whenDefined('ichabod-slider').then(() => {
     slider.valueFormatter = value => formatter.format(value);
   });
 </script>
 
 <!-- Angle -->
-<quiet-slider 
+<ichabod-slider 
   id="slider__angle"
   label="Angle"
   name="angle"
@@ -144,19 +144,19 @@ You can format the value that gets shown in tooltips and/or announced by screen 
   max="360"
   value="180"
   with-tooltip
-></quiet-slider><br>
+></ichabod-slider><br>
 
 <script>
   const slider = document.getElementById('slider__angle');
   const formatter = new Intl.NumberFormat('en-US', { style: 'unit', unit: 'degree', unitDisplay: 'narrow' });
 
-  customElements.whenDefined('quiet-slider').then(() => {
+  customElements.whenDefined('ichabod-slider').then(() => {
     slider.valueFormatter = value => formatter.format(value);
   });
 </script>
 
 <!-- Currency -->
-<quiet-slider 
+<ichabod-slider 
   id="slider__currency"
   label="Currency"
   name="currency"
@@ -164,7 +164,7 @@ You can format the value that gets shown in tooltips and/or announced by screen 
   max="100"
   value="50"
   with-tooltip
-></quiet-slider>
+></ichabod-slider>
 
 <script>
   const slider = document.getElementById('slider__currency');
@@ -175,7 +175,7 @@ You can format the value that gets shown in tooltips and/or announced by screen 
     maximumFractionDigits: 0 
   });
 
-  customElements.whenDefined('quiet-slider').then(() => {
+  customElements.whenDefined('ichabod-slider').then(() => {
     slider.valueFormatter = value => formatter.format(value);
   });
 </script>
@@ -186,7 +186,7 @@ You can format the value that gets shown in tooltips and/or announced by screen 
 Add the `range` attribute to create a slider with two thumbs for selecting a range of values. Use `min-value` and `max-value` attributes to set the initial positions of each thumb.
 
 ```html {.example}
-<quiet-slider
+<ichabod-slider
   label="Price Range"
   description="Select minimum and maximum price"
   name="price" 
@@ -201,13 +201,13 @@ Add the `range` attribute to create a slider with two thumbs for selecting a ran
   <span slot="reference">$0</span>
   <span slot="reference">$50</span>
   <span slot="reference">$100</span>
-</quiet-slider>
+</ichabod-slider>
 
 <script>
   const slider = document.getElementById('slider__range');
   const formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 
-  customElements.whenDefined('quiet-slider').then(() => {
+  customElements.whenDefined('ichabod-slider').then(() => {
     slider.valueFormatter = value => formatter.format(value);
   });
 </script>
@@ -216,7 +216,7 @@ Add the `range` attribute to create a slider with two thumbs for selecting a ran
 For range sliders, the `minValue` and `maxValue` properties represent the current positions of the thumbs. When the form is submitted, both values will be included as separate entries with the same name.
 
 ```ts
-const slider = document.querySelector('quiet-slider[range]');
+const slider = document.querySelector('ichabod-slider[range]');
 
 // Get the current values
 console.log(`Min value: ${slider.minValue}, Max value: ${slider.maxValue}`);
@@ -232,29 +232,29 @@ To make a vertical slider, set the `orientation` attribute to `vertical`. Vertic
 
 ```html {.example}
 <div style="display: flex; gap: 1rem;">
-  <quiet-slider
+  <ichabod-slider
     orientation="vertical" 
     label="Volume" 
     name="volume"
     value="65"
     style="width: 80px"
-  ></quiet-slider>
+  ></ichabod-slider>
 
-  <quiet-slider
+  <ichabod-slider
     orientation="vertical" 
     label="Bass" 
     name="bass"
     value="50"
     style="width: 80px"
-  ></quiet-slider>
+  ></ichabod-slider>
 
-  <quiet-slider
+  <ichabod-slider
     orientation="vertical" 
     label="Treble" 
     name="treble"
     value="40"
     style="width: 80px"
-  ></quiet-slider>
+  ></ichabod-slider>
 </div>
 ```
 
@@ -262,7 +262,7 @@ Range sliders can also be vertical.
 
 ```html {.example}
 <div style="height: 300px; display: flex; align-items: center; gap: 2rem;">
-  <quiet-slider
+  <ichabod-slider
     label="Temperature Range"
     orientation="vertical" 
     range
@@ -274,7 +274,7 @@ Range sliders can also be vertical.
     tooltip-placement="right"
     id="slider__vertical-range"
   >
-  </quiet-slider>
+  </ichabod-slider>
 </div>
 
 <script>
@@ -296,11 +296,11 @@ Range sliders can also be vertical.
 Use the `size` attribute to change the slider's size.
 
 ```html {.example}
-<quiet-slider size="xs" value="50" label="Extra small"></quiet-slider><br>
-<quiet-slider size="sm" value="50" label="Small"></quiet-slider><br>
-<quiet-slider size="md" value="50" label="Medium"></quiet-slider><br>
-<quiet-slider size="lg" value="50" label="Large"></quiet-slider><br>
-<quiet-slider size="xl" value="50" label="Extra large"></quiet-slider>
+<ichabod-slider size="xs" value="50" label="Extra small"></ichabod-slider><br>
+<ichabod-slider size="sm" value="50" label="Small"></ichabod-slider><br>
+<ichabod-slider size="md" value="50" label="Medium"></ichabod-slider><br>
+<ichabod-slider size="lg" value="50" label="Large"></ichabod-slider><br>
+<ichabod-slider size="xl" value="50" label="Extra large"></ichabod-slider>
 ```
 
 ### Changing the indicator's offset
@@ -308,7 +308,7 @@ Use the `size` attribute to change the slider's size.
 To make the selection more obvious, a filled indicator representing the current value is drawn from the minimum value of the slider. To change the offset from which the indicator is drawn, set the `indicator-offset` attribute to another value along the slider.
 
 ```html {.example}
-<quiet-slider
+<ichabod-slider
   label="Cat playfulness"
   description="Energy level during playtime"
   name="value" 
@@ -321,7 +321,7 @@ To make the selection more obvious, a filled indicator representing the current 
 >
   <span slot="reference">Lazy</span>
   <span slot="reference">Zoomies</span>
-</quiet-slider>
+</ichabod-slider>
 ```
 
 ### Disabling
@@ -329,7 +329,7 @@ To make the selection more obvious, a filled indicator representing the current 
 Use the `disabled` attribute to disable the slider.
 
 ```html {.example}
-<quiet-slider label="Disabled" value="50" disabled></quiet-slider>
+<ichabod-slider label="Disabled" value="50" disabled></ichabod-slider>
 ```
 
 ### Using custom validation
@@ -338,22 +338,22 @@ Sliders don't have built-in validation attributes like many other form controls.
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" id="slider__custom-validation">
-  <quiet-slider
+  <ichabod-slider
     name="value"
     label="Select a value"
     description="This field will be invalid until custom validation is removed"
-  ></quiet-slider>
+  ></ichabod-slider>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
 </form>
 
 <script type="module">
-  import { allDefined } from '/dist/quiet.js';
+  import { allDefined } from '/dist/ichabod.js';
 
   await allDefined();
 
   const form = document.getElementById('slider__custom-validation');
-  const slider = form.querySelector('quiet-slider');
+  const slider = form.querySelector('ichabod-slider');
 
   slider.setCustomValidity('Not so fast, bubba!');
 </script>
@@ -365,7 +365,7 @@ You can style valid and invalid sliders using the `:valid` and `:invalid` pseudo
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="slider__validation-pseudo">
-  <quiet-slider
+  <ichabod-slider
     name="value"
     label="Select a value"
     min="0"
@@ -373,33 +373,33 @@ You can style valid and invalid sliders using the `:valid` and `:invalid` pseudo
     value="0"
     with-markers
     with-tooltip
-  ></quiet-slider>
+  ></ichabod-slider>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .slider__validation-pseudo {
-    quiet-slider:valid {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-slider:valid {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: 1rem;
     }
 
-    quiet-slider:invalid {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-slider:invalid {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: 1rem;
     }
   }
 </style>
 
 <script type="module">
-  import { allDefined } from '/dist/quiet.js';
+  import { allDefined } from '/dist/ichabod.js';
 
   await allDefined();
 
   const form = document.querySelector('.slider__validation-pseudo');
-  const slider = form.querySelector('quiet-slider');
+  const slider = form.querySelector('ichabod-slider');
   const validationMessage = 'Select a number greater than zero';
 
   slider.setCustomValidity(validationMessage);
@@ -409,7 +409,7 @@ You can style valid and invalid sliders using the `:valid` and `:invalid` pseudo
     slider.setCustomValidity(slider.value > 0 ? '' : validationMessage);
   }
 
-  slider.addEventListener('quiet-input', updateValidity);
+  slider.addEventListener('ichabod-input', updateValidity);
   form.addEventListener('reset', updateValidity);
 </script>
 ```
@@ -418,7 +418,7 @@ However, these selectors will match even before the user has had a chance to fil
 
 ```html {.example}
 <form action="about:blank" method="get" target="_blank" class="slider__validation-custom">
-  <quiet-slider
+  <ichabod-slider
     name="value"
     label="Select a value"
     min="0"
@@ -426,33 +426,33 @@ However, these selectors will match even before the user has had a chance to fil
     value="0"
     with-markers
     with-tooltip
-  ></quiet-slider>
+  ></ichabod-slider>
   <br>
-  <quiet-button type="submit" variant="primary">Submit</quiet-button>
-  <quiet-button type="reset">Reset</quiet-button>
+  <ichabod-button type="submit" variant="primary">Submit</ichabod-button>
+  <ichabod-button type="reset">Reset</ichabod-button>
 </form>
 
 <style>
   .slider__validation-custom {
-    quiet-slider:state(user-valid) {
-      outline: solid 2px var(--quiet-constructive-stroke-mid);
+    ichabod-slider:state(user-valid) {
+      outline: solid 2px var(--ichabod-constructive-stroke-mid);
       outline-offset: 1rem;
     }
 
-    quiet-slider:state(user-invalid) {
-      outline: solid 2px var(--quiet-destructive-stroke-mid);
+    ichabod-slider:state(user-invalid) {
+      outline: solid 2px var(--ichabod-destructive-stroke-mid);
       outline-offset: 1rem;
     }
   }
 </style>
 
 <script type="module">
-  import { allDefined } from '/dist/quiet.js';
+  import { allDefined } from '/dist/ichabod.js';
 
   await allDefined();
 
   const form = document.querySelector('.slider__validation-custom');
-  const slider = form.querySelector('quiet-slider');
+  const slider = form.querySelector('ichabod-slider');
   const validationMessage = 'Select a number greater than zero';
 
   slider.setCustomValidity(validationMessage);
@@ -462,7 +462,7 @@ However, these selectors will match even before the user has had a chance to fil
     slider.setCustomValidity(slider.value > 0 ? '' : validationMessage);
   }
 
-  slider.addEventListener('quiet-input', updateValidity);
+  slider.addEventListener('ichabod-input', updateValidity);
   form.addEventListener('reset', updateValidity);
 </script>
 ```
@@ -474,7 +474,7 @@ Sliders come with a simple, minimal appearance. Feel free to customize them with
 ```html {.example}
 <div style="display: flex; gap: 2rem;">
   <div class="slider__touch">
-    <quiet-slider 
+    <ichabod-slider 
       label="Brightness"
       orientation="vertical"
       name="value" 
@@ -483,12 +483,12 @@ Sliders come with a simple, minimal appearance. Feel free to customize them with
       step=".01"
       value="0.6"
     >
-    </quiet-slider>
-    <quiet-icon name="sun"></quiet-icon>
+    </ichabod-slider>
+    <ichabod-icon name="sun"></ichabod-icon>
   </div>
 
   <div class="slider__touch">
-    <quiet-slider 
+    <ichabod-slider 
       label="Volume"
       orientation="vertical"
       name="value" 
@@ -496,8 +496,8 @@ Sliders come with a simple, minimal appearance. Feel free to customize them with
       max="1"
       step=".01"
       value="0.4"
-    ></quiet-slider>
-    <quiet-icon name="volume"></quiet-icon>
+    ></ichabod-slider>
+    <ichabod-icon name="volume"></ichabod-icon>
   </div>
 </div>
 
@@ -506,13 +506,13 @@ Sliders come with a simple, minimal appearance. Feel free to customize them with
     position: relative;
     max-width: fit-content;
 
-    quiet-slider {
+    ichabod-slider {
       --track-size: 4rem;
       max-width: fit-content;
 
       &::part(track) {
-        background-color: var(--quiet-neutral-fill-softer);
-        box-shadow: inset 0 1px 2px color-mix(in oklab, var(--quiet-neutral-fill-softer), black 5%);
+        background-color: var(--ichabod-neutral-fill-softer);
+        box-shadow: inset 0 1px 2px color-mix(in oklab, var(--ichabod-neutral-fill-softer), black 5%);
         cursor: pointer;
         overflow: hidden;
       }
@@ -531,23 +531,23 @@ Sliders come with a simple, minimal appearance. Feel free to customize them with
       }
 
       &::part(tooltip__content) {
-        background-color: var(--quiet-neutral-fill-louder);
+        background-color: var(--ichabod-neutral-fill-louder);
         border: none;
-        color: var(--quiet-primary-text-on-loud);
+        color: var(--ichabod-primary-text-on-loud);
       }
 
       &::part(slider):focus-visible {
-        outline: var(--quiet-focus-ring);
-        outline-offset: var(--quiet-focus-offset);
+        outline: var(--ichabod-focus-ring);
+        outline-offset: var(--ichabod-focus-offset);
       }
     }
 
-    quiet-icon {
+    ichabod-icon {
       position: absolute;
       bottom: 3.5rem;
       left: calc(50% - 1rem);
       font-size: 2rem;
-      color: var(--quiet-strident);
+      color: var(--ichabod-strident);
       pointer-events: none;
     }
   }
@@ -555,7 +555,7 @@ Sliders come with a simple, minimal appearance. Feel free to customize them with
 ```
 
 ```html {.example}
-<quiet-slider 
+<ichabod-slider 
   id="slider__color"
   label="Color"
   name="color" 
@@ -563,11 +563,11 @@ Sliders come with a simple, minimal appearance. Feel free to customize them with
   max="359"
   with-tooltip
   style="--hue: hsl(0deg 100% 50%);"
-></quiet-slider>
+></ichabod-slider>
 
 <br>
 
-<quiet-slider 
+<ichabod-slider 
   id="slider__opacity"
   label="Opacity"
   name="opacity" 
@@ -576,7 +576,7 @@ Sliders come with a simple, minimal appearance. Feel free to customize them with
   step=".01"
   with-tooltip
   style="--opacity: 0%;"
-></quiet-slider>
+></ichabod-slider>
 
 <style>
   #slider__color,
@@ -587,12 +587,12 @@ Sliders come with a simple, minimal appearance. Feel free to customize them with
 
     &::part(track) {
       box-shadow: inset 0 0 0 0.0625em color-mix(in oklab, black, transparent 90%);
-      border-radius: var(--quiet-border-radius-md);
+      border-radius: var(--ichabod-border-radius-md);
     }
 
     &::part(thumb) {
       border: solid 0.0625em rgb(0 0 0 / 33%);
-      border-radius: var(--quiet-border-radius-circle);
+      border-radius: var(--ichabod-border-radius-circle);
       transition: 100ms scale ease;
     }
 
@@ -647,10 +647,10 @@ Sliders come with a simple, minimal appearance. Feel free to customize them with
         0 0,
         -0.25em -0.25em,
         0.25em 0.25em;
-      background-image: linear-gradient(45deg, var(--quiet-neutral-fill-soft) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, var(--quiet-neutral-fill-soft) 75%),
-        linear-gradient(45deg, transparent 75%, var(--quiet-neutral-fill-soft) 75%),
-        linear-gradient(45deg, var(--quiet-neutral-fill-soft) 25%, transparent 25%);
+      background-image: linear-gradient(45deg, var(--ichabod-neutral-fill-soft) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--ichabod-neutral-fill-soft) 75%),
+        linear-gradient(45deg, transparent 75%, var(--ichabod-neutral-fill-soft) 75%),
+        linear-gradient(45deg, var(--ichabod-neutral-fill-soft) 25%, transparent 25%);
     }
 
     &::part(indicator) {
@@ -671,7 +671,7 @@ Sliders come with a simple, minimal appearance. Feel free to customize them with
   const degreeFormatter = new Intl.NumberFormat('en-US', { style: 'unit', unit: 'degree', unitDisplay: 'narrow' });
   const percentFormatter = new Intl.NumberFormat('en-US', { style: 'percent' });
 
-  customElements.whenDefined('quiet-slider').then(() => {
+  customElements.whenDefined('ichabod-slider').then(() => {
     // Set formatters for screen readers
     colorSlider.valueFormatter = value => degreeFormatter.format(value);
     opacitySlider.valueFormatter = value => percentFormatter.format(value);
@@ -690,7 +690,7 @@ Sliders come with a simple, minimal appearance. Feel free to customize them with
 ```
 
 ```html {.example}
-<quiet-slider
+<ichabod-slider
   id="slider__repeat"
   label="Key repeat rate"
   name="repeat" 
@@ -702,7 +702,7 @@ Sliders come with a simple, minimal appearance. Feel free to customize them with
   <span slot="reference">Off</span>
   <span slot="reference" class="repeat-slow">Slow</span>
   <span slot="reference">Fast</span>
-</quiet-slider>
+</ichabod-slider>
 
 <style>
   #slider__repeat {
@@ -722,7 +722,7 @@ Sliders come with a simple, minimal appearance. Feel free to customize them with
       left: 0;
       width: 100%;
       height: .25em;
-      background-color: var(--quiet-neutral-fill-soft);
+      background-color: var(--ichabod-neutral-fill-soft);
     }
 
     &::part(indicator) {
@@ -732,13 +732,13 @@ Sliders come with a simple, minimal appearance. Feel free to customize them with
     &::part(thumb) {
       border-radius: 0.25em;      
       border: none;
-      background-color: var(--quiet-neutral-fill-loud);
+      background-color: var(--ichabod-neutral-fill-loud);
     }
 
     &::part(marker) {
       display: initial;
       border-radius: 0.125em;
-      background-color: var(--quiet-neutral-fill-mid);
+      background-color: var(--ichabod-neutral-fill-mid);
     }
 
     .repeat-slow {

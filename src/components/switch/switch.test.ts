@@ -1,13 +1,13 @@
 import { fixture, html } from '@open-wc/testing';
 import { clickOnElement, expectEvent } from '../../utilities/testing.js';
-import type { QuietSwitch } from './switch.js';
+import type { IchabodSwitch } from './switch.js';
 
-describe('<quiet-switch>', () => {
-  it('should dispatch the `quiet-input` and `input` events when the switch is toggled', async () => {
-    const el = await fixture<QuietSwitch>(html`<quiet-switch label="Test"></quiet-switch>`);
+describe('<ichabod-switch>', () => {
+  it('should dispatch the `ichabod-input` and `input` events when the switch is toggled', async () => {
+    const el = await fixture<IchabodSwitch>(html`<ichabod-switch label="Test"></ichabod-switch>`);
     await expectEvent(
       el,
-      ['quiet-input', 'input'],
+      ['ichabod-input', 'input'],
       async () => {
         await clickOnElement(el);
       },
@@ -15,11 +15,11 @@ describe('<quiet-switch>', () => {
     );
   });
 
-  it('should dispatch the `quiet-change` and `change` events when the switch is toggled', async () => {
-    const el = await fixture<QuietSwitch>(html`<quiet-switch label="Test"></quiet-switch>`);
+  it('should dispatch the `ichabod-change` and `change` events when the switch is toggled', async () => {
+    const el = await fixture<IchabodSwitch>(html`<ichabod-switch label="Test"></ichabod-switch>`);
     await expectEvent(
       el,
-      ['quiet-change', 'change'],
+      ['ichabod-change', 'change'],
       async () => {
         await clickOnElement(el);
       },
@@ -27,11 +27,11 @@ describe('<quiet-switch>', () => {
     );
   });
 
-  it('should dispatch the `quiet-blur` and `quiet-focus` events when entering and leaving the control', async () => {
-    const el = await fixture<QuietSwitch>(html`<quiet-switch label="Test"></quiet-switch>`);
+  it('should dispatch the `ichabod-blur` and `ichabod-focus` events when entering and leaving the control', async () => {
+    const el = await fixture<IchabodSwitch>(html`<ichabod-switch label="Test"></ichabod-switch>`);
     await expectEvent(
       el,
-      ['quiet-focus', 'quiet-blur'],
+      ['ichabod-focus', 'ichabod-blur'],
       async () => {
         el.focus();
         el.blur();

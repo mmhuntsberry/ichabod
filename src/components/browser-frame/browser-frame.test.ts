@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietBrowserFrame } from './browser-frame.js';
+import type { IchabodBrowserFrame } from './browser-frame.js';
 
-describe('<quiet-browser-frame>', () => {
+describe('<ichabod-browser-frame>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietBrowserFrame>(html` <quiet-browser-frame></quiet-browser-frame> `);
+    const el = await fixture<IchabodBrowserFrame>(html` <ichabod-browser-frame></ichabod-browser-frame> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

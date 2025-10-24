@@ -1,29 +1,29 @@
 import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { QuietIntersectEvent } from '../../events/intersect.js';
+import { IchabodIntersectEvent } from '../../events/intersect.js';
 import hostStyles from '../../styles/host.styles.js';
 import { clamp } from '../../utilities/math.js';
 import { parseDelimitedTokens } from '../../utilities/parse.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './intersection-observer.styles.js';
 
 /**
- * <quiet-intersection-observer>
+ * <ichabod-intersection-observer>
  *
  * @summary Watches child elements and dispatches events when they intersect with their root element.
- * @documentation https://quietui.org/docs/components/intersection
+ * @documentation https://ichabodui.org/docs/components/intersection
  * @status stable
  * @since 1.0
  *
  * @slot - The elements to observe. Only direct children of the host element are observed.
  *
- * @event quiet-intersect - Emitted when an observed element starts or stops intersecting. `event.detail.entry` contains
+ * @event ichabod-intersect - Emitted when an observed element starts or stops intersecting. `event.detail.entry` contains
  *  the respective [`IntersectionObserverEntry`](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry)
  *  object.
  */
-@customElement('quiet-intersection-observer')
-export class QuietIntersectionObserver extends QuietElement {
+@customElement('ichabod-intersection-observer')
+export class IchabodIntersectionObserver extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private hasInitialized = false;
@@ -155,8 +155,8 @@ export class QuietIntersectionObserver extends QuietElement {
             }
           }
 
-          // Dispatch the `quiet-intersect` event
-          const changeEvent = new QuietIntersectEvent({ entry });
+          // Dispatch the `ichabod-intersect` event
+          const changeEvent = new IchabodIntersectEvent({ entry });
           this.dispatchEvent(changeEvent);
 
           if (isIntersecting && !wasIntersecting) {
@@ -204,6 +204,6 @@ export class QuietIntersectionObserver extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-intersection-observer': QuietIntersectionObserver;
+    'ichabod-intersection-observer': IchabodIntersectionObserver;
   }
 }

@@ -1,29 +1,29 @@
 import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { QuietAnimationComplete } from '../../events/animation.js';
+import { IchabodAnimationComplete } from '../../events/animation.js';
 import hostStyles from '../../styles/host.styles.js';
 import { parseDelimitedTokens } from '../../utilities/parse.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './typewriter.styles.js';
 
 /**
- * `<quiet-typewriter>`
+ * `<ichabod-typewriter>`
  *
  * @summary Simulates a natural typing effect with customizable speed, delay, and looping options.
- * @documentation https://quietui.com/docs/components/typewriter
+ * @documentation https://ichabodui.com/docs/components/typewriter
  * @status stable
  * @since 1.0
  *
- * @event quiet-animation-complete - Emitted when the typing animation has completed.
+ * @event ichabod-animation-complete - Emitted when the typing animation has completed.
  *
  * @cssproperty [--cursor-color=currentColor] - The color of the cursor during animation when `with-cursor` is enabled.
  * @cssproperty [--cursor-width=1.5px] - The width of the cursor during animation when `with-cursor` is enabled.
  *
  * @csspart cursor - The cursor, a `<span>` element with a styled border.
  */
-@customElement('quiet-typewriter')
-export class QuietTypewriter extends QuietElement {
+@customElement('ichabod-typewriter')
+export class IchabodTypewriter extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private animationTimeout: number | null = null;
@@ -167,7 +167,7 @@ export class QuietTypewriter extends QuietElement {
     if (this.charIndex >= currentLine.length) {
       // Finished typing the current line
       this.isAnimating = false;
-      this.dispatchEvent(new QuietAnimationComplete());
+      this.dispatchEvent(new IchabodAnimationComplete());
 
       // Determine next action
       const hasMoreLines = this.currentLineIndex < this.lines.length - 1;
@@ -294,10 +294,10 @@ export class QuietTypewriter extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-typewriter': QuietTypewriter;
+    'ichabod-typewriter': IchabodTypewriter;
   }
 }
 
 // The Typewriter animates text which is essential for it to function, so some updates can only be scheduled as a side
 // effect of the previous update. This disables that Lit dev warning about it.
-QuietTypewriter.disableWarning?.('change-in-update');
+IchabodTypewriter.disableWarning?.('change-in-update');

@@ -2,31 +2,31 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
-import { QuietResizeEvent } from '../../events/resize.js';
+import { IchabodResizeEvent } from '../../events/resize.js';
 import hostStyles from '../../styles/host.styles.js';
 import { DraggableElement } from '../../utilities/drag.js';
 import { Localize } from '../../utilities/localize.js';
 import { clamp } from '../../utilities/math.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import '../icon/icon.js';
 import styles from './comparison.styles.js';
 
 /**
- * <quiet-comparison>
+ * <ichabod-comparison>
  *
  * @summary Displays two elements side-by-side with a draggable divider, allowing users to adjust the visible portions
  *  for direct visual comparison.
- * @documentation https://quietui.org/docs/components/comparison
+ * @documentation https://ichabodui.org/docs/components/comparison
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-icon
+ * @dependency ichabod-icon
  *
  * @slot start - The content to show on the left/start side or top side, depending on orientation.
  * @slot end - The content to show on the right/end side or bottom side, depending on orientation.
  * @slot handle-icon - A custom icon to use for the divider's handle.
  *
- * @event quiet-resize - Dispatched when the comparison's handle is moved.
+ * @event ichabod-resize - Dispatched when the comparison's handle is moved.
  *
  * @csspart start - The container for the start content.
  * @csspart end - The container for the end content.
@@ -37,8 +37,8 @@ import styles from './comparison.styles.js';
  * @cssstate dragging - Applied when the divider is being dragged.
  * @cssstate focused - Applied when the divider has focus.
  */
-@customElement('quiet-comparison')
-export class QuietComparison extends QuietElement {
+@customElement('ichabod-comparison')
+export class IchabodComparison extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private localize = new Localize(this);
@@ -141,7 +141,7 @@ export class QuietComparison extends QuietElement {
     if (newPosition !== this.position) {
       event.preventDefault();
       this.position = newPosition;
-      this.dispatchEvent(new QuietResizeEvent());
+      this.dispatchEvent(new IchabodResizeEvent());
     }
   }
 
@@ -182,7 +182,7 @@ export class QuietComparison extends QuietElement {
         // Only dispatch event if position actually changed
         if (this.position !== clampedPosition) {
           this.position = clampedPosition;
-          this.dispatchEvent(new QuietResizeEvent());
+          this.dispatchEvent(new IchabodResizeEvent());
         }
       },
       stop: () => {
@@ -216,8 +216,8 @@ export class QuietComparison extends QuietElement {
       >
         <div id="handle" part="handle">
           <slot name="handle-icon">
-            <quiet-icon library="system" name=${isVertical ? 'grip-horizontal' : 'grip-vertical'} family="filled">
-            </quiet-icon>
+            <ichabod-icon library="system" name=${isVertical ? 'grip-horizontal' : 'grip-vertical'} family="filled">
+            </ichabod-icon>
           </slot>
         </div>
       </div>
@@ -227,6 +227,6 @@ export class QuietComparison extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-comparison': QuietComparison;
+    'ichabod-comparison': IchabodComparison;
   }
 }

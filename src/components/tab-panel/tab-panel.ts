@@ -2,14 +2,14 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './tab-panel.styles.js';
 
 /**
- * <quiet-tab-panel>
+ * <ichabod-tab-panel>
  *
  * @summary Holds the content that gets displayed when a tab is selected.
- * @documentation https://quietui.org/docs/components/tab-panel
+ * @documentation https://ichabodui.org/docs/components/tab-panel
  * @status stable
  * @since 1.0
  *
@@ -17,8 +17,8 @@ import styles from './tab-panel.styles.js';
  *
  * @cssstate visible - Applied when the tab panel is visible.
  */
-@customElement('quiet-tab-panel')
-export class QuietTabPanel extends QuietElement {
+@customElement('ichabod-tab-panel')
+export class IchabodTabPanel extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   /** @internal The controller will set this when the panel should be visible. */
@@ -49,6 +49,6 @@ export class QuietTabPanel extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-tab-panel': QuietTabPanel;
+    'ichabod-tab-panel': IchabodTabPanel;
   }
 }

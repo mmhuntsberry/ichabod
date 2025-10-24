@@ -3,35 +3,35 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 import {
-  QuietBeforeCloseEvent,
-  QuietBeforeOpenEvent,
-  QuietCloseEvent,
-  QuietOpenEvent
+  IchabodBeforeCloseEvent,
+  IchabodBeforeOpenEvent,
+  IchabodCloseEvent,
+  IchabodOpenEvent
 } from '../../events/open-close.js';
 import hostStyles from '../../styles/host.styles.js';
 import { animateWithClass } from '../../utilities/animate.js';
 import { createId } from '../../utilities/math.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
-import type { QuietButton } from '../button/button.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
+import type { IchabodButton } from '../button/button.js';
 import styles from './popover.styles.js';
 
-const openPopovers = new Set<QuietPopover>();
+const openPopovers = new Set<IchabodPopover>();
 
 /**
- * <quiet-popover>
+ * <ichabod-popover>
  *
  * @summary Provides additional information or functionality without interrupting the flow of content.
- * @documentation https://quietui.org/docs/components/popover
+ * @documentation https://ichabodui.org/docs/components/popover
  * @status stable
  * @since 1.0
  *
  * @slot - The popover's content. Do not include interactive elements such as button, links, etc. as they won't be
  *  accessible to users inside the popover.
  *
- * @event quiet-before-open - Emitted when the popover is instructed to open but before it is shown.
- * @event quiet-open - Emitted when the popover has opened and the animation has completed.
- * @event quiet-before-close - Emitted when the popover is dismissed but before it is hidden.
- * @event quiet-close - Emitted when the popover has closed. and the animation has completed.
+ * @event ichabod-before-open - Emitted when the popover is instructed to open but before it is shown.
+ * @event ichabod-open - Emitted when the popover has opened and the animation has completed.
+ * @event ichabod-before-close - Emitted when the popover is dismissed but before it is hidden.
+ * @event ichabod-close - Emitted when the popover has closed. and the animation has completed.
  *
  * @cssproperty [--arrow-size=0.3125rem] - The size of the arrow. To hide the arrow, use the `without-arrow` attribute.
  * @cssproperty [--max-width=25rem] - The maximum width the popover be before wrapping.
@@ -43,8 +43,8 @@ const openPopovers = new Set<QuietPopover>();
  *
  * @cssstate open - Applied when the popover is open.
  */
-@customElement('quiet-popover')
-export class QuietPopover extends QuietElement {
+@customElement('ichabod-popover')
+export class IchabodPopover extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private cleanup: ReturnType<typeof autoUpdate> | undefined;
@@ -94,7 +94,7 @@ export class QuietPopover extends QuietElement {
   firstUpdated() {
     // Make sure the host element has an id
     if (!this.id) {
-      this.id = createId('quiet-popover-');
+      this.id = createId('ichabod-popover-');
     }
   }
 
@@ -123,9 +123,9 @@ export class QuietPopover extends QuietElement {
         this.anchor.addEventListener('click', this.handleAnchorClick);
 
         // Add aria-haspopup="dialog" to the corresponding button
-        if (this.anchor.localName === 'quiet-button') {
-          customElements.whenDefined('quiet-button').then(() => {
-            (this.anchor as QuietButton).updateComplete.then(() => {
+        if (this.anchor.localName === 'ichabod-button') {
+          customElements.whenDefined('ichabod-button').then(() => {
+            (this.anchor as IchabodButton).updateComplete.then(() => {
               const nativeButton = this.anchor!.shadowRoot!.querySelector('button');
               nativeButton?.setAttribute('aria-haspopup', 'dialog');
             });
@@ -187,7 +187,7 @@ export class QuietPopover extends QuietElement {
       return;
     }
 
-    const openEvent = new QuietBeforeOpenEvent();
+    const openEvent = new IchabodBeforeOpenEvent();
     this.dispatchEvent(openEvent);
     if (openEvent.defaultPrevented) {
       this.open = false;
@@ -226,12 +226,12 @@ export class QuietPopover extends QuietElement {
     });
 
     await animateWithClass(this.dialog, 'show');
-    this.dispatchEvent(new QuietOpenEvent());
+    this.dispatchEvent(new IchabodOpenEvent());
   }
 
   /** Hides the popover. This should only be called from within updated(). */
   private async hide() {
-    const closeEvent = new QuietBeforeCloseEvent({ source: this });
+    const closeEvent = new IchabodBeforeCloseEvent({ source: this });
     this.dispatchEvent(closeEvent);
     if (closeEvent.defaultPrevented) {
       this.open = true;
@@ -248,7 +248,7 @@ export class QuietPopover extends QuietElement {
       await animateWithClass(this.dialog, 'hide');
       this.dialog.classList.remove('visible');
       this.dialog.hidePopover();
-      this.dispatchEvent(new QuietCloseEvent());
+      this.dispatchEvent(new IchabodCloseEvent());
     }
 
     if (this.cleanup) {
@@ -309,6 +309,6 @@ export class QuietPopover extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-popover': QuietPopover;
+    'ichabod-popover': IchabodPopover;
   }
 }

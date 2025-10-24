@@ -2,15 +2,15 @@ import type { CSSResultGroup } from 'lit';
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './card.styles.js';
 
 /**
- * <quiet-card>
+ * <ichabod-card>
  *
  * @summary Provides a flexible and visually appealing way to organize and present content in a consistent and easily
  *  digestible format.
- * @documentation https://quietui.org/docs/components/card
+ * @documentation https://ichabodui.org/docs/components/card
  * @status stable
  * @since 1.0
  *
@@ -29,8 +29,8 @@ import styles from './card.styles.js';
  * @csspart footer - The container that wraps the card's footer. A flex container, by default.
  * @csspart media - The container that wraps the card's media.
  */
-@customElement('quiet-card')
-export class QuietCard extends QuietElement {
+@customElement('ichabod-card')
+export class IchabodCard extends IchabodElement {
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, styles];
 
@@ -76,6 +76,6 @@ export class QuietCard extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-card': QuietCard;
+    'ichabod-card': IchabodCard;
   }
 }

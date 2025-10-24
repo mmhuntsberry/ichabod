@@ -1,11 +1,11 @@
 /**
  * Event emitted when an item changes, e.g. a carousel item.
  */
-export class QuietItemChangeEvent extends Event {
-  readonly detail: QuietItemChangeEventDetail;
+export class IchabodItemChangeEvent extends Event {
+  readonly detail: IchabodItemChangeEventDetail;
 
-  constructor(detail: QuietItemChangeEventDetail) {
-    super('quiet-item-change', {
+  constructor(detail: IchabodItemChangeEventDetail) {
+    super('ichabod-item-change', {
       bubbles: true,
       composed: true
     });
@@ -13,13 +13,13 @@ export class QuietItemChangeEvent extends Event {
   }
 }
 
-interface QuietItemChangeEventDetail {
+interface IchabodItemChangeEventDetail {
   /** The index of the item that changed. */
   index?: number;
 }
 
 declare global {
   interface HTMLElementEventMap {
-    'quiet-item-change': QuietItemChangeEvent;
+    'ichabod-item-change': IchabodItemChangeEvent;
   }
 }

@@ -10,17 +10,17 @@ layout: component
 Set the `variant` attribute to `neutral`, `primary`, or `destructive` to change the button's variant.
 
 ```html {.example .flex-row}
-<quiet-button variant="neutral">
+<ichabod-button variant="neutral">
   Neutral
-</quiet-button>
+</ichabod-button>
 
-<quiet-button variant="primary">
+<ichabod-button variant="primary">
   Primary  
-</quiet-button>
+</ichabod-button>
 
-<quiet-button variant="destructive">
+<ichabod-button variant="destructive">
   Destructive
-</quiet-button>
+</ichabod-button>
 ```
 
 :::info
@@ -29,24 +29,24 @@ There is no `constructive` button by design. Use the `primary` variant for const
 
 ### Start & end icons
 
-Use the `start` and `end` slots to add icons. For best results, use a [`<quiet-icon>`](/docs/components/icon) or an `<svg>` element.
+Use the `start` and `end` slots to add icons. For best results, use a [`<ichabod-icon>`](/docs/components/icon) or an `<svg>` element.
 
 ```html {.example .flex-row}
-<quiet-button>
-  <quiet-icon slot="start" name="settings"></quiet-icon>
+<ichabod-button>
+  <ichabod-icon slot="start" name="settings"></ichabod-icon>
   Settings
-</quiet-button>
+</ichabod-button>
 
-<quiet-button>
+<ichabod-button>
   Favorite
-  <quiet-icon slot="end" name="heart"></quiet-icon>
-</quiet-button>
+  <ichabod-icon slot="end" name="heart"></ichabod-icon>
+</ichabod-button>
 
-<quiet-button>
-  <quiet-icon slot="start" name="link"></quiet-icon>
+<ichabod-button>
+  <ichabod-icon slot="start" name="link"></ichabod-icon>
   Open
-  <quiet-icon slot="end" name="external-link"></quiet-icon>
-</quiet-button>
+  <ichabod-icon slot="end" name="external-link"></ichabod-icon>
+</ichabod-button>
 ```
 
 ### Link buttons
@@ -54,13 +54,13 @@ Use the `start` and `end` slots to add icons. For best results, use a [`<quiet-i
 Any button can be rendered as a link by setting the `href` attribute. This is useful to allow buttons to act as navigation. When `href` is present, other link options such as `download`, `rel`, and `target` also become available.
 
 ```html {.example .flex-row}
-<quiet-button href="https://example.com/" target="_blank" rel="noreferrer noopener">
+<ichabod-button href="https://example.com/" target="_blank" rel="noreferrer noopener">
   I'm secretly a link
-</quiet-button>
+</ichabod-button>
 
-<quiet-button href="/assets/images/logo-light.svg" download>
+<ichabod-button href="/assets/images/logo-light.svg" download>
   Download the logo
-</quiet-button>
+</ichabod-button>
 ```
 
 :::info
@@ -72,9 +72,9 @@ Because link buttons become anchors, they cannot be used with `disabled` or `loa
 To change a button's width, use the CSS `width` property.
 
 ```html {.example}
-<quiet-button style="width: 100%">
+<ichabod-button style="width: 100%">
   I'm much longer now
-</quiet-button>
+</ichabod-button>
 ```
 
 ### Changing the size
@@ -82,11 +82,11 @@ To change a button's width, use the CSS `width` property.
 Use the `size` attribute to change the button's size. Available sizes include `xs`, `sm`, `md`, `lg`, and `xl`, with the default being `md`.
 
 ```html {.example .flex-row}
-<quiet-button size="xs">Extra small</quiet-button>
-<quiet-button size="sm">Small</quiet-button>
-<quiet-button size="md">Medium</quiet-button>
-<quiet-button size="lg">Large</quiet-button>
-<quiet-button size="xl">Extra large</quiet-button>
+<ichabod-button size="xs">Extra small</ichabod-button>
+<ichabod-button size="sm">Small</ichabod-button>
+<ichabod-button size="md">Medium</ichabod-button>
+<ichabod-button size="lg">Large</ichabod-button>
+<ichabod-button size="xl">Extra large</ichabod-button>
 ```
 
 ### Outline buttons
@@ -94,17 +94,17 @@ Use the `size` attribute to change the button's size. Available sizes include `x
 Set the `appearance` attribute to `outline` to draw outlined buttons.
 
 ```html {.example .flex-row}
-<quiet-button appearance="outline" variant="neutral">
+<ichabod-button appearance="outline" variant="neutral">
   Neutral
-</quiet-button>
+</ichabod-button>
 
-<quiet-button appearance="outline" variant="primary">
+<ichabod-button appearance="outline" variant="primary">
   Primary
-</quiet-button>
+</ichabod-button>
 
-<quiet-button appearance="outline" variant="destructive">
+<ichabod-button appearance="outline" variant="destructive">
   Destructive
-</quiet-button>
+</ichabod-button>
 ```
 
 ### Text buttons
@@ -112,9 +112,9 @@ Set the `appearance` attribute to `outline` to draw outlined buttons.
 Set the `appearance` attribute to `text` to draw text buttons. Text buttons share the same size and padding as normal buttons, but don't have a background.
 
 ```html {.example .flex-row}
-<quiet-button appearance="text">
+<ichabod-button appearance="text">
   I'm text
-</quiet-button>
+</ichabod-button>
 ```
 
 ### Image buttons
@@ -122,9 +122,9 @@ Set the `appearance` attribute to `text` to draw text buttons. Text buttons shar
 Image buttons are a special appearance that let you create application icons and other picture-based buttons using images. Set the `appearance` attribute to `image` to create an image button. Image buttons are designed to conform to the size of the image you slot in.
 
 ```html {.example}
-<quiet-button appearance="image">
-  <img src="/assets/images/app-icon.png" alt="Launch Quiet" style="width: 60px; height: 60px;">
-</quiet-button>
+<ichabod-button appearance="image">
+  <img src="/assets/images/app-icon.png" alt="Launch Ichabod" style="width: 60px; height: 60px;">
+</ichabod-button>
 ```
 
 :::info
@@ -136,17 +136,17 @@ Don't forget to include `alt` text on images for assistive devices.
 Buttons can be rendered with pill-shaped edges by adding the `pill` attribute.
 
 ```html {.example .flex-row}
-<quiet-button pill variant="neutral">
+<ichabod-button pill variant="neutral">
   Neutral
-</quiet-button>
+</ichabod-button>
 
-<quiet-button pill variant="primary">
+<ichabod-button pill variant="primary">
   Primary
-</quiet-button>
+</ichabod-button>
 
-<quiet-button pill variant="destructive">
+<ichabod-button pill variant="destructive">
   Destructive
-</quiet-button>
+</ichabod-button>
 ```
 
 ### Icon buttons
@@ -154,21 +154,21 @@ Buttons can be rendered with pill-shaped edges by adding the `pill` attribute.
 To create an icon button, place an icon into the button's default slot and set the `icon-label` attribute to an appropriate label. The label won't be visible, but it will be available to assistive devices.
 
 ```html {.example .flex-row}
-<quiet-button icon-label="Accept" variant="primary">
-  <quiet-icon name="check"></quiet-icon>
-</quiet-button>
+<ichabod-button icon-label="Accept" variant="primary">
+  <ichabod-icon name="check"></ichabod-icon>
+</ichabod-button>
 
-<quiet-button icon-label="Reload">
-  <quiet-icon name="refresh"></quiet-icon>
-</quiet-button>
+<ichabod-button icon-label="Reload">
+  <ichabod-icon name="refresh"></ichabod-icon>
+</ichabod-button>
 
-<quiet-button icon-label="Delete" variant="destructive">
-  <quiet-icon name="trash"></quiet-icon>
-</quiet-button>
+<ichabod-button icon-label="Delete" variant="destructive">
+  <ichabod-icon name="trash"></ichabod-icon>
+</ichabod-button>
 
-<quiet-button icon-label="Close" appearance="text">
-  <quiet-icon name="x"></quiet-icon>
-</quiet-button>
+<ichabod-button icon-label="Close" appearance="text">
+  <ichabod-icon name="x"></ichabod-icon>
+</ichabod-button>
 ```
 
 ### Toggle buttons
@@ -176,21 +176,21 @@ To create an icon button, place an icon into the button's default slot and set t
 Create a toggle button by adding the `toggle="off"` attribute. To make it active by default, use `toggle="on"` instead. An indicator is shown to make it obvious when the toggle is selected.
 
 ```html {.example .flex-row}
-<quiet-button variant="neutral" toggle="off" icon-label="Filter">
-  <quiet-icon name="filter"></quiet-icon>
-</quiet-button>
+<ichabod-button variant="neutral" toggle="off" icon-label="Filter">
+  <ichabod-icon name="filter"></ichabod-icon>
+</ichabod-button>
 
-<quiet-button variant="primary" toggle="off" icon-label="Alarm">
-  <quiet-icon name="bell"></quiet-icon>  
-</quiet-button>
+<ichabod-button variant="primary" toggle="off" icon-label="Alarm">
+  <ichabod-icon name="bell"></ichabod-icon>  
+</ichabod-button>
 
-<quiet-button variant="destructive" toggle="off" icon-label="Record">
-  <quiet-icon name="microphone"></quiet-icon>
-</quiet-button>
+<ichabod-button variant="destructive" toggle="off" icon-label="Record">
+  <ichabod-icon name="microphone"></ichabod-icon>
+</ichabod-button>
 
-<quiet-button appearance="text" toggle="off" icon-label="Mute">
-  <quiet-icon name="volume-3"></quiet-icon>
-</quiet-button>
+<ichabod-button appearance="text" toggle="off" icon-label="Mute">
+  <ichabod-icon name="volume-3"></ichabod-icon>
+</ichabod-button>
 ```
 
 :::warn
@@ -202,9 +202,9 @@ Toggle buttons cannot be used with link buttons or submit buttons.
 To show the button in a loading state, add the `loading` attribute. When a button is loading, it is effectively disabled and `click` events will not be emitted.
 
 ```html {.example}
-<quiet-button loading>
+<ichabod-button loading>
   I'm loading
-</quiet-button>
+</ichabod-button>
 ```
 
 ### Disabling
@@ -212,8 +212,8 @@ To show the button in a loading state, add the `loading` attribute. When a butto
 To disable a button, add the `disabled` attribute. When a button is disabled, the `click` event will not be emitted.
 
 ```html {.example .flex-row}
-<quiet-button disabled>Regular button</quiet-button>
-<quiet-button href="https://example.com/" disabled>Link button</quiet-button>
+<ichabod-button disabled>Regular button</ichabod-button>
+<ichabod-button href="https://example.com/" disabled>Link button</ichabod-button>
 ```
 
 ### Adding a dropdown caret
@@ -221,22 +221,22 @@ To disable a button, add the `disabled` attribute. When a button is disabled, th
 A caret can be shown to indicate the button opens a dropdown menu by adding the `with-caret` attribute.
 
 ```html {.example}
-<quiet-button with-caret>Dropdown</quiet-button>
+<ichabod-button with-caret>Dropdown</ichabod-button>
 ```
 
 ### Listening for long press
 
-You can detect long presses by listening to the `quiet-long-press` event. The event is dispatched when the button is clicked or tapped and held for 700 milliseconds.
+You can detect long presses by listening to the `ichabod-long-press` event. The event is dispatched when the button is clicked or tapped and held for 700 milliseconds.
 
 You can determine if the initiating event was a click (`pointer`) or tap (`touch`) by looking at `event.detail.type`. You can also look at `event.detail.originalEvent` to get the coordinates and other details.
 
 ```html {.example}
-<quiet-button id="button__long-press">Press and hold</quiet-button>
+<ichabod-button id="button__long-press">Press and hold</ichabod-button>
 
 <script>
   const button = document.getElementById('button__long-press');
 
-  button.addEventListener('quiet-long-press', async event => {
+  button.addEventListener('ichabod-long-press', async event => {
     // Log the coordinates and the type of event that initiated the 
     // long press, i.e. pointer (mouse) or touch (tap)
     const type = event.detail.type;

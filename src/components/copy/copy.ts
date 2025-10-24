@@ -2,41 +2,41 @@ import { computePosition, flip } from '@floating-ui/dom';
 import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
-import { QuietCopyErrorEvent, QuietCopyEvent } from '../../events/copy.js';
+import { IchabodCopyErrorEvent, IchabodCopyEvent } from '../../events/copy.js';
 import hostStyles from '../../styles/host.styles.js';
 import { animateWithClass } from '../../utilities/animate.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import '../button/button.js';
 import '../icon/icon.js';
 import styles from './copy.styles.js';
 
 /**
- * <quiet-copy>
+ * <ichabod-copy>
  *
  * @summary Copies text and other types of data to the clipboard.
- * @documentation https://quietui.org/docs/components/copy
+ * @documentation https://ichabodui.org/docs/components/copy
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-button
- * @dependency quiet-icon
+ * @dependency ichabod-button
+ * @dependency ichabod-icon
  *
  * @slot - A custom button to use instead of the default.
  *
- * @event quiet-copy - Emitted when the content has been copied. This event does not bubble. You can inspect
+ * @event ichabod-copy - Emitted when the content has been copied. This event does not bubble. You can inspect
  *  `event.detail.data` to see the content that was copied.
- * @event quiet-copy-error - Emitted when the browser refuses to allow the content to be copied. This event does not
+ * @event ichabod-copy-error - Emitted when the browser refuses to allow the content to be copied. This event does not
  *  bubble. You can inspect `event.detail.error` to see the error that occurred.
  *
- * @csspart copy-button - The default copy button, a `<quiet-button>` element.
+ * @csspart copy-button - The default copy button, a `<ichabod-button>` element.
  * @csspart copy-button__button - The default copy button's `button` part.
- * @csspart copy-icon - The default copy icon, a `<quiet-icon>` element.
+ * @csspart copy-icon - The default copy icon, a `<ichabod-icon>` element.
  * @csspart copy-icon__svg - The copy icon's `svg` part.
  * @csspart feedback - The feedback that shows when copying.
  */
-@customElement('quiet-copy')
-export class QuietCopy extends QuietElement {
+@customElement('ichabod-copy')
+export class IchabodCopy extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private localize = new Localize(this);
@@ -61,7 +61,7 @@ export class QuietCopy extends QuietElement {
     // Handle disabled
     if (changedProperties.has('disabled')) {
       // If the user has slotted in a button, sync its disabled state
-      const button = this.querySelector('quiet-button, button');
+      const button = this.querySelector('ichabod-button, button');
       if (button) {
         (button as HTMLButtonElement).disabled = this.disabled;
       }
@@ -98,10 +98,10 @@ export class QuietCopy extends QuietElement {
         await navigator.clipboard.write(clipboardItems);
       }
 
-      this.dispatchEvent(new QuietCopyEvent({ data: this.data }));
+      this.dispatchEvent(new IchabodCopyEvent({ data: this.data }));
       this.showFeedback(this.localize.term('copied'));
     } catch (err) {
-      this.dispatchEvent(new QuietCopyErrorEvent({ error: err as Error }));
+      this.dispatchEvent(new IchabodCopyErrorEvent({ error: err as Error }));
       this.showFeedback(this.localize.term('error'));
     }
   }
@@ -135,15 +135,15 @@ export class QuietCopy extends QuietElement {
   render() {
     return html`
       <slot @click=${this.handleClick}>
-        <quiet-button
+        <ichabod-button
           part="copy-button"
           exportparts="button:copy-button__button"
           appearance="text"
           icon-label=${this.localize.term('copyToClipboard')}
           ?disabled=${this.disabled}
         >
-          <quiet-icon part="copy-icon" exportparts="svg:copy-icon__svg" library="system" name="copy"></quiet-icon>
-        </quiet-button>
+          <ichabod-icon part="copy-icon" exportparts="svg:copy-icon__svg" library="system" name="copy"></ichabod-icon>
+        </ichabod-button>
       </slot>
 
       <div
@@ -160,6 +160,6 @@ export class QuietCopy extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-copy': QuietCopy;
+    'ichabod-copy': IchabodCopy;
   }
 }

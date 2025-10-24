@@ -6,7 +6,7 @@ export default css`
   }
 
   slot[name='controller']::slotted(input),
-  slot[name='controller']::slotted(quiet-text-field) {
+  slot[name='controller']::slotted(ichabod-text-field) {
     margin-block-end: 1em;
   }
 

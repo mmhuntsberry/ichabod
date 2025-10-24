@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietCombobox } from './combobox.js';
+import type { IchabodCombobox } from './combobox.js';
 
-describe('<quiet-combobox>', () => {
+describe('<ichabod-combobox>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietCombobox>(html` <quiet-combobox></quiet-combobox> `);
+    const el = await fixture<IchabodCombobox>(html` <ichabod-combobox></ichabod-combobox> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

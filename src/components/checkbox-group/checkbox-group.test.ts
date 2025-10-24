@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietCheckboxGroup } from './checkbox-group.js';
+import type { IchabodCheckboxGroup } from './checkbox-group.js';
 
-describe('<quiet-checkbox-group>', () => {
+describe('<ichabod-checkbox-group>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietCheckboxGroup>(html` <quiet-checkbox-group>Click me</quiet-checkbox-group> `);
+    const el = await fixture<IchabodCheckboxGroup>(html` <ichabod-checkbox-group>Click me</ichabod-checkbox-group> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

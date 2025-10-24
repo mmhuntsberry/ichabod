@@ -19,7 +19,7 @@ I'm fully aware that I won't get it right every time for every user, so I invite
 This is the path forward. Together, we will continue to make accessible software for as many users as possible.
 
 — Cory LaViska<br>
-_Creator of Quiet UI_
+_Creator of Ichabod UI_
 
 [_Source_](https://www.abeautifulsite.net/posts/my-commitment-to-accessibility/)
 

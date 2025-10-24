@@ -1,12 +1,12 @@
-import type { Translation as DefaultTranslation } from '@quietui/squeak';
-import { Localize as LocalizeController } from '@quietui/squeak';
+import type { Translation as DefaultTranslation } from '@ichabodui/squeak';
+import { Localize as LocalizeController } from '@ichabodui/squeak';
 import '../translations/en.js';
 
 // Extend the controller and apply our own translation interface for better typings
 export class Localize extends LocalizeController<Translation> {}
 
 // Export functions from the localize lib so we have one central place to import them from
-export { registerDefaultTranslation, registerTranslation } from '@quietui/squeak';
+export { registerDefaultTranslation, registerTranslation } from '@ichabodui/squeak';
 
 export interface Translation extends DefaultTranslation {
   // Metadata

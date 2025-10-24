@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietTypewriter } from './typewriter.js';
+import type { IchabodTypewriter } from './typewriter.js';
 
-describe('<quiet-typewriter>', () => {
+describe('<ichabod-typewriter>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietTypewriter>(html` <quiet-typewriter></quiet-typewriter> `);
+    const el = await fixture<IchabodTypewriter>(html` <ichabod-typewriter></ichabod-typewriter> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

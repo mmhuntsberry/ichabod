@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietButton } from './button.js';
+import type { IchabodButton } from './button.js';
 
-describe('<quiet-button>', () => {
+describe('<ichabod-button>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietButton>(html` <quiet-button>Click me</quiet-button> `);
+    const el = await fixture<IchabodButton>(html` <ichabod-button>Click me</ichabod-button> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

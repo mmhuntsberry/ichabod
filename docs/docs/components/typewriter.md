@@ -4,14 +4,14 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-typewriter 
+<ichabod-typewriter 
   text="Hello, World!" 
   speed="100"
   delay="500"
   loop
   with-cursor
-  style="font-size: 2.5rem; font-weight: var(--quiet-font-weight-bold);"
-></quiet-typewriter>
+  style="font-size: 2.5rem; font-weight: var(--ichabod-font-weight-bold);"
+></ichabod-typewriter>
 ```
 
 :::info
@@ -27,15 +27,15 @@ Use the `text` attribute set the text you want to animate.
 ```html {.example}
 <div id="typewriter__text">
   <p>
-    <quiet-typewriter text="Cats are fluffy masters of stealth and napping."></quiet-typewriter>
+    <ichabod-typewriter text="Cats are fluffy masters of stealth and napping."></ichabod-typewriter>
   </p>
-  <quiet-button>Restart</quiet-button>
+  <ichabod-button>Restart</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('typewriter__text');
-  const typewriter = container.querySelector('quiet-typewriter');
-  const button = container.querySelector('quiet-button');
+  const typewriter = container.querySelector('ichabod-typewriter');
+  const button = container.querySelector('ichabod-button');
 
   button.addEventListener('click', () => {
     typewriter.restart();
@@ -48,7 +48,7 @@ To tell the typewriter to animate more than one line of text, separate each one 
 ```html {.example}
 <div id="typewriter__multiline">
   <p>
-    <quiet-typewriter 
+    <ichabod-typewriter 
       text="
         Did you feed the cats?
         The cats are hungry…
@@ -57,15 +57,15 @@ To tell the typewriter to animate more than one line of text, separate each one 
       loop
       loop-delay="1500"
       with-cursor
-    ></quiet-typewriter>
+    ></ichabod-typewriter>
   </p>
-  <quiet-button>Restart</quiet-button>
+  <ichabod-button>Restart</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('typewriter__multiline');
-  const typewriter = container.querySelector('quiet-typewriter');
-  const button = container.querySelector('quiet-button');
+  const typewriter = container.querySelector('ichabod-typewriter');
+  const button = container.querySelector('ichabod-button');
 
   button.addEventListener('click', () => {
     typewriter.restart();
@@ -76,12 +76,12 @@ To tell the typewriter to animate more than one line of text, separate each one 
 Instead of newlines, you can use a custom delimiter by setting the `delimiter` attribute.
 
 ```html {.example}
-<quiet-typewriter 
+<ichabod-typewriter 
   text="First message | Second message | Third message"
   delimiter="|"
   loop
   with-cursor
-></quiet-typewriter>
+></ichabod-typewriter>
 ```
 
 ### Showing the cursor
@@ -91,18 +91,18 @@ Add `with-cursor` to show a cursor while typing. If desired, use `--cursor-color
 ```html {.example}
 <div id="typewriter__cursor">
   <p>
-    <quiet-typewriter 
+    <ichabod-typewriter 
       text="Cats are agile hunters with a knack for ignoring you."
       with-cursor
-    ></quiet-typewriter>
+    ></ichabod-typewriter>
   </p>
-  <quiet-button>Restart</quiet-button>
+  <ichabod-button>Restart</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('typewriter__cursor');
-  const typewriter = container.querySelector('quiet-typewriter');
-  const button = container.querySelector('quiet-button');
+  const typewriter = container.querySelector('ichabod-typewriter');
+  const button = container.querySelector('ichabod-button');
 
   button.addEventListener('click', () => {
     typewriter.restart();
@@ -115,11 +115,11 @@ Add `with-cursor` to show a cursor while typing. If desired, use `--cursor-color
 Use the `loop` attribute to make the typewriter delete the text and type it again when it finishes typing. The `loop-delay` attribute controls the pause between typing and erasing.
 
 ```html {.example}
-<quiet-typewriter 
+<ichabod-typewriter 
   text="Cats love chasing their tails in an endless loop of chaos." 
   loop 
   loop-delay="1000"
-></quiet-typewriter>
+></ichabod-typewriter>
 ```
 
 ### Controlling speed and delay
@@ -129,20 +129,20 @@ Use the `delay` attribute to set the time before typing begins and the `speed` a
 ```html {.example}
 <div id="typewriter__speed">
   <p>
-    <quiet-typewriter 
+    <ichabod-typewriter 
       text="Cats type slowly with a dramatic pause." 
       delay="1500" 
       speed="300"
       with-cursor
-    ></quiet-typewriter>
+    ></ichabod-typewriter>
   </p>
-  <quiet-button>Restart</quiet-button>
+  <ichabod-button>Restart</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('typewriter__speed');
-  const typewriter = container.querySelector('quiet-typewriter');
-  const button = container.querySelector('quiet-button');
+  const typewriter = container.querySelector('ichabod-typewriter');
+  const button = container.querySelector('ichabod-button');
 
   button.addEventListener('click', () => {
     typewriter.restart();
@@ -157,27 +157,27 @@ Add and remove the `pause` attribute to pause and restart typing at any time. Th
 ```html {.example}
 <div id="typewriter__pause">
   <p>
-    <quiet-typewriter 
+    <ichabod-typewriter 
       id="typewriter__pause" 
       text="I said pause, not paws!" 
       loop
       with-cursor
-    ></quiet-typewriter>
+    ></ichabod-typewriter>
   </p>
 
-  <quiet-button 
+  <ichabod-button 
     variant="primary" 
     toggle="off" 
     icon-label="Toggle Pause"
   >
     Pause
-  </quiet-button>
+  </ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('typewriter__pause');
-  const typewriter = container.querySelector('quiet-typewriter');
-  const button = container.querySelector('quiet-button');
+  const typewriter = container.querySelector('ichabod-typewriter');
+  const button = container.querySelector('ichabod-button');
 
   button.addEventListener('click', () => {
     typewriter.pause = button.toggle === 'on';
@@ -190,35 +190,35 @@ Add and remove the `pause` attribute to pause and restart typing at any time. Th
 Use the `start-on-view` attribute to start the animation when the element scrolls into view.
 
 ```html {.example}
-<quiet-typewriter 
+<ichabod-typewriter 
   text="I started as soon as I came into view! Refresh the page to watch again." 
   start-on-view 
   with-cursor
-></quiet-typewriter>
+></ichabod-typewriter>
 ```
 
 ### Listening for completion
 
-Listen for the `quiet-animation-complete` event to trigger actions when the animation finishes. When using `loop`, the event will be dispatched each time typing completes.
+Listen for the `ichabod-animation-complete` event to trigger actions when the animation finishes. When using `loop`, the event will be dispatched each time typing completes.
 
 ```html {.example}
 <div id="typewriter__complete">
   <p>
-    <quiet-typewriter 
+    <ichabod-typewriter 
       id="typewriter__complete" 
       text="Check the console when this finishes."
-    ></quiet-typewriter>
+    ></ichabod-typewriter>
   </p>
 
-  <quiet-button>Restart</quiet-button>
+  <ichabod-button>Restart</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('typewriter__complete');
-  const typewriter = container.querySelector('quiet-typewriter');
-  const button = container.querySelector('quiet-button');
+  const typewriter = container.querySelector('ichabod-typewriter');
+  const button = container.querySelector('ichabod-button');
 
-  typewriter.addEventListener('quiet-animation-complete', () => {
+  typewriter.addEventListener('ichabod-animation-complete', () => {
     console.log('Typewriter animation completed!');
   });
   
@@ -233,12 +233,12 @@ Listen for the `quiet-animation-complete` event to trigger actions when the anim
 Customize the appearance with CSS for a unique typing effect. Use the `--cursor-color` and `--cursor-width` custom properties to change the cursor.
 
 ```html {.example}
-<quiet-typewriter
+<ichabod-typewriter
   text="Styled typewriter effect" 
   with-cursor
   loop
   id="typewriter__styling"
-></quiet-typewriter>
+></ichabod-typewriter>
 
 <style>
   #typewriter__styling {

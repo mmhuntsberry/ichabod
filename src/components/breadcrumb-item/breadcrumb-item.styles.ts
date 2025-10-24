@@ -12,8 +12,8 @@ export default css`
     display: inline-flex;
     align-items: center;
     gap: calc(var(--item-spacing) / 2);
-    color: var(--quiet-primary-text-colorful);
-    font-weight: var(--quiet-font-weight-semibold);
+    color: var(--ichabod-primary-text-colorful);
+    font-weight: var(--ichabod-font-weight-semibold);
     font-size: 0.9375em;
     text-decoration: inherit;
 
@@ -22,23 +22,23 @@ export default css`
     }
 
     &:focus-visible {
-      outline: var(--quiet-focus-ring);
-      outline-offset: var(--quiet-focus-offset);
+      outline: var(--ichabod-focus-ring);
+      outline-offset: var(--ichabod-focus-offset);
     }
 
-    ::slotted(quiet-icon) {
+    ::slotted(ichabod-icon) {
       font-size: 1.25em;
     }
   }
 
   :host([current]) #label {
-    color: var(--quiet-text-muted);
+    color: var(--ichabod-text-muted);
   }
 
   #separator {
     display: flex;
     align-items: center;
-    color: var(--quiet-text-muted);
+    color: var(--ichabod-text-muted);
     text-align: center;
     user-select: none;
     -webkit-user-select: none;
@@ -49,14 +49,14 @@ export default css`
     }
 
     /* Default separators and slotted custom separators should be 1.25em */
-    quiet-icon,
-    ::slotted(quiet-icon) {
+    ichabod-icon,
+    ::slotted(ichabod-icon) {
       font-size: 1.25em !important;
     }
 
     /* Flip separator icons when RTL */
-    &:dir(rtl) quiet-icon,
-    &:dir(rtl) ::slotted(quiet-icon) {
+    &:dir(rtl) ichabod-icon,
+    &:dir(rtl) ::slotted(ichabod-icon) {
       transform: rotateY(180deg);
     }
   }

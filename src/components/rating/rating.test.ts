@@ -1,14 +1,14 @@
 import { fixture, html } from '@open-wc/testing';
 import { sendKeys } from '@web/test-runner-commands';
 import { clickOnElement, expectEvent } from '../../utilities/testing.js';
-import type { QuietRating } from './rating.js';
+import type { IchabodRating } from './rating.js';
 
-describe('<quiet-rating>', () => {
-  it('should dispatch the `quiet-input` and `input` events when the user moves the rating', async () => {
-    const el = await fixture<QuietRating>(html`<quiet-rating label="Test"></quiet-rating>`);
+describe('<ichabod-rating>', () => {
+  it('should dispatch the `ichabod-input` and `input` events when the user moves the rating', async () => {
+    const el = await fixture<IchabodRating>(html`<ichabod-rating label="Test"></ichabod-rating>`);
     await expectEvent(
       el,
-      ['quiet-input', 'input'],
+      ['ichabod-input', 'input'],
       async () => {
         await clickOnElement(el.rating, 'center');
         await clickOnElement(el.rating, 'right');
@@ -18,11 +18,11 @@ describe('<quiet-rating>', () => {
     );
   });
 
-  it('should dispatch the `quiet-change` and `change` events when the user moves the rating', async () => {
-    const el = await fixture<QuietRating>(html`<quiet-rating label="Test"></quiet-rating>`);
+  it('should dispatch the `ichabod-change` and `change` events when the user moves the rating', async () => {
+    const el = await fixture<IchabodRating>(html`<ichabod-rating label="Test"></ichabod-rating>`);
     await expectEvent(
       el,
-      ['quiet-change', 'change'],
+      ['ichabod-change', 'change'],
       async () => {
         el.focus();
         await sendKeys({ press: 'ArrowUp' });
@@ -34,11 +34,11 @@ describe('<quiet-rating>', () => {
     );
   });
 
-  it('should dispatch the `quiet-focus` and `quiet-blur` events when entering and leaving the control', async () => {
-    const el = await fixture<QuietRating>(html`<quiet-rating label="Test"></quiet-rating>`);
+  it('should dispatch the `ichabod-focus` and `ichabod-blur` events when entering and leaving the control', async () => {
+    const el = await fixture<IchabodRating>(html`<ichabod-rating label="Test"></ichabod-rating>`);
     await expectEvent(
       el,
-      ['quiet-focus', 'quiet-blur'],
+      ['ichabod-focus', 'ichabod-blur'],
       async () => {
         el.focus();
         el.blur();

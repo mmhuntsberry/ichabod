@@ -1,5 +1,5 @@
 import 'https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.11/+esm';
-import { preventTurboFouce } from '/dist/quiet.js';
+import { preventTurboFouce } from '/dist/ichabod.js';
 
 if (!window.___turboScrollPositions___) {
   window.___turboScrollPositions___ = {};

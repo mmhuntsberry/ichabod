@@ -5,48 +5,48 @@ import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { styleMap } from 'lit/directives/style-map.js';
-import { QuietBlurEvent, QuietChangeEvent, QuietFocusEvent, QuietInputEvent } from '../../events/form.js';
+import { IchabodBlurEvent, IchabodChangeEvent, IchabodFocusEvent, IchabodInputEvent } from '../../events/form.js';
 import {
-  QuietBeforeCloseEvent,
-  QuietBeforeOpenEvent,
-  QuietCloseEvent,
-  QuietOpenEvent
+  IchabodBeforeCloseEvent,
+  IchabodBeforeOpenEvent,
+  IchabodCloseEvent,
+  IchabodOpenEvent
 } from '../../events/open-close.js';
 import formControlStyles from '../../styles/form-control.styles.js';
 import hostStyles from '../../styles/host.styles.js';
 import { animateWithClass } from '../../utilities/animate.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietFormControlElement } from '../../utilities/quiet-element.js';
+import { IchabodFormControlElement } from '../../utilities/ichabod-element.js';
 import '../combobox-item/combobox-item.js';
-import type { QuietComboboxItem } from '../combobox-item/combobox-item.js';
+import type { IchabodComboboxItem } from '../combobox-item/combobox-item.js';
 import '../icon/icon.js';
 import styles from './combobox.styles.js';
 
 /**
- * <quiet-combobox>
+ * <ichabod-combobox>
  *
  * @summary Allows users to select from a list of options with type-ahead search.
- * @documentation https://quietui.org/docs/components/combobox
+ * @documentation https://ichabodui.org/docs/components/combobox
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-icon
- * @dependency quiet-combobox-item
+ * @dependency ichabod-icon
+ * @dependency ichabod-combobox-item
  *
- * @slot - One or more `<quiet-combobox-item>` elements to show as options.
+ * @slot - One or more `<ichabod-combobox-item>` elements to show as options.
  * @slot label - The combobox's label. For plain-text labels, use the `label` attribute instead.
  * @slot description - The combobox's description. For plain-text descriptions, use the `description` attribute instead.
- * @slot start - An icon or similar element to place before the input. Works great with `<quiet-icon>`.
- * @slot end - An icon or similar element to place after the input. Works great with `<quiet-icon>`.
+ * @slot start - An icon or similar element to place before the input. Works great with `<ichabod-icon>`.
+ * @slot end - An icon or similar element to place after the input. Works great with `<ichabod-icon>`.
  *
- * @event quiet-blur - Emitted when the combobox loses focus.
- * @event quiet-change - Emitted when the user commits changes to the combobox's value.
- * @event quiet-focus - Emitted when the combobox receives focus.
- * @event quiet-input - Emitted when the combobox receives input.
- * @event quiet-before-open - Emitted when the dropdown is instructed to open but before it is shown.
- * @event quiet-open - Emitted when the dropdown opens.
- * @event quiet-before-close - Emitted when the dropdown is instructed to close but before it is hidden.
- * @event quiet-close - Emitted when the dropdown closes.
+ * @event ichabod-blur - Emitted when the combobox loses focus.
+ * @event ichabod-change - Emitted when the user commits changes to the combobox's value.
+ * @event ichabod-focus - Emitted when the combobox receives focus.
+ * @event ichabod-input - Emitted when the combobox receives input.
+ * @event ichabod-before-open - Emitted when the dropdown is instructed to open but before it is shown.
+ * @event ichabod-open - Emitted when the dropdown opens.
+ * @event ichabod-before-close - Emitted when the dropdown is instructed to close but before it is hidden.
+ * @event ichabod-close - Emitted when the dropdown closes.
  *
  * @csspart label - The element that contains the combobox's label.
  * @csspart description - The element that contains the combobox's description.
@@ -55,7 +55,7 @@ import styles from './combobox.styles.js';
  * @csspart tag - Individual tag elements.
  * @csspart tag-remove - The remove button for tags.
  * @csspart text-box - The internal text box, an `<input>` element.
- * @csspart chevron - The chevron icon, a `<quiet-icon>` element.
+ * @csspart chevron - The chevron icon, a `<ichabod-icon>` element.
  * @csspart chevron__svg - The chevron icon's `<svg>` part.
  * @csspart clear-button - The clear button.
  * @csspart dropdown - The dropdown container.
@@ -71,8 +71,8 @@ import styles from './combobox.styles.js';
  *  available in `multiple` mode.
  * @cssproperty [--show-duration=50ms] - The duration of the show/hide animation for the dropdown.
  */
-@customElement('quiet-combobox')
-export class QuietCombobox extends QuietFormControlElement {
+@customElement('ichabod-combobox')
+export class IchabodCombobox extends IchabodFormControlElement {
   static formAssociated = true;
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, formControlStyles, styles];
@@ -92,9 +92,9 @@ export class QuietCombobox extends QuietFormControlElement {
 
   @state() open = false;
   @state() inputValue = '';
-  @state() private activeItem: QuietComboboxItem | null = null;
-  @state() private selectedItems: QuietComboboxItem[] = [];
-  @state() private filteredItems: QuietComboboxItem[] = [];
+  @state() private activeItem: IchabodComboboxItem | null = null;
+  @state() private selectedItems: IchabodComboboxItem[] = [];
+  @state() private filteredItems: IchabodComboboxItem[] = [];
   @state() private inputWidth = 'auto';
   @state() private isInvalid = false;
   @state() private hadUserInteraction = false;
@@ -252,9 +252,9 @@ export class QuietCombobox extends QuietFormControlElement {
   // Item management methods
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-  /** Gets all <quiet-combobox-item> elements that aren't disabled (by default). */
-  private getItems(includeDisabled = false): QuietComboboxItem[] {
-    const items = [...this.querySelectorAll<QuietComboboxItem>('quiet-combobox-item')];
+  /** Gets all <ichabod-combobox-item> elements that aren't disabled (by default). */
+  private getItems(includeDisabled = false): IchabodComboboxItem[] {
+    const items = [...this.querySelectorAll<IchabodComboboxItem>('ichabod-combobox-item')];
     return includeDisabled ? items : items.filter(item => !item.disabled);
   }
 
@@ -264,7 +264,7 @@ export class QuietCombobox extends QuietFormControlElement {
     // Set combobox reference on all items and assign IDs if needed
     items.forEach(item => {
       if (!item.id) {
-        item.id = `quiet-combobox-option-${this.optionIdCounter++}`;
+        item.id = `ichabod-combobox-option-${this.optionIdCounter++}`;
       }
       item.combobox = this;
     });
@@ -305,7 +305,7 @@ export class QuietCombobox extends QuietFormControlElement {
     const existingSelectedMap = new Map(this.selectedItems.map(item => [item.value || item.textContent || '', item]));
 
     // Build new selected items array, preserving order
-    const newSelectedItems: QuietComboboxItem[] = [];
+    const newSelectedItems: IchabodComboboxItem[] = [];
 
     // First, add items that were already selected (preserves order)
     values.forEach(value => {
@@ -339,7 +339,7 @@ export class QuietCombobox extends QuietFormControlElement {
     }
   }
 
-  private findMatchingItem(query: string): QuietComboboxItem | undefined {
+  private findMatchingItem(query: string): IchabodComboboxItem | undefined {
     const items = this.getItems(true);
     return items.find(item => item.getLabelText().toLowerCase() === query.trim().toLowerCase());
   }
@@ -398,7 +398,7 @@ export class QuietCombobox extends QuietFormControlElement {
   // Navigation methods
   //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-  private setActiveItem(item: QuietComboboxItem | null, isKeyboard = false) {
+  private setActiveItem(item: IchabodComboboxItem | null, isKeyboard = false) {
     if (this.activeItem) {
       this.activeItem.active = false;
       this.activeItem.removeAttribute('data-keyboard-nav');
@@ -469,7 +469,7 @@ export class QuietCombobox extends QuietFormControlElement {
     }
   }
 
-  private selectItem(item: QuietComboboxItem) {
+  private selectItem(item: IchabodComboboxItem) {
     if (item.disabled) return;
 
     if (this.multiple) {
@@ -506,11 +506,11 @@ export class QuietCombobox extends QuietFormControlElement {
 
     this.hadUserInteraction = true;
     this.updateFormValue();
-    this.dispatchEvent(new QuietChangeEvent());
+    this.dispatchEvent(new IchabodChangeEvent());
     this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
   }
 
-  private deselectItem(item: QuietComboboxItem) {
+  private deselectItem(item: IchabodComboboxItem) {
     item.selected = false;
     const index = this.selectedItems.indexOf(item);
     if (index > -1) {
@@ -529,11 +529,11 @@ export class QuietCombobox extends QuietFormControlElement {
     }
 
     this.updateFormValue();
-    this.dispatchEvent(new QuietChangeEvent());
+    this.dispatchEvent(new IchabodChangeEvent());
     this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
   }
 
-  private removeTag(item: QuietComboboxItem, event: Event) {
+  private removeTag(item: IchabodComboboxItem, event: Event) {
     event.stopPropagation();
     this.deselectItem(item);
     this.textBox.focus();
@@ -569,7 +569,7 @@ export class QuietCombobox extends QuietFormControlElement {
     });
   }
 
-  private announceOption(item: QuietComboboxItem) {
+  private announceOption(item: IchabodComboboxItem) {
     // Clear any pending announcements
     this.clearAnnouncementTimers();
 
@@ -633,14 +633,14 @@ export class QuietCombobox extends QuietFormControlElement {
     if (!this.dropdown) return;
 
     // Dispatch before-open event (cancelable)
-    const beforeOpenEvent = new QuietBeforeOpenEvent();
+    const beforeOpenEvent = new IchabodBeforeOpenEvent();
     this.dispatchEvent(beforeOpenEvent);
     if (beforeOpenEvent.defaultPrevented) {
       this.open = false;
       return;
     }
 
-    this.dispatchEvent(new QuietOpenEvent());
+    this.dispatchEvent(new IchabodOpenEvent());
     this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
 
     this.dropdown.hidden = false;
@@ -663,7 +663,7 @@ export class QuietCombobox extends QuietFormControlElement {
     if (!this.dropdown || this.dropdown.hidden) return;
 
     // Dispatch before-close event (cancelable)
-    const beforeCloseEvent = new QuietBeforeCloseEvent({ source: this });
+    const beforeCloseEvent = new IchabodBeforeCloseEvent({ source: this });
     this.dispatchEvent(beforeCloseEvent);
     if (beforeCloseEvent.defaultPrevented) {
       this.open = true;
@@ -684,7 +684,7 @@ export class QuietCombobox extends QuietFormControlElement {
       this.activeItem.removeAttribute('data-keyboard-nav');
     }
 
-    this.dispatchEvent(new QuietCloseEvent());
+    this.dispatchEvent(new IchabodCloseEvent());
     this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
   }
 
@@ -813,12 +813,12 @@ export class QuietCombobox extends QuietFormControlElement {
       }
     }
 
-    this.dispatchEvent(new QuietInputEvent());
+    this.dispatchEvent(new IchabodInputEvent());
   };
 
   private handleFocus = () => {
     this.customStates.set('focused', true);
-    this.dispatchEvent(new QuietFocusEvent());
+    this.dispatchEvent(new IchabodFocusEvent());
     // Only auto-open on focus if we have items and the dropdown isn't already open
     // This prevents conflicts with click handlers
     if (!this.open && this.filteredItems.length > 0) {
@@ -849,7 +849,7 @@ export class QuietCombobox extends QuietFormControlElement {
       this.open = false;
     }
 
-    this.dispatchEvent(new QuietBlurEvent());
+    this.dispatchEvent(new IchabodBlurEvent());
   };
 
   private handleKeyDown = (event: KeyboardEvent) => {
@@ -957,9 +957,9 @@ export class QuietCombobox extends QuietFormControlElement {
     this.filterItems('');
     this.updateFormValue();
     this.hadUserInteraction = true;
-    this.dispatchEvent(new QuietInputEvent());
+    this.dispatchEvent(new IchabodInputEvent());
     this.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true, cancelable: false }));
-    this.dispatchEvent(new QuietChangeEvent());
+    this.dispatchEvent(new IchabodChangeEvent());
     this.textBox.focus();
   };
 
@@ -968,7 +968,7 @@ export class QuietCombobox extends QuietFormControlElement {
   };
 
   private handleItemClick = (event: PointerEvent) => {
-    const item = (event.target as Element).closest('quiet-combobox-item') as QuietComboboxItem;
+    const item = (event.target as Element).closest('ichabod-combobox-item') as IchabodComboboxItem;
     if (item && !item.disabled) {
       this.selectItem(item);
     }
@@ -976,7 +976,7 @@ export class QuietCombobox extends QuietFormControlElement {
 
   private handleItemPointerMove = (event: PointerEvent) => {
     // Only process if we're hovering over an actual item
-    const hoveredItem = (event.target as Element).closest('quiet-combobox-item') as QuietComboboxItem;
+    const hoveredItem = (event.target as Element).closest('ichabod-combobox-item') as IchabodComboboxItem;
 
     if (!hoveredItem || this.disabled) return;
 
@@ -1001,7 +1001,7 @@ export class QuietCombobox extends QuietFormControlElement {
    * A custom function for rendering tag content. By default, this function returns the item's full `textContent`. You
    * can override it to customize the content that gets rendered in tags in `multiple` mode.
    */
-  public getTagContent(item: QuietComboboxItem): TemplateResult {
+  public getTagContent(item: IchabodComboboxItem): TemplateResult {
     return html`${item.textContent}`;
   }
 
@@ -1087,7 +1087,7 @@ export class QuietCombobox extends QuietFormControlElement {
                       aria-label="${this.localize.term('removeItem', item.textContent || '')}"
                       @click=${(event: Event) => this.removeTag(item, event)}
                     >
-                      <quiet-icon library="system" name="x"></quiet-icon>
+                      <ichabod-icon library="system" name="x"></ichabod-icon>
                     </button>
                   </span>
                 `
@@ -1130,20 +1130,20 @@ export class QuietCombobox extends QuietFormControlElement {
                 aria-label="${this.localize.term('clearEntry')}"
                 @click=${this.handleClear}
               >
-                <quiet-icon library="system" name="circle-x"></quiet-icon>
+                <ichabod-icon library="system" name="circle-x"></ichabod-icon>
               </button>
             `
           : ''}
 
         <slot name="end"></slot>
 
-        <quiet-icon
+        <ichabod-icon
           id="chevron"
           part="chevron"
           exportparts="svg:chevron__svg"
           library="system"
           name="selector"
-        ></quiet-icon>
+        ></ichabod-icon>
       </div>
 
       <div
@@ -1177,10 +1177,10 @@ export class QuietCombobox extends QuietFormControlElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-combobox': QuietCombobox;
+    'ichabod-combobox': IchabodCombobox;
   }
 }
 
 // Due to the parent/child relationship between combobox and combobox items, some updates can only be scheduled as a
 // side effect of the previous update. This disables Lit's dev warning about it.
-QuietCombobox.disableWarning?.('change-in-update');
+IchabodCombobox.disableWarning?.('change-in-update');

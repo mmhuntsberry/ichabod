@@ -19,7 +19,7 @@ function register(tagName: string): Promise<void> {
     return Promise.resolve();
   }
 
-  const tagWithoutPrefix = tagName.replace(/^quiet-/i, '');
+  const tagWithoutPrefix = tagName.replace(/^ichabod-/i, '');
   const path = getLibraryPath(`components/${tagWithoutPrefix}/${tagWithoutPrefix}.js`);
 
   // Register it
@@ -33,7 +33,7 @@ function register(tagName: string): Promise<void> {
 }
 
 /**
- * Starts the autoloader and registers new Quiet elements as they appear in the DOM.
+ * Starts the autoloader and registers new Ichabod elements as they appear in the DOM.
  */
 export function startLoader() {
   // Initial discovery
@@ -55,20 +55,20 @@ export function stopLoader() {
  */
 export async function discoverElements(root: Element | ShadowRoot) {
   const rootTagName = root instanceof Element ? root.tagName.toLowerCase() : '';
-  const rootIsQuietElement = rootTagName?.startsWith('quiet-');
+  const rootIsIchabodElement = rootTagName?.startsWith('ichabod-');
 
-  // Get a list of elements to preload from all `data-quiet-preload` attributes on the page
-  const tagsToPreload = [...document.querySelectorAll('[data-quiet-preload]')]
-    .map(el => el.getAttribute('data-quiet-preload') || '')
+  // Get a list of elements to preload from all `data-ichabod-preload` attributes on the page
+  const tagsToPreload = [...document.querySelectorAll('[data-ichabod-preload]')]
+    .map(el => el.getAttribute('data-ichabod-preload') || '')
     .flatMap(attr => attr.split(' '))
     .filter(tag => tag.length > 0);
 
   const tagsOnPage = [...root.querySelectorAll(':not(:defined)')]
     .map(el => el.tagName.toLowerCase())
-    .filter(tag => tag.startsWith('quiet-'));
+    .filter(tag => tag.startsWith('ichabod-'));
 
-  // If the root element is an undefined Quiet element, add it to the list
-  if (rootIsQuietElement && !customElements.get(rootTagName)) {
+  // If the root element is an undefined Ichabod element, add it to the list
+  if (rootIsIchabodElement && !customElements.get(rootTagName)) {
     tagsOnPage.push(rootTagName);
   }
 
@@ -94,11 +94,11 @@ export async function discoverElements(root: Element | ShadowRoot) {
   await new Promise(requestAnimationFrame);
 
   //
-  // Emit the 'quiet-discovery-complete' event for this batch of elements. The detail payload will include an object
+  // Emit the 'ichabod-discovery-complete' event for this batch of elements. The detail payload will include an object
   // with an array of elements that were registered and an array of unknown elements (i.e. not found).
   //
   root.dispatchEvent(
-    new CustomEvent('quiet-discovery-complete', {
+    new CustomEvent('ichabod-discovery-complete', {
       bubbles: false,
       cancelable: false,
       composed: true,
@@ -112,7 +112,7 @@ export async function discoverElements(root: Element | ShadowRoot) {
  * links, Turbo intercepts the click, fetches the new page, and updates metadata and content without redirecting,
  * resulting in a buttery smooth transition when going from one page to another.
  *
- * However, when you use Turbo with Quiet's autoloader, you may see FOUCE when visiting new pages for the first time.
+ * However, when you use Turbo with Ichabod's autoloader, you may see FOUCE when visiting new pages for the first time.
  * This is because Turbo renders the new page and _then_ the autoloader fetches unregistered components.
  *
  * To solve that, this function adds a listener that hooks into Turbo's `turbo:before-render` event and registers all

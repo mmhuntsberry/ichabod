@@ -1,32 +1,32 @@
 import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
-import { QuietLoadMoreEvent } from '../../events/load.js';
+import { IchabodLoadMoreEvent } from '../../events/load.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import '../spinner/spinner.js';
 import styles from './infinite-scroller.styles.js';
 
 /**
- * <quiet-infinite-scroller>
+ * <ichabod-infinite-scroller>
  *
  * @summary Provides an accessible container for continuously loading content feeds.
- * @documentation https://quietui.org/docs/components/infinite-scroller
+ * @documentation https://ichabodui.org/docs/components/infinite-scroller
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-spinner
+ * @dependency ichabod-spinner
  *
  * @slot - The default slot for feed items. Each item should have role="article" and be focusable.
  *
- * @event quiet-load-more - Emitted when scrolling reaches the threshold and more items should be loaded.
+ * @event ichabod-load-more - Emitted when scrolling reaches the threshold and more items should be loaded.
  *
  * @cssstate loading - Applied when the infinite scroller is loading more content.
  * @cssstate complete - Applied when the infinite scroller has no more content to load.
  */
-@customElement('quiet-infinite-scroller')
-export class QuietInfiniteScroller extends QuietElement {
+@customElement('ichabod-infinite-scroller')
+export class IchabodInfiniteScroller extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   @query('slot:not([name])') defaultSlot: HTMLSlotElement;
@@ -106,7 +106,7 @@ export class QuietInfiniteScroller extends QuietElement {
 
     if (this.checkScrollThreshold()) {
       this.isLoading = true;
-      this.dispatchEvent(new QuietLoadMoreEvent());
+      this.dispatchEvent(new IchabodLoadMoreEvent());
     }
   };
 
@@ -148,7 +148,7 @@ export class QuietInfiniteScroller extends QuietElement {
       // If content doesn't fill the container, load more
       if (!this.isScrollable() || this.checkScrollThreshold()) {
         this.isLoading = true;
-        this.dispatchEvent(new QuietLoadMoreEvent());
+        this.dispatchEvent(new IchabodLoadMoreEvent());
       }
     });
   }
@@ -165,13 +165,13 @@ export class QuietInfiniteScroller extends QuietElement {
   render() {
     return html`
       <slot @slotchange=${this.handleSlotChange}></slot>
-      ${!this.isComplete ? html`<quiet-spinner></quiet-spinner>` : ''}
+      ${!this.isComplete ? html`<ichabod-spinner></ichabod-spinner>` : ''}
     `;
   }
 }
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-infinite-scroller': QuietInfiniteScroller;
+    'ichabod-infinite-scroller': IchabodInfiniteScroller;
   }
 }

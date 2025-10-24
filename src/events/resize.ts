@@ -1,19 +1,19 @@
 /** Emitted when a resize occurs. */
-export class QuietResizeEvent extends Event {
-  readonly detail?: QuietResizeEventDetail;
+export class IchabodResizeEvent extends Event {
+  readonly detail?: IchabodResizeEventDetail;
 
-  constructor(detail?: QuietResizeEventDetail) {
-    super('quiet-resize', { bubbles: false, cancelable: false, composed: true });
+  constructor(detail?: IchabodResizeEventDetail) {
+    super('ichabod-resize', { bubbles: false, cancelable: false, composed: true });
     this.detail = detail;
   }
 }
 
-interface QuietResizeEventDetail {
+interface IchabodResizeEventDetail {
   entry?: ResizeObserverEntry;
 }
 
 declare global {
   interface GlobalEventHandlersEventMap {
-    'quiet-resize': QuietResizeEvent;
+    'ichabod-resize': IchabodResizeEvent;
   }
 }

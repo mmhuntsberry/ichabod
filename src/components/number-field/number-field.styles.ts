@@ -12,7 +12,7 @@ export default css`
 
   /* Pills */
   #visual-box.pill {
-    border-radius: var(--quiet-border-radius-pill);
+    border-radius: var(--ichabod-border-radius-pill);
   }
 
   #text-box {
@@ -52,12 +52,12 @@ export default css`
     }
 
     &:focus-visible {
-      outline: var(--quiet-focus-ring);
-      outline-offset: var(--quiet-border-width);
+      outline: var(--ichabod-focus-ring);
+      outline-offset: var(--ichabod-border-width);
     }
 
     &:active:not(:disabled) {
-      translate: 0 var(--quiet-button-active-offset);
+      translate: 0 var(--ichabod-button-active-offset);
     }
 
     &:disabled {

@@ -2,22 +2,22 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, eventOptions, property, query } from 'lit/decorators.js';
 import {
-  QuietBeforeCloseEvent,
-  QuietBeforeOpenEvent,
-  QuietCloseEvent,
-  QuietOpenEvent
+  IchabodBeforeCloseEvent,
+  IchabodBeforeOpenEvent,
+  IchabodCloseEvent,
+  IchabodOpenEvent
 } from '../../events/open-close.js';
 import hostStyles from '../../styles/host.styles.js';
 import { parseCssDuration } from '../../utilities/animate.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './expander.styles.js';
 
 /**
- * <quiet-expander>
+ * <ichabod-expander>
  *
  * @summary An expandable content container with smooth animation on show/hide.
- * @documentation https://quietui.org/docs/components/expander
+ * @documentation https://ichabodui.org/docs/components/expander
  * @status stable
  * @since 1.0
  *
@@ -25,10 +25,10 @@ import styles from './expander.styles.js';
  * @slot expand-label - The label for the button that expands the content.
  * @slot collapse-label - The label for the button that collapses the content.
  *
- * @event quiet-before-open - Emitted before the expander opens. Cancelable event that prevents opening when canceled.
- * @event quiet-open - Emitted after the expander has opened.
- * @event quiet-before-close - Emitted before the expander closes. Cancelable event that prevents closing when canceled.
- * @event quiet-close - Emitted after the expander has closed.
+ * @event ichabod-before-open - Emitted before the expander opens. Cancelable event that prevents opening when canceled.
+ * @event ichabod-open - Emitted after the expander has opened.
+ * @event ichabod-before-close - Emitted before the expander closes. Cancelable event that prevents closing when canceled.
+ * @event ichabod-close - Emitted after the expander has closed.
  *
  * @csspart content - The container holding the expandable content.
  * @csspart shadow - The shadow that shows above collapsed content.
@@ -41,8 +41,8 @@ import styles from './expander.styles.js';
  * @cssstate disabled - Applied when the expander is disabled.
  * @cssstate expanded - Applied when the content is expanded.
  */
-@customElement('quiet-expander')
-export class QuietExpander extends QuietElement {
+@customElement('ichabod-expander')
+export class IchabodExpander extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private localize = new Localize(this);
@@ -86,9 +86,9 @@ export class QuietExpander extends QuietElement {
   private async toggleExpanded(wasUserInteraction = false) {
     const willExpand = !this.expanded;
 
-    // Dispatch quiet-before-open + quiet-before-close events
+    // Dispatch ichabod-before-open + ichabod-before-close events
     if (wasUserInteraction) {
-      const beforeEvent = willExpand ? new QuietBeforeOpenEvent() : new QuietBeforeCloseEvent({ source: this });
+      const beforeEvent = willExpand ? new IchabodBeforeOpenEvent() : new IchabodBeforeCloseEvent({ source: this });
 
       this.dispatchEvent(beforeEvent);
       if (beforeEvent.defaultPrevented) {
@@ -138,9 +138,9 @@ export class QuietExpander extends QuietElement {
       ).finished;
     }
 
-    // Dispatch quiet-open + quiet-close events
+    // Dispatch ichabod-open + ichabod-close events
     if (wasUserInteraction) {
-      this.dispatchEvent(willExpand ? new QuietOpenEvent() : new QuietCloseEvent());
+      this.dispatchEvent(willExpand ? new IchabodOpenEvent() : new IchabodCloseEvent());
     }
   }
 
@@ -169,6 +169,6 @@ export class QuietExpander extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-expander': QuietExpander;
+    'ichabod-expander': IchabodExpander;
   }
 }

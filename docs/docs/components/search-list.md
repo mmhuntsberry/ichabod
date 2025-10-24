@@ -6,9 +6,9 @@ layout: component
 Search Lists provide real-time filtering of on-page content as the user types, supporting exact or fuzzy matching, custom keywords, and customizable empty states. The component works with just about any type of content and can be customized with different layouts and styling.
 
 ```html {.example}
-<quiet-search-list match="fuzzy" id="search-list__overview">
+<ichabod-search-list match="fuzzy" id="search-list__overview">
   <!-- Controller -->
-  <quiet-text-field 
+  <ichabod-text-field 
     slot="controller" 
     label="Search cats"
     description="Results will update as you type"
@@ -16,67 +16,67 @@ Search Lists provide real-time filtering of on-page content as the user types, s
     with-clear
     pill
   >
-    <quiet-icon slot="start" name="search"></quiet-icon>
-  </quiet-text-field>
+    <ichabod-icon slot="start" name="search"></ichabod-icon>
+  </ichabod-text-field>
 
   <!-- Items -->
-  <quiet-card orientation="horizontal">
-    <quiet-avatar slot="header" image="https://images.unsplash.com/photo-1672487209629-4d52e0c043d0?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></quiet-avatar>
+  <ichabod-card orientation="horizontal">
+    <ichabod-avatar slot="header" image="https://images.unsplash.com/photo-1672487209629-4d52e0c043d0?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></ichabod-avatar>
     <div>
       <h4 class="name">Meowy McGee</h4>
       <div class="tagline">Freedom's just another word for nothing left to lose.</div>
     </div>
-    <quiet-button slot="actions" icon-label="Settings" appearance="text" pill>
-      <quiet-icon name="dots"></quiet-icon>
-    </quiet-button>
-  </quiet-card>
+    <ichabod-button slot="actions" icon-label="Settings" appearance="text" pill>
+      <ichabod-icon name="dots"></ichabod-icon>
+    </ichabod-button>
+  </ichabod-card>
     
-  <quiet-card orientation="horizontal">
-    <quiet-avatar slot="header" image="https://images.unsplash.com/photo-1529778873920-4da4926a72c2?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></quiet-avatar>
+  <ichabod-card orientation="horizontal">
+    <ichabod-avatar slot="header" image="https://images.unsplash.com/photo-1529778873920-4da4926a72c2?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></ichabod-avatar>
     <div>
       <h4 class="name">Wonder Whiskers</h4>
       <div class="tagline">Living my best nine lives, one nap at a time.</div>
     </div>
-    <quiet-button slot="actions" icon-label="Settings" appearance="text" pill>
-      <quiet-icon name="dots"></quiet-icon>
-    </quiet-button>
-  </quiet-card>
+    <ichabod-button slot="actions" icon-label="Settings" appearance="text" pill>
+      <ichabod-icon name="dots"></ichabod-icon>
+    </ichabod-button>
+  </ichabod-card>
 
-  <quiet-card orientation="horizontal">
-    <quiet-avatar slot="header" image="https://images.unsplash.com/photo-1569591159212-b02ea8a9f239?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></quiet-avatar>
+  <ichabod-card orientation="horizontal">
+    <ichabod-avatar slot="header" image="https://images.unsplash.com/photo-1569591159212-b02ea8a9f239?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></ichabod-avatar>
     <div>
       <h4 class="name">Maine Attraction</h4>
       <div class="tagline">Big fluff, bigger personality.</div>
     </div>
-    <quiet-button slot="actions" icon-label="Settings" appearance="text" pill>
-      <quiet-icon name="dots"></quiet-icon>
-    </quiet-button>
-  </quiet-card>
+    <ichabod-button slot="actions" icon-label="Settings" appearance="text" pill>
+      <ichabod-icon name="dots"></ichabod-icon>
+    </ichabod-button>
+  </ichabod-card>
 
-  <quiet-card orientation="horizontal">
-    <quiet-avatar slot="header" image="https://images.unsplash.com/photo-1735820474275-dd0ff4f28d71?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></quiet-avatar>
+  <ichabod-card orientation="horizontal">
+    <ichabod-avatar slot="header" image="https://images.unsplash.com/photo-1735820474275-dd0ff4f28d71?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></ichabod-avatar>
     <div>
       <h4 class="name">Sir Pounce-a-lot</h4>
       <div class="tagline">Professional sunbeam chaser and nap enthusiast.</div>
     </div>
-    <quiet-button slot="actions" icon-label="Settings" appearance="text" pill>
-      <quiet-icon name="dots"></quiet-icon>
-    </quiet-button>
-  </quiet-card>  
+    <ichabod-button slot="actions" icon-label="Settings" appearance="text" pill>
+      <ichabod-icon name="dots"></ichabod-icon>
+    </ichabod-button>
+  </ichabod-card>  
 
   <!-- Empty state -->
-  <quiet-empty-state slot="empty">
-    <quiet-icon slot="illustration" name="cat"></quiet-icon>
+  <ichabod-empty-state slot="empty">
+    <ichabod-icon slot="illustration" name="cat"></ichabod-icon>
     <p>No matching results</p>
-  </quiet-empty-state>
-</quiet-search-list>
+  </ichabod-empty-state>
+</ichabod-search-list>
 
 <style>
   #search-list__overview {
-    quiet-card {
+    ichabod-card {
       --spacing: 1rem;
 
-      quiet-avatar {
+      ichabod-avatar {
         --size: 3rem;
       }
 
@@ -93,17 +93,17 @@ Search Lists provide real-time filtering of on-page content as the user types, s
       }
 
       .tagline {
-        color: var(--quiet-text-muted);
+        color: var(--ichabod-text-muted);
         font-size: 0.875rem;
       }
     }
 
     div[slot="empty"] {
       text-align: center;
-      color: var(--quiet-text-muted);
+      color: var(--ichabod-text-muted);
       margin-block-start: 1rem;
 
-      quiet-icon {
+      ichabod-icon {
         font-size: 2.5rem;
         stroke-width: 1px;
       }
@@ -116,34 +116,34 @@ Search Lists provide real-time filtering of on-page content as the user types, s
 
 ### Providing a controller and items
 
-Every search list must have a search box, or _controller_, that maintains the query. Controllers can be [`<quiet-text-field>`](/docs/components/text-field) or native `<input>` elements. To link a controller, place it in the search list's `controller` slot or [assign an external one](#using-an-external-controller). Make sure to add a label and description to ensure it's accessible.
+Every search list must have a search box, or _controller_, that maintains the query. Controllers can be [`<ichabod-text-field>`](/docs/components/text-field) or native `<input>` elements. To link a controller, place it in the search list's `controller` slot or [assign an external one](#using-an-external-controller). Make sure to add a label and description to ensure it's accessible.
 
-Searchable items can be just about any element, but they _must_ be direct descendants of the `<quiet-search-list>` element. By default, an item's [text content](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent) will be used to determine a match, but you can also [specify keywords](#adding-keywords). A case-insensitive search is performed by default, but basic [fuzzy matching](#fuzzy-matching) and [custom matching](#using-a-custom-match-function) are also available.
+Searchable items can be just about any element, but they _must_ be direct descendants of the `<ichabod-search-list>` element. By default, an item's [text content](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent) will be used to determine a match, but you can also [specify keywords](#adding-keywords). A case-insensitive search is performed by default, but basic [fuzzy matching](#fuzzy-matching) and [custom matching](#using-a-custom-match-function) are also available.
 
 As the user types in the controller, the search list will update and show the matching results. When no query is entered, all items are shown. An optional [empty state](#providing-an-empty-state) can be provided to show a custom message when a query is entered and no matches are found.
 
 A minimal implementation looks something like this. Note the use of `label` and `description`, which are important for accessibility.
 
 ```html
-<quiet-search-list>
+<ichabod-search-list>
   <!-- Controller -->
-  <quiet-text-field 
+  <ichabod-text-field 
     slot="controller"
     label="Search" 
     description="Results will update as you type"
-  ></quiet-text-field>
+  ></ichabod-text-field>
 
   <!-- Items -->
   <div>Item 1</div>
   <div>Item 2</div>
   <div>Item 3</div>
-</quiet-search-list>
+</ichabod-search-list>
 ```
 
 Here's an example using a native `<input>` element.
 
 ```html
-<quiet-search-list>
+<ichabod-search-list>
   <!-- Controller -->
   <label slot="controller" for="search">Search</label>
   <input slot="controller" id="search" aria-description="Results will update as you type">
@@ -152,7 +152,7 @@ Here's an example using a native `<input>` element.
   <div>Item 1</div>
   <div>Item 2</div>
   <div>Item 3</div>
-</quiet-search-list>
+</ichabod-search-list>
 ```
 
 Items aren't given any styles by the component — that part is up to you! The item's container, however, is styled as a flex column container by default. To change the layout, apply the desired CSS using the `::part(items)` selector. Both flex and grid layouts work really well here.
@@ -160,17 +160,17 @@ Items aren't given any styles by the component — that part is up to you! The i
 Here is the example from above, modified with example styles.
 
 ```html {.example}
-<quiet-search-list id="search-list__search">
-  <quiet-text-field 
+<ichabod-search-list id="search-list__search">
+  <ichabod-text-field 
     slot="controller"
     label="Search" 
     description="Results will update as you type"
-  ></quiet-text-field>
+  ></ichabod-text-field>
 
   <div>Item 1</div>
   <div>Item 2</div>
   <div>Item 3</div>
-</quiet-search-list>
+</ichabod-search-list>
 
 <style>
   #search-list__search {
@@ -180,10 +180,10 @@ Here is the example from above, modified with example styles.
     }
 
     > div {
-      border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-softer);
-      border-radius: var(--quiet-border-radius-md);
-      background-color: var(--quiet-paper-color);
-      box-shadow: var(--quiet-shadow-softer);
+      border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-softer);
+      border-radius: var(--ichabod-border-radius-md);
+      background-color: var(--ichabod-paper-color);
+      box-shadow: var(--ichabod-shadow-softer);
       text-align: center;
       padding: 1rem;
     }
@@ -200,17 +200,17 @@ Search lists are designed to listen for user input dispatched by their controlle
 By default, the search list shows results based on case-insensitive, exact matches. For a more permissive search, add `match="fuzzy"` which is more forgiving to typos.
 
 ```html {.example}
-<quiet-search-list match="fuzzy" id="search-list__fuzzy">
+<ichabod-search-list match="fuzzy" id="search-list__fuzzy">
   <!-- Controller -->
-  <quiet-text-field 
+  <ichabod-text-field 
     slot="controller" 
     label="Search for names"
     type="search" 
     with-clear
     pill
   >
-    <quiet-icon slot="start" name="search"></quiet-icon>
-  </quiet-text-field>
+    <ichabod-icon slot="start" name="search"></ichabod-icon>
+  </ichabod-text-field>
 
   <!-- Items -->
   <div class="item">Luna</div>
@@ -227,7 +227,7 @@ By default, the search list shows results based on case-insensitive, exact match
   <div class="item">Nova</div>
   <div class="item">Tiger</div>
   <div class="item">Ziggy</div> 
-</quiet-search-list>
+</ichabod-search-list>
 
 <style>
   #search-list__fuzzy {
@@ -239,10 +239,10 @@ By default, the search list shows results based on case-insensitive, exact match
 
     /* Custom item styles */
     .item {
-      border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-softer);
-      border-radius: var(--quiet-border-radius-pill);
-      background-color: var(--quiet-paper-color);
-      box-shadow: var(--quiet-shadow-softer);
+      border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-softer);
+      border-radius: var(--ichabod-border-radius-pill);
+      background-color: var(--ichabod-paper-color);
+      box-shadow: var(--ichabod-shadow-softer);
       padding: 0.5rem 1rem; 
     }
   }
@@ -258,9 +258,9 @@ For even more control over the matching algorithm, you can specific a [custom ma
 Add the `data-keywords` attribute to any item to include additional keywords the search list should match by. This is useful for adding terms you'd like the item to match on even when the term doesn't appear in regular content.
 
 ```html {.example}
-<quiet-search-list id="search-list__keywords">
+<ichabod-search-list id="search-list__keywords">
   <!-- Controller -->
-  <quiet-text-field 
+  <ichabod-text-field 
     slot="controller" 
     label="Search by color"
     description="e.g. brown, orange, white, gray, black"
@@ -268,8 +268,8 @@ Add the `data-keywords` attribute to any item to include additional keywords the
     with-clear
     pill
   >
-    <quiet-icon slot="start" name="search"></quiet-icon>
-  </quiet-text-field>
+    <ichabod-icon slot="start" name="search"></ichabod-icon>
+  </ichabod-text-field>
 
   <!-- Items -->
   <img 
@@ -317,7 +317,7 @@ Add the `data-keywords` attribute to any item to include additional keywords the
     src="https://images.unsplash.com/photo-1644625986841-fdedeb19d37c?q=80&w=500&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
     alt="A brown cat looks up at the camera"
   >
-</quiet-search-list>
+</ichabod-search-list>
 
 <style>
   #search-list__keywords {
@@ -339,9 +339,9 @@ Add the `data-keywords` attribute to any item to include additional keywords the
 To change what users see before they enter a query, use the `initial` slot. When provided, this content will appear instead of the items when no query is entered. Once the user starts typing, the matching items or the empty state will be shown.
 
 ```html {.example}
-<quiet-search-list id="search-list__initial">
+<ichabod-search-list id="search-list__initial">
   <!-- Controller -->
-  <quiet-text-field 
+  <ichabod-text-field 
     slot="controller" 
     label="Search cats"
     description="Find your perfect feline friend"
@@ -349,75 +349,75 @@ To change what users see before they enter a query, use the `initial` slot. When
     with-clear
     pill
   >
-    <quiet-icon slot="start" name="search"></quiet-icon>
-  </quiet-text-field>
+    <ichabod-icon slot="start" name="search"></ichabod-icon>
+  </ichabod-text-field>
 
   <!-- Initial state -->
-  <quiet-empty-state slot="initial">
-    <quiet-icon slot="illustration" name="hearts"></quiet-icon>
+  <ichabod-empty-state slot="initial">
+    <ichabod-icon slot="illustration" name="hearts"></ichabod-icon>
     <h4>Ready to Meet Some Cats?</h4>
     <p><small>Start typing to discover our adorable cats</small></p>
-  </quiet-empty-state>
+  </ichabod-empty-state>
 
   <!-- Items -->
-  <quiet-card orientation="horizontal">
-    <quiet-avatar slot="header" image="https://images.unsplash.com/photo-1672487209629-4d52e0c043d0?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></quiet-avatar>
+  <ichabod-card orientation="horizontal">
+    <ichabod-avatar slot="header" image="https://images.unsplash.com/photo-1672487209629-4d52e0c043d0?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></ichabod-avatar>
     <div>
       <h4 class="name">Meowy McGee</h4>
       <div class="tagline">Freedom's just another word for nothing left to lose.</div>
     </div>
-    <quiet-button slot="actions" icon-label="Settings" appearance="text" pill>
-      <quiet-icon name="dots"></quiet-icon>
-    </quiet-button>
-  </quiet-card>
+    <ichabod-button slot="actions" icon-label="Settings" appearance="text" pill>
+      <ichabod-icon name="dots"></ichabod-icon>
+    </ichabod-button>
+  </ichabod-card>
     
-  <quiet-card orientation="horizontal">
-    <quiet-avatar slot="header" image="https://images.unsplash.com/photo-1529778873920-4da4926a72c2?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></quiet-avatar>
+  <ichabod-card orientation="horizontal">
+    <ichabod-avatar slot="header" image="https://images.unsplash.com/photo-1529778873920-4da4926a72c2?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></ichabod-avatar>
     <div>
       <h4 class="name">Wonder Whiskers</h4>
       <div class="tagline">Living my best nine lives, one nap at a time.</div>
     </div>
-    <quiet-button slot="actions" icon-label="Settings" appearance="text" pill>
-      <quiet-icon name="dots"></quiet-icon>
-    </quiet-button>
-  </quiet-card>
+    <ichabod-button slot="actions" icon-label="Settings" appearance="text" pill>
+      <ichabod-icon name="dots"></ichabod-icon>
+    </ichabod-button>
+  </ichabod-card>
 
-  <quiet-card orientation="horizontal">
-    <quiet-avatar slot="header" image="https://images.unsplash.com/photo-1569591159212-b02ea8a9f239?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></quiet-avatar>
+  <ichabod-card orientation="horizontal">
+    <ichabod-avatar slot="header" image="https://images.unsplash.com/photo-1569591159212-b02ea8a9f239?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></ichabod-avatar>
     <div>
       <h4 class="name">Maine Attraction</h4>
       <div class="tagline">Big fluff, bigger personality.</div>
     </div>
-    <quiet-button slot="actions" icon-label="Settings" appearance="text" pill>
-      <quiet-icon name="dots"></quiet-icon>
-    </quiet-button>
-  </quiet-card>
+    <ichabod-button slot="actions" icon-label="Settings" appearance="text" pill>
+      <ichabod-icon name="dots"></ichabod-icon>
+    </ichabod-button>
+  </ichabod-card>
 
-  <quiet-card orientation="horizontal">
-    <quiet-avatar slot="header" image="https://images.unsplash.com/photo-1735820474275-dd0ff4f28d71?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></quiet-avatar>
+  <ichabod-card orientation="horizontal">
+    <ichabod-avatar slot="header" image="https://images.unsplash.com/photo-1735820474275-dd0ff4f28d71?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></ichabod-avatar>
     <div>
       <h4 class="name">Sir Pounce-a-lot</h4>
       <div class="tagline">Professional sunbeam chaser and nap enthusiast.</div>
     </div>
-    <quiet-button slot="actions" icon-label="Settings" appearance="text" pill>
-      <quiet-icon name="dots"></quiet-icon>
-    </quiet-button>
-  </quiet-card>  
+    <ichabod-button slot="actions" icon-label="Settings" appearance="text" pill>
+      <ichabod-icon name="dots"></ichabod-icon>
+    </ichabod-button>
+  </ichabod-card>  
 
   <!-- Empty state -->
-  <quiet-empty-state slot="empty">
-    <quiet-icon slot="illustration" name="cat"></quiet-icon>
+  <ichabod-empty-state slot="empty">
+    <ichabod-icon slot="illustration" name="cat"></ichabod-icon>
     <h4>No Cats Found</h4>
     <p><small>Try different search terms to find your match</small></p>
-  </quiet-empty-state>
-</quiet-search-list>
+  </ichabod-empty-state>
+</ichabod-search-list>
 
 <style>
   #search-list__initial {
-    quiet-card {
+    ichabod-card {
       --spacing: 1rem;
 
-      quiet-avatar {
+      ichabod-avatar {
         --size: 3rem;
       }
 
@@ -434,7 +434,7 @@ To change what users see before they enter a query, use the `initial` slot. When
       }
 
       .tagline {
-        color: var(--quiet-text-muted);
+        color: var(--ichabod-text-muted);
         font-size: 0.875rem;
       }
     }
@@ -442,10 +442,10 @@ To change what users see before they enter a query, use the `initial` slot. When
     div[slot="initial"],
     div[slot="empty"] {
       text-align: center;
-      color: var(--quiet-text-muted);
+      color: var(--ichabod-text-muted);
       margin-block-start: 1rem;
 
-      quiet-icon {
+      ichabod-icon {
         font-size: 2.5rem;
         stroke-width: 1px;
       }
@@ -472,9 +472,9 @@ The initial state will only be shown when the `initial` slot is provided and no 
 An optional empty state will be shown when no results are found. Use the `empty` slot to add text, icons, or illustrations to it. Empty state content is not styled by the component, so feel free to bring your own look to it.
 
 ```html {.example}
-<quiet-search-list id="search-list__empty">
+<ichabod-search-list id="search-list__empty">
   <!-- Controller -->
-  <quiet-text-field 
+  <ichabod-text-field 
     slot="controller" 
     label="Search"
     type="search" 
@@ -482,8 +482,8 @@ An optional empty state will be shown when no results are found. Use the `empty`
     with-clear
     pill
   >
-    <quiet-icon slot="start" name="search"></quiet-icon>
-  </quiet-text-field>
+    <ichabod-icon slot="start" name="search"></ichabod-icon>
+  </ichabod-text-field>
 
   <!-- Items -->
   <div class="item">Luna</div>
@@ -502,11 +502,11 @@ An optional empty state will be shown when no results are found. Use the `empty`
   <div class="item">Ziggy</div>
 
   <!-- The empty state -->
-  <quiet-empty-state slot="empty">
-    <quiet-icon slot="illustration" name="cat"></quiet-icon>
+  <ichabod-empty-state slot="empty">
+    <ichabod-icon slot="illustration" name="cat"></ichabod-icon>
     No matching results
-  </quiet-empty-state>
-</quiet-search-list>
+  </ichabod-empty-state>
+</ichabod-search-list>
 
 <style>
   #search-list__empty {
@@ -516,10 +516,10 @@ An optional empty state will be shown when no results are found. Use the `empty`
     }
 
     .item {
-      border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-softer);
-      border-radius: var(--quiet-border-radius-md);
-      background-color: var(--quiet-paper-color);
-      box-shadow: var(--quiet-shadow-softer);
+      border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-softer);
+      border-radius: var(--ichabod-border-radius-md);
+      background-color: var(--ichabod-paper-color);
+      box-shadow: var(--ichabod-shadow-softer);
       padding: 0.5rem 1rem; 
     }
 
@@ -527,10 +527,10 @@ An optional empty state will be shown when no results are found. Use the `empty`
     div[slot="empty"] {
       width: 100%;
       text-align: center;
-      color: var(--quiet-text-muted);
+      color: var(--ichabod-text-muted);
       margin-block-start: 1rem;
 
-      quiet-icon {
+      ichabod-icon {
         font-size: 2.5rem;
         stroke-width: 1px;
       }
@@ -546,9 +546,9 @@ For more control over the matching algorithm, set the `match` attribute to `cust
 The callback receives three arguments: `query` (the current search term), `content` (the element's searchable content, including its `textContent` and `data-keywords`), and `el` (a reference to the element being searched). Return `true` if the element is a match and `false` otherwise.
 
 ```html {.example}
-<quiet-search-list match="custom" id="search-list__custom">
+<ichabod-search-list match="custom" id="search-list__custom">
   <!-- Controller -->
-  <quiet-text-field 
+  <ichabod-text-field 
     slot="controller" 
     label="Search cats"
     description="Add @indoor or @outdoor to filter by environment"
@@ -556,8 +556,8 @@ The callback receives three arguments: `query` (the current search term), `conte
     with-clear
     pill
   >
-    <quiet-icon slot="start" name="search"></quiet-icon>
-  </quiet-text-field>
+    <ichabod-icon slot="start" name="search"></ichabod-icon>
+  </ichabod-text-field>
 
   <!-- Items -->
   <div class="item" data-environment="indoor">
@@ -591,12 +591,12 @@ The callback receives three arguments: `query` (the current search term), `conte
   </div>
 
   <!-- Empty state -->
-  <quiet-empty-state slot="empty">
-    <quiet-icon slot="illustration" name="cat"></quiet-icon>
+  <ichabod-empty-state slot="empty">
+    <ichabod-icon slot="illustration" name="cat"></ichabod-icon>
     <h4>No cats match your search</h4>
     <p><small>Try searching by name or using the @indoor or @outdoor tags</small></p>
-  </quiet-empty-state>
-</quiet-search-list>
+  </ichabod-empty-state>
+</ichabod-search-list>
 
 <script>
   const searchList = document.getElementById('search-list__custom');
@@ -635,10 +635,10 @@ The callback receives three arguments: `query` (the current search term), `conte
     }
 
     .item {
-      border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-softer);
-      border-radius: var(--quiet-border-radius-md);
-      background-color: var(--quiet-paper-color);
-      box-shadow: var(--quiet-shadow-softer);
+      border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-softer);
+      border-radius: var(--ichabod-border-radius-md);
+      background-color: var(--ichabod-paper-color);
+      box-shadow: var(--ichabod-shadow-softer);
       padding: 1rem;
 
       h4 {
@@ -647,7 +647,7 @@ The callback receives three arguments: `query` (the current search term), `conte
       }
 
       p {
-        color: var(--quiet-text-muted);
+        color: var(--ichabod-text-muted);
         margin: 0.5rem 0;
         font-size: 0.875rem;
         margin-block-end: 0;
@@ -656,10 +656,10 @@ The callback receives three arguments: `query` (the current search term), `conte
 
     div[slot="empty"] {
       text-align: center;
-      color: var(--quiet-text-muted);
+      color: var(--ichabod-text-muted);
       margin-block-start: 1rem;
       
-      quiet-icon {
+      ichabod-icon {
         font-size: 2.5rem;
         stroke-width: 1px;
       }
@@ -678,17 +678,17 @@ The callback receives three arguments: `query` (the current search term), `conte
 In some cases, the controller might need to exist outside of the component. In this case, give the controller an ID and set the search list's `controller` attribute to match.
 
 ```html {.example}
-<quiet-text-field 
+<ichabod-text-field 
   id="external-controller"
   label="Search" 
   description="Results will update as you type"
-></quiet-text-field>
+></ichabod-text-field>
 
-<quiet-search-list controller="external-controller" id="search-list__external">
+<ichabod-search-list controller="external-controller" id="search-list__external">
   <div>Item 1</div>
   <div>Item 2</div>
   <div>Item 3</div>
-</quiet-search-list>
+</ichabod-search-list>
 
 <style>
   #search-list__external {
@@ -700,10 +700,10 @@ In some cases, the controller might need to exist outside of the component. In t
     }
 
     > div {
-      border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-softer);
-      border-radius: var(--quiet-border-radius-md);
-      background-color: var(--quiet-paper-color);
-      box-shadow: var(--quiet-shadow-softer);
+      border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-softer);
+      border-radius: var(--ichabod-border-radius-md);
+      background-color: var(--ichabod-paper-color);
+      box-shadow: var(--ichabod-shadow-softer);
       text-align: center;
       padding: 1rem;
     }

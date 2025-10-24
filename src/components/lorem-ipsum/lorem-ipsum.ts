@@ -3,7 +3,7 @@ import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
 import { seededNumberGenerator } from '../../utilities/math.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './lorem-ipsum.styles.js';
 
 type NumberGenerator = ReturnType<typeof seededNumberGenerator>;
@@ -16,15 +16,15 @@ function clampRandom(value: number, min: number, max: number) {
 }
 
 /**
- * <quiet-lorem-ipsum>
+ * <ichabod-lorem-ipsum>
  *
  * @summary Outputs placeholder text in various formats for testing designs with random content.
- * @documentation https://quietui.org/docs/components/lorem-ipsum
+ * @documentation https://ichabodui.org/docs/components/lorem-ipsum
  * @status stable
  * @since 1.0
  */
-@customElement('quiet-lorem-ipsum')
-export class QuietLoremIpsum extends QuietElement {
+@customElement('ichabod-lorem-ipsum')
+export class IchabodLoremIpsum extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private generateNumber: NumberGenerator;
@@ -185,6 +185,6 @@ export class QuietLoremIpsum extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-lorem-ipsum': QuietLoremIpsum;
+    'ichabod-lorem-ipsum': IchabodLoremIpsum;
   }
 }

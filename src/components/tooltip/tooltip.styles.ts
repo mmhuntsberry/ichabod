@@ -10,7 +10,7 @@ export default css`
     --arrow-diagonal-size: calc(var(--arrow-size) * sin(45deg));
 
     display: contents;
-    line-height: calc(var(--quiet-line-height) * 0.75);
+    line-height: calc(var(--ichabod-line-height) * 0.75);
   }
 
   #tooltip {
@@ -42,11 +42,11 @@ export default css`
   #content {
     z-index: 2;
     padding: 0.33em 0.66em;
-    border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-fill-loud);
-    border-radius: var(--quiet-border-radius-sm);
-    background-color: var(--quiet-neutral-fill-loud);
-    box-shadow: var(--quiet-shadow-soft);
-    color: var(--quiet-neutral-text-on-loud);
+    border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-fill-loud);
+    border-radius: var(--ichabod-border-radius-sm);
+    background-color: var(--ichabod-neutral-fill-loud);
+    box-shadow: var(--ichabod-shadow-soft);
+    color: var(--ichabod-neutral-text-on-loud);
     font-size: 0.875em;
     user-select: none;
     -webkit-user-select: none;
@@ -57,9 +57,9 @@ export default css`
     position: absolute;
     width: calc(var(--arrow-diagonal-size) * 2);
     height: calc(var(--arrow-diagonal-size) * 2);
-    border-right: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-fill-loud);
-    border-bottom: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-fill-loud);
-    background-color: var(--quiet-neutral-fill-loud);
+    border-right: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-fill-loud);
+    border-bottom: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-fill-loud);
+    background-color: var(--ichabod-neutral-fill-loud);
   }
 
   /* Rotate border position based on placement */

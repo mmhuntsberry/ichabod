@@ -4,17 +4,17 @@ import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
-import { QuietBlurEvent, QuietChangeEvent, QuietFocusEvent, QuietInputEvent } from '../../events/form.js';
+import { IchabodBlurEvent, IchabodChangeEvent, IchabodFocusEvent, IchabodInputEvent } from '../../events/form.js';
 import formControlStyles from '../../styles/form-control.styles.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietFormControlElement } from '../../utilities/quiet-element.js';
+import { IchabodFormControlElement } from '../../utilities/ichabod-element.js';
 import styles from './text-area.styles.js';
 
 /**
- * <quiet-text-area>
+ * <ichabod-text-area>
  *
  * @summary Allows users to edit multi-line, plain text content.
- * @documentation https://quietui.org/docs/components/text-area
+ * @documentation https://ichabodui.org/docs/components/text-area
  * @status stable
  * @since 1.0
  *
@@ -22,10 +22,10 @@ import styles from './text-area.styles.js';
  * @slot description - The text area's description. For plain-text descriptions, you can use the `description`
  *  attribute instead.
  *
- * @event quiet-blur - Emitted when the text area loses focus. This event does not bubble.
- * @event quiet-change - Emitted when the user commits changes to the text area's value.
- * @event quiet-focus - Emitted when the text area receives focus. This event does not bubble.
- * @event quiet-input - Emitted when the text area receives input.
+ * @event ichabod-blur - Emitted when the text area loses focus. This event does not bubble.
+ * @event ichabod-change - Emitted when the user commits changes to the text area's value.
+ * @event ichabod-focus - Emitted when the text area receives focus. This event does not bubble.
+ * @event ichabod-input - Emitted when the text area receives input.
  *
  * @csspart label - The element that contains the text area's label.
  * @csspart description - The element that contains the text area's description.
@@ -38,8 +38,8 @@ import styles from './text-area.styles.js';
  * @cssstate user-valid - Applied when the text area is valid and the user has sufficiently interacted with it.
  * @cssstate user-invalid - Applied when the text area is invalid and the user has sufficiently interacted with it.
  */
-@customElement('quiet-text-area')
-export class QuietTextArea extends QuietFormControlElement {
+@customElement('ichabod-text-area')
+export class IchabodTextArea extends IchabodFormControlElement {
   static formAssociated = true;
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, formControlStyles, styles];
@@ -120,7 +120,7 @@ export class QuietTextArea extends QuietFormControlElement {
   @property() autocomplete: string;
 
   /** Turns autocorrect on or off in supported browsers. */
-  @property() autocorrect: 'off' | 'on';
+  @property({ attribute: 'autocorrect' }) autocorrectValue: 'off' | 'on' = 'on';
 
   /** Tells the browser to focus the text area when the page loads or a dialog is shown. */
   @property({ type: Boolean }) autofocus: boolean;
@@ -211,19 +211,19 @@ export class QuietTextArea extends QuietFormControlElement {
 
   private handleBlur() {
     this.customStates.set('focused', false);
-    this.dispatchEvent(new QuietBlurEvent());
+    this.dispatchEvent(new IchabodBlurEvent());
   }
 
   private handleChange() {
     this.hadUserInteraction = true;
-    this.dispatchEvent(new QuietChangeEvent());
+    this.dispatchEvent(new IchabodChangeEvent());
     // The native change event isn't composed, so we need to dispatch it ourselves
     this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
   }
 
   private handleFocus() {
     this.customStates.set('focused', true);
-    this.dispatchEvent(new QuietFocusEvent());
+    this.dispatchEvent(new IchabodFocusEvent());
   }
 
   private handleHostInvalid() {
@@ -239,7 +239,7 @@ export class QuietTextArea extends QuietFormControlElement {
   private async handleInput() {
     this.value = this.textBox.value;
     await this.updateComplete;
-    this.dispatchEvent(new QuietInputEvent());
+    this.dispatchEvent(new IchabodInputEvent());
   }
 
   /** Updates the height of the text area based on its content and settings. */
@@ -394,7 +394,7 @@ export class QuietTextArea extends QuietFormControlElement {
           rows=${this.rows}
           autocapitalize=${ifDefined(this.autocapitalize)}
           autocomplete=${ifDefined(this.autocomplete) as any}
-          autocorrect=${ifDefined(this.autocorrect)}
+          autocorrect=${ifDefined(this.autocorrectValue)}
           spellcheck=${ifDefined(this.spellcheck)}
           enterkeyhint=${ifDefined(this.enterkeyhint)}
           inputmode=${ifDefined(this.inputmode)}
@@ -412,6 +412,6 @@ export class QuietTextArea extends QuietFormControlElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-text-area': QuietTextArea;
+    'ichabod-text-area': IchabodTextArea;
   }
 }

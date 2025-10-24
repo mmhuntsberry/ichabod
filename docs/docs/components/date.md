@@ -4,7 +4,7 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-date></quiet-date>
+<ichabod-date></ichabod-date>
 ```
 
 :::info
@@ -21,22 +21,22 @@ The `date-style` and `time-style` attributes both accept `full`, `long`, `medium
 
 ```html {.example}
 <h4>Date style</h4>
-<quiet-date date-style="short" date="2024-01-01 12:00:00"></quiet-date><br>
-<quiet-date date-style="medium" date="2024-01-01 12:00:00"></quiet-date><br>
-<quiet-date date-style="long" date="2024-01-01 12:00:00"></quiet-date><br>
-<quiet-date date-style="full" date="2024-01-01 12:00:00"></quiet-date>
+<ichabod-date date-style="short" date="2024-01-01 12:00:00"></ichabod-date><br>
+<ichabod-date date-style="medium" date="2024-01-01 12:00:00"></ichabod-date><br>
+<ichabod-date date-style="long" date="2024-01-01 12:00:00"></ichabod-date><br>
+<ichabod-date date-style="full" date="2024-01-01 12:00:00"></ichabod-date>
 
 <h4>Time style</h4>
-<quiet-date time-style="short" date="2024-01-01 12:00:00"></quiet-date><br>
-<quiet-date time-style="medium" date="2024-01-01 12:00:00"></quiet-date><br>
-<quiet-date time-style="long" date="2024-01-01 12:00:00"></quiet-date><br>
-<quiet-date time-style="full" date="2024-01-01 12:00:00"></quiet-date>
+<ichabod-date time-style="short" date="2024-01-01 12:00:00"></ichabod-date><br>
+<ichabod-date time-style="medium" date="2024-01-01 12:00:00"></ichabod-date><br>
+<ichabod-date time-style="long" date="2024-01-01 12:00:00"></ichabod-date><br>
+<ichabod-date time-style="full" date="2024-01-01 12:00:00"></ichabod-date>
 
 <h4>Date + time style</h4>
-<quiet-date date-style="short" time-style="short" date="2024-01-01 12:00:00"></quiet-date><br>
-<quiet-date date-style="medium" time-style="medium" date="2024-01-01 12:00:00"></quiet-date><br>
-<quiet-date date-style="long" time-style="long" date="2024-01-01 12:00:00"></quiet-date><br>
-<quiet-date date-style="full" time-style="full" date="2024-01-01 12:00:00"></quiet-date>
+<ichabod-date date-style="short" time-style="short" date="2024-01-01 12:00:00"></ichabod-date><br>
+<ichabod-date date-style="medium" time-style="medium" date="2024-01-01 12:00:00"></ichabod-date><br>
+<ichabod-date date-style="long" time-style="long" date="2024-01-01 12:00:00"></ichabod-date><br>
+<ichabod-date date-style="full" time-style="full" date="2024-01-01 12:00:00"></ichabod-date>
 ```
 
 ### Advanced formatting
@@ -46,19 +46,19 @@ More advanced formatting can be achieved through other formatting properties. Th
 To show the current time with hours and minutes using a 24 hour clock, use the `hour`, `minute`, and `hour-format` attributes.
 
 ```html {.example}
-<quiet-date hour="numeric" minute="numeric" hour-format="24"></quiet-date>
+<ichabod-date hour="numeric" minute="numeric" hour-format="24"></ichabod-date>
 ```
 
 Similarly, to show a date with just the month and day, use the `month` and `day` attributes.
 
 ```html {.example}
-<quiet-date month="long" day="numeric"></quiet-date>
+<ichabod-date month="long" day="numeric"></ichabod-date>
 ```
 
 You can combine options to format a more complex date. The order of the attributes doesn't matter. The output will be rendered in a logical order.
 
 ```html {.example}
-<quiet-date weekday="long" month="short" day="numeric" year="numeric"></quiet-date>
+<ichabod-date weekday="long" month="short" day="numeric" year="numeric"></ichabod-date>
 ```
 
 :::info
@@ -71,9 +71,9 @@ Refer to the [`Intl.DateTimeFormat()`](https://developer.mozilla.org/en-US/docs/
 Set the `lang` attribute on the element to change the language.
 
 ```html {.example}
-<quiet-date lang="es" date="2024-01-01 12:00:00"></quiet-date><br>
-<quiet-date lang="de" date="2024-01-01 12:00:00"></quiet-date><br>
-<quiet-date lang="ru" date="2024-01-01 12:00:00"></quiet-date>
+<ichabod-date lang="es" date="2024-01-01 12:00:00"></ichabod-date><br>
+<ichabod-date lang="de" date="2024-01-01 12:00:00"></ichabod-date><br>
+<ichabod-date lang="ru" date="2024-01-01 12:00:00"></ichabod-date>
 ```
 
 :::info

@@ -1,34 +1,34 @@
-import type { QuietTransitionAnimation } from '@quietui/scurry';
+import type { QuietTransitionAnimation } from '@ichabodui/scurry';
 import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { QuietContentChangedEvent } from '../../events/content.js';
-import { QuietTransitionEndEvent } from '../../events/transition.js';
+import { IchabodContentChangedEvent } from '../../events/content.js';
+import { IchabodTransitionEndEvent } from '../../events/transition.js';
 import hostStyles from '../../styles/host.styles.js';
 import { hasDomRectMoved, parseCssDuration } from '../../utilities/animate.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './transition-group.styles.js';
 
 /**
- * <quiet-transition-group>
+ * <ichabod-transition-group>
  *
  * @summary Improves the user's experience by adding subtle animations as items are added, removed, and reordered in the
  *  group.
- * @documentation https://quietui.org/docs/components/transition-group
+ * @documentation https://ichabodui.org/docs/components/transition-group
  * @status stable
  * @since 1.0
  *
  * @slot - One or more elements to transition when adding, removing, and reordering the DOM.
  *
- * @event quiet-content-changed - Emitted when content changes and before the transition animation begins.
- * @event quiet-transition-end - Emitted when transition animations end.
+ * @event ichabod-content-changed - Emitted when content changes and before the transition animation begins.
+ * @event ichabod-transition-end - Emitted when transition animations end.
  *
  * @cssstate transitioning - Applied when a transition is active.
  *
  * @cssproperty [--duration=0.25s] - The duration of each individual step (not the total transition time).
  */
-@customElement('quiet-transition-group')
-export class QuietTransitionGroup extends QuietElement {
+@customElement('ichabod-transition-group')
+export class IchabodTransitionGroup extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private cachedContainerPosition: DOMRect;
@@ -43,7 +43,7 @@ export class QuietTransitionGroup extends QuietElement {
   public isTransitioning = false;
 
   /**
-   * A custom animation to use for enter/exit transitions. Works well with animations from `@quietui/scurry`.
+   * A custom animation to use for enter/exit transitions. Works well with animations from `@ichabodui/scurry`.
    * (Property only)
    */
   public transitionAnimation?: QuietTransitionAnimation;
@@ -51,7 +51,7 @@ export class QuietTransitionGroup extends QuietElement {
   /**
    * By default, the transition group observes and animates its own children. In some cases, you may want it to control
    * another element's children. This is useful in cases where you can't directly wrap child elements with the
-   * `<quiet-transition-group>` element.
+   * `<ichabod-transition-group>` element.
    *
    * For example, if you embed a transition group in a component's shadow root but need it to control slotted (light
    * DOM) elements, you can't simply wrap the slot because the mutation observer can't see projected (slotted) elements.
@@ -61,7 +61,7 @@ export class QuietTransitionGroup extends QuietElement {
   @state() public transitionContainer: HTMLElement = this;
 
   /**
-   * Disables transition animations. However, the `quiet-content-changed` and `quiet-transition-end` events will still
+   * Disables transition animations. However, the `ichabod-content-changed` and `ichabod-transition-end` events will still
    * be dispatched.
    */
   @property({ attribute: 'disable-transitions', type: Boolean, reflect: true }) disableTransitions = false;
@@ -155,15 +155,15 @@ export class QuietTransitionGroup extends QuietElement {
     // Turn off the observers while we work with the DOM
     this.stopObservers();
 
-    // Dispatch the quiet-content-changed event
-    this.dispatchEvent(new QuietContentChangedEvent({ mutations }));
+    // Dispatch the ichabod-content-changed event
+    this.dispatchEvent(new IchabodContentChangedEvent({ mutations }));
 
     // Stop here if transitions are disabled
     if (prefersReducedMotion || this.disableTransitions) {
       this.isTransitioning = false;
       this.customStates.set('transitioning', false);
       // We dispatch this even when no transition occurs so users can hook into it reliably
-      this.dispatchEvent(new QuietTransitionEndEvent());
+      this.dispatchEvent(new IchabodTransitionEndEvent());
       this.updateElementPositions();
       this.startObservers();
       return;
@@ -301,8 +301,8 @@ export class QuietTransitionGroup extends QuietElement {
       // Restart the mutation observer now that we're done
       this.startObservers();
 
-      // Dispatch the quiet-transition-end event
-      this.dispatchEvent(new QuietTransitionEndEvent());
+      // Dispatch the ichabod-transition-end event
+      this.dispatchEvent(new IchabodTransitionEndEvent());
 
       // Resolve the promise
       resolveTransition();
@@ -383,6 +383,6 @@ export class QuietTransitionGroup extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-transition-group': QuietTransitionGroup;
+    'ichabod-transition-group': IchabodTransitionGroup;
   }
 }

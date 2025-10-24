@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietCountdown } from './countdown.js';
+import type { IchabodCountdown } from './countdown.js';
 
-describe('<quiet-countdown>', () => {
+describe('<ichabod-countdown>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietCountdown>(html` <quiet-countdown></quiet-countdown> `);
+    const el = await fixture<IchabodCountdown>(html` <ichabod-countdown></ichabod-countdown> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

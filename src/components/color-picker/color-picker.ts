@@ -3,38 +3,38 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
-import { QuietBlurEvent, QuietChangeEvent, QuietFocusEvent, QuietInputEvent } from '../../events/form.js';
+import { IchabodBlurEvent, IchabodChangeEvent, IchabodFocusEvent, IchabodInputEvent } from '../../events/form.js';
 import formControlStyles from '../../styles/form-control.styles.js';
 import hostStyles from '../../styles/host.styles.js';
 import { DraggableElement } from '../../utilities/drag.js';
 import { Localize } from '../../utilities/localize.js';
 import { clamp } from '../../utilities/math.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import '../button/button.js';
 import '../copy/copy.js';
 import '../slider/slider.js';
-import type { QuietSlider } from '../slider/slider.js';
+import type { IchabodSlider } from '../slider/slider.js';
 import '../text-field/text-field.js';
 import styles from './color-picker.styles.js';
 
 const hasEyeDropper = 'EyeDropper' in window;
 
 /**
- * <quiet-color-picker>
+ * <ichabod-color-picker>
  *
  * @summary Provides a customizable interface for selecting a color.
- * @documentation https://quietui.org/docs/components/color-picker
+ * @documentation https://ichabodui.org/docs/components/color-picker
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-button
- * @dependency quiet-copy
- * @dependency quiet-slider
- * @dependency quiet-text-field
+ * @dependency ichabod-button
+ * @dependency ichabod-copy
+ * @dependency ichabod-slider
+ * @dependency ichabod-text-field
  *
- * @event quiet-change - Emitted when the user commits changes to the color picker's value.
- * @event quiet-input - Emitted when the color picker receives input. This can fire very frequently during dragging, so
- *  avoid doing expensive operations in the handler. If you don't live feedback, use the `quiet-change` event instead.
+ * @event ichabod-change - Emitted when the user commits changes to the color picker's value.
+ * @event ichabod-input - Emitted when the color picker receives input. This can fire very frequently during dragging, so
+ *  avoid doing expensive operations in the handler. If you don't live feedback, use the `ichabod-change` event instead.
  *
  * @csspart picker - The element the wraps the color picker.
  * @csspart color-slider - The 2d color slider.
@@ -55,9 +55,9 @@ const hasEyeDropper = 'EyeDropper' in window;
  * @csspart alpha-slider__track - The alpha slider's `track` part.
  * @csspart alpha-slider__indicator - The alpha slider's `indicator` part.
  * @csspart alpha-slider__thumb - The alpha slider's `thumb` part.
- * @csspart eye-dropper-button - The eye dropper button, a `<quiet-button>` element.
- * @csspart preview-button - The button that shows a preview of the current color, a `<quiet-button>` element.
- * @csspart color-input - The color input text field, a `<quiet-text-field>` element.
+ * @csspart eye-dropper-button - The eye dropper button, a `<ichabod-button>` element.
+ * @csspart preview-button - The button that shows a preview of the current color, a `<ichabod-button>` element.
+ * @csspart color-input - The color input text field, a `<ichabod-text-field>` element.
  * @csspart color-input__visual-box - The element that wraps the internal text box.
  * @csspart color-input__text-box - The internal text box, an `<input>` element.
  * @csspart swatches - The element that contains swatches.
@@ -66,8 +66,8 @@ const hasEyeDropper = 'EyeDropper' in window;
  * @cssstate disabled - Applied when the color picker is disabled.
  * @cssstate focused - Applied when the color picker has focus.
  */
-@customElement('quiet-color-picker')
-export class QuietColorPicker extends QuietElement {
+@customElement('ichabod-color-picker')
+export class IchabodColorPicker extends IchabodElement {
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, formControlStyles, styles];
 
@@ -165,7 +165,7 @@ export class QuietColorPicker extends QuietElement {
         // Dispatch change events when dragging stops
         if (this.value !== this.valueWhenDraggingStarted) {
           this.hadUserInteraction = true;
-          this.dispatchEvent(new QuietChangeEvent());
+          this.dispatchEvent(new IchabodChangeEvent());
           this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
         }
 
@@ -266,7 +266,7 @@ export class QuietColorPicker extends QuietElement {
   }
 
   private async handleColorInputFocus(event: Event) {
-    if (event.type === 'quiet-focus') {
+    if (event.type === 'ichabod-focus') {
       this.inputIsFocused = true;
       return;
     }
@@ -288,9 +288,9 @@ export class QuietColorPicker extends QuietElement {
 
     if (this.value !== oldValue) {
       this.hadUserInteraction = true;
-      this.dispatchEvent(new QuietInputEvent());
+      this.dispatchEvent(new IchabodInputEvent());
       this.dispatchEvent(new InputEvent('input'));
-      this.dispatchEvent(new QuietChangeEvent());
+      this.dispatchEvent(new IchabodChangeEvent());
       this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
     }
   }
@@ -340,9 +340,9 @@ export class QuietColorPicker extends QuietElement {
     // Dispatch events
     if (this.value !== oldValue) {
       this.hadUserInteraction = true;
-      this.dispatchEvent(new QuietInputEvent());
+      this.dispatchEvent(new IchabodInputEvent());
       this.dispatchEvent(new InputEvent('input'));
-      this.dispatchEvent(new QuietChangeEvent());
+      this.dispatchEvent(new IchabodChangeEvent());
       this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
     }
   }
@@ -360,9 +360,9 @@ export class QuietColorPicker extends QuietElement {
         await this.updateComplete;
 
         if (this.value !== oldValue) {
-          this.dispatchEvent(new QuietInputEvent());
+          this.dispatchEvent(new IchabodInputEvent());
           this.dispatchEvent(new InputEvent('input'));
-          this.dispatchEvent(new QuietChangeEvent());
+          this.dispatchEvent(new IchabodChangeEvent());
           this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
         }
       })
@@ -374,7 +374,7 @@ export class QuietColorPicker extends QuietElement {
   private handleFocusIn = (event: Event) => {
     if (!this.hasFocus && event.target === event.currentTarget) {
       this.hasFocus = true;
-      this.dispatchEvent(new QuietFocusEvent());
+      this.dispatchEvent(new IchabodFocusEvent());
     }
   };
 
@@ -385,39 +385,39 @@ export class QuietColorPicker extends QuietElement {
     }
 
     this.hasFocus = false;
-    this.dispatchEvent(new QuietBlurEvent());
+    this.dispatchEvent(new IchabodBlurEvent());
   };
 
-  private async handleHueSliderInput(event: QuietInputEvent) {
+  private async handleHueSliderInput(event: IchabodInputEvent) {
     event.stopImmediatePropagation();
-    this.h = (event.target as QuietSlider).value;
+    this.h = (event.target as IchabodSlider).value;
 
     await this.updateComplete;
 
-    // This handler listens for quiet-change and quiet-input and re-dispatches them when the value changes
-    if (event.type === 'quiet-input') {
-      this.dispatchEvent(new QuietInputEvent());
+    // This handler listens for ichabod-change and ichabod-input and re-dispatches them when the value changes
+    if (event.type === 'ichabod-input') {
+      this.dispatchEvent(new IchabodInputEvent());
       this.dispatchEvent(new InputEvent('input'));
-    } else if (event.type === 'quiet-change') {
+    } else if (event.type === 'ichabod-change') {
       this.hadUserInteraction = true;
-      this.dispatchEvent(new QuietChangeEvent());
+      this.dispatchEvent(new IchabodChangeEvent());
       this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
     }
   }
 
-  private async handleAlphaSliderInput(event: QuietInputEvent) {
+  private async handleAlphaSliderInput(event: IchabodInputEvent) {
     event.stopImmediatePropagation();
-    this.a = (event.target as QuietSlider).value;
+    this.a = (event.target as IchabodSlider).value;
 
     await this.updateComplete;
 
-    // This handler listens for quiet-change and quiet-input and re-dispatches them when the value changes
-    if (event.type === 'quiet-input') {
-      this.dispatchEvent(new QuietInputEvent());
+    // This handler listens for ichabod-change and ichabod-input and re-dispatches them when the value changes
+    if (event.type === 'ichabod-input') {
+      this.dispatchEvent(new IchabodInputEvent());
       this.dispatchEvent(new InputEvent('input'));
-    } else if (event.type === 'quiet-change') {
+    } else if (event.type === 'ichabod-change') {
       this.hadUserInteraction = true;
-      this.dispatchEvent(new QuietChangeEvent());
+      this.dispatchEvent(new IchabodChangeEvent());
       this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
     }
   }
@@ -434,9 +434,9 @@ export class QuietColorPicker extends QuietElement {
     await this.updateComplete;
 
     if (this.value !== oldValue) {
-      this.dispatchEvent(new QuietInputEvent());
+      this.dispatchEvent(new IchabodInputEvent());
       this.dispatchEvent(new InputEvent('input'));
-      this.dispatchEvent(new QuietChangeEvent());
+      this.dispatchEvent(new IchabodChangeEvent());
       this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
     }
   }
@@ -469,7 +469,7 @@ export class QuietColorPicker extends QuietElement {
 
     // Dispatch input events when dragging, but only when the value changes
     if (this.value !== oldValue) {
-      this.dispatchEvent(new QuietInputEvent());
+      this.dispatchEvent(new IchabodInputEvent());
       this.dispatchEvent(new InputEvent('input'));
     }
   }
@@ -523,7 +523,7 @@ export class QuietColorPicker extends QuietElement {
     const currentColor = new TinyColor({ h: this.h, s: this.s, v: this.v, a: this.a });
     const colorWithoutAlpha = new TinyColor({ h: this.h, s: this.s, v: this.v, a: 1 });
     const hueColor = new TinyColor({ h: this.h, s: 1, v: 1, a: 1 });
-    const alphaColor = `color-mix(in oklab, var(--quiet-silent), ${currentColor.toHexString()} ${this.a * 100}%);`;
+    const alphaColor = `color-mix(in oklab, var(--ichabod-silent), ${currentColor.toHexString()} ${this.a * 100}%);`;
     // Parse swatches: split by semicolon, trim whitespace, and filter out empty values
     const swatches = this.swatches
       .split(';')
@@ -586,19 +586,19 @@ export class QuietColorPicker extends QuietElement {
         </div>
 
         <div id="controls" part="controls">
-          <quiet-copy id="copy-button" data=${this.value} ?disabled=${this.disabled}>
-            <quiet-button
+          <ichabod-copy id="copy-button" data=${this.value} ?disabled=${this.disabled}>
+            <ichabod-button
               id="preview-button"
               part="preview-button"
               appearance="text"
               ?disabled=${this.disabled}
               icon-label=${this.localize.term('copyToClipboard')}
-            ></quiet-button>
-          </quiet-copy>
+            ></ichabod-button>
+          </ichabod-copy>
 
           ${this.withEyeDropper && hasEyeDropper
             ? html`
-                <quiet-button
+                <ichabod-button
                   id="eye-dropper"
                   part="eye-dropper-button"
                   appearance="text"
@@ -606,13 +606,13 @@ export class QuietColorPicker extends QuietElement {
                   icon-label=${this.localize.term('selectAColorFromTheScreen')}
                   @click=${this.handleEyeDropperClick}
                 >
-                  <quiet-icon library="system" name="color-picker"></quiet-icon>
-                </quiet-button>
+                  <ichabod-icon library="system" name="color-picker"></ichabod-icon>
+                </ichabod-button>
               `
             : ''}
 
           <div id="sliders" part="sliders">
-            <quiet-slider
+            <ichabod-slider
               id="hue"
               part="hue-slider"
               exportparts="
@@ -630,15 +630,15 @@ export class QuietColorPicker extends QuietElement {
               value=${this.h}
               .valueFormatter=${this.formatHue}
               ?disabled=${this.disabled}
-              @quiet-focus=${this.stopPropagation}
-              @quiet-blur=${this.stopPropagation}
-              @quiet-change=${this.handleHueSliderInput}
-              @quiet-input=${this.handleHueSliderInput}
-            ></quiet-slider>
+              @ichabod-focus=${this.stopPropagation}
+              @ichabod-blur=${this.stopPropagation}
+              @ichabod-change=${this.handleHueSliderInput}
+              @ichabod-input=${this.handleHueSliderInput}
+            ></ichabod-slider>
 
             ${this.withAlpha
               ? html`
-                  <quiet-slider
+                  <ichabod-slider
                     id="alpha"
                     part="alpha-slider"
                     exportparts="
@@ -657,11 +657,11 @@ export class QuietColorPicker extends QuietElement {
                     value=${this.a}
                     .valueFormatter=${this.formatAlpha}
                     ?disabled=${this.disabled}
-                    @quiet-focus=${this.stopPropagation}
-                    @quiet-blur=${this.stopPropagation}
-                    @quiet-change=${this.handleAlphaSliderInput}
-                    @quiet-input=${this.handleAlphaSliderInput}
-                  ></quiet-slider>
+                    @ichabod-focus=${this.stopPropagation}
+                    @ichabod-blur=${this.stopPropagation}
+                    @ichabod-change=${this.handleAlphaSliderInput}
+                    @ichabod-input=${this.handleAlphaSliderInput}
+                  ></ichabod-slider>
                 `
               : ''}
           </div>
@@ -669,7 +669,7 @@ export class QuietColorPicker extends QuietElement {
 
         ${this.withInput
           ? html`
-              <quiet-text-field
+              <ichabod-text-field
                 id="color-input"
                 part="color-input"
                 exportparts="
@@ -680,10 +680,10 @@ export class QuietColorPicker extends QuietElement {
                 value=${this.displayValue}
                 ?disabled=${this.disabled}
                 size=${this.size}
-                @quiet-input=${this.handleColorInputInput}
-                @quiet-blur=${this.handleColorInputBlur}
-                @quiet-focus=${this.handleColorInputFocus}
-              ></quiet-text-field>
+                @ichabod-input=${this.handleColorInputInput}
+                @ichabod-blur=${this.handleColorInputBlur}
+                @ichabod-focus=${this.handleColorInputFocus}
+              ></ichabod-text-field>
             `
           : ''}
         ${swatches.length > 0
@@ -710,13 +710,13 @@ export class QuietColorPicker extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-color-picker': QuietColorPicker;
+    'ichabod-color-picker': IchabodColorPicker;
   }
 }
 
 // The synchronization between string and HSVA values is essential for the color picker to function, so some updates can
 // only be scheduled as a side effect of the previous update. This disables that Lit dev warning about it.
-QuietColorPicker.disableWarning?.('change-in-update');
+IchabodColorPicker.disableWarning?.('change-in-update');
 
 // The EyeDropper API isn't in all browsers or TypeScript yet
 interface EyeDropperConstructor {

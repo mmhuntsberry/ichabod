@@ -2,9 +2,9 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
-import type { QuietButtonGroup } from '../button-group/button-group.js';
-import type { QuietButton } from '../button/button.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
+import type { IchabodButtonGroup } from '../button-group/button-group.js';
+import type { IchabodButton } from '../button/button.js';
 import styles from './toolbar.styles.js';
 
 interface GetButtonsOptions {
@@ -12,17 +12,17 @@ interface GetButtonsOptions {
 }
 
 /**
- * <quiet-toolbar>
+ * <ichabod-toolbar>
  *
  * @summary Turns a collection of buttons and button groups into an accessible toolbar.
- * @documentation https://quietui.org/docs/components/toolbar
+ * @documentation https://ichabodui.org/docs/components/toolbar
  * @status stable
  * @since 1.0
  *
  * @slot - A mixture of buttons and/or button groups.
  */
-@customElement('quiet-toolbar')
-export class QuietToolbar extends QuietElement {
+@customElement('ichabod-toolbar')
+export class IchabodToolbar extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   /** The toolbar's orientation. This changes which arrow keys are used to select adjacent buttons. */
@@ -41,15 +41,15 @@ export class QuietToolbar extends QuietElement {
   /** Gets an array of buttons slotted into the toolbar. Includes slotted buttons, such as dropdown triggers. */
   private getButtons(options?: Partial<GetButtonsOptions>) {
     if (options?.includeDisabled) {
-      return [...this.querySelectorAll<QuietButton>('quiet-button')];
+      return [...this.querySelectorAll<IchabodButton>('ichabod-button')];
     } else {
-      return [...this.querySelectorAll<QuietButton>('quiet-button:not(:state(disabled))')];
+      return [...this.querySelectorAll<IchabodButton>('ichabod-button:not(:state(disabled))')];
     }
   }
 
   /** Gets an array of button groups slotted into the toolbar. */
   private getButtonGroups() {
-    return [...this.querySelectorAll<QuietButtonGroup>('quiet-button-group')];
+    return [...this.querySelectorAll<IchabodButtonGroup>('ichabod-button-group')];
   }
 
   private handleDefaultSlotChange() {
@@ -75,7 +75,7 @@ export class QuietToolbar extends QuietElement {
     let nextIndex = -1;
 
     // Ignore dropdown item keydown events
-    if (event.composedPath().some(el => (el as HTMLElement)?.localName === 'quiet-dropdown-item')) {
+    if (event.composedPath().some(el => (el as HTMLElement)?.localName === 'ichabod-dropdown-item')) {
       return;
     }
 
@@ -116,7 +116,7 @@ export class QuietToolbar extends QuietElement {
 
   private handlePointerDown(event: PointerEvent) {
     const buttons = this.getButtons({ includeDisabled: true });
-    const targetButton = (event.target as HTMLElement).closest('quiet-button');
+    const targetButton = (event.target as HTMLElement).closest('ichabod-button');
     if (!targetButton) return;
 
     buttons.forEach(button => {
@@ -143,6 +143,6 @@ export class QuietToolbar extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-toolbar': QuietToolbar;
+    'ichabod-toolbar': IchabodToolbar;
   }
 }

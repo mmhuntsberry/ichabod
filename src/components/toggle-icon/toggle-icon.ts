@@ -2,39 +2,39 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
-import { QuietBlurEvent, QuietChangeEvent, QuietFocusEvent, QuietInputEvent } from '../../events/form.js';
+import { IchabodBlurEvent, IchabodChangeEvent, IchabodFocusEvent, IchabodInputEvent } from '../../events/form.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietFormControlElement } from '../../utilities/quiet-element.js';
+import { IchabodFormControlElement } from '../../utilities/ichabod-element.js';
 import styles from './toggle-icon.styles.js';
 
 // Borrow the checkbox's validation message
 const nativeFileInput = document.createElement('input');
-nativeFileInput.name = 'quiet-faux-input';
+nativeFileInput.name = 'ichabod-faux-input';
 nativeFileInput.type = 'checkbox';
 nativeFileInput.required = true;
 const VALIDATION_MESSAGE = nativeFileInput.validationMessage;
 
 /**
- * <quiet-toggle-icon>
+ * <ichabod-toggle-icon>
  *
  * @summary Similar to checkboxes, except with icons to represent the checked and unchecked states.
- * @documentation https://quietui.org/docs/components/toggle-icon
+ * @documentation https://ichabodui.org/docs/components/toggle-icon
  * @status stable
  * @since 1.0
  *
- * @slot checked - The icon to show when checked. Works best with a `<quiet-icon>` element.
- * @slot unchecked - The default icon to show when unchecked. Works best with a `<quiet-icon>` element.
+ * @slot checked - The icon to show when checked. Works best with a `<ichabod-icon>` element.
+ * @slot unchecked - The default icon to show when unchecked. Works best with a `<ichabod-icon>` element.
  *
- * @event quiet-blur - Emitted when the toggle icon loses focus. This event does not bubble.
- * @event quiet-change - Emitted when the user commits changes to the toggle's value.
- * @event quiet-focus - Emitted when the checkbox receives focus. This event does not bubble.
- * @event quiet-input - Emitted when the checkbox receives input.
+ * @event ichabod-blur - Emitted when the toggle icon loses focus. This event does not bubble.
+ * @event ichabod-change - Emitted when the user commits changes to the toggle's value.
+ * @event ichabod-focus - Emitted when the checkbox receives focus. This event does not bubble.
+ * @event ichabod-input - Emitted when the checkbox receives input.
  *
  * @csspart button - The internal button that contains the toggle icons, a `<button>` element.
  *
  * @cssproperty [--animation-speed=300ms] - The animation speed to use when effects are selected.
  * @cssproperty [--checked-color=#f59e0b] - The color to use for checked toggle icons.
- * @cssproperty [--unchecked-color=var(--quiet-neutral-fill-mid)] - The color to use for unchecked toggle icons.
+ * @cssproperty [--unchecked-color=var(--ichabod-neutral-fill-mid)] - The color to use for unchecked toggle icons.
  *
  * @cssstate checked - Applied when the toggle icon is active.
  * @cssstate disabled - Applied when the toggle icon is disabled.
@@ -42,9 +42,9 @@ const VALIDATION_MESSAGE = nativeFileInput.validationMessage;
  * @cssstate user-valid - Applied when the toggle icon is valid and the user has sufficiently interacted with it.
  * @cssstate user-invalid - Applied when the toggle icon is invalid and the user has sufficiently interacted with it.
  */
-@customElement('quiet-toggle-icon')
-export class QuietToggleIcon extends QuietFormControlElement {
-  static shadowRootOptions = { ...QuietFormControlElement.shadowRootOptions, delegatesFocus: true };
+@customElement('ichabod-toggle-icon')
+export class IchabodToggleIcon extends IchabodFormControlElement {
+  static shadowRootOptions = { ...IchabodFormControlElement.shadowRootOptions, delegatesFocus: true };
   static formAssociated = true;
   static styles: CSSResultGroup = [hostStyles, styles];
 
@@ -143,21 +143,21 @@ export class QuietToggleIcon extends QuietFormControlElement {
 
   private handleBlur() {
     this.customStates.set('focused', false);
-    this.dispatchEvent(new QuietBlurEvent());
+    this.dispatchEvent(new IchabodBlurEvent());
   }
 
   private handleClick() {
     if (this.disabled) return;
     this.checked = !this.checked;
-    this.dispatchEvent(new QuietChangeEvent());
+    this.dispatchEvent(new IchabodChangeEvent());
     this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
-    this.dispatchEvent(new QuietInputEvent());
+    this.dispatchEvent(new IchabodInputEvent());
     this.dispatchEvent(new InputEvent('input'));
   }
 
   private handleFocus() {
     this.customStates.set('focused', true);
-    this.dispatchEvent(new QuietFocusEvent());
+    this.dispatchEvent(new IchabodFocusEvent());
   }
 
   private handleHostInvalid() {
@@ -211,10 +211,10 @@ export class QuietToggleIcon extends QuietFormControlElement {
         @blur=${this.handleBlur}
       >
         <slot name="unchecked" class="unchecked-icon">
-          <quiet-icon name="star" family="outline" library="system"></quiet-icon>
+          <ichabod-icon name="star" family="outline" library="system"></ichabod-icon>
         </slot>
         <slot name="checked" class="checked-icon">
-          <quiet-icon name="star" family="filled" library="system"></quiet-icon>
+          <ichabod-icon name="star" family="filled" library="system"></ichabod-icon>
         </slot>
       </button>
     `;
@@ -223,6 +223,6 @@ export class QuietToggleIcon extends QuietFormControlElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-toggle-icon': QuietToggleIcon;
+    'ichabod-toggle-icon': IchabodToggleIcon;
   }
 }

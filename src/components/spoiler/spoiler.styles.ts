@@ -39,7 +39,7 @@ export default css`
     margin: 0;
     padding: 0;
     border: none;
-    border-radius: var(--quiet-border-radius-md);
+    border-radius: var(--ichabod-border-radius-md);
     background: none;
     color: inherit;
     font: inherit;
@@ -52,8 +52,8 @@ export default css`
     }
 
     &:focus-visible {
-      outline: var(--quiet-focus-ring);
-      outline-offset: var(--quiet-focus-offset);
+      outline: var(--ichabod-focus-ring);
+      outline-offset: var(--ichabod-focus-offset);
     }
   }
 
@@ -76,8 +76,8 @@ export default css`
     &.blur {
       backdrop-filter: blur(var(--blur));
       -webkit-backdrop-filter: blur(var(--blur));
-      background-color: color-mix(in oklab, var(--quiet-background-color), transparent 50%);
-      color: var(--quiet-neutral-text-on-soft);
+      background-color: color-mix(in oklab, var(--ichabod-background-color), transparent 50%);
+      color: var(--ichabod-neutral-text-on-soft);
     }
 
     &.noise {
@@ -86,13 +86,13 @@ export default css`
       background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="8" stitchTiles="stitch" /><feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 1 0" /></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity=".5" /></svg>');
       background-size: 600px 600px;
       background-repeat: repeat;
-      background-color: color-mix(in oklab, var(--quiet-neutral-fill-softer), transparent 50%);
-      color: var(--quiet-neutral-text-on-soft);
+      background-color: color-mix(in oklab, var(--ichabod-neutral-fill-softer), transparent 50%);
+      color: var(--ichabod-neutral-text-on-soft);
     }
 
     &.solid {
-      background-color: var(--quiet-neutral-fill-soft);
-      color: var(--quiet-neutral-text-on-soft);
+      background-color: var(--ichabod-neutral-fill-soft);
+      color: var(--ichabod-neutral-text-on-soft);
     }
   }
 
@@ -105,9 +105,9 @@ export default css`
   :host(:not([inline])) #label {
     padding: 0.25em 1em;
     scale: 1;
-    border-radius: var(--quiet-border-radius-pill);
-    background-color: var(--quiet-neutral-fill-loud);
-    color: var(--quiet-neutral-text-on-loud);
+    border-radius: var(--ichabod-border-radius-pill);
+    background-color: var(--ichabod-neutral-fill-loud);
+    color: var(--ichabod-neutral-text-on-loud);
     transition:
       0.2s background-color ease,
       0.2s scale ease;
@@ -132,9 +132,9 @@ export default css`
     rotate: -45deg;
     scale: 1;
     border-radius: 50% 50% 50% 0;
-    background-color: var(--quiet-neutral-fill-loud);
-    box-shadow: 0 0 0 var(--quiet-focus-offset) var(--quiet-silent);
-    color: var(--quiet-neutral-text-on-loud);
+    background-color: var(--ichabod-neutral-fill-loud);
+    box-shadow: 0 0 0 var(--ichabod-focus-offset) var(--ichabod-silent);
+    color: var(--ichabod-neutral-text-on-loud);
     font-size: 1.25em;
 
     transition:
@@ -142,12 +142,12 @@ export default css`
       0.25s scale ease,
       0.25s opacity ease;
 
-    quiet-icon {
+    ichabod-icon {
       rotate: 45deg;
     }
 
     &:active {
-      translate: 0 var(--quiet-button-active-offset);
+      translate: 0 var(--ichabod-button-active-offset);
     }
   }
 

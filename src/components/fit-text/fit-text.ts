@@ -3,21 +3,21 @@ import { html } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
 import { getSlotText } from '../../utilities/html.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './fit-text.styles.js';
 
 /**
- * <quiet-fit-text>
+ * <ichabod-fit-text>
  *
  * @summary Scales a line of text to fit within its container.
- * @documentation https://quietui.org/docs/components/fit-text
+ * @documentation https://ichabodui.org/docs/components/fit-text
  * @status stable
  * @since 1.0
  *
  * @slot - One or more text nodes to display. Non-text nodes will be ignored.
  */
-@customElement('quiet-fit-text')
-export class QuietFitText extends QuietElement {
+@customElement('ichabod-fit-text')
+export class IchabodFitText extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private resizeObserver = new ResizeObserver(entries => {
@@ -127,6 +127,6 @@ export class QuietFitText extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-fit-text': QuietFitText;
+    'ichabod-fit-text': IchabodFitText;
   }
 }

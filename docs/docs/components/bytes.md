@@ -4,7 +4,7 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-bytes value="240000000"></quiet-bytes>
+<ichabod-bytes value="240000000"></ichabod-bytes>
 ```
 
 ## Examples
@@ -14,7 +14,7 @@ layout: component
 Set the `value` attribute to indicate the number of bytes to format.
 
 ```html {.example}
-<quiet-bytes value="68000"></quiet-bytes>
+<ichabod-bytes value="68000"></ichabod-bytes>
 ```
 
 ### Formatting bits
@@ -22,7 +22,7 @@ Set the `value` attribute to indicate the number of bytes to format.
 Set the `unit` attribute to `bit` to output bits instead of bytes.
 
 ```html {.example}
-<quiet-bytes value="42000000000" unit="bit"></quiet-bytes>
+<ichabod-bytes value="42000000000" unit="bit"></ichabod-bytes>
 ```
 
 ### Localizing output
@@ -30,8 +30,8 @@ Set the `unit` attribute to `bit` to output bits instead of bytes.
 Use the `lang` attribute to format the output in a different locale.
 
 ```html {.example}
-<quiet-bytes value="12300000" lang="en"></quiet-bytes><br>
-<quiet-bytes value="12300000" lang="es"></quiet-bytes><br>
-<quiet-bytes value="12300000" lang="de"></quiet-bytes><br>
-<quiet-bytes value="12300000" lang="ru"></quiet-bytes>
+<ichabod-bytes value="12300000" lang="en"></ichabod-bytes><br>
+<ichabod-bytes value="12300000" lang="es"></ichabod-bytes><br>
+<ichabod-bytes value="12300000" lang="de"></ichabod-bytes><br>
+<ichabod-bytes value="12300000" lang="ru"></ichabod-bytes>
 ```

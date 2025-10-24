@@ -4,30 +4,30 @@ import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
-import { QuietBlurEvent, QuietChangeEvent, QuietFocusEvent, QuietInputEvent } from '../../events/form.js';
+import { IchabodBlurEvent, IchabodChangeEvent, IchabodFocusEvent, IchabodInputEvent } from '../../events/form.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietFormControlElement } from '../../utilities/quiet-element.js';
+import { IchabodFormControlElement } from '../../utilities/ichabod-element.js';
 import '../icon/icon.js';
 import styles from './switch.styles.js';
 
 /**
- * <quiet-switch>
+ * <ichabod-switch>
  *
  * @summary Allows the user to toggle between two mutually exclusive states, such as on and off.
- * @documentation https://quietui.org/docs/components/switch
+ * @documentation https://ichabodui.org/docs/components/switch
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-icon
+ * @dependency ichabod-icon
  *
  * @slot - The switch's label. For plain-text labels, you can use the `label` attribute instead.
  * @slot off-label - The label to show when the switch is off.
  * @slot on-label - The label to show when the switch is on.
  *
- * @event quiet-blur - Emitted when the switch loses focus. This event does not bubble.
- * @event quiet-change - Emitted when the user commits changes to the switch's value.
- * @event quiet-focus - Emitted when the switch receives focus. This event does not bubble.
- * @event quiet-input - Emitted when the switch receives input.
+ * @event ichabod-blur - Emitted when the switch loses focus. This event does not bubble.
+ * @event ichabod-change - Emitted when the user commits changes to the switch's value.
+ * @event ichabod-focus - Emitted when the switch receives focus. This event does not bubble.
+ * @event ichabod-input - Emitted when the switch receives input.
  *
  * @csspart label - The `<label>` that wraps the entire control.
  * @csspart visual-box - The element that wraps the internal switch.
@@ -41,8 +41,8 @@ import styles from './switch.styles.js';
  * @cssstate user-valid - Applied when the switch is valid and the user has sufficiently interacted with it.
  * @cssstate user-invalid - Applied when the switch is invalid and the user has sufficiently interacted with it.
  */
-@customElement('quiet-switch')
-export class QuietSwitch extends QuietFormControlElement {
+@customElement('ichabod-switch')
+export class IchabodSwitch extends IchabodFormControlElement {
   static formAssociated = true;
   static styles: CSSResultGroup = [hostStyles, styles];
 
@@ -146,19 +146,19 @@ export class QuietSwitch extends QuietFormControlElement {
 
   private handleBlur() {
     this.customStates.set('focused', false);
-    this.dispatchEvent(new QuietBlurEvent());
+    this.dispatchEvent(new IchabodBlurEvent());
   }
 
   private handleChange() {
     this.hadUserInteraction = true;
-    this.dispatchEvent(new QuietChangeEvent());
+    this.dispatchEvent(new IchabodChangeEvent());
 
     // The native change event isn't composed, so we need to dispatch it ourselves
     this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
   }
 
   private handleInput() {
-    this.dispatchEvent(new QuietInputEvent());
+    this.dispatchEvent(new IchabodInputEvent());
   }
 
   private handleKeyUp(event: KeyboardEvent) {
@@ -169,7 +169,7 @@ export class QuietSwitch extends QuietFormControlElement {
 
   private handleFocus() {
     this.customStates.set('focused', true);
-    this.dispatchEvent(new QuietFocusEvent());
+    this.dispatchEvent(new IchabodFocusEvent());
   }
 
   private handleHostInvalid() {
@@ -253,6 +253,6 @@ export class QuietSwitch extends QuietFormControlElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-switch': QuietSwitch;
+    'ichabod-switch': IchabodSwitch;
   }
 }

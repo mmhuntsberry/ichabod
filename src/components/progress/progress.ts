@@ -3,22 +3,22 @@ import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
 import { clamp } from '../../utilities/math.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './progress.styles.js';
 
 /**
- * <quiet-progress>
+ * <ichabod-progress>
  *
  * @summary Visually represents the progress of a request or task.
- * @documentation https://quietui.org/docs/components/progress
+ * @documentation https://ichabodui.org/docs/components/progress
  * @status stable
  * @since 1.0
  *
  * @slot - Text to render inside the progress bar.
  *
- * @cssproperty [--track-color=var(--quiet-neutral-fill-softer)] - The color of the progress bar's track.
+ * @cssproperty [--track-color=var(--ichabod-neutral-fill-softer)] - The color of the progress bar's track.
  * @cssproperty [--track-size=1.5em | 1em] - The height or thickness of the track, depending on the type of progress bar.
- * @cssproperty [--indicator-color=var(--quiet-primary-fill-mid)] - The color of the progress bar's value indicator.
+ * @cssproperty [--indicator-color=var(--ichabod-primary-fill-mid)] - The color of the progress bar's value indicator.
  * @cssproperty [--diameter=10em] - For progress rings, the diameter of the ring.
  *
  * @csspart track - The progress bar's track, a `<div>` for progress bars and a `<circle>` for progress rings.
@@ -26,8 +26,8 @@ import styles from './progress.styles.js';
  *  for progress rings.
  * @csspart content - The container that holds any content that's been slotted in.
  */
-@customElement('quiet-progress')
-export class QuietProgress extends QuietElement {
+@customElement('ichabod-progress')
+export class IchabodProgress extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   /** A custom label for assistive devices. */
@@ -114,6 +114,6 @@ export class QuietProgress extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-progress': QuietProgress;
+    'ichabod-progress': IchabodProgress;
   }
 }

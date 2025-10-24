@@ -2,9 +2,9 @@ import { css } from 'lit';
 
 export default css`
   :host {
-    --shadow-color: var(--quiet-background-color);
+    --shadow-color: var(--ichabod-background-color);
     --shadow-size: 2rem;
-    --thumb-color: var(--quiet-neutral-fill-mid);
+    --thumb-color: var(--ichabod-neutral-fill-mid);
     --track-color: transparent;
 
     /* private (defined dynamically) */
@@ -38,8 +38,8 @@ export default css`
     }
 
     &:focus-visible {
-      outline: var(--quiet-focus-ring);
-      outline-offset: var(--quiet-outline-offset);
+      outline: var(--ichabod-focus-ring);
+      outline-offset: var(--ichabod-outline-offset);
     }
   }
 

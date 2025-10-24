@@ -4,14 +4,14 @@ import { customElement, property } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import formControlStyles from '../../styles/form-control.styles.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './checkbox-group.styles.js';
 
 /**
- * <quiet-checkbox-group>
+ * <ichabod-checkbox-group>
  *
  * @summary Attaches a label and description to a group of related checkboxes or switches.
- * @documentation https://quietui.org/docs/components/checkbox-group
+ * @documentation https://ichabodui.org/docs/components/checkbox-group
  * @status stable
  * @since 1.0
  *
@@ -26,8 +26,8 @@ import styles from './checkbox-group.styles.js';
  *
  * @cssproperty [--gap=1em] - The gap between checkboxes.
  */
-@customElement('quiet-checkbox-group')
-export class QuietCheckboxGroup extends QuietElement {
+@customElement('ichabod-checkbox-group')
+export class IchabodCheckboxGroup extends IchabodElement {
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, formControlStyles, styles];
 
@@ -72,6 +72,6 @@ export class QuietCheckboxGroup extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-checkbox-group': QuietCheckboxGroup;
+    'ichabod-checkbox-group': IchabodCheckboxGroup;
   }
 }

@@ -4,38 +4,38 @@ description: Search thousands of icons to use in your project, courtesy of Table
 layout: docs
 ---
 
-Use this tool to find the perfect icon and copy it into your project with just a click. Refer to the [icon component](/docs/components/icon) to learn more about using icons in Quiet.
+Use this tool to find the perfect icon and copy it into your project with just a click. Refer to the [icon component](/docs/components/icon) to learn more about using icons in Ichabod.
 
 :::info
-For another way to browse icons, head over to the [Tabler Icons](https://tabler.io/icons) website. When you select an icon, clicking its name in the resulting dialog will copy the value you need for `<quiet-icon name="...">`.
+For another way to browse icons, head over to the [Tabler Icons](https://tabler.io/icons) website. When you select an icon, clicking its name in the resulting dialog will copy the value you need for `<ichabod-icon name="...">`.
 :::
 
 <div id="search-container">
-  <quiet-text-field
+  <ichabod-text-field
     type="search"
     label="Search icons"
     with-clear
     placeholder="e.g. arrows, files, media, settings, tools, etc."
     id="icon-search"
     autofocus
-  ></quiet-text-field>
+  ></ichabod-text-field>
 
-  <quiet-select label="Icon family" id="icon-family">
+  <ichabod-select label="Icon family" id="icon-family">
     <option value="outline">Outline</option>
     <option value="filled">Filled</option>
-  </quiet-select>
+  </ichabod-select>
 
-  <quiet-select label="Click to copy…" value="html" id="icon-copy">
+  <ichabod-select label="Click to copy…" value="html" id="icon-copy">
     <option value="html">Icon HTML</option>
     <option value="name">Icon name</option>
-  </quiet-select>
+  </ichabod-select>
 </div>
 
-<quiet-empty-state id="icon-initial">
-  <p>Start typing to search <quiet-number id="icon-total" number="4000"></quiet-number> icons</p>
-</quiet-empty-state>
+<ichabod-empty-state id="icon-initial">
+  <p>Start typing to search <ichabod-number id="icon-total" number="4000"></ichabod-number> icons</p>
+</ichabod-empty-state>
 
-<quiet-empty-state id="icon-empty" hidden>
+<ichabod-empty-state id="icon-empty" hidden>
   <img
     slot="illustration"
     src="/assets/images/whiskers/with-palette.svg"
@@ -43,7 +43,7 @@ For another way to browse icons, head over to the [Tabler Icons](https://tabler.
     style="width: auto; max-height: 12rem;"
   >
   <p>No icons match your search</p>
-</quiet-empty-state>
+</ichabod-empty-state>
 
 <div id="icon-results"></div>
 
@@ -136,7 +136,7 @@ For another way to browse icons, head over to the [Tabler Icons](https://tabler.
 
     // Update the copy behavior based on selected radio option
     const updateCopyData = (event) => {
-      const copyItems = document.querySelectorAll('#icon-results quiet-copy');
+      const copyItems = document.querySelectorAll('#icon-results ichabod-copy');
       const copyMode = copySelect.value;
       
       copyItems.forEach(item => {
@@ -213,25 +213,25 @@ For another way to browse icons, head over to the [Tabler Icons](https://tabler.
           
           // Create HTML for matched icons, including both data attributes
           const iconElements = matches.map(icon => {
-            const htmlData = `&lt;quiet-icon name=&quot;${icon.name}&quot;${selectedFamily === 'outline' ? '' : ` family=&quot;${selectedFamily}&quot;`}&gt;&lt;/quiet-icon&gt;`;
+            const htmlData = `&lt;ichabod-icon name=&quot;${icon.name}&quot;${selectedFamily === 'outline' ? '' : ` family=&quot;${selectedFamily}&quot;`}&gt;&lt;/ichabod-icon&gt;`;
             const nameData = icon.name;
             
             // Set the data attribute based on current copy mode
             const dataValue = copyMode === 'name' ? nameData : htmlData;
             
             return `
-              <quiet-copy 
+              <ichabod-copy 
                 data="${dataValue}" 
                 data-html="${htmlData}" 
                 data-name="${nameData}" 
                 id="icon-search-result-${++tooltipId}">
                 <button type="button">
-                  <quiet-icon name="${icon.name}" family="${selectedFamily}"></quiet-icon>
+                  <ichabod-icon name="${icon.name}" family="${selectedFamily}"></ichabod-icon>
                 </button>
-              </quiet-copy>
-              <quiet-tooltip for="icon-search-result-${tooltipId}">
+              </ichabod-copy>
+              <ichabod-tooltip for="icon-search-result-${tooltipId}">
                 ${icon.name}
-              </quiet-tooltip>
+              </ichabod-tooltip>
             `;
           }).join('');
 
@@ -302,20 +302,20 @@ For another way to browse icons, head over to the [Tabler Icons](https://tabler.
       cursor: copy;
       text-align: center;
       transition: 100ms translate ease;
-      border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-softer);
-      border-radius: var(--quiet-border-radius-md);
-      background-color: var(--quiet-paper-color);
-      box-shadow: var(--quiet-shadow-softer);
+      border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-softer);
+      border-radius: var(--ichabod-border-radius-md);
+      background-color: var(--ichabod-paper-color);
+      box-shadow: var(--ichabod-shadow-softer);
       padding: 1rem;
 
       &:active:not(:disabled) {
-        translate: 0 var(--quiet-button-active-offset);
+        translate: 0 var(--ichabod-button-active-offset);
       }
     }
 
-    quiet-icon {
+    ichabod-icon {
       font-size: 2.5rem;
-      color: var(--quiet-neutral-fill-loud);
+      color: var(--ichabod-neutral-fill-loud);
       stroke-width: 1.25px;
     }
   }
@@ -337,7 +337,7 @@ For another way to browse icons, head over to the [Tabler Icons](https://tabler.
       width: 100%;
     }
 
-    #icon-results quiet-icon {
+    #icon-results ichabod-icon {
       font-size: 2rem;
     }
   }

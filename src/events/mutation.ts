@@ -1,19 +1,19 @@
 /** Emitted when a mutation event occurs. */
-export class QuietMutationEvent extends Event {
-  readonly detail?: QuietMutationEventDetail;
+export class IchabodMutationEvent extends Event {
+  readonly detail?: IchabodMutationEventDetail;
 
-  constructor(detail: QuietMutationEventDetail) {
-    super('quiet-mutation', { bubbles: false, cancelable: false, composed: true });
+  constructor(detail: IchabodMutationEventDetail) {
+    super('ichabod-mutation', { bubbles: false, cancelable: false, composed: true });
     this.detail = detail;
   }
 }
 
-interface QuietMutationEventDetail {
+interface IchabodMutationEventDetail {
   record: MutationRecord;
 }
 
 declare global {
   interface HTMLElementEventMap {
-    'quiet-mutation': QuietMutationEvent;
+    'ichabod-mutation': IchabodMutationEvent;
   }
 }

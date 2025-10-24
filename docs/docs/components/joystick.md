@@ -6,7 +6,7 @@ layout: component
 Joysticks are ideal for directional input in games, simulations, and creative tools. They support touch and mouse interactions and feature customizable options for precise control.
 
 ```html {.example}
-<quiet-joystick label="Basic joystick control"></quiet-joystick>
+<ichabod-joystick label="Basic joystick control"></ichabod-joystick>
 ```
 
 :::info
@@ -17,7 +17,7 @@ The joystick is designed to be used by touch and mouse users. It does not respon
 
 ### Responding to movement
 
-The joystick emits `quiet-joystick-start`, `quiet-joystick-stop`, and `quiet-joystick-move` events that contain a `detail` object with the following properties:
+The joystick emits `ichabod-joystick-start`, `ichabod-joystick-stop`, and `ichabod-joystick-move` events that contain a `detail` object with the following properties:
 
 - `angle`: degrees (0-359) from the top, increasing clockwise
 - `distance`: The normalized distance from the center (0-1)
@@ -28,7 +28,7 @@ The move event fires continuously while dragging, while start and stop events fi
 
 ```html {.example}
 <div id="joystick__events">
-  <quiet-joystick label="Joystick with event feedback"></quiet-joystick>
+  <ichabod-joystick label="Joystick with event feedback"></ichabod-joystick>
 
   <div class="feedback">
     Angle: <span class="angle">0</span>°<br>
@@ -40,7 +40,7 @@ The move event fires continuously while dragging, while start and stop events fi
 
 <script>
   const container = document.getElementById('joystick__events');
-  const joystick = container.querySelector('quiet-joystick');
+  const joystick = container.querySelector('ichabod-joystick');
   const angleEl = container.querySelector('.angle');
   const distanceEl = container.querySelector('.distance');
   const xEl = container.querySelector('.x');
@@ -54,16 +54,16 @@ The move event fires continuously while dragging, while start and stop events fi
 
   }
 
-  joystick.addEventListener('quiet-joystick-start', event => {
+  joystick.addEventListener('ichabod-joystick-start', event => {
     console.log('start');
     updateValues(event.detail);
   });
 
-  joystick.addEventListener('quiet-joystick-move', event => {
+  joystick.addEventListener('ichabod-joystick-move', event => {
     updateValues(event.detail);
   });
 
-  joystick.addEventListener('quiet-joystick-stop', () => {
+  joystick.addEventListener('ichabod-joystick-stop', () => {
     console.log('stop');
     updateValues(event.detail);
   });
@@ -71,7 +71,7 @@ The move event fires continuously while dragging, while start and stop events fi
 
 <style>
   #joystick__events {
-    quiet-joystick {
+    ichabod-joystick {
       margin-block-end: 1.5rem;
     }
   }
@@ -83,9 +83,9 @@ The move event fires continuously while dragging, while start and stop events fi
 Use the `thumb` slot to add an icon to the joystick's thumb.
 
 ```html {.example}
-<quiet-joystick label="Joystick control with icon">
-  <quiet-icon slot="thumb" name="arrows-move"></quiet-icon>
-</quiet-joystick>
+<ichabod-joystick label="Joystick control with icon">
+  <ichabod-icon slot="thumb" name="arrows-move"></ichabod-icon>
+</ichabod-joystick>
 ```
 
 ### Showing only on touch devices
@@ -95,7 +95,7 @@ If desired, you can use the `pointer: coarse` media query to hide the joystick o
 ```css
 /* Hide the joystick on non-touch devices */
 @media not (pointer: coarse) {
-  quiet-joystick {
+  ichabod-joystick {
     display: none;
   }
 }
@@ -107,10 +107,10 @@ The `dead-zone` attribute sets a normalized distance (0-1) from the center where
 
 ```html {.example}
 <div id="joystick__dead-zone">
-  <quiet-joystick 
+  <ichabod-joystick 
     dead-zone="0.3" 
     label="Joystick with 30% dead zone"
-  ></quiet-joystick>
+  ></ichabod-joystick>
 
   <div class="feedback">
     Angle: <span class="angle">0</span>°<br>
@@ -122,7 +122,7 @@ The `dead-zone` attribute sets a normalized distance (0-1) from the center where
 
 <script>
   const container = document.getElementById('joystick__dead-zone');
-  const joystick = container.querySelector('quiet-joystick');
+  const joystick = container.querySelector('ichabod-joystick');
   const angleEl = container.querySelector('.angle');
   const distanceEl = container.querySelector('.distance');
   const xEl = container.querySelector('.x');
@@ -135,22 +135,22 @@ The `dead-zone` attribute sets a normalized distance (0-1) from the center where
     yEl.textContent = detail.y.toFixed(2);
   }
 
-  joystick.addEventListener('quiet-joystick-move', event => {
+  joystick.addEventListener('ichabod-joystick-move', event => {
     updateValues(event.detail);
   });
 
-  joystick.addEventListener('quiet-joystick-start', event => {
+  joystick.addEventListener('ichabod-joystick-start', event => {
     updateValues(event.detail);
   });
 
-  joystick.addEventListener('quiet-joystick-stop', event => {
+  joystick.addEventListener('ichabod-joystick-stop', event => {
     updateValues(event.detail);
   });
 </script>
 
 <style>
   #joystick__dead-zone {
-    quiet-joystick {
+    ichabod-joystick {
       margin-block-end: 1.5rem;
     }
   }
@@ -163,14 +163,14 @@ Set the `mode` attribute to `sticky` to make the joystick retain its last positi
 
 ```html {.example}
 <div id="joystick__sticky">
-  <quiet-joystick mode="sticky" label="Sticky joystick control"></quiet-joystick><br>
-  <quiet-button>Reset</quiet-button>
+  <ichabod-joystick mode="sticky" label="Sticky joystick control"></ichabod-joystick><br>
+  <ichabod-button>Reset</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('joystick__sticky');
-  const joystick = container.querySelector('quiet-joystick');
-  const button = container.querySelector('quiet-button');
+  const joystick = container.querySelector('ichabod-joystick');
+  const button = container.querySelector('ichabod-button');
 
   button.addEventListener('click', () => {
     joystick.reset();
@@ -183,7 +183,7 @@ Set the `mode` attribute to `sticky` to make the joystick retain its last positi
 Set the `disabled` attribute to prevent the joystick from responding to touch or mouse input. This can be useful when you want to temporarily disable interaction, such as during a loading state or when the joystick's functionality is not applicable.
 
 ```html {.example}
-<quiet-joystick disabled label="Disabled joystick control"></quiet-joystick>
+<ichabod-joystick disabled label="Disabled joystick control"></ichabod-joystick>
 ```
 
 ### Styling joysticks
@@ -191,7 +191,7 @@ Set the `disabled` attribute to prevent the joystick from responding to touch or
 You can customize the joystick's appearance using CSS custom properties and parts. Use the `--distance` readonly custom property to style the joystick based on the distance the thumb has been pulled from the center (0-1). For best results, the joystick's height should always match its width.
 
 ```html {.example}
-<quiet-joystick id="joystick__styling" label="Styled joystick control"></quiet-joystick>
+<ichabod-joystick id="joystick__styling" label="Styled joystick control"></ichabod-joystick>
 
 <style>
   #joystick__styling {

@@ -3,25 +3,25 @@ import { html } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import {
-  QuietBeforeCloseEvent,
-  QuietBeforeOpenEvent,
-  QuietCloseEvent,
-  QuietOpenEvent
+  IchabodBeforeCloseEvent,
+  IchabodBeforeOpenEvent,
+  IchabodCloseEvent,
+  IchabodOpenEvent
 } from '../../events/open-close.js';
 import hostStyles from '../../styles/host.styles.js';
 import { animateWithClass } from '../../utilities/animate.js';
 import { Localize } from '../../utilities/localize.js';
 import { parseDelimitedTokens } from '../../utilities/parse.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import { lockScrolling, unlockScrolling } from '../../utilities/scroll.js';
 import styles from './dialog.styles.js';
 
 /**
- * <quiet-dialog>
+ * <ichabod-dialog>
  *
  * @summary Displays modal content for alerts, confirmations, configurations, and other important interactions that
  *  require immediate attention.
- * @documentation https://quietui.org/docs/components/dialog
+ * @documentation https://ichabodui.org/docs/components/dialog
  * @status stable
  * @since 1.0
  *
@@ -32,14 +32,14 @@ import styles from './dialog.styles.js';
  *  available when the header is enabled.
  * @slot footer - Content to place in the dialog's footer.
  *
- * @event quiet-before-open - Emitted when the dialog is instructed to open but before it is shown. Calling
+ * @event ichabod-before-open - Emitted when the dialog is instructed to open but before it is shown. Calling
  *  `event.preventDefault()` will prevent the dialog from opening.
- * @event quiet-open - Emitted after the dialog has been opened and the show animation has completed.
- * @event quiet-before-close - Emitted when the dialog is dismissed. Calling `event.preventDefault()` will prevent the
+ * @event ichabod-open - Emitted after the dialog has been opened and the show animation has completed.
+ * @event ichabod-before-close - Emitted when the dialog is dismissed. Calling `event.preventDefault()` will prevent the
  *  dialog from closing and show a brief animation.<br><br>You can check `event.detail.source` to see which element
  *  triggered the dialog to close, such as a button. If the source is the dialog itself, the user has pressed [[Escape]]
  *  or the dialog has been closed programmatically.
- * @event quiet-close - Emitted after the dialog has been closed and the hide animation has completed.
+ * @event ichabod-close - Emitted after the dialog has been closed and the hide animation has completed.
  *
  * @cssproperty [--height=fit-content] - The default height of the dialog. Note that dialogs shrink to fit as necessary.
  * @cssproperty [--show-duration=200ms] - The duration of the show/hide animation.
@@ -53,8 +53,8 @@ import styles from './dialog.styles.js';
  *
  * @cssstate open - Applied when the dialog is open.
  */
-@customElement('quiet-dialog')
-export class QuietDialog extends QuietElement {
+@customElement('ichabod-dialog')
+export class IchabodDialog extends IchabodElement {
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, styles];
 
@@ -129,7 +129,7 @@ export class QuietDialog extends QuietElement {
 
   /** Call this to show the dialog. */
   private async show() {
-    const openEvent = new QuietBeforeOpenEvent();
+    const openEvent = new IchabodBeforeOpenEvent();
     this.dispatchEvent(openEvent);
     if (openEvent.defaultPrevented) {
       return;
@@ -152,12 +152,12 @@ export class QuietDialog extends QuietElement {
     });
 
     await animateWithClass(this.dialog, 'show');
-    this.dispatchEvent(new QuietOpenEvent());
+    this.dispatchEvent(new IchabodOpenEvent());
   }
 
   /** Call this to ask the dialog to close. */
   private async requestClose(source: Element) {
-    const closeEvent = new QuietBeforeCloseEvent({ source });
+    const closeEvent = new IchabodBeforeCloseEvent({ source });
     this.dispatchEvent(closeEvent);
 
     if (closeEvent.defaultPrevented) {
@@ -176,7 +176,7 @@ export class QuietDialog extends QuietElement {
       this.dialog.close();
       this.open = false;
       this.customStates.set('open', false);
-      this.dispatchEvent(new QuietCloseEvent());
+      this.dispatchEvent(new IchabodCloseEvent());
     }
   }
 
@@ -205,14 +205,14 @@ export class QuietDialog extends QuietElement {
             <header id="header" part="header">
               <slot name="header"></slot>
               <slot id="actions" name="actions">
-                <quiet-button
+                <ichabod-button
                   slot="header"
                   appearance="text"
                   icon-label=${this.localize.term('close')}
                   data-dialog="close"
                 >
-                  <quiet-icon library="system" name="x"></quiet-icon>
-                </quiet-button>
+                  <ichabod-icon library="system" name="x"></ichabod-icon>
+                </ichabod-button>
               </slot>
             </header>
           `
@@ -239,9 +239,9 @@ document.addEventListener('click', (event: MouseEvent) => {
 
     if (command === 'open' && id?.length) {
       const doc = dialogAttrEl.getRootNode() as Document | ShadowRoot;
-      const dialog = doc.getElementById(id) as QuietDialog;
+      const dialog = doc.getElementById(id) as IchabodDialog;
 
-      if (dialog?.localName === 'quiet-dialog') {
+      if (dialog?.localName === 'ichabod-dialog') {
         dialog.open = true;
       } else {
         console.warn(`A dialog with an ID of "${id}" could not be found in this document.`);
@@ -259,6 +259,6 @@ document.addEventListener('pointerdown', () => { /* do nothing */ });
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-dialog': QuietDialog;
+    'ichabod-dialog': IchabodDialog;
   }
 }

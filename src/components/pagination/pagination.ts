@@ -3,11 +3,11 @@ import { customElement, property } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { html, literal } from 'lit/static-html.js';
-import { QuietBeforePageChangeEvent, QuietPageChangeEvent } from '../../events/page.js';
+import { IchabodBeforePageChangeEvent, IchabodPageChangeEvent } from '../../events/page.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
 import { clamp } from '../../utilities/math.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import '../icon/icon.js';
 import styles from './pagination.styles.js';
 
@@ -22,24 +22,24 @@ type PaginationButton =
     };
 
 /**
- * <quiet-pagination>
+ * <ichabod-pagination>
  *
  * @summary Splits content into numbered pages so users can navigate datasets in manageable chunks.
- * @documentation https://quietui.org/docs/components/pagination
+ * @documentation https://ichabodui.org/docs/components/pagination
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-icon
+ * @dependency ichabod-icon
  *
  * @slot previous-icon - A custom icon to use for the previous button.
  * @slot next-icon - A custom icon to use for the next button.
  * @slot jump-backward-icon - A custom icon to use for the jump backward button.
  * @slot jump-forward-icon - A custom icon to use for jump forward button.
  *
- * @event quiet-before-page-change - Emitted when the page is going to change but before it actually changes. Calling
+ * @event ichabod-before-page-change - Emitted when the page is going to change but before it actually changes. Calling
  *  `event.preventDefault()` will prevent the page from changing. Inspect `event.detail` to get the `currentPage` and
  *  `requestedPage` properties.
- * @event quiet-page-change - Emitted after the page has been changed and the UI has been updated.
+ * @event ichabod-page-change - Emitted after the page has been changed and the UI has been updated.
  *
  * @csspart nav - The navigation container, a `<nav>` element.
  * @csspart list - The list that contains the pagination items, a `<ul>` element.
@@ -57,8 +57,8 @@ type PaginationButton =
  *
  * @cssstate disabled - Applied when the pagination is disabled.
  */
-@customElement('quiet-pagination')
-export class QuietPagination extends QuietElement {
+@customElement('ichabod-pagination')
+export class IchabodPagination extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private localize = new Localize(this);
@@ -112,7 +112,7 @@ export class QuietPagination extends QuietElement {
     }
   }
 
-  /** Changes the current page, emitting a cancellable 'quiet-page-change' event. */
+  /** Changes the current page, emitting a cancellable 'ichabod-page-change' event. */
   private async changePage(newPage: number) {
     // Don't change the page when disabled or if a link formatter was provided
     if (this.disabled || this.linkFormatter) return;
@@ -120,8 +120,8 @@ export class QuietPagination extends QuietElement {
     // Don't change the page if the target is invalid or the current page
     if (newPage < 1 || newPage > this.totalPages || newPage === this.page) return;
 
-    // Dispatch `quiet-before-page-change`
-    const beforePageChangeEvent = new QuietBeforePageChangeEvent({ currentPage: this.page, requestedPage: newPage });
+    // Dispatch `ichabod-before-page-change`
+    const beforePageChangeEvent = new IchabodBeforePageChangeEvent({ currentPage: this.page, requestedPage: newPage });
     this.dispatchEvent(beforePageChangeEvent);
     if (beforePageChangeEvent.defaultPrevented) {
       return;
@@ -131,8 +131,8 @@ export class QuietPagination extends QuietElement {
     this.page = newPage;
     await this.updateComplete;
 
-    // Dispatch `quiet-page-change` after the UI updates
-    const pageChangeEvent = new QuietPageChangeEvent();
+    // Dispatch `ichabod-page-change` after the UI updates
+    const pageChangeEvent = new IchabodPageChangeEvent();
     this.dispatchEvent(pageChangeEvent);
   }
 
@@ -242,8 +242,8 @@ export class QuietPagination extends QuietElement {
     const isPrevDisabled = this.page <= 1 || this.disabled;
     const isNextDisabled = this.page >= this.totalPages || this.disabled;
     const isRtl = this.localize.dir() === 'rtl';
-    const chevronLeftIcon = html`<quiet-icon library="system" name="chevron-left"></quiet-icon>`;
-    const chevronRightIcon = html`<quiet-icon library="system" name="chevron-right"></quiet-icon>`;
+    const chevronLeftIcon = html`<ichabod-icon library="system" name="chevron-left"></ichabod-icon>`;
+    const chevronRightIcon = html`<ichabod-icon library="system" name="chevron-right"></ichabod-icon>`;
     let content;
 
     // Shared navigation buttons
@@ -309,7 +309,7 @@ export class QuietPagination extends QuietElement {
                 @click=${() => this.changePage(clamp(this.page + (item.position === 'start' ? -5 : 5), 1, this.totalPages))}
               >
                 <slot name=${item.position === 'start' ? 'jump-backward-icon' : 'jump-forward-icon'}>
-                  <quiet-icon library="system" name="dots" family="filled"></quiet-icon>
+                  <ichabod-icon library="system" name="dots" family="filled"></ichabod-icon>
                 </slot>
               </${tag}>
             </li>

@@ -25,16 +25,16 @@ export default css`
 
     /* Appearance styles */
     &.normal {
-      border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-soft);
-      border-radius: var(--quiet-border-radius-md);
-      background-color: var(--quiet-paper-color);
-      color: var(--quiet-text-body);
+      border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-soft);
+      border-radius: var(--ichabod-border-radius-md);
+      background-color: var(--ichabod-paper-color);
+      color: var(--ichabod-text-body);
     }
 
     &.filled {
-      border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-fill-softer);
-      border-radius: var(--quiet-border-radius-md);
-      background-color: var(--quiet-neutral-fill-softer);
+      border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-fill-softer);
+      border-radius: var(--ichabod-border-radius-md);
+      background-color: var(--ichabod-neutral-fill-softer);
     }
 
     &.unstyled {
@@ -55,46 +55,46 @@ export default css`
       border-radius: 1.4em; /* fake a pill shape so when it wraps, tags still fit */
 
       .tag {
-        border-radius: var(--quiet-border-radius-pill);
+        border-radius: var(--ichabod-border-radius-pill);
       }
     }
 
     /* Sizes */
     &.xs {
-      min-height: calc(var(--quiet-form-control-height-xs) - 0.5em);
+      min-height: calc(var(--ichabod-form-control-height-xs) - 0.5em);
       padding-block: 0.25em;
-      font-size: var(--quiet-form-control-font-size-xs);
+      font-size: var(--ichabod-form-control-font-size-xs);
     }
 
     &.sm {
-      min-height: calc(var(--quiet-form-control-height-sm) - 0.5em);
+      min-height: calc(var(--ichabod-form-control-height-sm) - 0.5em);
       padding-block: 0.25em;
-      font-size: var(--quiet-form-control-font-size-sm);
+      font-size: var(--ichabod-form-control-font-size-sm);
     }
 
     &.md {
-      min-height: calc(var(--quiet-form-control-height-md));
+      min-height: calc(var(--ichabod-form-control-height-md));
       padding-block: 0.25em;
-      font-size: var(--quiet-form-control-font-size-md);
+      font-size: var(--ichabod-form-control-font-size-md);
     }
 
     &.lg {
-      min-height: calc(var(--quiet-form-control-height-lg) - 0.5em);
+      min-height: calc(var(--ichabod-form-control-height-lg) - 0.5em);
       padding-block: 0.25em;
-      font-size: var(--quiet-form-control-font-size-lg);
+      font-size: var(--ichabod-form-control-font-size-lg);
     }
 
     &.xl {
-      min-height: calc(var(--quiet-form-control-height-xl) - 0.5em);
+      min-height: calc(var(--ichabod-form-control-height-xl) - 0.5em);
       padding-block: 0.25em;
-      font-size: var(--quiet-form-control-font-size-xl);
+      font-size: var(--ichabod-form-control-font-size-xl);
     }
   }
 
   /* Focus styles */
   :not(:host([appearance='unstyled'])) #visual-box:has(#text-box:focus-visible) {
-    outline: var(--quiet-border-style) calc(var(--quiet-border-width) + 1px) var(--quiet-focus-color);
-    outline-offset: calc(-1 * var(--quiet-border-width));
+    outline: var(--ichabod-border-style) calc(var(--ichabod-border-width) + 1px) var(--ichabod-focus-color);
+    outline-offset: calc(-1 * var(--ichabod-border-width));
   }
 
   /* Input area - single flex container for all content */
@@ -117,9 +117,9 @@ export default css`
     padding: 0.25em 0.5em;
     overflow: hidden;
     gap: 0.25em;
-    border-radius: var(--quiet-border-radius-sm);
-    background-color: var(--quiet-neutral-fill-softer);
-    color: var(--quiet-neutral-text-on-soft);
+    border-radius: var(--ichabod-border-radius-sm);
+    background-color: var(--ichabod-neutral-fill-softer);
+    color: var(--ichabod-neutral-text-on-soft);
     line-height: 1.2;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -138,24 +138,24 @@ export default css`
     margin-inline-end: -0.125em;
     padding: 0;
     border: none;
-    border-radius: var(--quiet-border-radius-sm);
+    border-radius: var(--ichabod-border-radius-sm);
     background: transparent;
-    color: var(--quiet-text-muted);
+    color: var(--ichabod-text-muted);
     font-size: inherit;
     cursor: pointer;
     transition: 100ms translate ease;
 
-    quiet-icon {
+    ichabod-icon {
       stroke-width: 0.1667em;
     }
   }
 
   .tag-remove:active {
-    translate: 0 var(--quiet-button-active-offset);
+    translate: 0 var(--ichabod-button-active-offset);
   }
 
   #visual-box.filled .tag {
-    background-color: var(--quiet-neutral-fill-soft);
+    background-color: var(--ichabod-neutral-fill-soft);
   }
 
   /* Text input - base styles */
@@ -167,7 +167,7 @@ export default css`
     margin: 0;
     border: none;
     background: none;
-    color: var(--quiet-text-body);
+    color: var(--ichabod-text-body);
     font: inherit;
     cursor: inherit;
 
@@ -176,7 +176,7 @@ export default css`
     }
 
     &::placeholder {
-      color: var(--quiet-form-control-placeholder-color);
+      color: var(--ichabod-form-control-placeholder-color);
       user-select: none;
       -webkit-user-select: none;
     }
@@ -185,7 +185,7 @@ export default css`
   #visual-box.xs {
     .tag,
     #text-box {
-      height: calc(var(--quiet-form-control-height-xs) - (2 * var(--quiet-border-width)) - 0.5em);
+      height: calc(var(--ichabod-form-control-height-xs) - (2 * var(--ichabod-border-width)) - 0.5em);
       min-height: 0;
     }
   }
@@ -193,7 +193,7 @@ export default css`
   #visual-box.sm {
     .tag,
     #text-box {
-      height: calc(var(--quiet-form-control-height-sm) - (2 * var(--quiet-border-width)) - 0.5em);
+      height: calc(var(--ichabod-form-control-height-sm) - (2 * var(--ichabod-border-width)) - 0.5em);
       min-height: 0;
     }
   }
@@ -201,7 +201,7 @@ export default css`
   #visual-box.md {
     .tag,
     #text-box {
-      height: calc(var(--quiet-form-control-height-md) - (2 * var(--quiet-border-width)) - 0.5em);
+      height: calc(var(--ichabod-form-control-height-md) - (2 * var(--ichabod-border-width)) - 0.5em);
       min-height: 0;
     }
   }
@@ -209,14 +209,14 @@ export default css`
   #visual-box.lg {
     .tag,
     #text-box {
-      height: calc(var(--quiet-form-control-height-lg) - (2 * var(--quiet-border-width)) - 0.5em);
+      height: calc(var(--ichabod-form-control-height-lg) - (2 * var(--ichabod-border-width)) - 0.5em);
       min-height: 0;
     }
   }
   #visual-box.xl {
     .tag,
     #text-box {
-      height: calc(var(--quiet-form-control-height-xl) - (2 * var(--quiet-border-width)) - 0.5em);
+      height: calc(var(--ichabod-form-control-height-xl) - (2 * var(--ichabod-border-width)) - 0.5em);
       min-height: 0;
     }
   }
@@ -261,7 +261,7 @@ export default css`
     padding-inline: 0.25em;
     border: none;
     background: none;
-    color: var(--quiet-text-muted);
+    color: var(--ichabod-text-muted);
     font: inherit;
     font-size: 1.25em;
     cursor: pointer;
@@ -275,11 +275,11 @@ export default css`
   /* Start and end slot styles */
   slot[name='start']::slotted(*),
   slot[name='end']::slotted(*) {
-    color: var(--quiet-text-muted) !important;
+    color: var(--ichabod-text-muted) !important;
   }
 
-  slot[name='start']::slotted(quiet-icon),
-  slot[name='end']::slotted(quiet-icon) {
+  slot[name='start']::slotted(ichabod-icon),
+  slot[name='end']::slotted(ichabod-icon) {
     font-size: 1.25em !important;
     pointer-events: none;
   }
@@ -309,17 +309,17 @@ export default css`
     margin: 0;
     padding: 0.25em;
     overflow-y: auto;
-    border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-soft);
-    border-radius: var(--quiet-border-radius-md);
-    background-color: var(--quiet-paper-color);
-    box-shadow: var(--quiet-shadow-mid);
+    border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-soft);
+    border-radius: var(--ichabod-border-radius-md);
+    background-color: var(--ichabod-paper-color);
+    box-shadow: var(--ichabod-shadow-mid);
 
     /* Popover API overrides */
     &[popover] {
       margin: 0;
       inset: auto;
       padding: 0.25em;
-      border-radius: var(--quiet-border-radius-md);
+      border-radius: var(--ichabod-border-radius-md);
     }
 
     &.show {
@@ -357,7 +357,7 @@ export default css`
   }
 
   /* Hide items when filtered out */
-  ::slotted(quiet-combobox-item[hidden]) {
+  ::slotted(ichabod-combobox-item[hidden]) {
     display: none !important;
   }
 

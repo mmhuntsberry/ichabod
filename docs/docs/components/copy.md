@@ -4,7 +4,7 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-copy data="https://quietui.org/"></quiet-copy>
+<ichabod-copy data="https://ichabodui.org/"></ichabod-copy>
 ```
 
 :::info
@@ -18,27 +18,27 @@ This component uses the Clipboard API's [`writeText()`](https://developer.mozill
 Use the `data` attribute to set the text that will be copied when the button is activated.
 
 ```html {.example}
-<quiet-copy data="Easy as 1-2-3"></quiet-copy>
+<ichabod-copy data="Easy as 1-2-3"></ichabod-copy>
 ```
 
 ### Using custom buttons
 
-Use a custom button by simply slotting it in. Both [Quiet buttons](/docs/components/button) and [native buttons](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button) are supported.
+Use a custom button by simply slotting it in. Both [Ichabod buttons](/docs/components/button) and [native buttons](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button) are supported.
 
 ```html {.example}
-<quiet-copy data="Copied with a Quiet button" style="margin-inline-end: 0.5rem;">
-  <quiet-button>
-    <quiet-icon slot="start" name="clipboard"></quiet-icon>
+<ichabod-copy data="Copied with a Ichabod button" style="margin-inline-end: 0.5rem;">
+  <ichabod-button>
+    <ichabod-icon slot="start" name="clipboard"></ichabod-icon>
     Copy
-  </quiet-button>
-</quiet-copy>
+  </ichabod-button>
+</ichabod-copy>
 
-<quiet-copy data="Copied with a native button">
+<ichabod-copy data="Copied with a native button">
   <button>
-    <quiet-icon name="clipboard"></quiet-icon>
+    <ichabod-icon name="clipboard"></ichabod-icon>
     Copy
   </button>
-</quiet-copy>
+</ichabod-copy>
 ```
 
 ### Feedback placement
@@ -46,10 +46,10 @@ Use a custom button by simply slotting it in. Both [Quiet buttons](/docs/compone
 Copy feedback shows above the button by default. Use the `feedback-placement` attribute to change where it gets shown. The actual placement may vary if there's insufficient room to display it in the viewport. To hide the feedback, set it to `hidden`.
 
 ```html {.example}
-<quiet-copy data="Top feedback"></quiet-copy>
-<quiet-copy feedback-placement="bottom" data="Bottom feedback"></quiet-copy>
-<quiet-copy feedback-placement="left" data="Left feedback"></quiet-copy>
-<quiet-copy feedback-placement="right" data="Right feedback"></quiet-copy>
+<ichabod-copy data="Top feedback"></ichabod-copy>
+<ichabod-copy feedback-placement="bottom" data="Bottom feedback"></ichabod-copy>
+<ichabod-copy feedback-placement="left" data="Left feedback"></ichabod-copy>
+<ichabod-copy feedback-placement="right" data="Right feedback"></ichabod-copy>
 ```
 
 ### Copying HTML content
@@ -62,9 +62,9 @@ You can copy HTML content using the [ClipboardItem API](https://developer.mozill
   <em>Try pasting it into another app.</em>
 </p>
 
-<quiet-copy id="copy__html">
-  <quiet-button>Copy HTML</quiet-button>
-</quiet-copy>
+<ichabod-copy id="copy__html">
+  <ichabod-button>Copy HTML</ichabod-button>
+</ichabod-copy>
 
 <script>
   const copyButton = document.getElementById('copy__html');
@@ -79,7 +79,7 @@ You can copy HTML content using the [ClipboardItem API](https://developer.mozill
     ];
   }
 
-  copyButton.addEventListener('quiet-copy-error', event => {
+  copyButton.addEventListener('ichabod-copy-error', event => {
     event.preventDefault();
     alert(`Sorry, but your browser doesn't support this API yet.`);
   });
@@ -93,9 +93,9 @@ Most browsers support writing PNG image data with the `ClipboardItem` API used i
 ```html {.example}
 <img src="/assets/examples/three-kittens.png" alt="Three tabby kittens" style="width: 200px; margin-block-end: 1rem;">
 
-<quiet-copy id="copy__png">
-  <quiet-button>Copy PNG image</quiet-button>
-</quiet-copy>
+<ichabod-copy id="copy__png">
+  <ichabod-button>Copy PNG image</ichabod-button>
+</ichabod-copy>
 
 <script>
   const copyButton = document.getElementById('copy__png');
@@ -108,7 +108,7 @@ Most browsers support writing PNG image data with the `ClipboardItem` API used i
       });
   }
 
-  copyButton.addEventListener('quiet-copy-error', event => {
+  copyButton.addEventListener('ichabod-copy-error', event => {
     event.preventDefault();
     alert(`Sorry, but your browser doesn't support this API yet.`);
   });
@@ -124,9 +124,9 @@ For now, the most effective way to copy a non-PNG image is to render it in a `<c
 ```html {.example}
 <img src="/assets/examples/kitten-behind-tree.jpeg" alt="A kitten posing behind a tree" style="width: 200px; margin-block-end: 1rem;">
 
-<quiet-copy id="copy__other">
-  <quiet-button>Copy JPEG image</quiet-button>
-</quiet-copy>
+<ichabod-copy id="copy__other">
+  <ichabod-button>Copy JPEG image</ichabod-button>
+</ichabod-copy>
 
 <script>
   function setCopyDataFromCanvas(image) {
@@ -152,7 +152,7 @@ For now, the most effective way to copy a non-PNG image is to render it in a `<c
     image.addEventListener('load', () => setCopyDataFromCanvas(image));
   }
 
-  copyButton.addEventListener('quiet-copy-error', event => {
+  copyButton.addEventListener('ichabod-copy-error', event => {
     event.preventDefault();
     alert(`Sorry, but your browser doesn't support this API yet.`);
   });
@@ -164,5 +164,5 @@ For now, the most effective way to copy a non-PNG image is to render it in a `<c
 Add the `disabled` attribute to disable the button and prevent copying.
 
 ```html {.example}
-<quiet-copy data="https://quietui.org/" disabled></quiet-copy>
+<ichabod-copy data="https://ichabodui.org/" disabled></ichabod-copy>
 ```

@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietCarousel } from './carousel.js';
+import type { IchabodCarousel } from './carousel.js';
 
-describe('<quiet-carousel>', () => {
+describe('<ichabod-carousel>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietCarousel>(html` <quiet-carousel></quiet-carousel> `);
+    const el = await fixture<IchabodCarousel>(html` <ichabod-carousel></ichabod-carousel> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

@@ -2,11 +2,11 @@
  * Emitted when the joystick is about to start being interacted with. Calling `event.preventDefault` will prevent the
  * joystick from activating.
  */
-export class QuietJoystickBeforeStartEvent extends Event {
-  readonly detail: QuietJoystickEventDetails;
+export class IchabodJoystickBeforeStartEvent extends Event {
+  readonly detail: IchabodJoystickEventDetails;
 
-  constructor(detail: QuietJoystickEventDetails, options = { cancelable: true }) {
-    super('quiet-joystick-before-start', { bubbles: true, cancelable: options.cancelable, composed: true });
+  constructor(detail: IchabodJoystickEventDetails, options = { cancelable: true }) {
+    super('ichabod-joystick-before-start', { bubbles: true, cancelable: options.cancelable, composed: true });
     this.detail = detail;
   }
 }
@@ -14,11 +14,11 @@ export class QuietJoystickBeforeStartEvent extends Event {
 /**
  * Emitted after the joystick has started being interacted with.
  */
-export class QuietJoystickStartEvent extends Event {
-  readonly detail: QuietJoystickEventDetails;
+export class IchabodJoystickStartEvent extends Event {
+  readonly detail: IchabodJoystickEventDetails;
 
-  constructor(detail: QuietJoystickEventDetails) {
-    super('quiet-joystick-start', { bubbles: true, cancelable: false, composed: true });
+  constructor(detail: IchabodJoystickEventDetails) {
+    super('ichabod-joystick-start', { bubbles: true, cancelable: false, composed: true });
     this.detail = detail;
   }
 }
@@ -26,11 +26,11 @@ export class QuietJoystickStartEvent extends Event {
 /**
  * Emitted continuously while the joystick is being moved.
  */
-export class QuietJoystickMoveEvent extends Event {
-  readonly detail: QuietJoystickEventDetails;
+export class IchabodJoystickMoveEvent extends Event {
+  readonly detail: IchabodJoystickEventDetails;
 
-  constructor(detail: QuietJoystickEventDetails) {
-    super('quiet-joystick-move', { bubbles: true, cancelable: false, composed: true });
+  constructor(detail: IchabodJoystickEventDetails) {
+    super('ichabod-joystick-move', { bubbles: true, cancelable: false, composed: true });
     this.detail = detail;
   }
 }
@@ -39,11 +39,11 @@ export class QuietJoystickMoveEvent extends Event {
  * Emitted when the joystick is about to stop being interacted with. Calling `event.preventDefault` will prevent the
  * joystick from stopping.
  */
-export class QuietJoystickBeforeStopEvent extends Event {
-  readonly detail: QuietJoystickEventDetails;
+export class IchabodJoystickBeforeStopEvent extends Event {
+  readonly detail: IchabodJoystickEventDetails;
 
-  constructor(detail: QuietJoystickEventDetails, options = { cancelable: true }) {
-    super('quiet-joystick-before-stop', { bubbles: true, cancelable: options.cancelable, composed: true });
+  constructor(detail: IchabodJoystickEventDetails, options = { cancelable: true }) {
+    super('ichabod-joystick-before-stop', { bubbles: true, cancelable: options.cancelable, composed: true });
     this.detail = detail;
   }
 }
@@ -51,11 +51,11 @@ export class QuietJoystickBeforeStopEvent extends Event {
 /**
  * Emitted after the joystick has stopped being interacted with.
  */
-export class QuietJoystickStopEvent extends Event {
-  readonly detail: QuietJoystickEventDetails;
+export class IchabodJoystickStopEvent extends Event {
+  readonly detail: IchabodJoystickEventDetails;
 
-  constructor(detail: QuietJoystickEventDetails) {
-    super('quiet-joystick-stop', { bubbles: true, cancelable: false, composed: true });
+  constructor(detail: IchabodJoystickEventDetails) {
+    super('ichabod-joystick-stop', { bubbles: true, cancelable: false, composed: true });
     this.detail = detail;
   }
 }
@@ -63,7 +63,7 @@ export class QuietJoystickStopEvent extends Event {
 /**
  * Interface defining the details payload for joystick events.
  */
-interface QuietJoystickEventDetails {
+interface IchabodJoystickEventDetails {
   /** The angle of the joystick in degrees (0° at top, clockwise). */
   angle: number;
   /** The normalized distance from the center (0-1). */
@@ -76,10 +76,10 @@ interface QuietJoystickEventDetails {
 
 declare global {
   interface GlobalEventHandlersEventMap {
-    'quiet-joystick-before-start': QuietJoystickBeforeStartEvent;
-    'quiet-joystick-start': QuietJoystickStartEvent;
-    'quiet-joystick-move': QuietJoystickMoveEvent;
-    'quiet-joystick-before-stop': QuietJoystickBeforeStopEvent;
-    'quiet-joystick-stop': QuietJoystickStopEvent;
+    'ichabod-joystick-before-start': IchabodJoystickBeforeStartEvent;
+    'ichabod-joystick-start': IchabodJoystickStartEvent;
+    'ichabod-joystick-move': IchabodJoystickMoveEvent;
+    'ichabod-joystick-before-stop': IchabodJoystickBeforeStopEvent;
+    'ichabod-joystick-stop': IchabodJoystickStopEvent;
   }
 }

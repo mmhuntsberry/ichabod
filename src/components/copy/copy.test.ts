@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietCopy } from './copy.js';
+import type { IchabodCopy } from './copy.js';
 
-describe('<quiet-copy>', () => {
+describe('<ichabod-copy>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietCopy>(html` <quiet-copy>Click me</quiet-copy> `);
+    const el = await fixture<IchabodCopy>(html` <ichabod-copy>Click me</ichabod-copy> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

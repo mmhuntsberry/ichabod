@@ -2,14 +2,14 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './text-mask.styles.js';
 
 /**
- * <quiet-text-mask>
+ * <ichabod-text-mask>
  *
  * @summary Applies text as a mask over an image, creating visually stylized characters.
- * @documentation https://quietui.org/docs/components/text-mask
+ * @documentation https://ichabodui.org/docs/components/text-mask
  * @status stable
  * @since 1.0
  *
@@ -20,8 +20,8 @@ import styles from './text-mask.styles.js';
  * @cssproperty --grayscale - Converts the mask to grayscale (0-100%, where 0% is normal and 100% is fully grayscale)
  * @cssproperty --hue-rotate - Rotates the hue of the mask (0-360deg)
  */
-@customElement('quiet-text-mask')
-export class QuietTextMask extends QuietElement {
+@customElement('ichabod-text-mask')
+export class IchabodTextMask extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   /** The URL of the image to use for the mask. */
@@ -59,6 +59,6 @@ export class QuietTextMask extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-text-mask': QuietTextMask;
+    'ichabod-text-mask': IchabodTextMask;
   }
 }

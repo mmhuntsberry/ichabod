@@ -3,19 +3,19 @@ import { html } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 import QrCreator from 'qr-creator';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './qr.styles.js';
 
 /**
- * <quiet-qr>
+ * <ichabod-qr>
  *
  * @summary Generates a QR Code with embedded data.
- * @documentation https://quietui.org/docs/components/qr
+ * @documentation https://ichabodui.org/docs/components/qr
  * @status stable
  * @since 1.0
  */
-@customElement('quiet-qr')
-export class QuietQr extends QuietElement {
+@customElement('ichabod-qr')
+export class IchabodQr extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   @query('canvas') private canvas: HTMLCanvasElement;
@@ -86,6 +86,6 @@ export class QuietQr extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-qr': QuietQr;
+    'ichabod-qr': IchabodQr;
   }
 }

@@ -8,25 +8,25 @@ const version = packageData.version;
 
 // Important links configuration
 const resources = [
-  { title: 'Documentation', description: "The project's website.", url: 'https://quietui.org/' },
+  { title: 'Documentation', description: "The project's website.", url: 'https://ichabodui.org/' },
   {
     title: 'Theming & Design Tokens',
     description:
       "Theme documentation, including details about light/dark color schemes and a comprehensive list of design tokens (as CSS custom properties) to learn how to customize the library's overall appearance.",
-    url: 'https://quietui.org/docs/theming'
+    url: 'https://ichabodui.org/docs/theming'
   },
   {
-    title: 'Quiet Restyle',
-    description: "An opinionated CSS reset you can use with or without Quiet's components.",
-    url: 'https://quietui.org/docs/restyle'
+    title: 'Ichabod Restyle',
+    description: "An opinionated CSS reset you can use with or without Ichabod's components.",
+    url: 'https://ichabodui.org/docs/restyle'
   },
   {
     title: 'GitHub Repository',
     description: 'Source code and development information',
-    url: 'https://github.com/quietui/quiet'
+    url: 'https://github.com/ichabodui/ichabod'
   },
-  { title: 'X / Twitter', description: 'Follow the project on X', url: 'https://x.com/quiet_ui' },
-  { title: 'Bluesky', description: 'Follow the project on Bluesky', url: 'https://bsky.app/profile/quietui.org' }
+  { title: 'X / Twitter', description: 'Follow the project on X', url: 'https://x.com/ichabod_ui' },
+  { title: 'Bluesky', description: 'Follow the project on Bluesky', url: 'https://bsky.app/profile/ichabodui.org' }
 ];
 
 // Helper function to convert PascalCase to Title Case
@@ -51,26 +51,26 @@ async function generateFiles() {
   const components = getComponents();
 
   // H1 title (required)
-  let output = `# Quiet UI\n\n`;
+  let output = `# Ichabod UI\n\n`;
 
   // Blockquote summary
   output += `> ${packageData.description}\n\n`;
 
   // Optional details section
   output += `
-Quiet UI provides a comprehensive set of accessible, customizable web components for building modern web applications.
+Ichabod UI provides a comprehensive set of accessible, customizable web components for building modern web applications.
 All of its custom elements use shadow DOM. Its form controls are form-associated elements that follow native form
 control patterns such as the Constraint Validation API.
 
-The current version of Quiet UI is: ${version}
+The current version of Ichabod UI is: ${version}
 
-Quiet offers an optional, opinionated, classless CSS reset called Quiet Restyle that's good for building out new
+Ichabod offers an optional, opinionated, classless CSS reset called Ichabod Restyle that's good for building out new
 websites and apps.
 
-Tabler is the default icon library, so \`<quiet-icon family="..." name="...">\` values must come from this manifest,
+Tabler is the default icon library, so \`<ichabod-icon family="..." name="...">\` values must come from this manifest,
 where \`outline\` and \`filled\` are the only family options: https://cdn.jsdelivr.net/npm/@tabler/icons@3/icons.json
 
-When installing Quiet, follow the instructions on https://quietui.org/docs/ to install the components, theme, and the
+When installing Ichabod, follow the instructions on https://ichabodui.org/docs/ to install the components, theme, and the
 optional CSS reset. Users can install the library using the Autoloader via CDN (recommended) or via npm (bundlers and
 advanced use cases).
 \n`.trimStart();
@@ -79,7 +79,7 @@ advanced use cases).
   output += `
 ## Resources
 
-Use these official links to find more information about how to use Quiet UI.
+Use these official links to find more information about how to use Ichabod UI.
 \n`.trimStart();
 
   // Add optional/secondary documentation links
@@ -97,10 +97,10 @@ Comprehensive documentation for each component can be found using the following 
 \n`.trimStart();
 
   components.forEach(component => {
-    const tagWithoutPrefix = component.tagName.replace(/^quiet-/, '');
+    const tagWithoutPrefix = component.tagName.replace(/^ichabod-/, '');
     const titleCaseName = toTitleCase(tagWithoutPrefix.replace(/-/g, ' '));
 
-    output += `- [${titleCaseName}](https://quietui.org/docs/components/${tagWithoutPrefix}): ${removeNewlines(component.summary) || 'No description available.'}\n`;
+    output += `- [${titleCaseName}](https://ichabodui.org/docs/components/${tagWithoutPrefix}): ${removeNewlines(component.summary) || 'No description available.'}\n`;
   });
 
   output += '\n';
@@ -112,11 +112,11 @@ The following is a quick reference describing every component's API. For more co
 
   // Detailed API documentation for each component
   components.forEach(component => {
-    const tagWithoutPrefix = component.tagName.replace(/^quiet-/, '');
+    const tagWithoutPrefix = component.tagName.replace(/^ichabod-/, '');
 
     output += `### \`<${component.tagName}>\`\n\n`;
     output += `**Description:** ${removeNewlines(component.summary) || 'No description available.'}\n\n`;
-    output += `**Documentation:** https://quietui.org/docs/components/${tagWithoutPrefix}\n\n`;
+    output += `**Documentation:** https://ichabodui.org/docs/components/${tagWithoutPrefix}\n\n`;
 
     // Slots
     if (component.slots?.length) {

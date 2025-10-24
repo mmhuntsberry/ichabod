@@ -1,12 +1,12 @@
 ---
-title: Quiet Restyle
-description: An opinionated CSS reset you can use with or without Quiet's components.
+title: Ichabod Restyle
+description: An opinionated CSS reset you can use with or without Ichabod's components.
 layout: docs
 ---
 
-Quiet Restyle™ is an opinionated CSS reset that provides consistent styles to HTML documents by making use of Quiet's [design token API](/docs/theming/#theme-concepts). Restyle is entirely optional, but it's a great way to kick off new websites and apps without worrying about initial styles. As you [customize your theme](/docs/theming) with CSS, Restyle will adapt accordingly.
+Ichabod Restyle™ is an opinionated CSS reset that provides consistent styles to HTML documents by making use of Ichabod's [design token API](/docs/theming/#theme-concepts). Restyle is entirely optional, but it's a great way to kick off new websites and apps without worrying about initial styles. As you [customize your theme](/docs/theming) with CSS, Restyle will adapt accordingly.
 
-You can think of Restyle as a smarter, prettier user agent stylesheet. And you can use it along with everything else Quiet has to offer or entirely on its own!
+You can think of Restyle as a smarter, prettier user agent stylesheet. And you can use it along with everything else Ichabod has to offer or entirely on its own!
 
 ## Usage
 
@@ -14,9 +14,9 @@ To add Restyle to your app, add the following markup to the `<head>` of your doc
 
 ```html
 <!-- Default theme (if not already installed) -->
-<link rel="stylesheet" href="{% cdnUrl '/dist/themes/quiet.css' %}">
+<link rel="stylesheet" href="{% cdnUrl '/dist/themes/ichabod.css' %}">
 
-<!-- Quiet Restyle -->
+<!-- Ichabod Restyle -->
 <link rel="stylesheet" href="{% cdnUrl '/dist/themes/restyle.css' %}">
 ```
 
@@ -39,15 +39,15 @@ Use `<h1>` through `<h6>` to create headings. Headings use `text-wrap: balance` 
 <h6>Heading level six</h6>
 ```
 
-To apply heading styles to non-heading elements, use `.quiet-h1` through `.quiet-h6`.
+To apply heading styles to non-heading elements, use `.ichabod-h1` through `.ichabod-h6`.
 
 ```html {.example .no-edit}
-<p class="quiet-h1">Heading level one</p>
-<p class="quiet-h2">Heading level two</p>
-<p class="quiet-h3">Heading level three</p>
-<p class="quiet-h4">Heading level four</p>
-<p class="quiet-h5">Heading level five</p>
-<p class="quiet-h6">Heading level six</p>
+<p class="ichabod-h1">Heading level one</p>
+<p class="ichabod-h2">Heading level two</p>
+<p class="ichabod-h3">Heading level three</p>
+<p class="ichabod-h4">Heading level four</p>
+<p class="ichabod-h5">Heading level five</p>
+<p class="ichabod-h6">Heading level six</p>
 ```
 
 ### Paragraphs
@@ -260,10 +260,10 @@ Use `<table>` to display tabular data.
 </table>
 ```
 
-Add `class="quiet-striped"` to add stripes to alternating rows.
+Add `class="ichabod-striped"` to add stripes to alternating rows.
 
 ```html {.example .no-edit}
-<table class="quiet-striped">
+<table class="ichabod-striped">
   <caption>Table caption</caption>
   <thead>
     <tr>
@@ -305,7 +305,7 @@ Add `class="quiet-striped"` to add stripes to alternating rows.
 ```
 
 :::info
-Wrap large tables in [`<quiet-scroller>`](/docs/components/scroller) to ensure they work great on mobile devices.
+Wrap large tables in [`<ichabod-scroller>`](/docs/components/scroller) to ensure they work great on mobile devices.
 :::
 
 ### Details
@@ -391,25 +391,25 @@ Use the `<progress>` element to indicate progress. When no `value` attribute is 
 
 ### Buttons
 
-Use the `<button>` element to create a button. Add the `quiet-primary` or `quiet-destructive` class to change its variant. 
+Use the `<button>` element to create a button. Add the `ichabod-primary` or `ichabod-destructive` class to change its variant. 
 
 ```html {.example .no-edit}
 <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
   <button type="button">Default</button>
-  <button type="button" class="quiet-primary">Primary</button>
-  <button type="button" class="quiet-destructive">Destructive</button>
+  <button type="button" class="ichabod-primary">Primary</button>
+  <button type="button" class="ichabod-destructive">Destructive</button>
 </div>
 ```
 
-Use the `quiet-xs`, `quiet-sm`, `quiet-md`, `quiet-lg`, and `quiet-xl` classes to change the button's size.
+Use the `ichabod-xs`, `ichabod-sm`, `ichabod-md`, `ichabod-lg`, and `ichabod-xl` classes to change the button's size.
 
 ```html {.example .no-edit}
 <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
-  <button type="button" class="quiet-xs">xs</button>
-  <button type="button" class="quiet-sm">sm</button>
-  <button type="button" class="quiet-md">md</button>
-  <button type="button" class="quiet-lg">lg</button>
-  <button type="button" class="quiet-xl">xl</button>
+  <button type="button" class="ichabod-xs">xs</button>
+  <button type="button" class="ichabod-sm">sm</button>
+  <button type="button" class="ichabod-md">md</button>
+  <button type="button" class="ichabod-lg">lg</button>
+  <button type="button" class="ichabod-xl">xl</button>
 </div>
 ```
 
@@ -417,29 +417,29 @@ Add an icon before or after the label, if desired.
 
 ```html {.example .no-edit}
 <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
-  <button type="button"><quiet-icon name="settings"></quiet-icon> Settings</button>
-  <button type="button"><quiet-icon name="heart"></quiet-icon> Favorite</button>
-  <button type="button"><quiet-icon name="link"></quiet-icon> Open <quiet-icon name="external-link"></quiet-icon></button>
+  <button type="button"><ichabod-icon name="settings"></ichabod-icon> Settings</button>
+  <button type="button"><ichabod-icon name="heart"></ichabod-icon> Favorite</button>
+  <button type="button"><ichabod-icon name="link"></ichabod-icon> Open <ichabod-icon name="external-link"></ichabod-icon></button>
 </div>
 ```
 
-Use the `quiet-pill` class to make rounded pill buttons.
+Use the `ichabod-pill` class to make rounded pill buttons.
 
 ```html {.example .no-edit}
 <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
-  <button type="button" class="quiet-pill">Default</button>
-  <button type="button" class="quiet-pill quiet-primary">Primary</button>
-  <button type="button" class="quiet-pill quiet-destructive">Destructive</button>
+  <button type="button" class="ichabod-pill">Default</button>
+  <button type="button" class="ichabod-pill ichabod-primary">Primary</button>
+  <button type="button" class="ichabod-pill ichabod-destructive">Destructive</button>
 </div>
 ```
 
-Use the `<a class="quiet-button">` to make a link button.
+Use the `<a class="ichabod-button">` to make a link button.
 
 ```html {.example .no-edit}
 <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
-  <a class="quiet-button" href="#">Default</a>
-  <a class="quiet-button quiet-primary" href="#">Primary</a>
-  <a class="quiet-button quiet-destructive" href="#">Destructive</a>
+  <a class="ichabod-button" href="#">Default</a>
+  <a class="ichabod-button ichabod-primary" href="#">Primary</a>
+  <a class="ichabod-button ichabod-destructive" href="#">Destructive</a>
 </div>
 ```
 
@@ -447,48 +447,48 @@ Size, pill, and variant modifiers work with link buttons as well.
 
 ```html {.example .no-edit}
 <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
-  <a class="quiet-button quiet-xs" href="#"><quiet-icon name="settings"></quiet-icon> xs</a>
-  <a class="quiet-button quiet-sm" href="#"><quiet-icon name="settings"></quiet-icon> sm</a>
-  <a class="quiet-button quiet-md" href="#"><quiet-icon name="settings"></quiet-icon> md</a>
-  <a class="quiet-button quiet-lg" href="#"><quiet-icon name="settings"></quiet-icon> lg</a>
-  <a class="quiet-button quiet-xl" href="#"><quiet-icon name="settings"></quiet-icon> xl</a>
+  <a class="ichabod-button ichabod-xs" href="#"><ichabod-icon name="settings"></ichabod-icon> xs</a>
+  <a class="ichabod-button ichabod-sm" href="#"><ichabod-icon name="settings"></ichabod-icon> sm</a>
+  <a class="ichabod-button ichabod-md" href="#"><ichabod-icon name="settings"></ichabod-icon> md</a>
+  <a class="ichabod-button ichabod-lg" href="#"><ichabod-icon name="settings"></ichabod-icon> lg</a>
+  <a class="ichabod-button ichabod-xl" href="#"><ichabod-icon name="settings"></ichabod-icon> xl</a>
 </div>
 
 <br>
 
-<a class="quiet-button quiet-pill quiet-sm" href="#">Default Pill</a>
-<a class="quiet-button quiet-primary quiet-pill quiet-sm" href="#">Primary Pill</a>
-<a class="quiet-button quiet-destructive quiet-pill quiet-sm" href="#">Destructive Pill</a>
+<a class="ichabod-button ichabod-pill ichabod-sm" href="#">Default Pill</a>
+<a class="ichabod-button ichabod-primary ichabod-pill ichabod-sm" href="#">Primary Pill</a>
+<a class="ichabod-button ichabod-destructive ichabod-pill ichabod-sm" href="#">Destructive Pill</a>
 ```
 
 ### Form controls
 
-For consistency, most native form controls are styled to look similar to Quiet form controls. Add the `quiet-xs`, `quiet-sm`, `quiet-md`, `quiet-lg`, and `quiet-xl` classes to `<input>`, `<select>`, and `<textarea>` elements to change their size.
+For consistency, most native form controls are styled to look similar to Ichabod form controls. Add the `ichabod-xs`, `ichabod-sm`, `ichabod-md`, `ichabod-lg`, and `ichabod-xl` classes to `<input>`, `<select>`, and `<textarea>` elements to change their size.
 
 ```html {.example .flex-col .no-edit}
 <div>
-  <label class="quiet-xs" for="xs-input">Extra small</label>
-  <input class="quiet-xs" id="xs-input" type="text" placeholder="xs">
+  <label class="ichabod-xs" for="xs-input">Extra small</label>
+  <input class="ichabod-xs" id="xs-input" type="text" placeholder="xs">
 </div>
 
 <div>
-  <label class="quiet-sm" for="sm-input">Small</label>
-  <input class="quiet-sm" id="sm-input" type="text" placeholder="sm">
+  <label class="ichabod-sm" for="sm-input">Small</label>
+  <input class="ichabod-sm" id="sm-input" type="text" placeholder="sm">
 </div>
 
 <div>
-  <label class="quiet-md" for="md-input">Medium</label>
-  <input class="quiet-md" id="md-input" type="text" placeholder="md">
+  <label class="ichabod-md" for="md-input">Medium</label>
+  <input class="ichabod-md" id="md-input" type="text" placeholder="md">
 </div>
 
 <div>
-  <label class="quiet-lg" for="lg-input">Large</label>
-  <input class="quiet-lg" id="lg-input" type="text" placeholder="lg">
+  <label class="ichabod-lg" for="lg-input">Large</label>
+  <input class="ichabod-lg" id="lg-input" type="text" placeholder="lg">
 </div>
 
 <div>
-  <label class="quiet-xl" for="xl-input">Extra large</label>
-  <input class="quiet-xl" id="xl-input" type="text" placeholder="xl">
+  <label class="ichabod-xl" for="xl-input">Extra large</label>
+  <input class="ichabod-xl" id="xl-input" type="text" placeholder="xl">
 </div>
 ```
 
@@ -524,36 +524,36 @@ Various input types are supported via `<input type="...">`, `<select>`, and `<te
 </div>  
 ```
 
-Use `class="quiet-filled"` to make the following form controls appear filled.
+Use `class="ichabod-filled"` to make the following form controls appear filled.
 
 ```html {.example .flex-col .no-edit}
-<input class="quiet-filled" type="text" placeholder="Filled">
+<input class="ichabod-filled" type="text" placeholder="Filled">
 
-<select class="quiet-filled" name="pet" label="Pick one">
+<select class="ichabod-filled" name="pet" label="Pick one">
   <option value="cats" selected>Cats</option>
   <option value="cats">More cats</option>
   <option value="cats">Even more cats</option>
 </select>
 
-<textarea class="quiet-filled" type="text" placeholder="Filled" rows="3"></textarea>
+<textarea class="ichabod-filled" type="text" placeholder="Filled" rows="3"></textarea>
 
 <div>
-  <label><input class="quiet-filled" type="checkbox" checked> Fill it up</label>
-  <label><input class="quiet-filled" type="checkbox"> Top it off</label>
+  <label><input class="ichabod-filled" type="checkbox" checked> Fill it up</label>
+  <label><input class="ichabod-filled" type="checkbox"> Top it off</label>
 </div>
 
 <div>
-  <label><input class="quiet-filled" type="radio" name="b" checked> Fill it up</label>
-  <label><input class="quiet-filled" type="radio" name="b"> Top it off</label>
+  <label><input class="ichabod-filled" type="radio" name="b" checked> Fill it up</label>
+  <label><input class="ichabod-filled" type="radio" name="b"> Top it off</label>
 </div>
 ```
 
-Use `class="quiet-pill"` to make `<input>` and `<select>` appear pill-shaped.
+Use `class="ichabod-pill"` to make `<input>` and `<select>` appear pill-shaped.
 
 ```html {.example .flex-col .no-edit}
-<input class="quiet-pill" type="text" placeholder="Filled">
+<input class="ichabod-pill" type="text" placeholder="Filled">
 
-<select class="quiet-pill" name="pet" label="Pick one">
+<select class="ichabod-pill" name="pet" label="Pick one">
   <option value="cats" selected>Cats</option>
   <option value="cats">More cats</option>
   <option value="cats">Even more cats</option>

@@ -1,19 +1,19 @@
 /** Emitted when an element's intersection state changes. */
-export class QuietIntersectEvent extends Event {
-  readonly detail?: QuietIntersectEventDetail;
+export class IchabodIntersectEvent extends Event {
+  readonly detail?: IchabodIntersectEventDetail;
 
-  constructor(detail?: QuietIntersectEventDetail) {
-    super('quiet-intersect', { bubbles: false, cancelable: false, composed: true });
+  constructor(detail?: IchabodIntersectEventDetail) {
+    super('ichabod-intersect', { bubbles: false, cancelable: false, composed: true });
     this.detail = detail;
   }
 }
 
-interface QuietIntersectEventDetail {
+interface IchabodIntersectEventDetail {
   entry?: IntersectionObserverEntry;
 }
 
 declare global {
   interface GlobalEventHandlersEventMap {
-    'quiet-intersect': QuietIntersectEvent;
+    'ichabod-intersect': IchabodIntersectEvent;
   }
 }

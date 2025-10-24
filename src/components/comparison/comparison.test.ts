@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietComparison } from './comparison.js';
+import type { IchabodComparison } from './comparison.js';
 
-describe('<quiet-comparison>', () => {
+describe('<ichabod-comparison>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietComparison>(html` <quiet-comparison></quiet-comparison> `);
+    const el = await fixture<IchabodComparison>(html` <ichabod-comparison></ichabod-comparison> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

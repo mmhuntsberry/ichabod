@@ -3,44 +3,44 @@ import { html } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import '../icon/icon.js';
 import '../progress/progress.js';
 import styles from './toast-item.styles.js';
 
 /**
- * <quiet-toast-item>
+ * <ichabod-toast-item>
  *
  * @summary Notifications displayed by the toast component.
- * @documentation https://quietui.org/docs/components/toast-item
+ * @documentation https://ichabodui.org/docs/components/toast-item
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-icon
- * @dependency quiet-progress
+ * @dependency ichabod-icon
+ * @dependency ichabod-progress
  *
  * @slot - Content to show in the toast item.
  * @slot icon - Content to show as a visual. Usually an icon, image, avatar, etc.
  *
- * @event quiet-before-close - Emitted when the toast item is dismissed.
- * @event quiet-close - Emitted after the toast has been dismissed and the hide animation has completed.
+ * @event ichabod-before-close - Emitted when the toast item is dismissed.
+ * @event ichabod-close - Emitted after the toast has been dismissed and the hide animation has completed.
  *
  * @csspart icon
  * @csspart content
  * @csspart close-button - The close button, a `<button>` element.
- * @csspart progress - The progress ring, a `<quiet-progress>` element.
+ * @csspart progress - The progress ring, a `<ichabod-progress>` element.
  * @csspart progress__track - The progress ring's exported `track` part.
  * @csspart progress__indicator - The progress ring's exported `indicator` part.
  * @csspart progress__content - The progress ring's exported `content` part.
- * @csspart close-icon - The close icon, a `<quiet-icon>` element.
+ * @csspart close-icon - The close icon, a `<ichabod-icon>` element.
  * @csspart close-icon__svg - The close icons exported `svg` part.
  *
  * @cssproperty [--accent-line-width=0.33em] - The width of the notification's accent line.
  * @cssproperty --progress - A readonly value that goes from 100% to 0%, representing the progress remaining until the
  *  notification closes. Useful for creating custom content with visual indicators of the notification's progress.
  */
-@customElement('quiet-toast-item')
-export class QuietToastItem extends QuietElement {
+@customElement('ichabod-toast-item')
+export class IchabodToastItem extends IchabodElement {
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, styles];
 
@@ -151,7 +151,7 @@ export class QuietToastItem extends QuietElement {
 
   /** Waits for the toast stack's transition group to finish transitioning and then resolves. */
   private async waitForStackTransition() {
-    const stack = this.closest('quiet-toast')?.stack;
+    const stack = this.closest('ichabod-toast')?.stack;
 
     if (stack) {
       await stack.transitionComplete();
@@ -174,7 +174,7 @@ export class QuietToastItem extends QuietElement {
           >
             ${this.duration > 0 && Number.isFinite(this.duration)
               ? html`
-                  <quiet-progress
+                  <ichabod-progress
                     part="progress"
                     exportparts="
                     track:progress__track,
@@ -184,21 +184,21 @@ export class QuietToastItem extends QuietElement {
                     appearance="ring"
                     value="${this.timeLeft}"
                   >
-                    <quiet-icon
+                    <ichabod-icon
                       part="close-icon"
                       exportparts="svg:close-icon__svg"
                       library="system"
                       name="x"
-                    ></quiet-icon>
-                  </quiet-progress>
+                    ></ichabod-icon>
+                  </ichabod-progress>
                 `
               : html`
-                  <quiet-icon
+                  <ichabod-icon
                     part="close-icon"
                     exportparts="svg:close-icon__svg"
                     library="system"
                     name="x"
-                  ></quiet-icon>
+                  ></ichabod-icon>
                 `}
           </button>`
         : ''}
@@ -208,6 +208,6 @@ export class QuietToastItem extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-toast-item': QuietToastItem;
+    'ichabod-toast-item': IchabodToastItem;
   }
 }

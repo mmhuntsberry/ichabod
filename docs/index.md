@@ -1,12 +1,12 @@
 ---
-title: Quiet UI
+title: Ichabod UI
 description: A UI library for the Web with a focus on accessibility, longevity, performance, and simplicity.
 layout: splash
 bodyClass: with-grid
 ---
 
 <div class="splash">
-<h1 class="quiet-vh">Quiet UI</h1>
+<h1 class="ichabod-vh">Ichabod UI</h1>
 
 {% include 'splash-image.njk' %}
 
@@ -16,17 +16,17 @@ bodyClass: with-grid
 
 <div class="splash-actions">
 
-<quiet-button href="/docs/" variant="primary" size="xl" pill>
+<ichabod-button href="/docs/" variant="primary" size="xl" pill>
 Installation
-</quiet-button>
+</ichabod-button>
 
-<quiet-button href="/components" size="xl" pill>
+<ichabod-button href="/components" size="xl" pill>
 Browse components
-</quiet-button>
+</ichabod-button>
 
 </div>
 
-<quiet-icon id="more-hint" label="Scroll down" name="chevron-down"></quiet-icon>
+<ichabod-icon id="more-hint" label="Scroll down" name="chevron-down"></ichabod-icon>
 </div>
 
 <div class="below-splash">
@@ -36,37 +36,37 @@ Browse components
 <ul class="features-grid">
   <li>
     <a class="stretch" href="/components">
-      <quiet-icon name="packages" style="color: #b394f4;"></quiet-icon><br>
+      <ichabod-icon name="packages" style="color: #b394f4;"></ichabod-icon><br>
       {{ components.length }} open source, accessible, and interoperable UI components
     </a>
   </li>
   <li>
     <a class="stretch" href="/docs/theming">
-      <quiet-icon name="palette" style="color: #e98d61;"></quiet-icon><br>
+      <ichabod-icon name="palette" style="color: #e98d61;"></ichabod-icon><br>
       Modern theme with light and dark mode that can adapt to any brand
     </a>
   </li>
   <li>
     <a class="stretch" href="/docs/restyle">
-      <quiet-icon name="seedling" style="color: #7db664;"></quiet-icon><br>
+      <ichabod-icon name="seedling" style="color: #7db664;"></ichabod-icon><br>
       Optional CSS reset for jump-starting new apps with consistent styles
     </a>
   </li>
   <li>
     <a class="stretch" href="/docs/localization">
-      <quiet-icon name="language" style="color: #58acf2;"></quiet-icon><br>
+      <ichabod-icon name="language" style="color: #58acf2;"></ichabod-icon><br>
       Localized components with translations in multiple languages
     </a>
   </li>  
   <li>
     <a class="stretch" href="/docs/css-utilities">
-      <quiet-icon name="tools" style="color: #ee6383;"></quiet-icon><br>
+      <ichabod-icon name="tools" style="color: #ee6383;"></ichabod-icon><br>
       A handful of CSS utilities to make common things easier
     </a>
   </li>  
   <li>
     <a class="stretch" href="/docs/ai">
-      <quiet-icon name="sparkles" style="color: #dbb31d;"></quiet-icon><br>
+      <ichabod-icon name="sparkles" style="color: #dbb31d;"></ichabod-icon><br>
       Empower AI assistants with ready-to-use component intelligence
     </a>
   </li>  
@@ -77,9 +77,9 @@ Browse components
 Copy and paste the following code into the `<head>` section of any HTML document. The autoloader will fetch components from the public CDN as you add them to the DOM.
 
 ```html
-<!-- Quiet theme + autoloader -->
-<link rel="stylesheet" href="{% cdnUrl '/dist/themes/quiet.css' %}">
-<script type="module" src="{% cdnUrl '/dist/quiet.loader.js' %}"></script>
+<!-- Ichabod theme + autoloader -->
+<link rel="stylesheet" href="{% cdnUrl '/dist/themes/ichabod.css' %}">
+<script type="module" src="{% cdnUrl '/dist/ichabod.loader.js' %}"></script>
 
 <!-- Optional CSS reset -->
 <link rel="stylesheet" href="{% cdnUrl '/dist/themes/restyle.css' %}">
@@ -88,20 +88,20 @@ Copy and paste the following code into the `<head>` section of any HTML document
 Or you can [import components manually](/docs/#manually-importing) using npm.
 
 <div class="quick-start">
-  <quiet-button size="lg" appearance="outline" pill href="/docs">
+  <ichabod-button size="lg" appearance="outline" pill href="/docs">
     Installation guide
-  </quiet-button>
+  </ichabod-button>
   
-  <quiet-button size="lg" appearance="outline" pill href="/support">
+  <ichabod-button size="lg" appearance="outline" pill href="/support">
     Help &amp; Support
-  </quiet-button>
+  </ichabod-button>
 </div>
 
 <img class="whiskers-center" src="/assets/images/whiskers/arms-crossed.svg" alt="Whiskers the mouse standing with arms crossed">
 
 <small class="copyright">
-  Quiet UI is a project of A&nbsp;Beautiful&nbsp;Site,&nbsp;LLC
-  &copy;<quiet-date year="numeric"></quiet-date>
+  Ichabod UI is a project of A&nbsp;Beautiful&nbsp;Site,&nbsp;LLC
+  &copy;<ichabod-date year="numeric"></ichabod-date>
 </small>
 
 </div>

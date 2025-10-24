@@ -4,7 +4,7 @@ import { css } from 'lit';
  * Shared label, description, and text box styles for use with form controls.
  *
  * Text box components must render the following elements in this order: `#label`, `#description`, `#visual-box`, and
- * `#text-box` (which must be a child of `#visual-box`). See the template in `<quiet-text-area>` for an example.
+ * `#text-box` (which must be a child of `#visual-box`). See the template in `<ichabod-text-area>` for an example.
  */
 export default css`
   :host {
@@ -17,29 +17,29 @@ export default css`
 
   /* Sizes */
   :host([size='xs']) {
-    font-size: var(--quiet-form-control-font-size-xs);
+    font-size: var(--ichabod-form-control-font-size-xs);
   }
 
   :host([size='sm']) {
-    font-size: var(--quiet-form-control-font-size-sm);
+    font-size: var(--ichabod-form-control-font-size-sm);
   }
 
   :host([size='md']) {
-    font-size: var(--quiet-form-control-font-size-md);
+    font-size: var(--ichabod-form-control-font-size-md);
   }
 
   :host([size='lg']) {
-    font-size: var(--quiet-form-control-font-size-lg);
+    font-size: var(--ichabod-form-control-font-size-lg);
   }
 
   :host([size='xl']) {
-    font-size: var(--quiet-form-control-font-size-xl);
+    font-size: var(--ichabod-form-control-font-size-xl);
   }
 
   #label {
     display: inline-block;
     max-width: fit-content;
-    font-weight: var(--quiet-font-weight-semibold);
+    font-weight: var(--ichabod-font-weight-semibold);
 
     &:has(~ .disabled) {
       cursor: not-allowed;
@@ -49,12 +49,12 @@ export default css`
 
   :host([required]) #label::after {
     margin-inline-start: -0.2em;
-    content: var(--quiet-form-control-required-content);
+    content: var(--ichabod-form-control-required-content);
   }
 
   #description {
     margin-block-end: 0.25em;
-    color: var(--quiet-text-muted);
+    color: var(--ichabod-text-muted);
     font-size: 0.875em;
   }
 
@@ -78,7 +78,7 @@ export default css`
     /* When an autofill value is present, set the background color of the entire visual box, not just the input */
     &:has(:autofill),
     &:has(:-webkit-autofill) {
-      background-color: var(--quiet-primary-fill-softer);
+      background-color: var(--ichabod-primary-fill-softer);
     }
   }
 
@@ -89,7 +89,7 @@ export default css`
     padding: 0;
     border: none;
     background: none;
-    color: var(--quiet-text-body);
+    color: var(--ichabod-text-body);
     font: inherit;
     cursor: inherit;
 
@@ -98,7 +98,7 @@ export default css`
     }
 
     &::placeholder {
-      color: var(--quiet-form-control-placeholder-color);
+      color: var(--ichabod-form-control-placeholder-color);
       user-select: none;
       -webkit-user-select: none;
     }
@@ -133,14 +133,14 @@ export default css`
 
       &::-webkit-color-swatch {
         border: none;
-        border-radius: var(--quiet-border-radius-sm);
+        border-radius: var(--ichabod-border-radius-sm);
       }
 
       &::-moz-color-swatch,
       &::-moz-focus-inner {
         height: calc(100% - 0.5em);
         padding: 0;
-        border-radius: var(--quiet-border-radius-sm);
+        border-radius: var(--ichabod-border-radius-sm);
       }
 
       &:-moz-focus-inner {
@@ -166,8 +166,8 @@ export default css`
     &::-webkit-datetime-edit-minute-field:focus,
     &::-webkit-datetime-edit-second-field:focus {
       outline: none;
-      background-color: var(--quiet-selection-background-color);
-      color: var(--quiet-selection-color);
+      background-color: var(--ichabod-selection-background-color);
+      color: var(--ichabod-selection-color);
     }
 
     &[type='date'],
@@ -211,83 +211,83 @@ export default css`
   /* Normal */
   #visual-box.normal {
     padding: 0 0.75em;
-    border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-soft);
-    border-radius: var(--quiet-border-radius-md);
-    background-color: var(--quiet-paper-color);
-    color: var(--quiet-text-body);
+    border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-soft);
+    border-radius: var(--ichabod-border-radius-md);
+    background-color: var(--ichabod-paper-color);
+    color: var(--ichabod-text-body);
 
     &:has(#text-box:focus-visible) {
-      outline: var(--quiet-border-style) calc(var(--quiet-border-width) + 1px) var(--quiet-focus-color);
-      outline-offset: calc(-1 * var(--quiet-border-width));
+      outline: var(--ichabod-border-style) calc(var(--ichabod-border-width) + 1px) var(--ichabod-focus-color);
+      outline-offset: calc(-1 * var(--ichabod-border-width));
     }
   }
 
   /* Filled */
   #visual-box.filled {
     padding: 0 0.75em;
-    border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-fill-softer);
-    border-radius: var(--quiet-border-radius-md);
-    background-color: var(--quiet-neutral-fill-softer);
+    border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-fill-softer);
+    border-radius: var(--ichabod-border-radius-md);
+    background-color: var(--ichabod-neutral-fill-softer);
 
     &:has(#text-box:focus-visible) {
-      outline: var(--quiet-border-style) calc(var(--quiet-border-width) + 1px) var(--quiet-focus-color);
-      outline-offset: calc(-1 * var(--quiet-border-width));
+      outline: var(--ichabod-border-style) calc(var(--ichabod-border-width) + 1px) var(--ichabod-focus-color);
+      outline-offset: calc(-1 * var(--ichabod-border-width));
     }
   }
 
   /* Sizes */
   #visual-box.xs {
-    font-size: var(--quiet-form-control-font-size-xs);
+    font-size: var(--ichabod-form-control-font-size-xs);
 
     #text-box {
-      min-height: calc(var(--quiet-form-control-height-xs) - var(--quiet-border-width) * 2);
+      min-height: calc(var(--ichabod-form-control-height-xs) - var(--ichabod-border-width) * 2);
     }
   }
 
   #visual-box.sm {
-    font-size: var(--quiet-form-control-font-size-sm);
+    font-size: var(--ichabod-form-control-font-size-sm);
 
     #text-box {
-      min-height: calc(var(--quiet-form-control-height-sm) - var(--quiet-border-width) * 2);
+      min-height: calc(var(--ichabod-form-control-height-sm) - var(--ichabod-border-width) * 2);
     }
   }
 
   #visual-box.md {
-    font-size: var(--quiet-form-control-font-size-md);
+    font-size: var(--ichabod-form-control-font-size-md);
 
     #text-box {
-      min-height: calc(var(--quiet-form-control-height-md) - var(--quiet-border-width) * 2);
+      min-height: calc(var(--ichabod-form-control-height-md) - var(--ichabod-border-width) * 2);
     }
   }
 
   #visual-box.lg {
-    font-size: var(--quiet-form-control-font-size-lg);
+    font-size: var(--ichabod-form-control-font-size-lg);
 
     #text-box {
-      min-height: calc(var(--quiet-form-control-height-lg) - var(--quiet-border-width) * 2);
+      min-height: calc(var(--ichabod-form-control-height-lg) - var(--ichabod-border-width) * 2);
     }
   }
 
   #visual-box.xl {
-    font-size: var(--quiet-form-control-font-size-xl);
+    font-size: var(--ichabod-form-control-font-size-xl);
 
     #text-box {
-      min-height: calc(var(--quiet-form-control-height-xl) - var(--quiet-border-width) * 2);
+      min-height: calc(var(--ichabod-form-control-height-xl) - var(--ichabod-border-width) * 2);
     }
   }
 
   /* Pills */
   #visual-box.pill {
     padding: 0 1.25em;
-    border-radius: var(--quiet-border-radius-pill);
+    border-radius: var(--ichabod-border-radius-pill);
 
     &::-webkit-color-swatch {
-      border-radius: var(--quiet-border-radius-pill);
+      border-radius: var(--ichabod-border-radius-pill);
     }
 
     &::-moz-color-swatch,
     &::-moz-focus-inner {
-      border-radius: var(--quiet-border-radius-pill);
+      border-radius: var(--ichabod-border-radius-pill);
     }
   }
 
@@ -301,7 +301,7 @@ export default css`
     padding-inline: 0.25em;
     border: none;
     background: none;
-    color: var(--quiet-text-muted);
+    color: var(--ichabod-text-muted);
     font: inherit;
     font-size: 1.25em;
     cursor: pointer;
@@ -315,11 +315,11 @@ export default css`
   /* Icons */
   slot[name='start']::slotted(*),
   slot[name='end']::slotted(*) {
-    color: var(--quiet-text-muted) !important;
+    color: var(--ichabod-text-muted) !important;
   }
 
-  slot[name='start']::slotted(quiet-icon),
-  slot[name='end']::slotted(quiet-icon) {
+  slot[name='start']::slotted(ichabod-icon),
+  slot[name='end']::slotted(ichabod-icon) {
     font-size: 1.25em !important;
     pointer-events: none;
   }

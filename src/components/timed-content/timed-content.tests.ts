@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietTimedContent } from './timed-content.js';
+import type { IchabodTimedContent } from './timed-content.js';
 
-describe('<quiet-timed-content>', () => {
+describe('<ichabod-timed-content>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietTimedContent>(html`<quiet-timed-content></quiet-timed-content>`);
+    const el = await fixture<IchabodTimedContent>(html`<ichabod-timed-content></ichabod-timed-content>`);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

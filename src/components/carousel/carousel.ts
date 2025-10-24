@@ -2,25 +2,25 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, eventOptions, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
-import { QuietItemChangeEvent } from '../../events/item.js';
+import { IchabodItemChangeEvent } from '../../events/item.js';
 import { Localize } from '../../utilities/localize.js';
 import { IS_IOS } from '../../utilities/platform.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import { scrollEndPolyfill, SUPPORTS_SCROLLSNAPCHANGE, SUPPORTS_SCROLLSNAPCHANGING } from '../../utilities/scroll.js';
 import '../carousel-item/carousel-item.js';
 import '../icon/icon.js';
 import styles from './carousel.styles.js';
 
 /**
- * <quiet-carousel>
+ * <ichabod-carousel>
  *
  * @summary Displays content in a scrollable horizontal slider with navigation controls.
- * @documentation https://quietui.com/docs/components/carousel
+ * @documentation https://ichabodui.com/docs/components/carousel
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-carousel-item
- * @dependency quiet-quiet-icon
+ * @dependency ichabod-carousel-item
+ * @dependency ichabod-ichabod-icon
  *
  * @slot - The default slot for carousel items.
  *
@@ -32,20 +32,20 @@ import styles from './carousel.styles.js';
  * @csspart pagination-dot - Each individual pagination dot.
  * @csspart pagination-dot-active - The active pagination dot.
  *
- * @event quiet-item-change - Emitted when the active item changes and the slide has been fully scrolled into view.
+ * @event ichabod-item-change - Emitted when the active item changes and the slide has been fully scrolled into view.
  *
  * @cssproperty [--aspect-ratio=16/9] - The aspect ratio of the carousel. By default, carousels render 100% wide, so
  *  this helps retain proportions across various devices. Gets applied to the `items` part.
  * @cssproperty [--item-gap=2rem] - The gap between items in the carousel.
  * @cssproperty [--dot-size=0.875em] - The size of each pagination dot.
  * @cssproperty [--dot-gap=0.5em] - The size of the gap between pagination dots.
- * @cssproperty [--dot-color=var(--quiet-neutral-fill-soft)] - The color of inactive pagination dots.
- * @cssproperty [--dot-active-color=var(--quiet-neutral-fill-loud)] - The color of active pagination dots.
+ * @cssproperty [--dot-color=var(--ichabod-neutral-fill-soft)] - The color of inactive pagination dots.
+ * @cssproperty [--dot-active-color=var(--ichabod-neutral-fill-loud)] - The color of active pagination dots.
  *
  * @cssstate scrolling - Applied when the carousel is scrolling.
  */
-@customElement('quiet-carousel')
-export class QuietCarousel extends QuietElement {
+@customElement('ichabod-carousel')
+export class IchabodCarousel extends IchabodElement {
   static styles: CSSResultGroup = styles;
 
   private activeItemInterval: ReturnType<typeof setInterval> | null;
@@ -125,7 +125,7 @@ export class QuietCarousel extends QuietElement {
   private getItems(): HTMLElement[] {
     const slot = this.shadowRoot!.querySelector('slot') as HTMLSlotElement;
     return slot
-      ? (slot.assignedElements().filter(el => el.tagName.toLowerCase() === 'quiet-carousel-item') as HTMLElement[])
+      ? (slot.assignedElements().filter(el => el.tagName.toLowerCase() === 'ichabod-carousel-item') as HTMLElement[])
       : [];
   }
 
@@ -277,7 +277,7 @@ export class QuietCarousel extends QuietElement {
 
     // Dispatch event only if this was a user-initiated scroll
     if (this.pendingEventDispatch && this.isUserInitiated) {
-      this.dispatchEvent(new QuietItemChangeEvent({ index: this.activeIndex }));
+      this.dispatchEvent(new IchabodItemChangeEvent({ index: this.activeIndex }));
       this.pendingEventDispatch = false;
     }
 
@@ -422,7 +422,7 @@ export class QuietCarousel extends QuietElement {
                       tabindex=${this.withoutPagination ? 0 : -1}
                       @click=${() => this.scrollToPrevious()}
                     >
-                      <quiet-icon library="system" name=${isRtl ? 'chevron-right' : 'chevron-left'}></quiet-icon>
+                      <ichabod-icon library="system" name=${isRtl ? 'chevron-right' : 'chevron-left'}></ichabod-icon>
                     </button>
 
                     <button
@@ -433,7 +433,7 @@ export class QuietCarousel extends QuietElement {
                       tabindex=${this.withoutPagination ? 0 : -1}
                       @click=${() => this.scrollToNext()}
                     >
-                      <quiet-icon library="system" name=${isRtl ? 'chevron-left' : 'chevron-right'}></quiet-icon>
+                      <ichabod-icon library="system" name=${isRtl ? 'chevron-left' : 'chevron-right'}></ichabod-icon>
                     </button>
                   `
                 : ''}
@@ -467,4 +467,4 @@ export class QuietCarousel extends QuietElement {
 
 // Due to the parent/child relationship between carousel and carousel items, some updates can only be scheduled as a
 // side effect of the previous update. This disables Lit's dev warning about it.
-QuietCarousel.disableWarning?.('change-in-update');
+IchabodCarousel.disableWarning?.('change-in-update');

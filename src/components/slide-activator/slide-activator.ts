@@ -4,47 +4,47 @@ import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import {
-  QuietActivateEvent,
-  QuietBeforeActivateEvent,
-  QuietBeforeDeactivateEvent,
-  QuietDeactivateEvent
+  IchabodActivateEvent,
+  IchabodBeforeActivateEvent,
+  IchabodBeforeDeactivateEvent,
+  IchabodDeactivateEvent
 } from '../../events/activate.js';
-import { QuietProgressEvent } from '../../events/progress.js';
+import { IchabodProgressEvent } from '../../events/progress.js';
 import hostStyles from '../../styles/host.styles.js';
 import { DraggableElement } from '../../utilities/drag.js';
 import { Localize } from '../../utilities/localize.js';
 import { clamp } from '../../utilities/math.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import '../icon/icon.js';
 import styles from './slide-activator.styles.js';
 
 /**
- * <quiet-slide-activator>
+ * <ichabod-slide-activator>
  *
  * @summary Gives users a draggable thumb that must be moved to the end of its track to trigger an action.
- * @documentation https://quietui.org/docs/components/slide-activator
+ * @documentation https://ichabodui.org/docs/components/slide-activator
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-icon
+ * @dependency ichabod-icon
  *
  * @slot label - The slide activator's label. For plain-text labels, you can use the `label` attribute instead.
  * @slot activated-label - The label to show when activated. For plain-text labels, you can use the `activated-label`
  *  attribute instead.
  * @slot thumb - The thumb element that users drag. Defaults to a double chevron icon if not provided.
  *
- * @event quiet-before-activate - Emitted when the control will activate. Calling `event.preventDefault()` will prevent
+ * @event ichabod-before-activate - Emitted when the control will activate. Calling `event.preventDefault()` will prevent
  *  the activation from occurring.
- * @event quiet-activate - Emitted immediately after the control is activated.
- * @event quiet-before-deactivate - Emitted when the control will deactivate. Calling `event.preventDefault()` will
+ * @event ichabod-activate - Emitted immediately after the control is activated.
+ * @event ichabod-before-deactivate - Emitted when the control will deactivate. Calling `event.preventDefault()` will
  *  prevent the deactivation from occurring.
- * @event quiet-deactivate - Emitted immediately after the control is deactivated.
- * @event quiet-progress - Emitted as the slider progresses. Use `event.details.percent` to see how far along it is.
+ * @event ichabod-deactivate - Emitted immediately after the control is deactivated.
+ * @event ichabod-progress - Emitted as the slider progresses. Use `event.details.percent` to see how far along it is.
  *
  * @csspart thumb - The slide activator's thumb.
  * @csspart label - The slide activator's label.
  *
- * @cssproperty [--border-radius=var(--quiet-border-radius-lg)] - The control's border radius. We use a CSS custom
+ * @cssproperty [--border-radius=var(--ichabod-border-radius-lg)] - The control's border radius. We use a CSS custom
  *  property so we can properly calculate the inset border radius for the thumb.
  * @cssproperty [--thumb-width=4em] - The thumb's width.
  * @cssproperty [--thumb-inset=0.125em] - The thumb's inset from the host element.
@@ -57,8 +57,8 @@ import styles from './slide-activator.styles.js';
  * @cssstate pressing - Applied when the user is pressing a key to activate the slide activator.
  * @cssstate disabled - Applied when the slide activator is disabled.
  */
-@customElement('quiet-slide-activator')
-export class QuietSlideActivator extends QuietElement {
+@customElement('ichabod-slide-activator')
+export class IchabodSlideActivator extends IchabodElement {
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, styles];
 
@@ -170,8 +170,8 @@ export class QuietSlideActivator extends QuietElement {
 
   /** Attempts to activate the component. */
   private activate() {
-    // Dispatch the cancelable `quiet-before-activate` event
-    const beforeActivateEvent = new QuietBeforeActivateEvent();
+    // Dispatch the cancelable `ichabod-before-activate` event
+    const beforeActivateEvent = new IchabodBeforeActivateEvent();
     this.dispatchEvent(beforeActivateEvent);
     if (beforeActivateEvent.defaultPrevented) {
       this.activated = false;
@@ -185,16 +185,16 @@ export class QuietSlideActivator extends QuietElement {
     this.activated = true;
     this.customStates.set('activated', true);
 
-    // Dispatch the `quiet-activate` event
+    // Dispatch the `ichabod-activate` event
     requestAnimationFrame(() => {
-      this.dispatchEvent(new QuietActivateEvent());
+      this.dispatchEvent(new IchabodActivateEvent());
     });
   }
 
   /** Restores the control to its original deactivated state. */
   private deactivate() {
-    // Dispatch the cancelable `quiet-activate` event
-    const beforeDeactivateEvent = new QuietBeforeDeactivateEvent();
+    // Dispatch the cancelable `ichabod-activate` event
+    const beforeDeactivateEvent = new IchabodBeforeDeactivateEvent();
     this.dispatchEvent(beforeDeactivateEvent);
     if (beforeDeactivateEvent.defaultPrevented) {
       this.activated = true;
@@ -207,9 +207,9 @@ export class QuietSlideActivator extends QuietElement {
     this.isKeyPressStale = false;
     this.isPressing = false;
 
-    // Dispatch the `quiet-deactivated` event
+    // Dispatch the `ichabod-deactivated` event
     requestAnimationFrame(() => {
-      this.dispatchEvent(new QuietDeactivateEvent());
+      this.dispatchEvent(new IchabodDeactivateEvent());
     });
   }
 
@@ -280,7 +280,7 @@ export class QuietSlideActivator extends QuietElement {
     }
   }
 
-  /** Updates the thumb position and dispatches the `quiet-progress` event. */
+  /** Updates the thumb position and dispatches the `ichabod-progress` event. */
   private setThumbPosition(value: number) {
     if (this.disabled) return;
 
@@ -288,7 +288,7 @@ export class QuietSlideActivator extends QuietElement {
       this.thumbPosition = value;
       const percentage = value / 100;
       if (percentage !== this.lastDispatchedPercentage) {
-        this.dispatchEvent(new QuietProgressEvent({ percent: percentage }));
+        this.dispatchEvent(new IchabodProgressEvent({ percent: percentage }));
       }
     }
   }
@@ -332,8 +332,8 @@ export class QuietSlideActivator extends QuietElement {
         @keyup=${this.handleKeyUp}
       >
         <slot name="thumb">
-          <quiet-icon library="default" name="chevrons-right"></quiet-icon>
-          <quiet-icon library="default" name="check"></quiet-icon>
+          <ichabod-icon library="default" name="chevrons-right"></ichabod-icon>
+          <ichabod-icon library="default" name="check"></ichabod-icon>
         </slot>
       </div>
     `;
@@ -342,6 +342,6 @@ export class QuietSlideActivator extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-slide-activator': QuietSlideActivator;
+    'ichabod-slide-activator': IchabodSlideActivator;
   }
 }

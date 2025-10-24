@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietMutationObserver } from './mutation-observer.js';
+import type { IchabodMutationObserver } from './mutation-observer.js';
 
-describe('<quiet-mutation-observer>', () => {
+describe('<ichabod-mutation-observer>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietMutationObserver>(html` <quiet-mutation-observer></quiet-mutation-observer> `);
+    const el = await fixture<IchabodMutationObserver>(html` <ichabod-mutation-observer></ichabod-mutation-observer> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

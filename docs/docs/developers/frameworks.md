@@ -1,35 +1,35 @@
 ---
 title: Frameworks
-description: How to get started with Quiet and your favorite framework.
+description: How to get started with Ichabod and your favorite framework.
 layout: docs
 ---
 
 If you're using a framework, you shouldn't use the autoloader. Frameworks should typically be bundled to avoid timing issues with your app's lifecycle and autoloading.
 
-Instead, install Quiet via npm and manually [import each component](/docs/#manually-importing) as shown in the examples below.
+Instead, install Ichabod via npm and manually [import each component](/docs/#manually-importing) as shown in the examples below.
 
-To install Quiet via npm, use the following command.
+To install Ichabod via npm, use the following command.
 
 ```sh
-npm install @quietui/quiet
+npm install @ichabodui/ichabod
 ```
 
 Next, load the default theme and the optional CSS reset. Depending on your framework, you might need to adjust the way these stylesheets are imported.
 
 ```html
-<!-- Quiet theme -->
-<link rel="stylesheet" href="@quietui/quiet/themes/quiet.css">
+<!-- Ichabod theme -->
+<link rel="stylesheet" href="@ichabodui/ichabod/themes/ichabod.css">
 
 <!-- Optional CSS reset -->
-<link rel="stylesheet" href="@quietui/quiet/themes/restyle.css">
+<link rel="stylesheet" href="@ichabodui/ichabod/themes/restyle.css">
 ```
 
-If you're using icons or other assets, you will need to copy Quiet's `dist/assets` folder into your app and [configure the library path](/docs/#setting-the-library-path) for icons and other assets to work.
+If you're using icons or other assets, you will need to copy Ichabod's `dist/assets` folder into your app and [configure the library path](/docs/#setting-the-library-path) for icons and other assets to work.
 
 ```js
-import { setLibraryPath } from '@quietui/quiet';
+import { setLibraryPath } from '@ichabodui/ichabod';
 
-setLibraryPath('/path/to/quiet/dist');
+setLibraryPath('/path/to/ichabod/dist');
 ```
 
 :::info
@@ -40,13 +40,13 @@ Some frameworks require configuration for them to recognize custom elements. Loo
 
 ## Angular
 
-Import Quiet components into the root app module and enable the custom elements schema as shown below.
+Import Ichabod components into the root app module and enable the custom elements schema as shown below.
 
 ```ts
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 
-// Import one or more Quiet components here
-import '@quietui/quiet/components/button/button.js';
+// Import one or more Ichabod components here
+import '@ichabodui/ichabod/components/button/button.js';
 
 @NgModule({
   // ...
@@ -58,11 +58,11 @@ export class AppModule {
 }
 ```
 
-Now you can import Quiet components and use them in your Angular app like regular HTML elements.
+Now you can import Ichabod components and use them in your Angular app like regular HTML elements.
 
 ## Vue
 
-Configure Vue's compiler options to recognize Quiet components.
+Configure Vue's compiler options to recognize Ichabod components.
 
 ```ts
 import { createApp } from 'vue';
@@ -70,21 +70,21 @@ import App from './App.vue';
 
 const app = createApp(App);
 
-// Tell Vue that all <quiet-*> elements are custom elements
-app.config.compilerOptions.isCustomElement = tag => tag.startsWith('quiet-');
+// Tell Vue that all <ichabod-*> elements are custom elements
+app.config.compilerOptions.isCustomElement = tag => tag.startsWith('ichabod-');
 
 app.mount('#app');
 ```
 
-Now you can import Quiet components and use them in your Vue app like regular HTML elements.
+Now you can import Ichabod components and use them in your Vue app like regular HTML elements.
 
 ```html
 <template>
-  <quiet-button variant="primary">Click me</quiet-button>
+  <ichabod-button variant="primary">Click me</ichabod-button>
 </template>
 
 <script>
-import '@quietui/quiet/components/button/button.js';
+import '@ichabodui/ichabod/components/button/button.js';
 
 export default {
   name: 'App',
@@ -100,11 +100,11 @@ Preact plays nicely with custom elements without additional configuration. Just 
 ```tsx
 import { h } from 'preact';
 import { useState } from 'preact/hooks';
-import '@quietui/quiet/components/button/button.js';
+import '@ichabodui/ichabod/components/button/button.js';
 
 export function Component() {
   return (
-    <quiet-button variant="primary">Click me</quiet-button>
+    <ichabod-button variant="primary">Click me</ichabod-button>
   );
 }
 ```
@@ -112,12 +112,12 @@ export function Component() {
 If you're using TypeScript, you can import JSX types for a better developer experience:
 
 ```tsx
-import type {} from '@quietui/quiet/jsx';
-import '@quietui/quiet/components/button/button.js';
+import type {} from '@ichabodui/ichabod/jsx';
+import '@ichabodui/ichabod/components/button/button.js';
 
 export function Component() {
   return (
-    <quiet-button variant="primary">Click me</quiet-button>
+    <ichabod-button variant="primary">Click me</ichabod-button>
   );
 }
 ```
@@ -127,7 +127,7 @@ This provides inline documentation, autocomplete, and type-safe validation for e
 Alternatively, you can create a declaration file and extend JSX's `IntrinsicElements` as shown below.
 
 ```ts
-import type { CustomElements, CustomCssProperties } from '@quietui/quiet/jsx';
+import type { CustomElements, CustomCssProperties } from '@ichabodui/ichabod/jsx';
 
 declare module 'preact' {
   namespace JSX {
@@ -142,13 +142,13 @@ declare module 'preact' {
 SolidJS plays nicely with custom elements without additional configuration. Just import the component and use it like a regular HTML element.
 
 ```tsx
-import '@quietui/quiet/components/button/button.js';
+import '@ichabodui/ichabod/components/button/button.js';
 
 function App() {
   return (
-    <quiet-button variant="primary">
+    <ichabod-button variant="primary">
       Click me
-    </quiet-button>
+    </ichabod-button>
   );
 }
 
@@ -158,14 +158,14 @@ export default App;
 If you're using TypeScript, you can import JSX types for a better developer experience:
 
 ```tsx
-import type {} from '@quietui/quiet/jsx';
-import '@quietui/quiet/components/button/button.js';
+import type {} from '@ichabodui/ichabod/jsx';
+import '@ichabodui/ichabod/components/button/button.js';
 
 function App() {
   return (
-    <quiet-button variant="primary">
+    <ichabod-button variant="primary">
       Click me
-    </quiet-button>
+    </ichabod-button>
   );
 }
 
@@ -177,7 +177,7 @@ This provides inline documentation, autocomplete, and type-safe validation for e
 Alternatively, you can create a declaration file and extend JSX's `IntrinsicElements` as shown below.
 
 ```ts
-import type { CustomElements } from '@quietui/quiet/jsx';
+import type { CustomElements } from '@ichabodui/ichabod/jsx';
 
 declare module 'solid-js' {
   namespace JSX {
@@ -192,12 +192,12 @@ Svelte plays nicely with custom elements without additional configuration. Just 
 
 ```html
 <script>
-  import '@quietui/quiet/components/button/button.js';
+  import '@ichabodui/ichabod/components/button/button.js';
 </script>
 
-<quiet-button variant="primary">
+<ichabod-button variant="primary">
   Click me
-</quiet-button>
+</ichabod-button>
 ```
 
 ## React
@@ -205,11 +205,11 @@ Svelte plays nicely with custom elements without additional configuration. Just 
 React 19 [added support for custom elements](https://react.dev/blog/2024/04/25/react-19#support-for-custom-elements) and generally works well with them.
 
 ```jsx
-import '@quietui/quiet/components/button/button.js';
+import '@ichabodui/ichabod/components/button/button.js';
 
 function App() {
  return (
-   <quiet-button variant="primary">Click me</quiet-button>
+   <ichabod-button variant="primary">Click me</ichabod-button>
  );
 }
 
@@ -219,12 +219,12 @@ export default App;
 If you're using TypeScript, you can import JSX types for a better developer experience:
 
 ```tsx
-import type {} from '@quietui/quiet/jsx';
-import '@quietui/quiet/components/button/button.js';
+import type {} from '@ichabodui/ichabod/jsx';
+import '@ichabodui/ichabod/components/button/button.js';
 
 function App() {
   return (
-    <quiet-button variant="primary">Click me</quiet-button>
+    <ichabod-button variant="primary">Click me</ichabod-button>
   );
 }
 
@@ -236,7 +236,7 @@ This provides inline documentation, autocomplete, and type-safe validation for e
 Alternatively, you can create a declaration file and extend JSX's `IntrinsicElements` as shown below.
 
 ```ts
-import type { CustomElements, CustomCssProperties } from '@quietui/quiet/jsx';
+import type { CustomElements, CustomCssProperties } from '@ichabodui/ichabod/jsx';
 
 declare module 'react' {
   namespace JSX {

@@ -4,12 +4,12 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-empty-state style="min-height: 400px;">
+<ichabod-empty-state style="min-height: 400px;">
   <img slot="illustration" src="/assets/images/undraw-happy-music.svg" alt="A round cartoon bird happily singing along to music">
   <h4>My Podcasts</h4>
   <p>You haven't added any podcasts yet. Once you do, you'll be able to listen to them here.</p>
-  <quiet-button variant="primary" pill>Add podcasts</quiet-button>
-</quiet-empty-state>
+  <ichabod-button variant="primary" pill>Add podcasts</ichabod-button>
+</ichabod-empty-state>
 ```
 
 ## Examples
@@ -21,33 +21,33 @@ Use the default slot to add content to the empty state. Headings and paragraphs 
 You can adjust the size of the empty state using `width`, `height`, and similar CSS properties. Content will automatically be centered horizontally and vertically within the component.
 
 ```html {.example}
-<quiet-empty-state style="min-height: 400px;">
+<ichabod-empty-state style="min-height: 400px;">
   <h4>No projects</h4>
   <p>Create your first project to get started</p>
-  <quiet-button variant="primary">
-    <quiet-icon slot="start" name="plus"></quiet-icon>
+  <ichabod-button variant="primary">
+    <ichabod-icon slot="start" name="plus"></ichabod-icon>
     Create project
-  </quiet-button>
-</quiet-empty-state>
+  </ichabod-button>
+</ichabod-empty-state>
 ```
 
 ### Adding illustrations
 
 To show an illustration, slot an image or an [icon](/docs/components/icon) into the `illustration` slot.
 ```html {.example}
-<quiet-empty-state style="min-height: 400px;">
-  <img slot="illustration" src="/assets/images/undraw-cat.svg" alt="A cartoon cat sitting and staring at the camera"></quiet-icon>
+<ichabod-empty-state style="min-height: 400px;">
+  <img slot="illustration" src="/assets/images/undraw-cat.svg" alt="A cartoon cat sitting and staring at the camera"></ichabod-icon>
   <h4>No food found</h4>
   <p>The cats are not thrilled. Please add good food soon.</p>
-</quiet-empty-state>
+</ichabod-empty-state>
 ```
 
 ```html {.example}
-<quiet-empty-state style="min-height: 400px;">
-  <quiet-icon slot="illustration" name="calendar"></quiet-icon>
+<ichabod-empty-state style="min-height: 400px;">
+  <ichabod-icon slot="illustration" name="calendar"></ichabod-icon>
   <h4>No upcoming events</h4>
   <p>Your calendar is clear. Schedule meetings or events to see them here.</p>
-</quiet-empty-state>
+</ichabod-empty-state>
 ```
 
 ### Styling empty states
@@ -55,12 +55,12 @@ To show an illustration, slot an image or an [icon](/docs/components/icon) into 
 Empty states come with a simple, minimal appearance. Feel free to customize them with your own styles.
 
 ```html {.example}
-<quiet-empty-state id="empty-state__styling">
-  <quiet-icon slot="illustration" name="shopping-cart"></quiet-icon>
+<ichabod-empty-state id="empty-state__styling">
+  <ichabod-icon slot="illustration" name="shopping-cart"></ichabod-icon>
   <h4>Your cart is empty</h4>
   <p>Looks like it's time to buy cat food again</p>
-  <quiet-button pill>Feed the cats</quiet-button>
-</quiet-empty-state>
+  <ichabod-button pill>Feed the cats</ichabod-button>
+</ichabod-empty-state>
 
 <style>
   #empty-state__styling {
@@ -77,7 +77,7 @@ Empty states come with a simple, minimal appearance. Feel free to customize them
       color: inherit;
     }
 
-    quiet-icon {
+    ichabod-icon {
       font-size: 8rem;
       stroke-width: .75px;
       color: inherit;

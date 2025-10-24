@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietToastItem } from './toast-item.js';
+import type { IchabodToastItem } from './toast-item.js';
 
-describe('<quiet-toast-item>', () => {
+describe('<ichabod-toast-item>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietToastItem>(html` <quiet-toast-item></quiet-toast-item> `);
+    const el = await fixture<IchabodToastItem>(html` <ichabod-toast-item></ichabod-toast-item> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

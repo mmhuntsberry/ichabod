@@ -2,26 +2,26 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './stamp.styles.js';
 
 /**
- * <quiet-stamp>
+ * <ichabod-stamp>
  *
  * @summary Renders templates with simple expressions, logic, and custom data.
- * @documentation https://quietui.org/docs/components/stamp
+ * @documentation https://ichabodui.org/docs/components/stamp
  * @status experimental
  * @since 1.0
  */
-@customElement('quiet-stamp')
-export class QuietStamp extends QuietElement {
+@customElement('ichabod-stamp')
+export class IchabodStamp extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   /** The ID of the `<template>` element to use as a stamp. */
   @property() template = '';
 
   /**
-   * When true, the stamped content will replace the `<quiet-stamp>` element instead of being appended to it. This can
+   * When true, the stamped content will replace the `<ichabod-stamp>` element instead of being appended to it. This can
    * be useful for controlling exactly what appears in the DOM, but it can also be confusing for developers who may not
    * understand how the stamped content was generated.
    */
@@ -201,6 +201,6 @@ export class QuietStamp extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-stamp': QuietStamp;
+    'ichabod-stamp': IchabodStamp;
   }
 }

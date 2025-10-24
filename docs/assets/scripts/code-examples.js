@@ -20,7 +20,7 @@ document.addEventListener('click', event => {
 
     preview.dir = newDir;
     preview.querySelectorAll('*').forEach(el => {
-      if (el.localName.startsWith('quiet-')) {
+      if (el.localName.startsWith('ichabod-')) {
         el.setAttribute('dir', newDir);
       }
     });
@@ -32,11 +32,11 @@ document.addEventListener('click', event => {
     const code = codeExample.querySelector('code');
     const version = document.documentElement.dataset.version;
     const html =
-      `<!-- Quiet UI <https://quietui.org/> -->\n` +
-      `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@quietui/quiet-browser@${version}/dist/themes/quiet.css">\n` +
-      `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@quietui/quiet-browser@${version}/dist/themes/restyle.css">\n` +
-      `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@quietui/quiet-browser@${version}/dist/themes/utilities.css">\n` +
-      `<script type="module" src="https://cdn.jsdelivr.net/npm/@quietui/quiet-browser@${version}/dist/quiet.loader.js"></script>\n` +
+      `<!-- Ichabod UI <https://ichabodui.org/> -->\n` +
+      `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ichabodui/ichabod-browser@${version}/dist/themes/ichabod.css">\n` +
+      `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ichabodui/ichabod-browser@${version}/dist/themes/restyle.css">\n` +
+      `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ichabodui/ichabod-browser@${version}/dist/themes/utilities.css">\n` +
+      `<script type="module" src="https://cdn.jsdelivr.net/npm/@ichabodui/ichabod-browser@${version}/dist/ichabod.loader.js"></script>\n` +
       `\n` +
       `<!-- Demo code -->\n` +
       `${code.textContent}`;
@@ -51,10 +51,10 @@ document.addEventListener('click', event => {
     const data = {
       title: '',
       description: '',
-      tags: ['quietui', 'custom elements', 'web-components'],
+      tags: ['ichabodui', 'custom elements', 'web-components'],
       editors: '1000',
       head: '<meta name="viewport" content="width=device-width">',
-      html_classes: document.documentElement.classList.contains('quiet-dark') ? 'quiet-dark' : '',
+      html_classes: document.documentElement.classList.contains('ichabod-dark') ? 'ichabod-dark' : '',
       css_external: '',
       js_external: '',
       js_module: true,

@@ -9,12 +9,12 @@ export default css`
   /* Pills */
   #visual-box.pill {
     padding: 0 0.5em;
-    border-radius: var(--quiet-border-radius-pill);
+    border-radius: var(--ichabod-border-radius-pill);
   }
 
   :host(:state(open):not(:state(disabled)) #visual-box:is(.normal, .filled)) {
-    outline: var(--quiet-border-style) calc(var(--quiet-border-width) + 1px) var(--quiet-focus-color);
-    outline-offset: calc(-1 * var(--quiet-border-width));
+    outline: var(--ichabod-border-style) calc(var(--ichabod-border-width) + 1px) var(--ichabod-focus-color);
+    outline-offset: calc(-1 * var(--ichabod-border-width));
   }
 
   #preview {
@@ -22,12 +22,12 @@ export default css`
     aspect-ratio: 1;
     width: var(--preview-size);
     height: var(--preview-size);
-    border-radius: var(--quiet-border-radius-circle);
+    border-radius: var(--ichabod-border-radius-circle);
     background-image:
-      linear-gradient(45deg, var(--quiet-neutral-fill-soft) 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, var(--quiet-neutral-fill-soft) 75%),
-      linear-gradient(45deg, transparent 75%, var(--quiet-neutral-fill-soft) 75%),
-      linear-gradient(45deg, var(--quiet-neutral-fill-soft) 25%, transparent 25%);
+      linear-gradient(45deg, var(--ichabod-neutral-fill-soft) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--ichabod-neutral-fill-soft) 75%),
+      linear-gradient(45deg, transparent 75%, var(--ichabod-neutral-fill-soft) 75%),
+      linear-gradient(45deg, var(--ichabod-neutral-fill-soft) 25%, transparent 25%);
     background-position:
       0 0,
       0 0,
@@ -35,7 +35,7 @@ export default css`
       0.25em 0.25em;
     background-size: 0.5em 0.5em;
     background-color: var(--current-color, transparent);
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--quiet-strident), transparent 90%);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ichabod-strident), transparent 90%);
     pointer-events: none;
 
     &::after {
@@ -48,7 +48,7 @@ export default css`
       height: var(--preview-size);
       border-radius: inherit;
       background-color: var(--current-color);
-      box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--quiet-strident), transparent 90%);
+      box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ichabod-strident), transparent 90%);
       content: '';
     }
   }
@@ -61,11 +61,11 @@ export default css`
     padding: 0;
     border: none;
     background: none;
-    box-shadow: var(--quiet-shadow-mid);
+    box-shadow: var(--ichabod-shadow-mid);
     cursor: default;
 
     &::part(picker) {
-      border-color: var(--quiet-neutral-stroke-soft);
+      border-color: var(--ichabod-neutral-stroke-soft);
     }
 
     &.show {

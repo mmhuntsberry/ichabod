@@ -2,8 +2,8 @@ import { css } from 'lit';
 
 export default css`
   :host {
-    --indicator-color: var(--quiet-primary-fill-mid);
-    --track-color: color-mix(in oklab, var(--quiet-neutral-fill-mid), transparent 75%);
+    --indicator-color: var(--ichabod-primary-fill-mid);
+    --track-color: color-mix(in oklab, var(--ichabod-neutral-fill-mid), transparent 75%);
     --speed: 0.75s;
 
     display: inline-flex;

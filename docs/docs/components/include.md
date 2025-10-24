@@ -4,7 +4,7 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-include src="/assets/examples/include.html"></quiet-include>
+<ichabod-include src="/assets/examples/include.html"></ichabod-include>
 ```
 
 :::info
@@ -18,9 +18,9 @@ The file you're including must be from a [CORS-enabled](https://developer.mozill
 You can provide default content inside the include, which will be shown until the request completes. This is useful to show a loading state while the include file is fetched.
 
 ```html {.example}
-<quiet-include src="/assets/examples/include.html">
+<ichabod-include src="/assets/examples/include.html">
   Loading content…
-</quiet-include>
+</ichabod-include>
 ```
 
 ### Allowing scripts
@@ -28,7 +28,7 @@ You can provide default content inside the include, which will be shown until th
 Scripts included in the fetched HTML will not be executed by default. If you trust the content, you can use the `allow-scripts` attribute to allow them to run.
 
 ```html {.example}
-<quiet-include allow-scripts src="/assets/examples/include-scripts.html"></quiet-include>
+<ichabod-include allow-scripts src="/assets/examples/include-scripts.html"></ichabod-include>
 ```
 
 :::warn
@@ -37,23 +37,23 @@ Using this option can be dangerous! Make sure you trust the included content, ot
 
 ### Handling events
 
-When an include file is successfully rendered, the `quiet-included` event will be emitted. When things go wrong, there are two possible events that signal an error.
+When an include file is successfully rendered, the `ichabod-included` event will be emitted. When things go wrong, there are two possible events that signal an error.
 
-If the HTTP request completes but the response is outside of the acceptable 200 range, the `quiet-http-error` event will be emitted. If the HTTP request fails due to a network error, CORS restriction, or similar, the `quiet-network-error` event will be emitted.
+If the HTTP request completes but the response is outside of the acceptable 200 range, the `ichabod-http-error` event will be emitted. If the HTTP request fails due to a network error, CORS restriction, or similar, the `ichabod-network-error` event will be emitted.
 
 ```html {.example}
-<quiet-include src="/assets/examples/include.html" id="include__events"></quiet-include>
+<ichabod-include src="/assets/examples/include.html" id="include__events"></ichabod-include>
 
 <script>
   const include = document.getElementById('include__events');
 
-  include.addEventListener('quiet-included', () => {
+  include.addEventListener('ichabod-included', () => {
     //
     // The include file has rendered
     //
   });
 
-  include.addEventListener('quiet-http-error', event => {
+  include.addEventListener('ichabod-http-error', event => {
     //
     // The request completed, but the HTTP code was outside of 
     // the 200 range. You can inspect event.detail.status to
@@ -61,7 +61,7 @@ If the HTTP request completes but the response is outside of the acceptable 200 
     //
   });
 
-  include.addEventListener('quiet-network-error', event => {
+  include.addEventListener('ichabod-network-error', event => {
     //
     // The request could not be completed. You can inspect 
     // event.detail.error to see the response error.

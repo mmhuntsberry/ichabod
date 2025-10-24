@@ -12,9 +12,9 @@ assignees: claviska
 
 THIS ISSUE TRACKER IS FOR BUGS ONLY! 🐛
 
-Help & support: https://quietui.org/support
+Help & support: https://ichabodui.org/support
 
-Feature requests: https://github.com/quietui/quiet/discussions/categories/feature-requests
+Feature requests: https://github.com/ichabodui/ichabod/discussions/categories/feature-requests
 
 **************************************************
 

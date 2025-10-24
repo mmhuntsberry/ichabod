@@ -1,43 +1,43 @@
 /** Emitted when the element loses focus. */
-export class QuietBlurEvent extends Event {
+export class IchabodBlurEvent extends Event {
   constructor() {
-    super('quiet-blur', { bubbles: false, cancelable: false, composed: true });
+    super('ichabod-blur', { bubbles: false, cancelable: false, composed: true });
   }
 }
 
 /** Emitted when the element's value changes. */
-export class QuietChangeEvent extends Event {
+export class IchabodChangeEvent extends Event {
   constructor() {
-    super('quiet-change', { bubbles: true, cancelable: false, composed: true });
+    super('ichabod-change', { bubbles: true, cancelable: false, composed: true });
   }
 }
 
 /** Emitted when the element receives focus. */
-export class QuietFocusEvent extends Event {
+export class IchabodFocusEvent extends Event {
   constructor() {
-    super('quiet-focus', { bubbles: false, cancelable: false, composed: true });
+    super('ichabod-focus', { bubbles: false, cancelable: false, composed: true });
   }
 }
 
 /** Emitted when the element receives input. */
-export class QuietInputEvent extends Event {
+export class IchabodInputEvent extends Event {
   constructor() {
-    super('quiet-input', { bubbles: true, cancelable: false, composed: true });
+    super('ichabod-input', { bubbles: true, cancelable: false, composed: true });
   }
 }
 
 /** Emitted when a fixed-length input is completely filled out. */
-export class QuietInputCompleteEvent extends Event {
+export class IchabodInputCompleteEvent extends Event {
   constructor() {
-    super('quiet-input-complete', { bubbles: true, cancelable: false, composed: true });
+    super('ichabod-input-complete', { bubbles: true, cancelable: false, composed: true });
   }
 }
 
 declare global {
   interface GlobalEventHandlersEventMap {
-    'quiet-blur': QuietBlurEvent;
-    'quiet-change': QuietChangeEvent;
-    'quiet-focus': QuietFocusEvent;
-    'quiet-input': QuietInputEvent;
+    'ichabod-blur': IchabodBlurEvent;
+    'ichabod-change': IchabodChangeEvent;
+    'ichabod-focus': IchabodFocusEvent;
+    'ichabod-input': IchabodInputEvent;
   }
 }

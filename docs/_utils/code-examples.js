@@ -56,7 +56,7 @@ export function codeExamplesTransformer(options = {}) {
                   aria-controls="${id}"
                 >
                   Code
-                  <quiet-icon name="chevron-down"></quiet-icon>
+                  <ichabod-icon name="chevron-down"></ichabod-icon>
                 </button>
 
                 ${
@@ -65,7 +65,7 @@ export function codeExamplesTransformer(options = {}) {
                     : `
                       <button class="code-example-pen" type="button">
                         Edit
-                        <quiet-icon name="external-link"></quiet-icon>
+                        <ichabod-icon name="external-link"></ichabod-icon>
                       </button>
                     `
                 }
@@ -75,8 +75,8 @@ export function codeExamplesTransformer(options = {}) {
                     ? ''
                     : `
                       <button class="code-example-dir" type="button">
-                        <quiet-icon label="Change direction to LTR" name="text-direction-ltr"></quiet-icon>
-                        <quiet-icon label="Change direction to RTL" name="text-direction-rtl"></quiet-icon>
+                        <ichabod-icon label="Change direction to LTR" name="text-direction-ltr"></ichabod-icon>
+                        <ichabod-icon label="Change direction to RTL" name="text-direction-rtl"></ichabod-icon>
                       </button>
                     `
                 }

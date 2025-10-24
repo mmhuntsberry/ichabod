@@ -3,14 +3,14 @@ import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './browser-frame.styles.js';
 
 /**
- * <quiet-browser-frame>
+ * <ichabod-browser-frame>
  *
  * @summary An on-page browser UI that displays arbitrary content inside of it.
- * @documentation https://quietui.org/docs/components/browser-frame
+ * @documentation https://ichabodui.org/docs/components/browser-frame
  * @status stable
  * @since 1.0
  *
@@ -30,8 +30,8 @@ import styles from './browser-frame.styles.js';
  * @cssproperty --header-height - Height of the browser frame header.
  * @cssproperty --windows-control-color - The color for Windows-style control buttons.
  */
-@customElement('quiet-browser-frame')
-export class QuietBrowserFrame extends QuietElement {
+@customElement('ichabod-browser-frame')
+export class IchabodBrowserFrame extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   /** The label to display in the address bar. This will override the domain that shows when using `href`. */
@@ -170,6 +170,6 @@ export class QuietBrowserFrame extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-browser-frame': QuietBrowserFrame;
+    'ichabod-browser-frame': IchabodBrowserFrame;
   }
 }

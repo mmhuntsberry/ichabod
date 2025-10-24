@@ -5,24 +5,24 @@ import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
 import {
-  QuietBlurEvent,
-  QuietChangeEvent,
-  QuietFocusEvent,
-  QuietInputCompleteEvent,
-  QuietInputEvent
+  IchabodBlurEvent,
+  IchabodChangeEvent,
+  IchabodFocusEvent,
+  IchabodInputCompleteEvent,
+  IchabodInputEvent
 } from '../../events/form.js';
 import formControlStyles from '../../styles/form-control.styles.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietFormControlElement } from '../../utilities/quiet-element.js';
+import { IchabodFormControlElement } from '../../utilities/ichabod-element.js';
 import styles from './passcode.styles.js';
 
 /**
- * <quiet-passcode>
+ * <ichabod-passcode>
  *
  * @summary Allows users to enter fixed-length passcodes, verification tokens, one-time codes, and similar data in a
  *  user-friendly way.
- * @documentation https://quietui.org/docs/components/passcode
+ * @documentation https://ichabodui.org/docs/components/passcode
  * @status stable
  * @since 1.0
  *
@@ -30,11 +30,11 @@ import styles from './passcode.styles.js';
  * @slot description - The passcode's description. For plain-text descriptions, you can use the `description`
  *  attribute instead.
  *
- * @event quiet-blur - Emitted when the passcode loses focus. This event does not bubble.
- * @event quiet-change - Emitted when the user commits changes to the passcode's value.
- * @event quiet-focus - Emitted when the passcode receives focus. This event does not bubble.
- * @event quiet-input - Emitted when the passcode receives input.
- * @event quiet-input-complete - Emitted when the final character in the passcode is entered. This is useful as a hook
+ * @event ichabod-blur - Emitted when the passcode loses focus. This event does not bubble.
+ * @event ichabod-change - Emitted when the user commits changes to the passcode's value.
+ * @event ichabod-focus - Emitted when the passcode receives focus. This event does not bubble.
+ * @event ichabod-input - Emitted when the passcode receives input.
+ * @event ichabod-input-complete - Emitted when the final character in the passcode is entered. This is useful as a hook
  *  to verify the passcode as soon as it's typed in without requiring the user to explicitly submit it.
  *
  * @csspart label - The element that contains the passcode's label.
@@ -49,8 +49,8 @@ import styles from './passcode.styles.js';
  * @cssstate user-valid - Applied when the passcode is valid and the user has sufficiently interacted with it.
  * @cssstate user-invalid - Applied when the passcode is invalid and the user has sufficiently interacted with it.
  */
-@customElement('quiet-passcode')
-export class QuietPasscode extends QuietFormControlElement {
+@customElement('ichabod-passcode')
+export class IchabodPasscode extends IchabodFormControlElement {
   static formAssociated = true;
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, formControlStyles, styles];
@@ -207,12 +207,12 @@ export class QuietPasscode extends QuietFormControlElement {
 
   private handleBlur() {
     this.customStates.set('focused', false);
-    this.dispatchEvent(new QuietBlurEvent());
+    this.dispatchEvent(new IchabodBlurEvent());
   }
 
   private handleChange() {
     this.hadUserInteraction = true;
-    this.dispatchEvent(new QuietChangeEvent());
+    this.dispatchEvent(new IchabodChangeEvent());
 
     // The native change event isn't composed, so we need to dispatch it ourselves
     this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
@@ -221,7 +221,7 @@ export class QuietPasscode extends QuietFormControlElement {
   private handleFocus() {
     this.moveCursorToEnd();
     this.customStates.set('focused', true);
-    this.dispatchEvent(new QuietFocusEvent());
+    this.dispatchEvent(new IchabodFocusEvent());
   }
 
   private handleHostInvalid() {
@@ -238,10 +238,10 @@ export class QuietPasscode extends QuietFormControlElement {
     this.value = this.textBox.value;
     this.moveCursorToEnd();
     await this.updateComplete;
-    this.dispatchEvent(new QuietInputEvent());
+    this.dispatchEvent(new IchabodInputEvent());
 
     if (this.value.length === this.getTotalCharacters()) {
-      this.dispatchEvent(new QuietInputCompleteEvent());
+      this.dispatchEvent(new IchabodInputCompleteEvent());
     }
   }
 
@@ -269,9 +269,9 @@ export class QuietPasscode extends QuietFormControlElement {
 
       if (oldValue !== this.value) {
         await this.updateComplete;
-        this.dispatchEvent(new QuietInputEvent());
+        this.dispatchEvent(new IchabodInputEvent());
         this.dispatchEvent(new InputEvent('input'));
-        this.dispatchEvent(new QuietChangeEvent());
+        this.dispatchEvent(new IchabodChangeEvent());
         this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
       }
     }
@@ -286,9 +286,9 @@ export class QuietPasscode extends QuietFormControlElement {
 
       if (oldValue !== this.value) {
         await this.updateComplete;
-        this.dispatchEvent(new QuietInputEvent());
+        this.dispatchEvent(new IchabodInputEvent());
         this.dispatchEvent(new InputEvent('input'));
-        this.dispatchEvent(new QuietChangeEvent());
+        this.dispatchEvent(new IchabodChangeEvent());
         this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
       }
     }
@@ -440,6 +440,6 @@ export class QuietPasscode extends QuietFormControlElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-passcode': QuietPasscode;
+    'ichabod-passcode': IchabodPasscode;
   }
 }

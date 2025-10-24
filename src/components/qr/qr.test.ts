@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietQr } from './qr.js';
+import type { IchabodQr } from './qr.js';
 
-describe('<quiet-qr>', () => {
+describe('<ichabod-qr>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietQr>(html` <quiet-qr>Click me</quiet-qr> `);
+    const el = await fixture<IchabodQr>(html` <ichabod-qr>Click me</ichabod-qr> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

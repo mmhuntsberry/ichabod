@@ -7,7 +7,7 @@ export default css`
     aspect-ratio: 16 / 9;
     width: 100%;
     overflow: hidden;
-    border-radius: var(--quiet-border-radius-md);
+    border-radius: var(--ichabod-border-radius-md);
   }
 
   #frame-container {
@@ -62,7 +62,7 @@ export default css`
       cursor: pointer;
 
       &:active:not(:disabled) {
-        translate: 0 var(--quiet-button-active-offset);
+        translate: 0 var(--ichabod-button-active-offset);
       }
 
       &:focus {
@@ -70,8 +70,8 @@ export default css`
       }
 
       &:focus-visible {
-        outline: var(--quiet-focus-ring);
-        outline-offset: calc(var(--quiet-border-width) * -1);
+        outline: var(--ichabod-focus-ring);
+        outline-offset: calc(var(--ichabod-border-width) * -1);
       }
 
       &:disabled {
@@ -80,8 +80,8 @@ export default css`
       }
     }
 
-    quiet-icon,
-    ::slotted(quiet-icon) {
+    ichabod-icon,
+    ::slotted(ichabod-icon) {
       font-size: 1.25em;
     }
 

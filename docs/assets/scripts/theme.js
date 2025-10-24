@@ -1,7 +1,7 @@
 /** Sets the theme to light or dark mode */
 function setColorScheme(name, skipTransition = false) {
   const isDark = name === 'dark';
-  const toggleColorSchemeClass = () => document.documentElement.classList.toggle('quiet-dark', isDark);
+  const toggleColorSchemeClass = () => document.documentElement.classList.toggle('ichabod-dark', isDark);
 
   localStorage.setItem('color-scheme', isDark ? 'dark' : 'light');
 
@@ -58,25 +58,25 @@ document.addEventListener('keydown', event => {
 /** Sets the theme color and updates the UI */
 function setColorSchemeColor(newColor, skipTransition = false) {
   const dropdown = document.getElementById('header-color-picker');
-  const items = [...dropdown.querySelectorAll('quiet-dropdown-item')];
+  const items = [...dropdown.querySelectorAll('ichabod-dropdown-item')];
   const colorNames = items.map(item => item.textContent.trim());
   const color = newColor || 'default';
   const updateSeedColor = () => {
-    colorNames.forEach(color => document.documentElement.classList.remove(`quiet-${color}`));
+    colorNames.forEach(color => document.documentElement.classList.remove(`ichabod-${color}`));
 
     if (color !== 'default') {
-      document.documentElement.classList.add(`quiet-${color}`);
+      document.documentElement.classList.add(`ichabod-${color}`);
     }
 
     // Update the theme color
-    const hex = getComputedStyle(document.documentElement).getPropertyValue('--quiet-primary-seed');
+    const hex = getComputedStyle(document.documentElement).getPropertyValue('--ichabod-primary-seed');
     document.head.querySelector('meta[name="theme-color"]').content = hex;
   };
 
   localStorage.setItem('theme-color', color);
 
   // Update the color picker dropdown
-  dropdown.querySelectorAll('quiet-dropdown-item').forEach(item => {
+  dropdown.querySelectorAll('ichabod-dropdown-item').forEach(item => {
     item.classList.toggle('current', item.getAttribute('value') === color);
   });
 
@@ -89,7 +89,7 @@ function setColorSchemeColor(newColor, skipTransition = false) {
 }
 
 // Update when a new color is selected from the theme picker
-document.addEventListener('quiet-select', event => {
+document.addEventListener('ichabod-select', event => {
   if (event.target.id === 'header-color-picker') {
     setColorSchemeColor(event.detail.item.value);
   }

@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietTransitionGroup } from './transition-group.js';
+import type { IchabodTransitionGroup } from './transition-group.js';
 
-describe('<quiet-transition-group>', () => {
+describe('<ichabod-transition-group>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietTransitionGroup>(html` <quiet-transition-group>Click me</quiet-transition-group> `);
+    const el = await fixture<IchabodTransitionGroup>(html` <ichabod-transition-group>Click me</ichabod-transition-group> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

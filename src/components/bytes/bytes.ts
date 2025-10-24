@@ -2,19 +2,19 @@ import type { CSSResultGroup } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './bytes.styles.js';
 
 /**
- * <quiet-bytes>
+ * <ichabod-bytes>
  *
  * @summary Formats an arbitrary number of bytes or bits into a human-readable size.
- * @documentation https://quietui.org/docs/components/bytes
+ * @documentation https://ichabodui.org/docs/components/bytes
  * @status stable
  * @since 1.0
  */
-@customElement('quiet-bytes')
-export class QuietBytes extends QuietElement {
+@customElement('ichabod-bytes')
+export class IchabodBytes extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private localize = new Localize(this);
@@ -47,6 +47,6 @@ export class QuietBytes extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-bytes': QuietBytes;
+    'ichabod-bytes': IchabodBytes;
   }
 }

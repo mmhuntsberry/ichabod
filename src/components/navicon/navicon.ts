@@ -2,22 +2,22 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { html } from 'lit/static-html.js';
-import { QuietBlurEvent, QuietFocusEvent } from '../../events/form.js';
+import { IchabodBlurEvent, IchabodFocusEvent } from '../../events/form.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './navicon.styles.js';
 
 /**
- * <quiet-navicon>
+ * <ichabod-navicon>
  *
  * @summary A navicon, or "hamburger button", is a special button used to control mobile navigation menus.
- * @documentation https://quietui.org/docs/components/navicon
+ * @documentation https://ichabodui.org/docs/components/navicon
  * @status stable
  * @since 1.0
  *
- * @event quiet-blur - Emitted when the navicon loses focus. This event does not bubble.
- * @event quiet-focus - Emitted when the navicon receives focus. This event does not bubble.
+ * @event ichabod-blur - Emitted when the navicon loses focus. This event does not bubble.
+ * @event ichabod-focus - Emitted when the navicon receives focus. This event does not bubble.
  *
  * @csspart line - The individual lines that make up the navicon symbol.
  * @csspart line-top - The top line.
@@ -34,8 +34,8 @@ import styles from './navicon.styles.js';
  * @cssproperty [--line-transition-easing=cubic-bezier(0.4, 0, 0.2, 1)] - The easing to use for the symbol's animation.
  * @cssproperty [--dot-size=0.125em] - The size of the dots in the dots symbol.
  */
-@customElement('quiet-navicon')
-export class QuietNavicon extends QuietElement {
+@customElement('ichabod-navicon')
+export class IchabodNavicon extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private localize = new Localize(this);
@@ -105,12 +105,12 @@ export class QuietNavicon extends QuietElement {
 
   private handleBlur = () => {
     this.customStates.set('focused', false);
-    this.dispatchEvent(new QuietBlurEvent());
+    this.dispatchEvent(new IchabodBlurEvent());
   };
 
   private handleFocus = () => {
     this.customStates.set('focused', true);
-    this.dispatchEvent(new QuietFocusEvent());
+    this.dispatchEvent(new IchabodFocusEvent());
   };
 
   private handleClick = (event: MouseEvent) => {
@@ -159,6 +159,6 @@ export class QuietNavicon extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-navicon': QuietNavicon;
+    'ichabod-navicon': IchabodNavicon;
   }
 }

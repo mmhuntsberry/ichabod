@@ -2,14 +2,14 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './timed-content.styles.js';
 
 /**
- * <quiet-timed-content>
+ * <ichabod-timed-content>
  *
  * @summary Shows certain content based on the current date and time.
- * @documentation https://quietui.org/docs/components/timed-content
+ * @documentation https://ichabodui.org/docs/components/timed-content
  * @status stable
  * @since 1.0
  *
@@ -17,8 +17,8 @@ import styles from './timed-content.styles.js';
  * @slot before - Optional content that shows before the specified date/time.
  * @slot after - Optional content that shows after the specified date/time.
  */
-@customElement('quiet-timed-content')
-export class QuietTimedContent extends QuietElement {
+@customElement('ichabod-timed-content')
+export class IchabodTimedContent extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private updateInterval: ReturnType<typeof setInterval> | undefined;
@@ -96,6 +96,6 @@ export class QuietTimedContent extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-timed-content': QuietTimedContent;
+    'ichabod-timed-content': IchabodTimedContent;
   }
 }

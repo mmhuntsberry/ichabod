@@ -32,10 +32,10 @@ export default css`
     flex-direction: column;
     padding: 1em;
     gap: 1em;
-    border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-softer);
-    border-radius: var(--quiet-border-radius-md);
-    background-color: var(--quiet-paper-color);
-    box-shadow: var(--quiet-shadow-softer);
+    border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-softer);
+    border-radius: var(--ichabod-border-radius-md);
+    background-color: var(--ichabod-paper-color);
+    box-shadow: var(--ichabod-shadow-softer);
 
     &.disabled {
       cursor: not-allowed;
@@ -47,7 +47,7 @@ export default css`
   #color-slider {
     position: relative;
     aspect-ratio: 1.4;
-    border-radius: var(--quiet-border-radius-md);
+    border-radius: var(--ichabod-border-radius-md);
     background-color: var(--color-slider-background);
     box-shadow: inset 0 0 0 0.0625rem color-mix(in oklab, black, transparent 90%);
     cursor: crosshair;
@@ -80,7 +80,7 @@ export default css`
     height: 1.25em;
     translate: calc(1.25em / -2) calc(1.25em / -2);
     border: solid 0.0625rem rgb(0 0 0 / 33%);
-    border-radius: var(--quiet-border-radius-circle);
+    border-radius: var(--ichabod-border-radius-circle);
     transition: 100ms scale ease;
 
     &::after {
@@ -97,8 +97,8 @@ export default css`
     }
 
     &:focus-visible {
-      outline: var(--quiet-focus-ring);
-      outline-offset: calc(var(--quiet-focus-offset) * 2);
+      outline: var(--ichabod-focus-ring);
+      outline-offset: calc(var(--ichabod-focus-offset) * 2);
     }
   }
 
@@ -152,14 +152,14 @@ export default css`
     }
 
     &::part(track) {
-      border-radius: var(--quiet-border-radius-sm);
-      box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--quiet-strident), transparent 90%);
+      border-radius: var(--ichabod-border-radius-sm);
+      box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ichabod-strident), transparent 90%);
       font-size: inherit;
     }
 
     &::part(thumb) {
       border: solid 0.0625rem rgb(0 0 0 / 33%);
-      border-radius: var(--quiet-border-radius-pill);
+      border-radius: var(--ichabod-border-radius-pill);
     }
 
     &::part(thumb)::after {
@@ -169,7 +169,7 @@ export default css`
       width: 100%;
       height: 100%;
       border: solid max(0.125em, 1px) white;
-      border-radius: var(--quiet-border-radius-pill);
+      border-radius: var(--ichabod-border-radius-pill);
       box-shadow: inset 0 0 0 1px rgb(0 0 0 / 33%);
       content: '';
     }
@@ -214,10 +214,10 @@ export default css`
   #alpha {
     &::part(track) {
       background-image:
-        linear-gradient(45deg, var(--quiet-neutral-fill-soft) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, var(--quiet-neutral-fill-soft) 75%),
-        linear-gradient(45deg, transparent 75%, var(--quiet-neutral-fill-soft) 75%),
-        linear-gradient(45deg, var(--quiet-neutral-fill-soft) 25%, transparent 25%);
+        linear-gradient(45deg, var(--ichabod-neutral-fill-soft) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--ichabod-neutral-fill-soft) 75%),
+        linear-gradient(45deg, transparent 75%, var(--ichabod-neutral-fill-soft) 75%),
+        linear-gradient(45deg, var(--ichabod-neutral-fill-soft) 25%, transparent 25%);
       background-position:
         0 0,
         0 0,
@@ -248,7 +248,7 @@ export default css`
   /* Eye dropper button */
   #eye-dropper::part(button) {
     min-height: 2.75em;
-    border-radius: var(--quiet-border-radius-circle);
+    border-radius: var(--ichabod-border-radius-circle);
     font-size: inherit;
   }
 
@@ -264,12 +264,12 @@ export default css`
       height: 2.75em;
       min-height: 0;
       border: none;
-      border-radius: var(--quiet-border-radius-circle);
+      border-radius: var(--ichabod-border-radius-circle);
       background-image:
-        linear-gradient(45deg, var(--quiet-neutral-fill-soft) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, var(--quiet-neutral-fill-soft) 75%),
-        linear-gradient(45deg, transparent 75%, var(--quiet-neutral-fill-soft) 75%),
-        linear-gradient(45deg, var(--quiet-neutral-fill-soft) 25%, transparent 25%);
+        linear-gradient(45deg, var(--ichabod-neutral-fill-soft) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--ichabod-neutral-fill-soft) 75%),
+        linear-gradient(45deg, transparent 75%, var(--ichabod-neutral-fill-soft) 75%),
+        linear-gradient(45deg, var(--ichabod-neutral-fill-soft) 25%, transparent 25%);
       background-position:
         0 0,
         0 0,
@@ -288,7 +288,7 @@ export default css`
       left: 0;
       border-radius: inherit;
       background-color: var(--current-color);
-      box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--quiet-strident), transparent 90%);
+      box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ichabod-strident), transparent 90%);
       content: '';
     }
 
@@ -301,8 +301,8 @@ export default css`
     }
 
     &:focus-visible {
-      outline: var(--quiet-focus-ring);
-      outline-offset: var(--quiet-focus-offset);
+      outline: var(--ichabod-focus-ring);
+      outline-offset: var(--ichabod-focus-offset);
     }
   }
 
@@ -329,13 +329,13 @@ export default css`
       margin: 0;
       padding: 0;
       border: none;
-      border-radius: var(--quiet-border-radius-sm);
+      border-radius: var(--ichabod-border-radius-sm);
       background: none;
       background-image:
-        linear-gradient(45deg, var(--quiet-neutral-fill-soft) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, var(--quiet-neutral-fill-soft) 75%),
-        linear-gradient(45deg, transparent 75%, var(--quiet-neutral-fill-soft) 75%),
-        linear-gradient(45deg, var(--quiet-neutral-fill-soft) 25%, transparent 25%);
+        linear-gradient(45deg, var(--ichabod-neutral-fill-soft) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--ichabod-neutral-fill-soft) 75%),
+        linear-gradient(45deg, transparent 75%, var(--ichabod-neutral-fill-soft) 75%),
+        linear-gradient(45deg, var(--ichabod-neutral-fill-soft) 25%, transparent 25%);
       background-position:
         0 0,
         0 0,
@@ -347,7 +347,7 @@ export default css`
       transition: 100ms translate ease;
 
       &:active:not(.disabled) {
-        translate: 0 var(--quiet-button-active-offset);
+        translate: 0 var(--ichabod-button-active-offset);
       }
 
       &:focus {
@@ -355,8 +355,8 @@ export default css`
       }
 
       &:focus-visible {
-        outline: var(--quiet-focus-ring);
-        outline-offset: var(--quiet-focus-offset);
+        outline: var(--ichabod-focus-ring);
+        outline-offset: var(--ichabod-focus-offset);
       }
 
       &::after {
@@ -367,7 +367,7 @@ export default css`
         height: 100%;
         border-radius: inherit;
         background-color: var(--swatch-color);
-        box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--quiet-strident), transparent 90%);
+        box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ichabod-strident), transparent 90%);
         content: '';
       }
     }

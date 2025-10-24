@@ -8,26 +8,26 @@ export default css`
     padding: 0.25em 0;
     padding: 0.25em;
     overflow: auto;
-    border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-soft);
-    border-radius: var(--quiet-border-radius-md);
-    background-color: var(--quiet-paper-color);
-    scrollbar-color: var(--quiet-neutral-fill-mid) transparent;
+    border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-soft);
+    border-radius: var(--ichabod-border-radius-md);
+    background-color: var(--ichabod-paper-color);
+    scrollbar-color: var(--ichabod-neutral-fill-mid) transparent;
     scrollbar-width: thin;
   }
 
   /* Focus state for the listbox */
   :host(:state(focused)) #listbox {
-    outline: var(--quiet-border-style) calc(var(--quiet-border-width) + 1px) var(--quiet-focus-color);
-    outline-offset: calc(-1 * var(--quiet-border-width));
+    outline: var(--ichabod-border-style) calc(var(--ichabod-border-width) + 1px) var(--ichabod-focus-color);
+    outline-offset: calc(-1 * var(--ichabod-border-width));
   }
 
   :host(:state(disabled)),
-  :host(:state(disabled)) ::slotted(quiet-listbox-item) {
+  :host(:state(disabled)) ::slotted(ichabod-listbox-item) {
     cursor: not-allowed;
     opacity: 0.5;
   }
 
-  .readonly ::slotted(quiet-listbox-item) {
+  .readonly ::slotted(ichabod-listbox-item) {
     cursor: default;
   }
 `;

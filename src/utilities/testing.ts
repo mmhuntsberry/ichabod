@@ -74,7 +74,7 @@ export async function expectEvent(
   /**
    * The name of the event(s) to listen for. If more than one event is passed, they all must be dispatched the same
    * number of times as specified in `options.count`. This is most commonly used for testing custom + native events that
-   * get dispatched at the same time, e.g. `input` and `quiet-input`.
+   * get dispatched at the same time, e.g. `input` and `ichabod-input`.
    */
   events: string | string[],
   /** The action to run that will trigger the events */

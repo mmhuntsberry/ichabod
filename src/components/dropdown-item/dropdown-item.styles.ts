@@ -6,11 +6,11 @@ export default css`
     position: relative;
     align-items: center;
     padding: 0.33em 1em;
-    border-radius: var(--quiet-border-radius-sm);
+    border-radius: var(--ichabod-border-radius-sm);
     isolation: isolate;
-    color: var(--quiet-neutral-text-on-soft);
+    color: var(--ichabod-neutral-text-on-soft);
     font-size: 0.9375em;
-    line-height: var(--quiet-line-height);
+    line-height: var(--ichabod-line-height);
     cursor: pointer;
     transition:
       100ms background-color ease,
@@ -19,18 +19,18 @@ export default css`
 
   @media (hover: hover) {
     :host(:hover:not(:state(disabled))) {
-      background-color: var(--quiet-neutral-fill-softer);
-      color: var(--quiet-neutral-text-on-soft);
+      background-color: var(--ichabod-neutral-fill-softer);
+      color: var(--ichabod-neutral-text-on-soft);
     }
   }
 
   :host(:focus-visible) {
     z-index: 1;
-    border-radius: calc(var(--quiet-border-radius-sm) / 2); /* to align with the menu's curve */
-    outline: var(--quiet-focus-ring);
-    outline-offset: var(--quiet-focus-ring-offset);
-    background-color: var(--quiet-neutral-fill-softer);
-    color: var(--quiet-neutral-text-on-soft);
+    border-radius: calc(var(--ichabod-border-radius-sm) / 2); /* to align with the menu's curve */
+    outline: var(--ichabod-focus-ring);
+    outline-offset: var(--ichabod-focus-ring-offset);
+    background-color: var(--ichabod-neutral-fill-softer);
+    color: var(--ichabod-neutral-text-on-soft);
   }
 
   :host(:state(disabled)) {
@@ -40,19 +40,19 @@ export default css`
   /* Destructive variant */
   :host([variant='destructive']),
   :host([variant='destructive']) #details {
-    color: var(--quiet-destructive-text-colorful);
+    color: var(--ichabod-destructive-text-colorful);
   }
 
   @media (hover: hover) {
     :host([variant='destructive']:hover) {
-      background-color: var(--quiet-destructive-fill-softer);
-      color: var(--quiet-destructive-text-colorful);
+      background-color: var(--ichabod-destructive-fill-softer);
+      color: var(--ichabod-destructive-text-colorful);
     }
   }
 
   :host([variant='destructive']:focus-visible) {
-    background-color: var(--quiet-destructive-fill-softer);
-    color: var(--quiet-destructive-text-colorful);
+    background-color: var(--ichabod-destructive-fill-softer);
+    color: var(--ichabod-destructive-text-colorful);
   }
 
   :host(:state(disabled)) {
@@ -104,7 +104,7 @@ export default css`
     flex: 0 0 auto;
     align-items: center;
     justify-content: end;
-    color: var(--quiet-text-muted);
+    color: var(--ichabod-text-muted);
     font-size: 0.933334em !important;
   }
 
@@ -116,7 +116,7 @@ export default css`
   #submenu-indicator {
     position: absolute;
     inset-inline-end: 0.25em;
-    color: var(--quiet-text-muted);
+    color: var(--ichabod-text-muted);
     font-size: 1.25em;
   }
 
@@ -136,11 +136,11 @@ export default css`
     width: max-content;
     margin: 0;
     padding: 0.25em;
-    border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-soft);
-    border-radius: var(--quiet-border-radius-md);
-    background-color: var(--quiet-paper-color);
-    box-shadow: var(--quiet-shadow-mid);
-    color: var(--quiet-neutral-text-on-soft);
+    border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-soft);
+    border-radius: var(--ichabod-border-radius-md);
+    background-color: var(--ichabod-paper-color);
+    box-shadow: var(--ichabod-shadow-mid);
+    color: var(--ichabod-neutral-text-on-soft);
     text-align: start;
     user-select: none;
 
@@ -150,7 +150,7 @@ export default css`
       inset: auto;
       padding: 0.25em;
       overflow: visible;
-      border-radius: var(--quiet-border-radius-md);
+      border-radius: var(--ichabod-border-radius-md);
     }
 
     &.show {
@@ -218,11 +218,11 @@ export default css`
     }
   }
 
-  ::slotted(quiet-dropdown-item) {
+  ::slotted(ichabod-dropdown-item) {
     font-size: inherit;
   }
 
-  ::slotted(quiet-divider) {
+  ::slotted(ichabod-divider) {
     --spacing: 0.25em;
   }
 

@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietAccordion } from './accordion.js';
+import type { IchabodAccordion } from './accordion.js';
 
-describe('<quiet-accordion>', () => {
+describe('<ichabod-accordion>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietAccordion>(html` <quiet-accordion></quiet-accordion> `);
+    const el = await fixture<IchabodAccordion>(html` <ichabod-accordion></ichabod-accordion> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

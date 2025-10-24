@@ -5,36 +5,36 @@ import { customElement, property, query, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
-import { QuietBlurEvent, QuietChangeEvent, QuietFocusEvent, QuietInputEvent } from '../../events/form.js';
+import { IchabodBlurEvent, IchabodChangeEvent, IchabodFocusEvent, IchabodInputEvent } from '../../events/form.js';
 import formControlStyles from '../../styles/form-control.styles.js';
 import hostStyles from '../../styles/host.styles.js';
 import { animateWithClass } from '../../utilities/animate.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietFormControlElement } from '../../utilities/quiet-element.js';
+import { IchabodFormControlElement } from '../../utilities/ichabod-element.js';
 import '../color-picker/color-picker.js';
-import type { QuietColorPicker } from '../color-picker/color-picker.js';
+import type { IchabodColorPicker } from '../color-picker/color-picker.js';
 import styles from './color-input.styles.js';
 
-const openColorPickers = new Set<QuietColorInput>();
+const openColorPickers = new Set<IchabodColorInput>();
 
 /**
- * <quiet-color-input>
+ * <ichabod-color-input>
  *
  * @summary Allows users to enter or select a color and submit it with a form.
- * @documentation https://quietui.org/docs/components/color-input
+ * @documentation https://ichabodui.org/docs/components/color-input
  * @status stable
  * @since 1.0
  *
- * @dependency - quiet-color-picker
+ * @dependency - ichabod-color-picker
  *
  * @slot label - The color input's label. For plain-text labels, you can use the `label` attribute instead.
  * @slot description - The color input's description. For plain-text descriptions, you can use the `description`
  *  attribute instead.
  *
- * @event quiet-blur - Emitted when the color input loses focus. This event does not bubble.
- * @event quiet-change - Emitted when the user commits changes to the color input's value.
- * @event quiet-focus - Emitted when the color input receives focus. This event does not bubble.
- * @event quiet-input - Emitted when the color input receives input.
+ * @event ichabod-blur - Emitted when the color input loses focus. This event does not bubble.
+ * @event ichabod-change - Emitted when the user commits changes to the color input's value.
+ * @event ichabod-focus - Emitted when the color input receives focus. This event does not bubble.
+ * @event ichabod-input - Emitted when the color input receives input.
  *
  * @csspart label - The element that contains the color input's label.
  * @csspart description - The element that contains the color input's description.
@@ -52,8 +52,8 @@ const openColorPickers = new Set<QuietColorInput>();
  * @cssstate user-valid - Applied when the color input is valid and the user has sufficiently interacted with it.
  * @cssstate user-invalid - Applied when the color input is invalid and the user has sufficiently interacted with it.
  */
-@customElement('quiet-color-input')
-export class QuietColorInput extends QuietFormControlElement {
+@customElement('ichabod-color-input')
+export class IchabodColorInput extends IchabodFormControlElement {
   static formAssociated = true;
   static observeSlots = true;
   static styles: CSSResultGroup = [hostStyles, formControlStyles, styles];
@@ -65,7 +65,7 @@ export class QuietColorInput extends QuietFormControlElement {
     return this.textBox;
   }
 
-  @query('#color-picker') private colorPicker: QuietColorPicker;
+  @query('#color-picker') private colorPicker: IchabodColorPicker;
   @query('input') private textBox: HTMLInputElement;
   @query('#preview') private preview: HTMLElement;
   @query('#visual-box') private visualBox: HTMLElement;
@@ -256,7 +256,7 @@ export class QuietColorInput extends QuietFormControlElement {
 
   private handleBlur() {
     this.customStates.set('focused', false);
-    this.dispatchEvent(new QuietBlurEvent());
+    this.dispatchEvent(new IchabodBlurEvent());
 
     if (this.value !== '') {
       this.value = this.colorPicker.value;
@@ -265,14 +265,14 @@ export class QuietColorInput extends QuietFormControlElement {
 
   private handleChange() {
     this.hadUserInteraction = true;
-    this.dispatchEvent(new QuietChangeEvent());
+    this.dispatchEvent(new IchabodChangeEvent());
     // The native change event isn't composed, so we need to dispatch it ourselves
     this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
   }
 
   private handleFocus() {
     this.customStates.set('focused', true);
-    this.dispatchEvent(new QuietFocusEvent());
+    this.dispatchEvent(new IchabodFocusEvent());
   }
 
   private handleHostInvalid() {
@@ -289,7 +289,7 @@ export class QuietColorInput extends QuietFormControlElement {
     this.hadUserInteraction = true;
     this.value = '';
     this.textBox.focus();
-    this.dispatchEvent(new QuietInputEvent());
+    this.dispatchEvent(new IchabodInputEvent());
     this.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true, cancelable: false }));
   }
 
@@ -299,7 +299,7 @@ export class QuietColorInput extends QuietFormControlElement {
 
   private handleColorPickerInput() {
     this.value = this.colorPicker.value;
-    this.dispatchEvent(new QuietInputEvent());
+    this.dispatchEvent(new IchabodInputEvent());
     this.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true, cancelable: false }));
   }
 
@@ -333,7 +333,7 @@ export class QuietColorInput extends QuietFormControlElement {
     this.value = this.textBox.value;
     this.colorPicker.value = this.value;
     await this.updateComplete;
-    this.dispatchEvent(new QuietInputEvent());
+    this.dispatchEvent(new IchabodInputEvent());
   }
 
   private handleTextBoxButtonPointerDown(event: PointerEvent) {
@@ -583,13 +583,13 @@ export class QuietColorInput extends QuietFormControlElement {
                 @pointerdown=${this.handleTextBoxButtonPointerDown}
                 @click=${this.handleClearClick}
               >
-                <quiet-icon library="system" name="circle-x"></quiet-icon>
+                <ichabod-icon library="system" name="circle-x"></ichabod-icon>
               </button>
             `
           : ''}
       </div>
 
-      <quiet-color-picker
+      <ichabod-color-picker
         id="color-picker"
         popover="manual"
         value=${this.value}
@@ -600,15 +600,15 @@ export class QuietColorInput extends QuietFormControlElement {
         ?with-eye-dropper=${this.withEyeDropper}
         hidden
         role="dialog"
-        @quiet-change=${this.handleColorPickerChange}
-        @quiet-input=${this.handleColorPickerInput}
-      ></quiet-color-picker>
+        @ichabod-change=${this.handleColorPickerChange}
+        @ichabod-input=${this.handleColorPickerInput}
+      ></ichabod-color-picker>
     `;
   }
 }
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-color-input': QuietColorInput;
+    'ichabod-color-input': IchabodColorInput;
   }
 }

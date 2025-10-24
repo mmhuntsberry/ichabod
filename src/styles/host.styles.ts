@@ -13,8 +13,8 @@ export default css`
   }
 
   ::selection {
-    background-color: var(--quiet-selection-background-color);
-    color: var(--quiet-selection-color);
+    background-color: var(--ichabod-selection-background-color);
+    color: var(--ichabod-selection-color);
     text-shadow: none !important;
   }
 

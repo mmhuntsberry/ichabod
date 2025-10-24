@@ -4,27 +4,27 @@ import { customElement, property, query, state } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import hostStyles from '../../styles/host.styles.js';
 import { animateWithClass } from '../../utilities/animate.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import '../icon/icon.js';
 import styles from './dropdown-item.styles.js';
 
 /**
- * <quiet-dropdown-item>
+ * <ichabod-dropdown-item>
  *
  * @summary Can be selected from inside a dropdown menu.
- * @documentation https://quietui.org/docs/components/dropdown-item
+ * @documentation https://ichabodui.org/docs/components/dropdown-item
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-icon
+ * @dependency ichabod-icon
  *
  * @slot - The item's label or description.
  * @slot icon - An optional icon to show at the start of the item.
  * @slot details - Optional details, such as a keyboard shortcut, to display at the end of the item.
- * @slot submenu - Optional submenu items to display in a nested dropdown. For best results, use `<quiet-submenu-item>`
- *  and `<quiet-divider>` elements.
+ * @slot submenu - Optional submenu items to display in a nested dropdown. For best results, use `<ichabod-submenu-item>`
+ *  and `<ichabod-divider>` elements.
  *
- * @csspart checkmark - The checkmark icon that's shown when checked, a `<quiet-icon>` element.
+ * @csspart checkmark - The checkmark icon that's shown when checked, a `<ichabod-icon>` element.
  * @csspart checkmark__svg - The checkmark icon's `svg` part.
  * @csspart icon - The container that wraps the icon.
  * @csspart label - The container that wraps the label.
@@ -39,8 +39,8 @@ import styles from './dropdown-item.styles.js';
  * @cssstate submenu-open - Applied when the dropdown item's submenu is open.
  * @cssstate has-submenu - Applied when the dropdown item has a submenu.
  */
-@customElement('quiet-dropdown-item')
-export class QuietDropdownItem extends QuietElement {
+@customElement('ichabod-dropdown-item')
+export class IchabodDropdownItem extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   // Enable slot observation
@@ -66,7 +66,7 @@ export class QuietDropdownItem extends QuietElement {
 
   /**
    * An optional value for the menu item. This is useful for determining which item was selected when listening to the
-   * dropdown's `quiet-select` event.
+   * dropdown's `ichabod-select` event.
    */
   @property() value: string;
 
@@ -217,10 +217,10 @@ export class QuietDropdownItem extends QuietElement {
       const siblings = [...parent.children].filter(
         el =>
           el !== this &&
-          el.localName === 'quiet-dropdown-item' &&
+          el.localName === 'ichabod-dropdown-item' &&
           el.getAttribute('slot') === this.getAttribute('slot') &&
-          (el as QuietDropdownItem).submenuOpen
-      ) as QuietDropdownItem[];
+          (el as IchabodDropdownItem).submenuOpen
+      ) as IchabodDropdownItem[];
 
       // Close each sibling submenu with animation
       siblings.forEach(sibling => {
@@ -245,12 +245,12 @@ export class QuietDropdownItem extends QuietElement {
   }
 
   /** Gets all dropdown items in the submenu. */
-  private getSubmenuItems(): QuietDropdownItem[] {
+  private getSubmenuItems(): IchabodDropdownItem[] {
     // Only get direct children with slot="submenu", not nested ones
     return [...this.children].filter(
       el =>
-        el.localName === 'quiet-dropdown-item' && el.getAttribute('slot') === 'submenu' && !el.hasAttribute('disabled')
-    ) as QuietDropdownItem[];
+        el.localName === 'ichabod-dropdown-item' && el.getAttribute('slot') === 'submenu' && !el.hasAttribute('disabled')
+    ) as IchabodDropdownItem[];
   }
 
   /** Handles mouse enter to open the submenu */
@@ -267,13 +267,13 @@ export class QuietDropdownItem extends QuietElement {
     return html`
       ${this.type === 'checkbox'
         ? html`
-            <quiet-icon
+            <ichabod-icon
               id="check"
               part="checkmark"
               exportparts="svg:checkmark__svg"
               library="system"
               name="check"
-            ></quiet-icon>
+            ></ichabod-icon>
           `
         : ''}
 
@@ -291,13 +291,13 @@ export class QuietDropdownItem extends QuietElement {
 
       ${this.hasSubmenu
         ? html`
-            <quiet-icon
+            <ichabod-icon
               id="submenu-indicator"
               part="submenu-icon"
               exportparts="svg:submenu-icon__svg"
               library="system"
               name="chevron-right"
-            ></quiet-icon>
+            ></ichabod-icon>
           `
         : ''}
       ${this.whenSlotted(
@@ -339,10 +339,10 @@ export class QuietDropdownItem extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-dropdown-item': QuietDropdownItem;
+    'ichabod-dropdown-item': IchabodDropdownItem;
   }
 }
 
 // Due to the possibility of submenus, some updates can only be scheduled as a side effect of the previous update. This
 // disables Lit's dev warning about it.
-QuietDropdownItem.disableWarning?.('change-in-update');
+IchabodDropdownItem.disableWarning?.('change-in-update');

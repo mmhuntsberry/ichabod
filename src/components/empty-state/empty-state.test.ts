@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietEmptyState } from './empty-state.js';
+import type { IchabodEmptyState } from './empty-state.js';
 
-describe('<quiet-empty-state>', () => {
+describe('<ichabod-empty-state>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietEmptyState>(html` <quiet-empty-state></quiet-empty-state> `);
+    const el = await fixture<IchabodEmptyState>(html` <ichabod-empty-state></ichabod-empty-state> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

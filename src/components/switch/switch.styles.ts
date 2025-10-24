@@ -13,23 +13,23 @@ export default css`
     cursor: pointer;
 
     &:has(.xs) {
-      font-size: var(--quiet-form-control-font-size-xs);
+      font-size: var(--ichabod-form-control-font-size-xs);
     }
 
     &:has(.sm) {
-      font-size: var(--quiet-form-control-font-size-sm);
+      font-size: var(--ichabod-form-control-font-size-sm);
     }
 
     &:has(.md) {
-      font-size: var(--quiet-form-control-font-size-md);
+      font-size: var(--ichabod-form-control-font-size-md);
     }
 
     &:has(.lg) {
-      font-size: var(--quiet-form-control-font-size-lg);
+      font-size: var(--ichabod-form-control-font-size-lg);
     }
 
     &:has(.xl) {
-      font-size: var(--quiet-form-control-font-size-xl);
+      font-size: var(--ichabod-form-control-font-size-xl);
     }
   }
 
@@ -47,20 +47,20 @@ export default css`
     align-items: center;
     width: var(--width);
     height: var(--height);
-    border-radius: var(--quiet-border-radius-pill);
-    background-color: var(--quiet-neutral-fill-soft);
+    border-radius: var(--ichabod-border-radius-pill);
+    background-color: var(--ichabod-neutral-fill-soft);
     transition:
       100ms background-color ease,
       100ms border-color ease;
 
     &.checked {
       border-color: transparent;
-      background-color: var(--quiet-primary-fill-mid);
+      background-color: var(--ichabod-primary-fill-mid);
     }
 
     &:has(:focus-visible) {
-      outline: var(--quiet-border-style) calc(var(--quiet-border-width) + 1px) var(--quiet-focus-color);
-      outline-offset: var(--quiet-border-width);
+      outline: var(--ichabod-border-style) calc(var(--ichabod-border-width) + 1px) var(--ichabod-focus-color);
+      outline-offset: var(--ichabod-border-width);
     }
 
     /* Thumb */
@@ -69,8 +69,8 @@ export default css`
       top: calc(50% - (var(--thumb-size) / 2));
       width: var(--thumb-size);
       height: var(--thumb-size);
-      border-radius: var(--quiet-border-radius-pill);
-      background-color: var(--quiet-primary-text-on-mid); /* always white, same as checkbox icons */
+      border-radius: var(--ichabod-border-radius-pill);
+      background-color: var(--ichabod-primary-text-on-mid); /* always white, same as checkbox icons */
       transition:
         100ms width ease,
         100ms left ease,
@@ -118,7 +118,7 @@ export default css`
       justify-content: center;
       width: 50%;
       overflow: hidden;
-      font-weight: var(--quiet-font-weight-semibold);
+      font-weight: var(--ichabod-font-weight-semibold);
       font-size: 0.625em;
       text-transform: uppercase;
       white-space: nowrap;
@@ -126,19 +126,19 @@ export default css`
         100ms opacity ease,
         100ms translate ease;
 
-      ::slotted(quiet-icon) {
+      ::slotted(ichabod-icon) {
         font-size: 1.75em;
       }
     }
 
     #on-label {
       margin-inline-start: calc(var(--thumb-padding) * 2);
-      color: var(--quiet-primary-text-on-mid);
+      color: var(--ichabod-primary-text-on-mid);
     }
 
     #off-label {
       margin-inline-end: calc(var(--thumb-padding) * 2);
-      color: var(--quiet-primary-text-on-soft);
+      color: var(--ichabod-primary-text-on-soft);
     }
 
     &:not(.checked) #on-label {

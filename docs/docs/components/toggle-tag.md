@@ -3,45 +3,45 @@ title: Toggle Tag
 layout: component
 ---
 
-Toggle tags can be used just like [checkboxes](/docs/components/checkbox) and [switches](/docs/components/switch) to turn features on and off. You can listen for state changes with the `quiet-input` event and submit them with forms by adding `name` and `value` attributes.
+Toggle tags can be used just like [checkboxes](/docs/components/checkbox) and [switches](/docs/components/switch) to turn features on and off. You can listen for state changes with the `ichabod-input` event and submit them with forms by adding `name` and `value` attributes.
 
 Toggle tags should generally be used in groups. In fact, they work best when place inside of [checkbox groups](/docs/components/checkbox-group). Assistive devices will recognize tag checkboxes as standard checkboxes.
 
 ```html {.example}
-<quiet-checkbox-group label="Amenities" style="--gap: .5em; max-width: 460px;">
-  <quiet-toggle-tag name="amenities" value="coffee">
-    <quiet-icon name="coffee"></quiet-icon> 
+<ichabod-checkbox-group label="Amenities" style="--gap: .5em; max-width: 460px;">
+  <ichabod-toggle-tag name="amenities" value="coffee">
+    <ichabod-icon name="coffee"></ichabod-icon> 
     Coffee
-  </quiet-toggle-tag>
-  <quiet-toggle-tag name="amenities" value="laundry">
-    <quiet-icon name="wash-machine"></quiet-icon> 
+  </ichabod-toggle-tag>
+  <ichabod-toggle-tag name="amenities" value="laundry">
+    <ichabod-icon name="wash-machine"></ichabod-icon> 
     Laundry
-  </quiet-toggle-tag>
-  <quiet-toggle-tag name="amenities" value="microwave">
-    <quiet-icon name="microwave"></quiet-icon> 
+  </ichabod-toggle-tag>
+  <ichabod-toggle-tag name="amenities" value="microwave">
+    <ichabod-icon name="microwave"></ichabod-icon> 
     Microwave
-  </quiet-toggle-tag>
-  <quiet-toggle-tag name="amenities" value="parking">
-    <quiet-icon name="parking"></quiet-icon> 
+  </ichabod-toggle-tag>
+  <ichabod-toggle-tag name="amenities" value="parking">
+    <ichabod-icon name="parking"></ichabod-icon> 
     Parking
-  </quiet-toggle-tag>
-  <quiet-toggle-tag name="amenities" value="pet-friendly">
-    <quiet-icon name="cat"></quiet-icon> 
+  </ichabod-toggle-tag>
+  <ichabod-toggle-tag name="amenities" value="pet-friendly">
+    <ichabod-icon name="cat"></ichabod-icon> 
     Pet friendly
-  </quiet-toggle-tag>
-  <quiet-toggle-tag name="amenities" value="pool">
-    <quiet-icon name="pool"></quiet-icon> 
+  </ichabod-toggle-tag>
+  <ichabod-toggle-tag name="amenities" value="pool">
+    <ichabod-icon name="pool"></ichabod-icon> 
     Pool
-  </quiet-toggle-tag>
-  <quiet-toggle-tag name="amenities" value="tv">
-    <quiet-icon name="device-tv"></quiet-icon> 
+  </ichabod-toggle-tag>
+  <ichabod-toggle-tag name="amenities" value="tv">
+    <ichabod-icon name="device-tv"></ichabod-icon> 
     TV
-  </quiet-toggle-tag>
-  <quiet-toggle-tag name="amenities" value="wifi">
-    <quiet-icon name="wifi"></quiet-icon> 
+  </ichabod-toggle-tag>
+  <ichabod-toggle-tag name="amenities" value="wifi">
+    <ichabod-icon name="wifi"></ichabod-icon> 
     Wifi
-  </quiet-toggle-tag>
-</quiet-checkbox-group>
+  </ichabod-toggle-tag>
+</ichabod-checkbox-group>
 ```
 
 ## Examples
@@ -51,24 +51,24 @@ Toggle tags should generally be used in groups. In fact, they work best when pla
 Add the `checked` attribute to check the toggle tag initially.
 
 ```html {.example}
-<quiet-checkbox-group label="Default notifications" style="--gap: .5em;">
-  <quiet-toggle-tag name="notifications" value="email" checked>
-    <quiet-icon name="mail"></quiet-icon>
+<ichabod-checkbox-group label="Default notifications" style="--gap: .5em;">
+  <ichabod-toggle-tag name="notifications" value="email" checked>
+    <ichabod-icon name="mail"></ichabod-icon>
     Email updates
-  </quiet-toggle-tag>
-  <quiet-toggle-tag name="notifications" value="push" checked>
-    <quiet-icon name="bell"></quiet-icon>
+  </ichabod-toggle-tag>
+  <ichabod-toggle-tag name="notifications" value="push" checked>
+    <ichabod-icon name="bell"></ichabod-icon>
     Push notifications
-  </quiet-toggle-tag>
-  <quiet-toggle-tag name="notifications" value="sms">
-    <quiet-icon name="message-circle"></quiet-icon>
+  </ichabod-toggle-tag>
+  <ichabod-toggle-tag name="notifications" value="sms">
+    <ichabod-icon name="message-circle"></ichabod-icon>
     SMS alerts
-  </quiet-toggle-tag>
-  <quiet-toggle-tag name="notifications" value="phone">
-    <quiet-icon name="phone"></quiet-icon>
+  </ichabod-toggle-tag>
+  <ichabod-toggle-tag name="notifications" value="phone">
+    <ichabod-icon name="phone"></ichabod-icon>
     Phone calls
-  </quiet-toggle-tag>
-</quiet-checkbox-group>
+  </ichabod-toggle-tag>
+</ichabod-checkbox-group>
 ```
 
 ### Changing the size
@@ -79,57 +79,57 @@ Use the `size` attribute to make toggle tags larger or smaller. The available si
 <div style="display: flex; flex-direction: column; gap: 1rem; align-items: flex-start;">
  <div>
    <label style="display: block; margin-block-end: 0.5rem; font-weight: 600;">Extra small</label>
-   <quiet-checkbox-group style="--gap: .5em;">
-     <quiet-toggle-tag size="xs" name="xs-sizes" value="xs">XS</quiet-toggle-tag>
-     <quiet-toggle-tag size="xs" name="xs-sizes" value="s">S</quiet-toggle-tag>
-     <quiet-toggle-tag size="xs" name="xs-sizes" value="m">M</quiet-toggle-tag>
-     <quiet-toggle-tag size="xs" name="xs-sizes" value="l">L</quiet-toggle-tag>
-     <quiet-toggle-tag size="xs" name="xs-sizes" value="xl">XL</quiet-toggle-tag>
-   </quiet-checkbox-group>
+   <ichabod-checkbox-group style="--gap: .5em;">
+     <ichabod-toggle-tag size="xs" name="xs-sizes" value="xs">XS</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="xs" name="xs-sizes" value="s">S</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="xs" name="xs-sizes" value="m">M</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="xs" name="xs-sizes" value="l">L</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="xs" name="xs-sizes" value="xl">XL</ichabod-toggle-tag>
+   </ichabod-checkbox-group>
  </div>
  
  <div>
    <label style="display: block; margin-block-end: 0.5rem; font-weight: 600;">Small</label>
-   <quiet-checkbox-group style="--gap: .5em;">
-     <quiet-toggle-tag size="sm" name="sm-sizes" value="xs">XS</quiet-toggle-tag>
-     <quiet-toggle-tag size="sm" name="sm-sizes" value="s">S</quiet-toggle-tag>
-     <quiet-toggle-tag size="sm" name="sm-sizes" value="m">M</quiet-toggle-tag>
-     <quiet-toggle-tag size="sm" name="sm-sizes" value="l">L</quiet-toggle-tag>
-     <quiet-toggle-tag size="sm" name="sm-sizes" value="xl">XL</quiet-toggle-tag>
-   </quiet-checkbox-group>
+   <ichabod-checkbox-group style="--gap: .5em;">
+     <ichabod-toggle-tag size="sm" name="sm-sizes" value="xs">XS</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="sm" name="sm-sizes" value="s">S</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="sm" name="sm-sizes" value="m">M</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="sm" name="sm-sizes" value="l">L</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="sm" name="sm-sizes" value="xl">XL</ichabod-toggle-tag>
+   </ichabod-checkbox-group>
  </div>
  
  <div>
    <label style="display: block; margin-block-end: 0.5rem; font-weight: 600;">Medium (default)</label>
-   <quiet-checkbox-group style="--gap: .5em;">
-     <quiet-toggle-tag size="md" name="md-sizes" value="xs">XS</quiet-toggle-tag>
-     <quiet-toggle-tag size="md" name="md-sizes" value="s">S</quiet-toggle-tag>
-     <quiet-toggle-tag size="md" name="md-sizes" value="m">M</quiet-toggle-tag>
-     <quiet-toggle-tag size="md" name="md-sizes" value="l">L</quiet-toggle-tag>
-     <quiet-toggle-tag size="md" name="md-sizes" value="xl">XL</quiet-toggle-tag>
-   </quiet-checkbox-group>
+   <ichabod-checkbox-group style="--gap: .5em;">
+     <ichabod-toggle-tag size="md" name="md-sizes" value="xs">XS</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="md" name="md-sizes" value="s">S</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="md" name="md-sizes" value="m">M</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="md" name="md-sizes" value="l">L</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="md" name="md-sizes" value="xl">XL</ichabod-toggle-tag>
+   </ichabod-checkbox-group>
  </div>
  
  <div>
    <label style="display: block; margin-block-end: 0.5rem; font-weight: 600;">Large</label>
-   <quiet-checkbox-group style="--gap: .5em;">
-     <quiet-toggle-tag size="lg" name="lg-sizes" value="xs">XS</quiet-toggle-tag>
-     <quiet-toggle-tag size="lg" name="lg-sizes" value="s">S</quiet-toggle-tag>
-     <quiet-toggle-tag size="lg" name="lg-sizes" value="m">M</quiet-toggle-tag>
-     <quiet-toggle-tag size="lg" name="lg-sizes" value="l">L</quiet-toggle-tag>
-     <quiet-toggle-tag size="lg" name="lg-sizes" value="xl">XL</quiet-toggle-tag>
-   </quiet-checkbox-group>
+   <ichabod-checkbox-group style="--gap: .5em;">
+     <ichabod-toggle-tag size="lg" name="lg-sizes" value="xs">XS</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="lg" name="lg-sizes" value="s">S</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="lg" name="lg-sizes" value="m">M</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="lg" name="lg-sizes" value="l">L</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="lg" name="lg-sizes" value="xl">XL</ichabod-toggle-tag>
+   </ichabod-checkbox-group>
  </div>
  
  <div>
    <label style="display: block; margin-block-end: 0.5rem; font-weight: 600;">Extra large</label>
-   <quiet-checkbox-group style="--gap: .5em;">
-     <quiet-toggle-tag size="xl" name="xl-sizes" value="xs">XS</quiet-toggle-tag>
-     <quiet-toggle-tag size="xl" name="xl-sizes" value="s">S</quiet-toggle-tag>
-     <quiet-toggle-tag size="xl" name="xl-sizes" value="m">M</quiet-toggle-tag>
-     <quiet-toggle-tag size="xl" name="xl-sizes" value="l">L</quiet-toggle-tag>
-     <quiet-toggle-tag size="xl" name="xl-sizes" value="xl">XL</quiet-toggle-tag>
-   </quiet-checkbox-group>
+   <ichabod-checkbox-group style="--gap: .5em;">
+     <ichabod-toggle-tag size="xl" name="xl-sizes" value="xs">XS</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="xl" name="xl-sizes" value="s">S</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="xl" name="xl-sizes" value="m">M</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="xl" name="xl-sizes" value="l">L</ichabod-toggle-tag>
+     <ichabod-toggle-tag size="xl" name="xl-sizes" value="xl">XL</ichabod-toggle-tag>
+   </ichabod-checkbox-group>
  </div>
 </div>
 ```
@@ -139,11 +139,11 @@ Use the `size` attribute to make toggle tags larger or smaller. The available si
 Use the `disabled` attribute to prevent interaction with toggle tags. Disabled tags will appear faded and won't respond to clicks or keyboard input.
 
 ```html {.example}
-<quiet-checkbox-group label="Options" style="--gap: .5em;">
-  <quiet-toggle-tag name="options" value="option1">Option 1</quiet-toggle-tag>
-  <quiet-toggle-tag name="options" value="option2" disabled>Option 2</quiet-toggle-tag>
-  <quiet-toggle-tag name="options" value="option3">Option 3</quiet-toggle-tag>
-</quiet-checkbox-group>
+<ichabod-checkbox-group label="Options" style="--gap: .5em;">
+  <ichabod-toggle-tag name="options" value="option1">Option 1</ichabod-toggle-tag>
+  <ichabod-toggle-tag name="options" value="option2" disabled>Option 2</ichabod-toggle-tag>
+  <ichabod-toggle-tag name="options" value="option3">Option 3</ichabod-toggle-tag>
+</ichabod-checkbox-group>
 ```
 
 ### Handling form submission
@@ -152,16 +152,16 @@ Toggle tags are form-associated custom elements that behave like native checkbox
 
 ```html {.example}
 <form id="toggle-tag__form" action="about:blank" target="_blank">
-  <quiet-checkbox-group label="Languages" style="--gap: .5em; margin-bottom: 1.5rem;">
-    <quiet-toggle-tag name="languages" value="cpp">C++</quiet-toggle-tag>
-    <quiet-toggle-tag name="languages" value="go">Go</quiet-toggle-tag>
-    <quiet-toggle-tag name="languages" value="javascript" checked>JavaScript</quiet-toggle-tag>
-    <quiet-toggle-tag name="languages" value="php">PHP</quiet-toggle-tag>
-    <quiet-toggle-tag name="languages" value="python">Python</quiet-toggle-tag>
-    <quiet-toggle-tag name="languages" value="qb">QBasic</quiet-toggle-tag>
-    <quiet-toggle-tag name="languages" value="rust">Rust</quiet-toggle-tag>
-  </quiet-checkbox-group>
+  <ichabod-checkbox-group label="Languages" style="--gap: .5em; margin-bottom: 1.5rem;">
+    <ichabod-toggle-tag name="languages" value="cpp">C++</ichabod-toggle-tag>
+    <ichabod-toggle-tag name="languages" value="go">Go</ichabod-toggle-tag>
+    <ichabod-toggle-tag name="languages" value="javascript" checked>JavaScript</ichabod-toggle-tag>
+    <ichabod-toggle-tag name="languages" value="php">PHP</ichabod-toggle-tag>
+    <ichabod-toggle-tag name="languages" value="python">Python</ichabod-toggle-tag>
+    <ichabod-toggle-tag name="languages" value="qb">QBasic</ichabod-toggle-tag>
+    <ichabod-toggle-tag name="languages" value="rust">Rust</ichabod-toggle-tag>
+  </ichabod-checkbox-group>
   
-  <quiet-button type="submit">Submit</quiet-button>
+  <ichabod-button type="submit">Submit</ichabod-button>
 </form>
 ```

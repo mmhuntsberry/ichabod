@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietToggleTag } from './toggle-tag.js';
+import type { IchabodToggleTag } from './toggle-tag.js';
 
-describe('<quiet-toggle-tag>', () => {
+describe('<ichabod-toggle-tag>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietToggleTag>(html` <quiet-toggle-tag></quiet-toggle-tag> `);
+    const el = await fixture<IchabodToggleTag>(html` <ichabod-toggle-tag></ichabod-toggle-tag> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

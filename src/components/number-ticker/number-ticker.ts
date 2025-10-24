@@ -1,24 +1,24 @@
 import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { QuietAnimationComplete } from '../../events/animation.js';
+import { IchabodAnimationComplete } from '../../events/animation.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './number-ticker.styles.js';
 
 /**
- * `<quiet-number-ticker>`
+ * `<ichabod-number-ticker>`
  *
  * @summary Animates a number from a starting value to an ending value.
- * @documentation https://quietui.com/docs/components/number-ticker
+ * @documentation https://ichabodui.com/docs/components/number-ticker
  * @status stable
  * @since 1.0
  *
- * @event quiet-animation-complete - Emitted when the counting animation has completed.
+ * @event ichabod-animation-complete - Emitted when the counting animation has completed.
  */
-@customElement('quiet-number-ticker')
-export class QuietNumberTicker extends QuietElement {
+@customElement('ichabod-number-ticker')
+export class IchabodNumberTicker extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   private animationFrame: number | null = null;
@@ -146,7 +146,7 @@ export class QuietNumberTicker extends QuietElement {
       } else {
         this.currentValue = this.endValue; // Ensure exact end value
         this.isAnimating = false;
-        this.dispatchEvent(new QuietAnimationComplete());
+        this.dispatchEvent(new IchabodAnimationComplete());
       }
     };
 
@@ -175,7 +175,7 @@ export class QuietNumberTicker extends QuietElement {
     } else {
       this.currentValue = this.endValue;
       this.isAnimating = false;
-      this.dispatchEvent(new QuietAnimationComplete());
+      this.dispatchEvent(new IchabodAnimationComplete());
     }
   }
 
@@ -209,6 +209,6 @@ export class QuietNumberTicker extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-number-ticker': QuietNumberTicker;
+    'ichabod-number-ticker': IchabodNumberTicker;
   }
 }

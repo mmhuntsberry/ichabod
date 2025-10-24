@@ -2,8 +2,8 @@ import { css } from 'lit';
 
 export default css`
   :host {
-    --fill-color: var(--quiet-primary-fill-soft);
-    --line-color: var(--quiet-primary-stroke-mid);
+    --fill-color: var(--ichabod-primary-fill-soft);
+    --line-color: var(--ichabod-primary-stroke-mid);
     --line-width: 1.5px;
 
     display: inline-block;
@@ -14,18 +14,18 @@ export default css`
   }
 
   :host([trend='negative']) {
-    --fill-color: var(--quiet-destructive-fill-soft);
-    --line-color: var(--quiet-destructive-stroke-mid);
+    --fill-color: var(--ichabod-destructive-fill-soft);
+    --line-color: var(--ichabod-destructive-stroke-mid);
   }
 
   :host([trend='neutral']) {
-    --fill-color: var(--quiet-neutral-fill-soft);
-    --line-color: var(--quiet-neutral-stroke-mid);
+    --fill-color: var(--ichabod-neutral-fill-soft);
+    --line-color: var(--ichabod-neutral-stroke-mid);
   }
 
   :host([trend='positive']) {
-    --fill-color: var(--quiet-constructive-fill-soft);
-    --line-color: var(--quiet-constructive-stroke-mid);
+    --fill-color: var(--ichabod-constructive-fill-soft);
+    --line-color: var(--ichabod-constructive-stroke-mid);
   }
 
   :host([appearance='line']) {

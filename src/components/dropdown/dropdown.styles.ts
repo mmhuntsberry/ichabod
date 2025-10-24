@@ -16,11 +16,11 @@ export default css`
     width: max-content;
     margin: 0;
     padding: 0.25em;
-    border: var(--quiet-border-style) var(--quiet-border-width) var(--quiet-neutral-stroke-soft);
-    border-radius: var(--quiet-border-radius-md);
-    background-color: var(--quiet-paper-color);
-    box-shadow: var(--quiet-shadow-mid);
-    color: var(--quiet-neutral-text-on-soft);
+    border: var(--ichabod-border-style) var(--ichabod-border-width) var(--ichabod-neutral-stroke-soft);
+    border-radius: var(--ichabod-border-radius-md);
+    background-color: var(--ichabod-paper-color);
+    box-shadow: var(--ichabod-shadow-mid);
+    color: var(--ichabod-neutral-text-on-soft);
     text-align: start;
     user-select: none;
 
@@ -41,12 +41,12 @@ export default css`
       display: block !important;
       margin: 0.25em 0 !important;
       padding: 0.25em 1em !important;
-      color: var(--quiet-text-muted) !important;
-      font-weight: var(--quiet-font-weight-semibold) !important;
+      color: var(--ichabod-text-muted) !important;
+      font-weight: var(--ichabod-font-weight-semibold) !important;
       font-size: 0.75em !important;
     }
 
-    ::slotted(quiet-divider) {
+    ::slotted(ichabod-divider) {
       --spacing: 0.25em;
     }
   }

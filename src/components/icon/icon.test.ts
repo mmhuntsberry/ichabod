@@ -1,10 +1,10 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import '../../../dist/quiet.js';
-import type { QuietIcon } from './icon.js';
+import '../../../dist/ichabod.js';
+import type { IchabodIcon } from './icon.js';
 
-describe('<quiet-icon>', () => {
+describe('<ichabod-icon>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietIcon>(html` <quiet-icon>Click me</quiet-icon> `);
+    const el = await fixture<IchabodIcon>(html` <ichabod-icon>Click me</ichabod-icon> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

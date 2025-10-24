@@ -13,7 +13,7 @@ export const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
 /**
  * Detects the current platform using modern APIs with fallbacks. Yes, this is a browser sniff. No, in most cases it
  * shouldn't be used. Currently, the use case is for displaying platform-specific keyboard shortcuts through the
- * `<quiet-hotkey>` component which, to the best of my knowledge, can't be reliably feature-detected.
+ * `<ichabod-hotkey>` component which, to the best of my knowledge, can't be reliably feature-detected.
  */
 export function detectPlatform(): Platform {
   // Try using modern navigator.userAgentData first

@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietTooltip } from './tooltip.js';
+import type { IchabodTooltip } from './tooltip.js';
 
-describe('<quiet-tooltip>', () => {
+describe('<ichabod-tooltip>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietTooltip>(html` <quiet-tooltip>Click me</quiet-tooltip> `);
+    const el = await fixture<IchabodTooltip>(html` <ichabod-tooltip>Click me</ichabod-tooltip> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

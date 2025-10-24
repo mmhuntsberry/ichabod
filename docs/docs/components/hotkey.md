@@ -4,7 +4,7 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-hotkey keys="$cmdctrl K"></quiet-hotkey>
+<ichabod-hotkey keys="$cmdctrl K"></ichabod-hotkey>
 ```
 
 ## Examples
@@ -33,7 +33,7 @@ You can use any of the following keywords to show platform-specific keys.
 | `$right`     | →   | →         |
 
 ```html {.example}
-<quiet-hotkey keys="$option $command B"></quiet-hotkey>
+<ichabod-hotkey keys="$option $command B"></ichabod-hotkey>
 ```
 
 :::info
@@ -45,10 +45,10 @@ Note that `$command` doesn't output anything on non-Mac devices. When command an
 To show platform-specific hotkeys, use the `windows`, `mac`, and `linux` attributes. These will override the `keys` attribute, but only on the respective platforms.
 
 ```html {.example}
-<quiet-hotkey
+<ichabod-hotkey
   keys="$control $shift A"
   mac="$shift $command A"
-></quiet-hotkey>
+></ichabod-hotkey>
 ```
 
 ### Adding a label
@@ -56,10 +56,10 @@ To show platform-specific hotkeys, use the `windows`, `mac`, and `linux` attribu
 By default, screen readers will announce the hotkey text as-is. To set a custom label for assistive devices, use the `label` attribute.
 
 ```html {.example}
-<quiet-hotkey
+<ichabod-hotkey
   label="Press command or control + Q to quit"
   keys="$cmdctrl Q"
-></quiet-hotkey>
+></ichabod-hotkey>
 ```
 
 ### Setting the platform
@@ -69,28 +69,28 @@ Use the `platform` attribute to show hotkeys for a specific platform, regardless
 ```html {.example}
 <div id="hotkeys__platform">
   <p>
-    <quiet-hotkey 
+    <ichabod-hotkey 
       platform="mac"
       mac="$shift $command M"
       windows="$control $shift W"
       linux="$control $shift L"
-    ></quiet-hotkey>
+    ></ichabod-hotkey>
   </p>
 
-  <quiet-radio label="Platform" value="mac">
-    <quiet-radio-item value="mac">Mac</quiet-radio-item>
-    <quiet-radio-item value="windows">Windows</quiet-radio-item>
-    <quiet-radio-item value="linux">Linux</quiet-radio-item>
-  </quiet-radio>
+  <ichabod-radio label="Platform" value="mac">
+    <ichabod-radio-item value="mac">Mac</ichabod-radio-item>
+    <ichabod-radio-item value="windows">Windows</ichabod-radio-item>
+    <ichabod-radio-item value="linux">Linux</ichabod-radio-item>
+  </ichabod-radio>
 </div>
 
 <script>
   const container = document.getElementById('hotkeys__platform');
-  const hotkey = container.querySelector('quiet-hotkey');
-  const radio = container.querySelector('quiet-radio');
+  const hotkey = container.querySelector('ichabod-hotkey');
+  const radio = container.querySelector('ichabod-radio');
 
   // Update the platform
-  radio.addEventListener('quiet-input', () => {
+  radio.addEventListener('ichabod-input', () => {
     hotkey.platform = radio.value;
   });
 </script>
@@ -101,10 +101,10 @@ Use the `platform` attribute to show hotkeys for a specific platform, regardless
 By default, the delimiter is automatically determined by the platform (no character for Mac and "+" for others). To change it, set the `delimiter` attribute to the character you want to insert between each key.
 
 ```html {.example}
-<quiet-hotkey 
+<ichabod-hotkey 
   keys="$cmdctrl $shift A" 
   delimiter="·"
-></quiet-hotkey>
+></ichabod-hotkey>
 ```
 
 ### Changing the appearance
@@ -113,10 +113,10 @@ By default, the keyboard hotkey is styled with `<kbd>` styles. Set the `appearan
 
 ```html {.example}
 Press 
-<quiet-hotkey 
+<ichabod-hotkey 
   keys="$cmdctrl K"
   appearance="unstyled"
-></quiet-hotkey>
+></ichabod-hotkey>
 to search.
 ```
 
@@ -126,14 +126,14 @@ Use the `key` and `keyword` parts to change the styles of individual characters.
 
 ```html {.example}
 Press 
-<quiet-hotkey 
+<ichabod-hotkey 
   keys="$cmdctrl K"
   id="hotkeys__styling"
-></quiet-hotkey>
+></ichabod-hotkey>
 to search.
 
 <style>
-  quiet-hotkey#hotkeys__styling {
+  ichabod-hotkey#hotkeys__styling {
     &::part(keyword) {
       color: dodgerblue;
     }

@@ -4,7 +4,7 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-relative-time date="2024-02-02 12:39:00"></quiet-relative-time>
+<ichabod-relative-time date="2024-02-02 12:39:00"></ichabod-relative-time>
 ```
 
 :::info
@@ -18,9 +18,9 @@ If you pass a string to the `date` attribute, always use the [ISO 8601 format](h
 You can change how the time is displayed with the `format` attribute. Available options include `narrow`, `short`, and `long`.
 
 ```html {.example}
-<quiet-relative-time format="narrow" date="2024-02-02 12:39:00"></quiet-relative-time><br>
-<quiet-relative-time format="short" date="2024-02-02 12:39:00"></quiet-relative-time><br>
-<quiet-relative-time format="long" date="2024-02-02 12:39:00"></quiet-relative-time>
+<ichabod-relative-time format="narrow" date="2024-02-02 12:39:00"></ichabod-relative-time><br>
+<ichabod-relative-time format="short" date="2024-02-02 12:39:00"></ichabod-relative-time><br>
+<ichabod-relative-time format="long" date="2024-02-02 12:39:00"></ichabod-relative-time>
 ```
 
 ### Using date objects
@@ -28,7 +28,7 @@ You can change how the time is displayed with the `format` attribute. Available 
 If you have a reference to the element, you can pass a [Date object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) instead of a string.
 
 ```html {.example}
-<quiet-relative-time id="relative-time__objects"></quiet-relative-time>
+<ichabod-relative-time id="relative-time__objects"></ichabod-relative-time>
 
 <script>
   const relativeTime = document.getElementById('relative-time__objects');
@@ -42,15 +42,15 @@ If you have a reference to the element, you can pass a [Date object](https://dev
 Add the `live` attribute to automatically update the time as it passes.
 
 ```html {.example}
-<quiet-relative-time live id="relative-time__live"></quiet-relative-time>
+<ichabod-relative-time live id="relative-time__live"></ichabod-relative-time>
 
 <br><br>
 
-<quiet-button>Reset</quiet-button>
+<ichabod-button>Reset</ichabod-button>
 
 <script>
   const relativeTime = document.getElementById('relative-time__live');
-  const button = relativeTime.parentElement.querySelector('quiet-button');
+  const button = relativeTime.parentElement.querySelector('ichabod-button');
 
   relativeTime.date = new Date(Date.now());
 
@@ -65,9 +65,9 @@ Add the `live` attribute to automatically update the time as it passes.
 Set the `lang` attribute on the element to change the language.
 
 ```html {.example}
-<quiet-relative-time lang="es" date="2024-02-02 12:39:00"></quiet-relative-time><br>
-<quiet-relative-time lang="de" date="2024-02-02 12:39:00"></quiet-relative-time><br>
-<quiet-relative-time lang="ru" date="2024-02-02 12:39:00"></quiet-relative-time>
+<ichabod-relative-time lang="es" date="2024-02-02 12:39:00"></ichabod-relative-time><br>
+<ichabod-relative-time lang="de" date="2024-02-02 12:39:00"></ichabod-relative-time><br>
+<ichabod-relative-time lang="ru" date="2024-02-02 12:39:00"></ichabod-relative-time>
 ```
 
 :::info

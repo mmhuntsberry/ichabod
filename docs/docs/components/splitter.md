@@ -6,10 +6,10 @@ layout: component
 Splitters follow the [ARIA APG window splitter](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/) pattern for accessibility. They consist of a draggable separator positioned between two resizable panels.
 
 ```html {.example}
-<quiet-splitter id="splitter__overview">
+<ichabod-splitter id="splitter__overview">
   <div slot="start">Start panel</div>
   <div slot="end">End panel</div>
-</quiet-splitter>
+</ichabod-splitter>
 
 <style>
   #splitter__overview {
@@ -34,10 +34,10 @@ Splitters follow the [ARIA APG window splitter](https://www.w3.org/WAI/ARIA/apg/
 You can set the initial position of the divider using the `position` attribute or update it programmatically via JavaScript. The value is a number from 0 to 100 representing the divider's position as a percentage.
 
 ```html {.example}
-<quiet-splitter position=".75" id="splitter__position">
+<ichabod-splitter position=".75" id="splitter__position">
   <div slot="start">Start panel</div>
   <div slot="end">End panel</div>
-</quiet-splitter>
+</ichabod-splitter>
 
 <style>
   #splitter__position {
@@ -60,10 +60,10 @@ You can set the initial position of the divider using the `position` attribute o
 Set the `--divider-min-position` and `--divider-max-position` custom properties to limit the range of the divider's movement. In this example, the divider is constrained between 25% and 75% of the splitter's size.
 
 ```html {.example}
-<quiet-splitter style="--divider-min-position: 25%; --divider-max-position: 75%;" id="splitter__constraints">
+<ichabod-splitter style="--divider-min-position: 25%; --divider-max-position: 75%;" id="splitter__constraints">
   <div slot="start">Start panel</div>
   <div slot="end">End panel</div>
-</quiet-splitter>
+</ichabod-splitter>
 
 <style>
   #splitter__constraints {
@@ -86,10 +86,10 @@ Set the `--divider-min-position` and `--divider-max-position` custom properties 
 Set the `orientation` attribute to `vertical` to change the splitter's orientation.
 
 ```html {.example}
-<quiet-splitter orientation="vertical" id="splitter__orientation">
+<ichabod-splitter orientation="vertical" id="splitter__orientation">
   <div slot="start">Start panel</div>
   <div slot="end">End panel</div>
-</quiet-splitter>
+</ichabod-splitter>
 
 <style>
   #splitter__orientation {
@@ -113,10 +113,10 @@ Set the `snap` attribute to a space-separated list of positions at which to snap
 
 ```html {.example}
 <div id="splitter__snap">
-  <quiet-splitter snap="25% 50% 75%">
+  <ichabod-splitter snap="25% 50% 75%">
     <div slot="start">Start panel</div>
     <div slot="end">End panel</div>
-  </quiet-splitter>
+  </ichabod-splitter>
 
   <div class="snap-dots">
     <span class="snap-dot" style="left: 25%;"></span>
@@ -127,7 +127,7 @@ Set the `snap` attribute to a space-separated list of positions at which to snap
 
 <style>
   #splitter__snap {
-    quiet-splitter {
+    ichabod-splitter {
       height: 200px;
     }
 
@@ -151,7 +151,7 @@ Set the `snap` attribute to a space-separated list of positions at which to snap
       width: 4px;
       height: 4px;
       background-color: gray;
-      border-radius: var(--quiet-border-radius-circle);
+      border-radius: var(--ichabod-border-radius-circle);
       transform: translateX(-50%);
     }    
   }
@@ -163,10 +163,10 @@ Set the `snap` attribute to a space-separated list of positions at which to snap
 When the `disabled` attribute is set, the divider cannot be dragged or focused and the handle is hidden, though the divider line remains visible.
 
 ```html {.example}
-<quiet-splitter disabled id="splitter__disabled">
+<ichabod-splitter disabled id="splitter__disabled">
   <div slot="start">Start panel</div>
   <div slot="end">End panel</div>
-</quiet-splitter>
+</ichabod-splitter>
 
 <style>
   #splitter__disabled {
@@ -189,27 +189,27 @@ When the `disabled` attribute is set, the divider cannot be dragged or focused a
 Splitters can be nested to create advanced layouts.
 
 ```html {.example}
-<quiet-splitter id="splitter__nested">
+<ichabod-splitter id="splitter__nested">
   <div slot="start">
     Panel 1
   </div>
   <div slot="end">
-    <quiet-splitter orientation="vertical">
+    <ichabod-splitter orientation="vertical">
       <div slot="start">
         Panel 2
       </div>
       <div slot="end">
         Panel 3
       </div>
-    </quiet-splitter>
+    </ichabod-splitter>
   </div>
-</quiet-splitter>
+</ichabod-splitter>
 
 <style>
   #splitter__nested {
     height: 300px;
 
-    quiet-splitter {
+    ichabod-splitter {
       height: 100%;
       border-radius: 0;
       border: none;
@@ -236,11 +236,11 @@ Splitters can be nested to create advanced layouts.
 You can customize the divider by slotting content such as an icon into the `handle` slot. To change the divider's width, set the `--divider-width` custom property.
 
 ```html {.example}
-<quiet-splitter style="height: 200px;" id="splitter__custom-divider">
+<ichabod-splitter style="height: 200px;" id="splitter__custom-divider">
   <div slot="start">Start panel</div>
-  <quiet-icon slot="handle" name="grip-vertical"></quiet-icon>
+  <ichabod-icon slot="handle" name="grip-vertical"></ichabod-icon>
   <div slot="end">End panel</div>
-</quiet-splitter>
+</ichabod-splitter>
 
 <style>
   #splitter__custom-divider {

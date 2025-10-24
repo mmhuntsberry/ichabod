@@ -2,38 +2,38 @@ import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
-import { QuietBlurEvent, QuietFocusEvent } from '../../events/form.js';
+import { IchabodBlurEvent, IchabodFocusEvent } from '../../events/form.js';
 import hostStyles from '../../styles/host.styles.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import '../icon/icon.js';
 import styles from './radio-item.styles.js';
 
 /**
- * <quiet-radio-item>
+ * <ichabod-radio-item>
  *
  * @summary Represents individual choices within a radio.
- * @documentation https://quietui.org/docs/components/radio-item
+ * @documentation https://ichabodui.org/docs/components/radio-item
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-icon
+ * @dependency ichabod-icon
  *
  * @slot - The radio item's label. For plain-text labels, you can use the `label` attribute instead.
  *
- * @event quiet-blur - Emitted when the radio item loses focus. This event does not bubble.
- * @event quiet-focus - Emitted when the radio item receives focus. This event does not bubble.
+ * @event ichabod-blur - Emitted when the radio item loses focus. This event does not bubble.
+ * @event ichabod-focus - Emitted when the radio item receives focus. This event does not bubble.
  *
  * @csspart label - The `<label>` that wraps the entire control.
  * @csspart visual-box - The element that wraps the internal radio.
- * @csspart radio-icon - The radio icon, a `<quiet-icon>` element.
+ * @csspart radio-icon - The radio icon, a `<ichabod-icon>` element.
  * @csspart radio-icon__svg - The radio icon's `svg` part.
  *
  * @cssstate checked - Applied when the radio item is checked.
  * @cssstate disabled - Applied when the radio item is disabled.
  * @cssstate focused - Applied when the radio item has focus.
  */
-@customElement('quiet-radio-item')
-export class QuietRadioItem extends QuietElement {
+@customElement('ichabod-radio-item')
+export class IchabodRadioItem extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   /** @internal Indicates if the radio item is disabled by the controller. */
@@ -95,19 +95,19 @@ export class QuietRadioItem extends QuietElement {
 
       // Tell the controller to reset the roving tab index if a selected radio becomes disabled
       if (this.checked && isDisabled) {
-        this.closest('quiet-radio')?.resetRovingTabIndex();
+        this.closest('ichabod-radio')?.resetRovingTabIndex();
       }
     }
   }
 
   private handleBlur = () => {
     this.customStates.set('focused', false);
-    this.dispatchEvent(new QuietBlurEvent());
+    this.dispatchEvent(new IchabodBlurEvent());
   };
 
   private handleFocus = () => {
     this.customStates.set('focused', true);
-    this.dispatchEvent(new QuietFocusEvent());
+    this.dispatchEvent(new IchabodFocusEvent());
   };
 
   render() {
@@ -134,14 +134,14 @@ export class QuietRadioItem extends QuietElement {
             disabled: isDisabled
           })}
         >
-          <quiet-icon
+          <ichabod-icon
             id="radio-icon"
             part="radio-icon"
             exportparts="radio-icon__svg"
             library="system"
             family="filled"
             name="circle"
-          ></quiet-icon>
+          ></ichabod-icon>
         </div>
         <slot>${this.label}</slot>
       </div>
@@ -151,6 +151,6 @@ export class QuietRadioItem extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-radio-item': QuietRadioItem;
+    'ichabod-radio-item': IchabodRadioItem;
   }
 }

@@ -5,7 +5,7 @@ export default css`
     display: inline-block;
   }
 
-  quiet-number {
+  ichabod-number {
     display: inline-block;
   }
 `;

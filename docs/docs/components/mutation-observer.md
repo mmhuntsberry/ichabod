@@ -3,31 +3,31 @@ title: Mutation Observer
 layout: component
 ---
 
-The component uses a [MutationObserver](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver) to monitor when its direct children are added, removed, or modified. A `quiet-mutation` event is dispatched for each observed change, providing detailed information about what was mutated.
+The component uses a [MutationObserver](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver) to monitor when its direct children are added, removed, or modified. A `ichabod-mutation` event is dispatched for each observed change, providing detailed information about what was mutated.
 
 The component is styled with [`display: contents`](https://developer.mozilla.org/en-US/docs/Web/CSS/display#contents), allowing you to easily apply flex and grid layouts to the containing element without the component interfering.
 
 ```html {.example}
 <div id="mutation__overview">
-  <quiet-mutation-observer child-list>
+  <ichabod-mutation-observer child-list>
     <div class="box">1 <button aria-label="Remove">✕</button></div>
     <div class="box">2 <button aria-label="Remove">✕</button></div>
     <div class="box">3 <button aria-label="Remove">✕</button></div>
-  </quiet-mutation-observer>
+  </ichabod-mutation-observer>
 </div>
 
-<quiet-button>Add box</quiet-button>
+<ichabod-button>Add box</ichabod-button>
 
 <small>Add and remove some items, then open the console to inspect the output.</small>
 
 <script>
   const container = document.getElementById('mutation__overview');
-  const mutationObserver = container.querySelector('quiet-mutation-observer');
+  const mutationObserver = container.querySelector('ichabod-mutation-observer');
   const appendButton = container.nextElementSibling;
   let count = mutationObserver.querySelectorAll('.box').length;
 
   // Listen for mutations
-  mutationObserver.addEventListener('quiet-mutation', event => {
+  mutationObserver.addEventListener('ichabod-mutation', event => {
     console.log(event.detail.record);
   });
 
@@ -60,9 +60,9 @@ The component is styled with [`display: contents`](https://developer.mozilla.org
       position: relative;
       min-width: 5rem;
       height: 5rem;
-      border-radius: var(--quiet-border-radius-md);
-      background-color: var(--quiet-neutral-fill-softer);
-      box-shadow: var(--quiet-shadow-softer);
+      border-radius: var(--ichabod-border-radius-md);
+      background-color: var(--ichabod-neutral-fill-softer);
+      box-shadow: var(--ichabod-shadow-softer);
       text-align: center;
       padding: 1rem;
 
@@ -70,8 +70,8 @@ The component is styled with [`display: contents`](https://developer.mozilla.org
         display: flex;
         align-items: center;
         justify-content: center;
-        background-color: var(--quiet-neutral-fill-loud);
-        color: var(--quiet-neutral-text-on-loud);
+        background-color: var(--ichabod-neutral-fill-loud);
+        color: var(--ichabod-neutral-text-on-loud);
         font-size: .75em;
         padding: 0;
         width: 1.25rem;
@@ -80,7 +80,7 @@ The component is styled with [`display: contents`](https://developer.mozilla.org
         position: absolute;
         top: -0.625rem;
         right: -0.625rem;
-        border-radius: var(--quiet-border-radius-circle);
+        border-radius: var(--ichabod-border-radius-circle);
       }
     }
 
@@ -100,22 +100,22 @@ Remember that only direct children of the host element are observed. Nested elem
 
 ### Providing content
 
-Slot one or more elements into the mutation observer and listen for the `quiet-mutation` event. The event includes `event.detail.record`, which is a [`MutationRecord`](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord) object that corresponds to the mutated element.
+Slot one or more elements into the mutation observer and listen for the `ichabod-mutation` event. The event includes `event.detail.record`, which is a [`MutationRecord`](https://developer.mozilla.org/en-US/docs/Web/API/MutationRecord) object that corresponds to the mutated element.
 
 In its simplest form, a mutation observer can be used like this.
 
 ```html
-<quiet-mutation-observer child-list>
+<ichabod-mutation-observer child-list>
   <div>Item 1</div>
   <div>Item 2</div>
   <div>Item 3</div>
-</quiet-mutation-observer>
+</ichabod-mutation-observer>
 
 <script>
-  const mutationObserver = document.querySelector('quiet-mutation-observer');
+  const mutationObserver = document.querySelector('ichabod-mutation-observer');
 
   // Listen for mutations
-  mutationObserver.addEventListener('quiet-mutation', event => {
+  mutationObserver.addEventListener('ichabod-mutation', event => {
     console.log(event.detail.record); // MutationRecord
   });
 </script>
@@ -126,15 +126,15 @@ In its simplest form, a mutation observer can be used like this.
 Use the `attr` attribute to monitor changes to element attributes. You can optionally specify `attr-old-value` to record the previous attribute value.
 
 ```html
-<quiet-mutation-observer attr attr-old-value>
+<ichabod-mutation-observer attr attr-old-value>
   <div id="target" class="example">Watch my attributes</div>
-</quiet-mutation-observer>
+</ichabod-mutation-observer>
 
 <script>
-  const observer = document.querySelector('quiet-mutation-observer');
+  const observer = document.querySelector('ichabod-mutation-observer');
   const target = observer.querySelector('#target');
 
-  observer.addEventListener('quiet-mutation', event => {
+  observer.addEventListener('ichabod-mutation', event => {
     const record = event.detail.record;
     console.log(`Attribute "${record.attributeName}" changed`);
     console.log(`Old value: ${record.oldValue}`);
@@ -151,17 +151,17 @@ Use the `attr` attribute to monitor changes to element attributes. You can optio
 Limit observations to specific attributes using the `attr-filter` attribute. Separate multiple attribute names with spaces.
 
 ```html
-<quiet-mutation-observer attr attr-filter="class data-state">
+<ichabod-mutation-observer attr attr-filter="class data-state">
   <div class="example" data-state="active" id="example">
     Only class and data-state changes are observed
   </div>
-</quiet-mutation-observer>
+</ichabod-mutation-observer>
 
 <script>
-  const observer = document.querySelector('quiet-mutation-observer');
+  const observer = document.querySelector('ichabod-mutation-observer');
   const target = observer.querySelector('#example');
 
-  observer.addEventListener('quiet-mutation', event => {
+  observer.addEventListener('ichabod-mutation', event => {
     console.log(`Observed attribute: ${event.detail.record.attributeName}`);
   });
 
@@ -179,15 +179,15 @@ Limit observations to specific attributes using the `attr-filter` attribute. Sep
 Use the `character-data` attribute to monitor changes to text nodes. The `character-data-old-value` attribute records the previous text content.
 
 ```html
-<quiet-mutation-observer character-data character-data-old-value subtree>
+<ichabod-mutation-observer character-data character-data-old-value subtree>
   <p id="text-content">Original text content</p>
-</quiet-mutation-observer>
+</ichabod-mutation-observer>
 
 <script>
-  const observer = document.querySelector('quiet-mutation-observer');
+  const observer = document.querySelector('ichabod-mutation-observer');
   const paragraph = observer.querySelector('#text-content');
 
-  observer.addEventListener('quiet-mutation', event => {
+  observer.addEventListener('ichabod-mutation', event => {
     const record = event.detail.record;
     console.log(`Text changed from "${record.oldValue}" to "${record.target.textContent}"`);
   });
@@ -202,19 +202,19 @@ Use the `character-data` attribute to monitor changes to text nodes. The `charac
 By default, only direct children are observed. Add the `subtree` attribute to observe changes in nested elements as well.
 
 ```html
-<quiet-mutation-observer child-list subtree>
+<ichabod-mutation-observer child-list subtree>
   <div class="container">
     <div class="nested">
       <span>Nested content</span>
     </div>
   </div>
-</quiet-mutation-observer>
+</ichabod-mutation-observer>
 
 <script>
-  const observer = document.querySelector('quiet-mutation-observer');
+  const observer = document.querySelector('ichabod-mutation-observer');
   const nested = observer.querySelector('.nested');
 
-  observer.addEventListener('quiet-mutation', event => {
+  observer.addEventListener('ichabod-mutation', event => {
     console.log('Mutation detected in subtree:', event.detail.record);
   });
 
@@ -228,7 +228,7 @@ By default, only direct children are observed. Add the `subtree` attribute to ob
 You can observe multiple types of mutations simultaneously by combining attributes.
 
 ```html
-<quiet-mutation-observer 
+<ichabod-mutation-observer 
   child-list 
   attr 
   character-data 
@@ -239,12 +239,12 @@ You can observe multiple types of mutations simultaneously by combining attribut
   <div class="comprehensive-example">
     <p>This observer watches everything</p>
   </div>
-</quiet-mutation-observer>
+</ichabod-mutation-observer>
 
 <script>
-  const observer = document.querySelector('quiet-mutation-observer');
+  const observer = document.querySelector('ichabod-mutation-observer');
 
-  observer.addEventListener('quiet-mutation', event => {
+  observer.addEventListener('ichabod-mutation', event => {
     const record = event.detail.record;
     
     switch (record.type) {
@@ -267,12 +267,12 @@ You can observe multiple types of mutations simultaneously by combining attribut
 Use the `disabled` attribute to temporarily stop observing mutations without removing the component.
 
 ```html
-<quiet-mutation-observer child-list disabled>
+<ichabod-mutation-observer child-list disabled>
   <div>Changes to this content won't be observed</div>
-</quiet-mutation-observer>
+</ichabod-mutation-observer>
 
 <script>
-  const observer = document.querySelector('quiet-mutation-observer');
+  const observer = document.querySelector('ichabod-mutation-observer');
 
   // Re-enable observation
   observer.disabled = false;

@@ -4,19 +4,19 @@ import { customElement, property, query } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { Localize } from '../../utilities/localize.js';
 import { parseDelimitedTokens } from '../../utilities/parse.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import '../icon/icon.js';
 import styles from './zoomable-frame.styles.js';
 
 /**
- * <quiet-zoomable-frame>
+ * <ichabod-zoomable-frame>
  *
  * @summary Renders iframe content with zoom and interaction controls.
- * @documentation https://quietui.com/docs/components/zoomable-frame
+ * @documentation https://ichabodui.com/docs/components/zoomable-frame
  * @status stable
  * @since 1.0
  *
- * @dependency quiet-icon
+ * @dependency ichabod-icon
  *
  * @slot zoom-in-icon - The slot that contains the zoom in icon.
  * @slot zoom-out-icon - The slot that contains the zoom out icon.
@@ -34,8 +34,8 @@ import styles from './zoomable-frame.styles.js';
  * @cssstate loading - Applied when the iframe is loading.
  * @cssstate error - Applied when the iframe failed to load.
  */
-@customElement('quiet-zoomable-frame')
-export class QuietZoomableFrame extends QuietElement {
+@customElement('ichabod-zoomable-frame')
+export class IchabodZoomableFrame extends IchabodElement {
   static styles: CSSResultGroup = [styles];
 
   private localize = new Localize(this);
@@ -237,7 +237,7 @@ export class QuietZoomableFrame extends QuietElement {
                 ?disabled=${this.isZoomOutDisabled()}
               >
                 <slot name="zoom-out-icon">
-                  <quiet-icon name="minus" label="Zoom out"></quiet-icon>
+                  <ichabod-icon name="minus" label="Zoom out"></ichabod-icon>
                 </slot>
               </button>
               <span>${this.localize.number(this.zoom, { style: 'percent', maximumFractionDigits: 1 })}</span>
@@ -248,7 +248,7 @@ export class QuietZoomableFrame extends QuietElement {
                 ?disabled=${this.isZoomInDisabled()}
               >
                 <slot name="zoom-in-icon">
-                  <quiet-icon name="plus" label="Zoom in"></quiet-icon>
+                  <ichabod-icon name="plus" label="Zoom in"></ichabod-icon>
                 </slot>
               </button>
             </div>
@@ -260,6 +260,6 @@ export class QuietZoomableFrame extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-zoomable-frame': QuietZoomableFrame;
+    'ichabod-zoomable-frame': IchabodZoomableFrame;
   }
 }

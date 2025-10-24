@@ -2,7 +2,7 @@ import { css } from 'lit';
 
 export default css`
   :host {
-    /* Private, inherited from <quiet-accordion> */
+    /* Private, inherited from <ichabod-accordion> */
     --duration: inherit;
     --easing: inherit;
     --border-color: inherit;
@@ -20,7 +20,7 @@ export default css`
     padding: 1em;
     gap: 1em;
     background: transparent;
-    font-weight: var(--quiet-font-weight-semibold);
+    font-weight: var(--ichabod-font-weight-semibold);
     font-size: 0.9375em;
     cursor: pointer;
     user-select: none;
@@ -30,7 +30,7 @@ export default css`
     }
 
     &:focus-visible {
-      outline: var(--quiet-focus-ring);
+      outline: var(--ichabod-focus-ring);
       outline-offset: -2px;
     }
   }
@@ -50,7 +50,7 @@ export default css`
     flex: 1;
     align-items: center;
 
-    ::slotted(quiet-icon) {
+    ::slotted(ichabod-icon) {
       margin-inline-end: 0.5em;
       font-size: 1.25em;
     }
@@ -132,11 +132,11 @@ export default css`
 
   /* Separated appearance */
   :host([appearance='separated']) {
-    border: var(--border-style) var(--border-width) var(--quiet-neutral-fill-soft);
+    border: var(--border-style) var(--border-width) var(--ichabod-neutral-fill-soft);
     border-radius: var(--border-radius);
-    background-color: var(--quiet-paper-color);
-    box-shadow: var(--quiet-shadow-softer);
-    color: var(--quiet-neutral-text-on-soft);
+    background-color: var(--ichabod-paper-color);
+    box-shadow: var(--ichabod-shadow-softer);
+    color: var(--ichabod-neutral-text-on-soft);
   }
 
   :host([appearance='separated']:state(expanded)) {

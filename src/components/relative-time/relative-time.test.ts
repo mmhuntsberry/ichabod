@@ -1,9 +1,9 @@
 import { expect, fixture, html } from '@open-wc/testing';
-import type { QuietRelativeTime } from './relative-time.js';
+import type { IchabodRelativeTime } from './relative-time.js';
 
-describe('<quiet-relative-time>', () => {
+describe('<ichabod-relative-time>', () => {
   it('does something', async () => {
-    const el = await fixture<QuietRelativeTime>(html` <quiet-relative-time>Click me</quiet-relative-time> `);
+    const el = await fixture<IchabodRelativeTime>(html` <ichabod-relative-time>Click me</ichabod-relative-time> `);
     expect(customElements.get(el.localName)).to.not.be.undefined;
   });
 });

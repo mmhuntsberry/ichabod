@@ -1,4 +1,4 @@
-import { allDefined } from '/dist/quiet.js';
+import { allDefined } from '/dist/ichabod.js';
 
 /**
  * Determines how the page was loaded. Possible return values include "reload", "navigate", "back_forward", "prerender",

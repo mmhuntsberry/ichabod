@@ -8,19 +8,19 @@ Number tickers are commonly used in dashboards for displaying totals such as sal
 ```html {.example}
 <div id="ticker__overview">
   <p>
-    <quiet-number-ticker
+    <ichabod-number-ticker
       end-value="1000"
       duration="3000"
-      style="font-size: 2.5rem; font-weight: var(--quiet-font-weight-bold);"
-    ></quiet-number-ticker>
+      style="font-size: 2.5rem; font-weight: var(--ichabod-font-weight-bold);"
+    ></ichabod-number-ticker>
   </p>
-  <quiet-button>Restart</quiet-button>
+  <ichabod-button>Restart</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('ticker__overview');
-  const ticker = container.querySelector('quiet-number-ticker');
-  const button = container.querySelector('quiet-button');
+  const ticker = container.querySelector('ichabod-number-ticker');
+  const button = container.querySelector('ichabod-button');
 
   button.addEventListener('click', () => {
     ticker.startAnimation();
@@ -42,15 +42,15 @@ The number ticker animates from the starting value to the ending value. By defau
 ```html {.example}
 <div id="ticker__providing">
   <p>
-    <quiet-number-ticker start-value="0" end-value="100"></quiet-number-ticker>
+    <ichabod-number-ticker start-value="0" end-value="100"></ichabod-number-ticker>
   </p>
-  <quiet-button>Restart</quiet-button>
+  <ichabod-button>Restart</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('ticker__providing');
-  const ticker = container.querySelector('quiet-number-ticker');
-  const button = container.querySelector('quiet-button');
+  const ticker = container.querySelector('ichabod-number-ticker');
+  const button = container.querySelector('ichabod-button');
 
   button.addEventListener('click', () => {
     ticker.startAnimation();
@@ -65,20 +65,20 @@ You can customize the duration of the ticker in milliseconds using the `duration
 ```html {.example}
 <div id="ticker__customizing">
   <p>
-    <quiet-number-ticker 
+    <ichabod-number-ticker 
       start-value="500" 
       end-value="0" 
       duration="5000"
       delay="1000"
-    ></quiet-number-ticker>
+    ></ichabod-number-ticker>
   </p>
-  <quiet-button>Restart</quiet-button>
+  <ichabod-button>Restart</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('ticker__customizing');
-  const ticker = container.querySelector('quiet-number-ticker');
-  const button = container.querySelector('quiet-button');
+  const ticker = container.querySelector('ichabod-number-ticker');
+  const button = container.querySelector('ichabod-button');
 
   button.addEventListener('click', () => {
     ticker.startAnimation();
@@ -93,7 +93,7 @@ Use the `start-on-view` attribute to begin the animation only when the ticker en
 ```html {.example}
 <p>This ticker will start as soon as it enters the viewport. Refresh the page to watch again.</p>
 
-<quiet-number-ticker end-value="25000" start-on-view duration="4000"></quiet-number-ticker>
+<ichabod-number-ticker end-value="25000" start-on-view duration="4000"></ichabod-number-ticker>
 ```
 
 ### Grouping numbers
@@ -103,20 +103,20 @@ The `grouping` attribute controls how thousand separators are displayed. The def
 ```html {.example}
 <div id="ticker__grouping">
   <p>
-    <quiet-number-ticker 
+    <ichabod-number-ticker 
       start-value="0" 
       end-value="1000000" 
       grouping="auto"
       style="--duration: 2s;">
-    </quiet-number-ticker>
+    </ichabod-number-ticker>
   </p>
-  <quiet-button>Restart</quiet-button>
+  <ichabod-button>Restart</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('ticker__grouping');
-  const ticker = container.querySelector('quiet-number-ticker');
-  const button = container.querySelector('quiet-button');
+  const ticker = container.querySelector('ichabod-number-ticker');
+  const button = container.querySelector('ichabod-button');
 
   button.addEventListener('click', () => {
     ticker.startAnimation();
@@ -131,20 +131,20 @@ The `decimal-places` attribute controls how many digits appear after the decimal
 ```html {.example}
 <div id="ticker__decimal-places">
   <p>
-    <quiet-number-ticker 
+    <ichabod-number-ticker 
       start-value="0" 
       end-value="123.456" 
       decimal-places="3" 
       style="--duration: 2s;">
-    </quiet-number-ticker>
+    </ichabod-number-ticker>
   </p>
-  <quiet-button>Restart</quiet-button>
+  <ichabod-button>Restart</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('ticker__decimal-places');
-  const ticker = container.querySelector('quiet-number-ticker');
-  const button = container.querySelector('quiet-button');
+  const ticker = container.querySelector('ichabod-number-ticker');
+  const button = container.querySelector('ichabod-button');
 
   button.addEventListener('click', () => {
     ticker.startAnimation();
@@ -159,21 +159,21 @@ You can set the `lang` attribute on the ticker to localize the number, including
 ```html {.example}
 <div id="ticker__localization">
   <p>
-    <quiet-number-ticker 
+    <ichabod-number-ticker 
       start-value="0" 
       end-value="1234567.89" 
       decimal-places="2" 
       lang="de" 
       style="--duration: 2s;">
-    </quiet-number-ticker>
+    </ichabod-number-ticker>
   </p>
-  <quiet-button>Restart</quiet-button>
+  <ichabod-button>Restart</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('ticker__localization');
-  const ticker = container.querySelector('quiet-number-ticker');
-  const button = container.querySelector('quiet-button');
+  const ticker = container.querySelector('ichabod-number-ticker');
+  const button = container.querySelector('ichabod-button');
 
   button.addEventListener('click', () => {
     ticker.startAnimation();
@@ -183,28 +183,28 @@ You can set the `lang` attribute on the ticker to localize the number, including
 
 ### Listening for completion
 
-Listen for the `quiet-animation-complete` event to trigger actions when the animation finishes.
+Listen for the `ichabod-animation-complete` event to trigger actions when the animation finishes.
 
 ```html {.example}
 <div id="number-ticker__complete">
   <p>
-    <quiet-number-ticker 
+    <ichabod-number-ticker 
       id="ticker" 
       start-value="0" 
       end-value="1000" 
       decimal-places="0" 
-    ></quiet-number-ticker>
+    ></ichabod-number-ticker>
   </p>
 
-  <quiet-button>Restart</quiet-button>
+  <ichabod-button>Restart</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('number-ticker__complete');
-  const ticker = container.querySelector('quiet-number-ticker');
-  const button = container.querySelector('quiet-button');
+  const ticker = container.querySelector('ichabod-number-ticker');
+  const button = container.querySelector('ichabod-button');
 
-  ticker.addEventListener('quiet-animation-complete', () => {
+  ticker.addEventListener('ichabod-animation-complete', () => {
     console.log('Number ticker animation completed!');
   });
 
@@ -221,19 +221,19 @@ For advanced formatting, use the `valueFormatter` property to define a custom fu
 ```html {.example}
 <div id="ticker__value-formatter">
   <p>
-    <quiet-number-ticker 
+    <ichabod-number-ticker 
       start-value="0" 
       end-value="75000" 
       style="--duration: 2s;">
-    </quiet-number-ticker>
+    </ichabod-number-ticker>
   </p>
-  <quiet-button>Restart</quiet-button>
+  <ichabod-button>Restart</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('ticker__value-formatter');
-  const ticker = container.querySelector('quiet-number-ticker');
-  const button = container.querySelector('quiet-button');
+  const ticker = container.querySelector('ichabod-number-ticker');
+  const button = container.querySelector('ichabod-button');
 
   ticker.valueFormatter = (value) => {
     const kbValue = value / 1000;
@@ -256,15 +256,15 @@ You can update the ticker’s value programmatically by setting the `startValue`
 ```html {.example}
 <div id="ticker__dynamic">
   <p>
-    <quiet-number-ticker end-value="100"></quiet-number-ticker>
+    <ichabod-number-ticker end-value="100"></ichabod-number-ticker>
   </p>
-  <quiet-button>Increase by 50</quiet-button>
+  <ichabod-button>Increase by 50</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('ticker__dynamic');
-  const ticker = container.querySelector('quiet-number-ticker');
-  const button = container.querySelector('quiet-button');
+  const ticker = container.querySelector('ichabod-number-ticker');
+  const button = container.querySelector('ichabod-button');
 
   button.addEventListener('click', () => {
     ticker.startValue = ticker.endValue;

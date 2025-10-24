@@ -4,7 +4,7 @@ layout: component
 ---
 
 ```html {.example}
-<quiet-color-picker 
+<ichabod-color-picker 
   label="Select a color"
   value="#7578c5" 
   with-input
@@ -16,7 +16,7 @@ layout: component
     #10b981; #14b8a6; #06b6d4; #3b82f6; 
     #6366f1; #a855f7; #d946ef; #ec4899
   "
-></quiet-color-picker>
+></ichabod-color-picker>
 ```
 
 :::info
@@ -30,7 +30,7 @@ This component is a primitive for enabling color selection. It is not a form con
 Use the `label` attribute to provide an accessible label for the color picker. This won't be visible, but it will be read to assistive devices.
 
 ```html {.example}
-<quiet-color-picker label="Select a color"></quiet-color-picker>
+<ichabod-color-picker label="Select a color"></ichabod-color-picker>
 ```
 
 ### Setting an initial value
@@ -38,11 +38,11 @@ Use the `label` attribute to provide an accessible label for the color picker. T
 Use the `value` attribute to provide an initial value for the color picker. You can specify values in a variety of formats as well as CSS colors names. Parsing of color values is very permissive. See the [TinyColor docs](https://www.npmjs.com/package/@ctrl/tinycolor) for more details on acceptable color formats.
 
 ```html {.example}
-<quiet-color-picker 
+<ichabod-color-picker 
   label="Select a color"
   value="#71e0f3"
 >
-</quiet-color-picker>
+</ichabod-color-picker>
 ```
 
 ### Enabling alpha
@@ -50,11 +50,11 @@ Use the `value` attribute to provide an initial value for the color picker. You 
 Add the `with-alpha` attribute to allow the user to adjust opacity.
 
 ```html {.example}
-<quiet-color-picker 
+<ichabod-color-picker 
   label="Select a color"
   value="#ce238088" 
   with-alpha
-></quiet-color-picker>
+></ichabod-color-picker>
 ```
 
 ### Enabling the eye dropper
@@ -62,10 +62,10 @@ Add the `with-alpha` attribute to allow the user to adjust opacity.
 Add the `with-eye-dropper` attribute to show the eye dropper button, which allows the user to select a color from anywhere on the screen.
 
 ```html {.example}
-<quiet-color-picker 
+<ichabod-color-picker 
   label="Select a color"
   with-eye-dropper
-></quiet-color-picker>
+></ichabod-color-picker>
 ```
 
 :::warn
@@ -77,11 +77,11 @@ The [EyeDropper API](https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper
 Add the `with-input` attribute to show the color input, a text field the user can type into.
 
 ```html {.example}
-<quiet-color-picker 
+<ichabod-color-picker 
   label="Select a color"
   value="#4716ce" 
   with-input
-></quiet-color-picker>
+></ichabod-color-picker>
 ```
 
 ### Showing swatches
@@ -89,7 +89,7 @@ Add the `with-input` attribute to show the color input, a text field the user ca
 Set the `swatches` attribute to one or more semicolon-delimited colors to show as preset swatches below the color picker. You can use any valid CSS color format including hex colors, RGB, HSL, named colors, and more. This is useful for providing users with access to recent colors or a predefined color palette.
 
 ```html {.example}
-<quiet-color-picker
+<ichabod-color-picker
   label="Select a color"
   swatches="
     #09090b; #71717a; #ef4444; #f97316; 
@@ -97,13 +97,13 @@ Set the `swatches` attribute to one or more semicolon-delimited colors to show a
     #10b981; #14b8a6; #06b6d4; #3b82f6; 
     #6366f1; #a855f7; #d946ef; #ec4899
   "
-></quiet-color-picker>
+></ichabod-color-picker>
 ```
 
 You can also use any CSS color format in the swatches:
 
 ```html {.example}
-<quiet-color-picker
+<ichabod-color-picker
   label="Select a color"
   swatches="
     rgb(255 0 0); 
@@ -112,7 +112,7 @@ You can also use any CSS color format in the swatches:
     lightblue; 
     #ff00ff
   "
-></quiet-color-picker>
+></ichabod-color-picker>
 ```
 
 ### Setting the format
@@ -120,19 +120,19 @@ You can also use any CSS color format in the swatches:
 Use the `format` attribute to set the format of the value. Valid options include `hex` (default), `rgb,` and `hsl`.
 
 ```html {.example}
-<quiet-color-picker 
+<ichabod-color-picker 
   label="Select a color"
   value="#ffcc00"
   format="rgb"
   with-input
   id="color-picker__format"
-></quiet-color-picker>
+></ichabod-color-picker>
 
 <script>
   const colorPicker = document.getElementById('color-picker__format');
 
   // This will output an RGB string when the color changes
-  colorPicker.addEventListener('quiet-change', () => {
+  colorPicker.addEventListener('ichabod-change', () => {
     console.log(colorPicker.value);
   });
 </script>
@@ -149,18 +149,18 @@ If you need to access the value in a specific format, use the `getValueAs()` met
 For `rgb`, an object with `{ r, g, b, a }` properties will be returned where `r`, `g`, and `b` range from 0-255 and `a` (alpha) ranges from 0–1. For `hsl`, an object with `{ h, s, l, a }` properties will be returned where `h` ranges from 0–360 and `s`, `l`, and `a` range from 0–1. For `hex` and `hex8`, a string in the format of `#RRGGBB` and `#RRGGBBAA` will be returned, respectively.
 
 ```html {.example}
-<quiet-color-picker 
+<ichabod-color-picker 
   label="Select a color"
   value="tomato"
   format="rgb"
   id="color-picker__object"
-></quiet-color-picker>
+></ichabod-color-picker>
 
 <script>
   const colorPicker = document.getElementById('color-picker__object');
 
   // Outputs two objects when the color changes
-  colorPicker.addEventListener('quiet-change', () => {
+  colorPicker.addEventListener('ichabod-change', () => {
     console.log(
       colorPicker.getValueAs('rgb'),
       colorPicker.getValueAs('hex'),
@@ -176,15 +176,15 @@ For `rgb`, an object with `{ r, g, b, a }` properties will be returned where `r`
 Use the `size` attribute to change the color pickers's size.
 
 ```html {.example}
-<quiet-select label="Select a size" style="max-width: 18rem; margin-block-end: 2rem;">
+<ichabod-select label="Select a size" style="max-width: 18rem; margin-block-end: 2rem;">
   <option value="xs">Extra small</option>
   <option value="sm">Small</option>
   <option value="md">Medium</option>
   <option value="lg">Large</option>
   <option value="xl">Extra large</option>
-</quiet-select>
+</ichabod-select>
 
-<quiet-color-picker 
+<ichabod-color-picker 
   size="xs" 
   label="Color picker sizes"
   swatches="
@@ -197,13 +197,13 @@ Use the `size` attribute to change the color pickers's size.
   with-alpha
   with-eye-dropper
   id="color-picker__size"
-></quiet-color-picker>
+></ichabod-color-picker>
 
 <script>
   const colorPicker = document.getElementById('color-picker__size');
   const select = colorPicker.previousElementSibling;
 
-  select.addEventListener('quiet-change', () => {
+  select.addEventListener('ichabod-change', () => {
     colorPicker.size = select.value;
   });  
 </script>
@@ -214,7 +214,7 @@ Use the `size` attribute to change the color pickers's size.
 To disable a color picker, add the `disabled` attribute.
 
 ```html {.example}
-<quiet-color-picker 
+<ichabod-color-picker 
   label="Select a color"
   disabled
   value="#6366f1"
@@ -227,5 +227,5 @@ To disable a color picker, add the `disabled` attribute.
     #10b981; #14b8a6; #06b6d4; #3b82f6; 
     #6366f1; #a855f7; #d946ef; #ec4899  
   "
-></quiet-color-picker>
+></ichabod-color-picker>
 ```

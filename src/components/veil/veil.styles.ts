@@ -8,7 +8,7 @@ export default css`
     display: block;
     position: relative;
     width: 100%;
-    border-radius: var(--quiet-border-radius-md);
+    border-radius: var(--ichabod-border-radius-md);
     isolation: isolate;
   }
 
@@ -25,10 +25,10 @@ export default css`
     border-radius: inherit;
     backdrop-filter: blur(var(--blur));
     -webkit-backdrop-filter: blur(var(--blur));
-    background-color: color-mix(in oklab, var(--quiet-background-color), transparent 50%);
+    background-color: color-mix(in oklab, var(--ichabod-background-color), transparent 50%);
 
-    quiet-spinner,
-    ::slotted(quiet-spinner) {
+    ichabod-spinner,
+    ::slotted(ichabod-spinner) {
       font-size: 2rem;
     }
 

@@ -6,20 +6,20 @@ layout: component
 Slide activators are unidirectional. Once activated by the user, they can only be reset programmatically. The deliberate friction in activation, followed by a locked state, helps prevent accidental triggering and ensures intentional actions are committed.
 
 ```html {.example}
-<quiet-slide-activator 
+<ichabod-slide-activator 
   label="Slide to activate"
   activated-label="Activated"
   attention="shimmer" 
   id="slide-activator__overview" 
   style="max-width: 340px;"
 >
-</quiet-slide-activator>
+</ichabod-slide-activator>
 
 <script>
   const slideActivator = document.getElementById('slide-activator__overview');
 
   // When the component is activated
-  slideActivator.addEventListener('quiet-activate', () => {
+  slideActivator.addEventListener('ichabod-activate', () => {
     // Deactivate it for the demo after two seconds
     setTimeout(() => slideActivator.activated = false, 2000);
   });
@@ -36,24 +36,24 @@ For demonstration purposes, most of the examples on this page reset themselves s
 
 You should always provide a label using the `label` attribute to describe the control to users. In most cases, you'll also want to show a separate label when the control is activated. Use the `activated-label` attribute to do this. For labels that require HTML, use the respective slots instead.
 
-When the control is activated, a `quiet-before-activate` event will be emitted. You can call `event.preventDefault()` to prevent the activation if needed. Once the control is finally activated, a subsequent `quiet-activate` event will be emitted. If you deactivate the control programmatically, the corresponding `quiet-before-deactivate` and `quiet-deactivate` events will be emitted.
+When the control is activated, a `ichabod-before-activate` event will be emitted. You can call `event.preventDefault()` to prevent the activation if needed. Once the control is finally activated, a subsequent `ichabod-activate` event will be emitted. If you deactivate the control programmatically, the corresponding `ichabod-before-deactivate` and `ichabod-deactivate` events will be emitted.
 
 You can use these events to execute code to run on activation and deactivation.
 
 ```html {.example}
 <div id="slide-activator__activation">
-  <quiet-slide-activator 
+  <ichabod-slide-activator 
     label="Slide to activate"
     activated-label="Activated"
-  ></quiet-slide-activator>
+  ></ichabod-slide-activator>
 
-  <quiet-button disabled>Deactivate</quiet-button>
+  <ichabod-button disabled>Deactivate</ichabod-button>
 </div>
 
 <script>
   const container = document.getElementById('slide-activator__activation');
-  const slideActivator = container.querySelector('quiet-slide-activator');
-  const button = container.querySelector('quiet-button');
+  const slideActivator = container.querySelector('ichabod-slide-activator');
+  const button = container.querySelector('ichabod-button');
 
   // Deactivate it
   button.addEventListener('click', () => {
@@ -61,19 +61,19 @@ You can use these events to execute code to run on activation and deactivation.
   });
 
   // Update the button state when activated
-  slideActivator.addEventListener('quiet-activate', () => {
+  slideActivator.addEventListener('ichabod-activate', () => {
     button.disabled = false;
   });
 
   // Update the button state when deactivated
-  slideActivator.addEventListener('quiet-deactivate', () => {
+  slideActivator.addEventListener('ichabod-deactivate', () => {
     button.disabled = true;
   });
 </script>
 
 <style>
   #slide-activator__activation {
-    quiet-slide-activator {
+    ichabod-slide-activator {
       max-width: 340px;
       margin-bottom: 1rem; 
     }
@@ -85,29 +85,29 @@ You can use these events to execute code to run on activation and deactivation.
 
 The readonly `--thumb-position` custom property will be set to a value between 0 and 1 on the host element, representing how far the user has slid the thumb toward activation. You can use this to transition styles at different thresholds.
 
-Additionally, a `quiet-progress` event will be emitted while the user slides the thumb. This event contains an `event.detail.percent` payload with a corresponding number between 0 and 1.
+Additionally, a `ichabod-progress` event will be emitted while the user slides the thumb. This event contains an `event.detail.percent` payload with a corresponding number between 0 and 1.
 
 ```html {.example}
 <div id="slide-activator__progress">
-  <quiet-slide-activator 
+  <ichabod-slide-activator 
     label="Slide to place order"
     activated-label="Order received"
-  ></quiet-slide-activator>
-  Progress: <quiet-number number="0" type="percent"></quiet-number>
+  ></ichabod-slide-activator>
+  Progress: <ichabod-number number="0" type="percent"></ichabod-number>
 </div>
 
 <script>
   const container = document.getElementById('slide-activator__progress');
-  const slideActivator = container.querySelector('quiet-slide-activator');
-  const progress = container.querySelector('quiet-number');
+  const slideActivator = container.querySelector('ichabod-slide-activator');
+  const progress = container.querySelector('ichabod-number');
 
   // Update progress as the user drags
-  slideActivator.addEventListener('quiet-progress', event => {
+  slideActivator.addEventListener('ichabod-progress', event => {
     progress.number = event.detail.percent * 100;
   });
 
   // Update the label and reset the demo when component is activated
-  slideActivator.addEventListener('quiet-activate', () => {
+  slideActivator.addEventListener('ichabod-activate', () => {
     // Deactivate it for the demo after two seconds
     setTimeout(() => slideActivator.activated = false, 2000);
   });
@@ -115,7 +115,7 @@ Additionally, a `quiet-progress` event will be emitted while the user slides the
 
 <style>
   #slide-activator__progress {
-    quiet-slide-activator {
+    ichabod-slide-activator {
       max-width: 340px;
       margin-bottom: 1rem;
       transition: none;
@@ -124,13 +124,13 @@ Additionally, a `quiet-progress` event will be emitted while the user slides the
       background-color: 
         color-mix(
           in oklab, 
-          var(--quiet-neutral-fill-soft) calc((1 - var(--thumb-position)) * 100%), 
-          var(--quiet-constructive-fill-mid) calc(var(--thumb-position) * 100%)
+          var(--ichabod-neutral-fill-soft) calc((1 - var(--thumb-position)) * 100%), 
+          var(--ichabod-constructive-fill-mid) calc(var(--thumb-position) * 100%)
         );
 
       /* Change the text color when activated */
       &:state(activated) {
-        color: var(--quiet-constructive-text-on-mid);
+        color: var(--ichabod-constructive-text-on-mid);
       }
     }
   }
@@ -142,32 +142,32 @@ Additionally, a `quiet-progress` event will be emitted while the user slides the
 Use the `thumb` slot to provide your own icon(s) for the thumb. If you want to change the icon depending on the activation state, use the `:state(activated)` selector to show/hide the respective icons with CSS.
 
 ```html {.example}
-<quiet-slide-activator 
+<ichabod-slide-activator 
   label="Slide to unlock" 
   activated-label="Unlocked"
   id="slide-activator__icons"
 >
-  <quiet-icon slot="thumb" name="lock"></quiet-icon>
-  <quiet-icon slot="thumb" name="lock-open-2"></quiet-icon>
-</quiet-slide-activator>
+  <ichabod-icon slot="thumb" name="lock"></ichabod-icon>
+  <ichabod-icon slot="thumb" name="lock-open-2"></ichabod-icon>
+</ichabod-slide-activator>
 
 <script>
   const slideActivator = document.getElementById('slide-activator__icons');
 
   // When the component is activated
-  slideActivator.addEventListener('quiet-activate', () => {
+  slideActivator.addEventListener('ichabod-activate', () => {
     // Deactivate it for the demo after two seconds
     setTimeout(() => slideActivator.activated = false, 2000);
   });
 </script>
 
 <style>
-  quiet-slide-activator#slide-activator__icons {
+  ichabod-slide-activator#slide-activator__icons {
     max-width: 340px;
 
     /* Show locked until activated, then show unlocked */
-    &:state(activated) quiet-icon[name="lock"],
-    &:not(:state(activated)) quiet-icon[name="lock-open-2"] {
+    &:state(activated) ichabod-icon[name="lock"],
+    &:not(:state(activated)) ichabod-icon[name="lock-open-2"] {
       display: none;
     }
   }
@@ -179,35 +179,35 @@ Use the `thumb` slot to provide your own icon(s) for the thumb. If you want to c
 Set the `attention` attribute to `shimmer` to provide a subtle visual hint via animation. The animation pauses when the slide activator is activated.
 
 ```html {.example}
-<quiet-slide-activator 
+<ichabod-slide-activator 
   label="Slide to release cats"
   activated-label="Releasing cats…"
   attention="shimmer" 
   id="slide-activator__attention" 
 >
-  <quiet-icon slot="thumb" name="cat"></quiet-icon>
-</quiet-slide-activator>
+  <ichabod-icon slot="thumb" name="cat"></ichabod-icon>
+</ichabod-slide-activator>
 
 <script>
   const slideActivator = document.getElementById('slide-activator__attention');
 
   // When the component is activated
-  slideActivator.addEventListener('quiet-activate', () => {
+  slideActivator.addEventListener('ichabod-activate', () => {
     // Deactivate it for the demo after two seconds
     setTimeout(() => slideActivator.activated = false, 2000);
   });
 </script>
 
 <style>
-  quiet-slide-activator#slide-activator__attention {
+  ichabod-slide-activator#slide-activator__attention {
     max-width: 340px;
 
     /* Head tilt*/
-    quiet-icon {
+    ichabod-icon {
       transition: 300ms rotate ease-out;
     }
 
-    &:state(activated) quiet-icon {
+    &:state(activated) ichabod-icon {
       rotate: 20deg;
     }
   }
@@ -219,11 +219,11 @@ Set the `attention` attribute to `shimmer` to provide a subtle visual hint via a
 Use the `disabled` attribute to disable the slide activator. The control cannot be activated or focused while disabled.
 
 ```html {.example}
-<quiet-slide-activator 
+<ichabod-slide-activator 
   label="Slide to activate" 
   disabled 
   style="max-width: 340px;"
-></quiet-slide-activator>
+></ichabod-slide-activator>
 ```
 
 ### Styling slide activators
@@ -231,29 +231,29 @@ Use the `disabled` attribute to disable the slide activator. The control cannot 
 Slide activators come with a simple, minimal appearance. Feel free to customize them with your own styles, icons, and animations.
 
 ```html {.example}
-<quiet-slide-activator 
+<ichabod-slide-activator 
   label="Empty the box" 
   activated-label="Emptying…"
   attention="shimmer" 
   id="slide-activator__styling"
 >
-  <quiet-icon slot="thumb" name="arrow-right"></quiet-icon>
-  <quiet-spinner slot="thumb"></quiet-spinner>
-</quiet-slide-activator>
+  <ichabod-icon slot="thumb" name="arrow-right"></ichabod-icon>
+  <ichabod-spinner slot="thumb"></ichabod-spinner>
+</ichabod-slide-activator>
 
 <script>
   const slideActivator = document.getElementById('slide-activator__styling');
 
   // When the component is activated
-  slideActivator.addEventListener('quiet-activate', () => {
+  slideActivator.addEventListener('ichabod-activate', () => {
     // Deactivate it for the demo after two seconds
     setTimeout(() => slideActivator.activated = false, 2000);
   });
 </script>
 
 <style>
-  quiet-slide-activator#slide-activator__styling {
-    --border-radius: var(--quiet-border-radius-pill);
+  ichabod-slide-activator#slide-activator__styling {
+    --border-radius: var(--ichabod-border-radius-pill);
     --thumb-width: 5rem;
     --thumb-inset: 0.25rem;
     --shimmer-color: #fff2;
@@ -266,7 +266,7 @@ Slide activators come with a simple, minimal appearance. Feel free to customize 
     height: 4rem;
     max-width: 340px;
     background-color: var(--current-color);
-    font-weight: var(--quiet-font-weight-semibold);
+    font-weight: var(--ichabod-font-weight-semibold);
     color: white;
     
     &:focus-within {
@@ -279,23 +279,23 @@ Slide activators come with a simple, minimal appearance. Feel free to customize 
     }
 
     /* Slightly bigger icons */
-    quiet-icon {
+    ichabod-icon {
       font-size: 1.5rem;
     }
 
-    quiet-spinner {
+    ichabod-spinner {
       --indicator-color: firebrick;
       --track-color: color-mix(in oklab, firebrick, transparent 80%);
     }
 
     /* Show arrow icon until activated, then show trash */
-    &:state(activated) quiet-icon[name="arrow-right"],
-    &:not(:state(activated)) quiet-spinner {
+    &:state(activated) ichabod-icon[name="arrow-right"],
+    &:not(:state(activated)) ichabod-spinner {
       display: none;
     }
 
     /* Bounce animation for fun */
-    quiet-icon[name="arrow-right"] {
+    ichabod-icon[name="arrow-right"] {
       animation: bounce-right 1s infinite;
 
       /* Flip for RTL */

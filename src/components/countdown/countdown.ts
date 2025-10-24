@@ -1,19 +1,19 @@
 import type { CSSResultGroup, PropertyValues } from 'lit';
 import { html } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { QuietFinishedEvent, QuietTickEvent } from '../../events/time.js';
+import { IchabodFinishedEvent, IchabodTickEvent } from '../../events/time.js';
 import hostStyles from '../../styles/host.styles.js';
 import { Localize } from '../../utilities/localize.js';
-import { QuietElement } from '../../utilities/quiet-element.js';
+import { IchabodElement } from '../../utilities/ichabod-element.js';
 import styles from './countdown.styles.js';
 
 const UNITS = ['seconds', 'minutes', 'hours', 'days', 'months', 'years'];
 
 /**
- * <quiet-countdown>
+ * <ichabod-countdown>
  *
  * @summary Displays a countdown until the specified date.
- * @documentation https://quietui.org/docs/components/countdown
+ * @documentation https://ichabodui.org/docs/components/countdown
  * @status stable
  * @since 1.0
  *
@@ -24,8 +24,8 @@ const UNITS = ['seconds', 'minutes', 'hours', 'days', 'months', 'years'];
  * @slot months - A custom label to show for months.
  * @slot years - A custom label to show for years.
  *
- * @event quiet-finished - Dispatched when the countdown finishes.
- * @event quiet-tick - Dispatched every time the visible countdown changes. For example, if the timer displays seconds,
+ * @event ichabod-finished - Dispatched when the countdown finishes.
+ * @event ichabod-tick - Dispatched every time the visible countdown changes. For example, if the timer displays seconds,
  *  this will be once every second; if `min-unit` is minutes, it will be once every minute; and so on.
  *
  * @csspart unit - The container that holds each unit, including its values and labels.
@@ -35,8 +35,8 @@ const UNITS = ['seconds', 'minutes', 'hours', 'days', 'months', 'years'];
  *
  * @cssstate active - Applied when the countdown is actively counting down.
  */
-@customElement('quiet-countdown')
-export class QuietCountdown extends QuietElement {
+@customElement('ichabod-countdown')
+export class IchabodCountdown extends IchabodElement {
   static styles: CSSResultGroup = [hostStyles, styles];
 
   // For tracking time and intervals
@@ -242,7 +242,7 @@ export class QuietCountdown extends QuietElement {
     if (end <= now) {
       // Dispatch finished event if timer is running
       if (this.intervalId !== null) {
-        this.dispatchEvent(new QuietFinishedEvent());
+        this.dispatchEvent(new IchabodFinishedEvent());
         this.stop();
       }
       return result;
@@ -438,7 +438,7 @@ export class QuietCountdown extends QuietElement {
       }
 
       // Dispatch tick event
-      this.dispatchEvent(new QuietTickEvent());
+      this.dispatchEvent(new IchabodTickEvent());
     }
   }
 
@@ -478,6 +478,6 @@ export class QuietCountdown extends QuietElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'quiet-countdown': QuietCountdown;
+    'ichabod-countdown': IchabodCountdown;
   }
 }
